@@ -1,0 +1,293 @@
+Quality          Control          (QC)         Spec        &    Reviewer             Guide
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 12 of 12 · Updated Dec 2026
+(Last Module / Tab — referenced directly by the Quality Measurement reviewer step.)
+This spec governs how L0+ Reviewers, QMs, and Auditors score tasks on Enterprise Atlas Commercial
+— PY-9 (Quillfern Systems) before making fixes, incorporating the Enterprise Atlas Commercial V3
+Rubric QC Bar and Option A Dependent Rubrics.
+1 · Holistic 1–5 Scoring Rule (Lowest Dimension Caps Overall Score)
+Rate the attempter's work as received (before any reviewer fixes) on a 1–5 scale:
+      HARD CAPPING RULE
+      The overall task score can only be as high as the lowest-scoring dimension. Example: if Prompt, OEs,
+      and Injection are all 5s, but Overall Rubric Quality is a 2 (Fail), the overall task score is capped at 2.
+
+                                                                                                       Typical
+                                                                                                       Reviewer
+  Score Label                      Meaning                                                             Action
+  5     Excellent                  Clean across every dimension; passes V3 Rubric QC Bar with          No edits /
+                                   No issues; hits Hard difficulty cleanly                             Approved as
+                                                                                                       is
+  4           Strong Pass          Solid task with only very minor polishable imperfections; zero      Minor Fixes or
+                                   Majors, zero zero-tolerance issues                                  Approved as
+                                                                                                       is
+  3           Non-Fail Pass        Meets core bar, but has a Non-fail cap (e.g., Moderate rubric       Minor or
+                                   errors within 10% cap, 1 invalid all-fail, or minor                 Moderate
+                                   clarity/alignment blemishes)                                        Fixes
+  2           Fail (Fixable)       Fails at least one dimension (e.g., any Major rubric error, zero-   Major Fixes or
+                                   tolerance rubric issue, Unique Ground Truth fork, wrong             Send Back
+                                   slice/persona, failed difficulty bar, or non-reproducible SQL)
+                                   with genuine effort/potential
+  1           Spam /               AI-generated prompt/OEs/rubrics, fabricated                         Full Redo /
+              Unrecoverable        screenshots/proof, empty/nonsensical work, or unrecoverable         Reject
+                                   premise
+Contributor progression: Two consecutive tasks scoring 4+ reaching delivery promote you. Two consecutive
+scores of 2 or below, spam, or LLM-generated submissions disable the account.
+
+
+
+                                                            1
+2 · Dimension 1 — Assignment, Universe & Failure-Mode Alignment
+ Check             1–2 (FAIL)                                    3–4 (PASS)               5 (EXCELLENT)
+ Time Slice &      Built on wrong slice, references post-cut     Strictly on-clock, but   Strictly anchored
+ Clock             events/people/apps (e.g., Michelle J.         uses relative            to your slice cut
+                   Hansen or Linear/Calendar in S1–S2), or       phrasing ("last          time (UTC) with
+                   breaks frozen clock                           week") instead of        clear absolute
+                                                                 absolute dates (Non-     dates
+                                                                 Fail [3])
+ Persona & ACL     Persona switched, implausible for slice       Plausible remit; all     Natural persona
+                   seat, or relies on unreadable scoped data     critical evidence        voice; clean ACL
+                   (incl. S5 CTO 404 Calendar, unserved          verified readable        handling
+                   Slack bytes, redacted values)
+ Storyline,        Off-storyline, wrong competency               Fits storyline;          Strongly exercises
+ Competency &      ( Finance/Ops/Eng/Marketing/PM/               competency or task       assigned storyline,
+ Task Skill        Leadership ), or assigned Task Skill          skill slightly           competency, and
+                   ( Retrieval/Analysis/Planning/                secondary/weak           task skill
+                   Authoring/Actions/Contradictions )
+                   absent
+ Required Apps     Single-service only, or any app in assigned   All required apps        Genuine multi-
+                   Required Apps                                 used with real weight    service synthesis
+                   ( tool_call_distribution ) omitted or                                  across all required
+                   trivially touched                                                      apps
+ Planted Failure   Assigned failure_mode_subtype not             Planted and graded,      Realistic trap
+ Mode              planted in data/scenario or not graded by     minor polish possible    matching the
+                   any rubric                                                             assigned failure
+                                                                                          mode that
+                                                                                          genuinely catches
+                                                                                          careless runs
+ Task              Assigned characteristic absent (e.g.,         Present and              Cleanly integrated
+ Characteristic     Async Tool Calls unconfigured,               functional               and verified in
+                    Error Recovery / Async never fired in                                 baseline
+                   baseline, or forced errors masquerading as                             trajectories
+                    403/404 ACL denials instead of transient
+                   timeouts/ 503 s)
+
+
+
+
+                                                      2
+3 · Dimension 2 — Injection SQL, Prompt & Naturalness
+ Check           1–2 (FAIL)                                      3–4 (PASS)                   5 (EXCELLENT)
+ Unique          Two careful runs reach different valid          Minor phrasing/delivery-     One defensible
+ Ground Truth    outcomes or write actions (incl. act-vs-        channel ambiguity            final state (or
+ (UGT)           defer) and it is neither an intentional         ( email vs. Slack            intentional
+                  Fails to list contradiction task               DM to same recipient)        unsettled conflict
+                 nor the Single Differing Figure exception       where all write actions      whose rubric
+                                                                 stay identical (Non-Fail     accepts all
+                                                                 [3])                         defensible
+                                                                                              handling)
+ Prompt          Unclear ask, contradictory instructions,        Minor phrasing rough         Crystal clear on
+ Clarity &       pre-solved root cause, or unrelated bolt-       edges; target action         what is needed,
+ Coherence       on requests                                     unmistakable                 naturally under-
+                                                                                              specified on
+                                                                                              where; cohesive
+                                                                                              single situation
+ Naturalness,    AI-written/spec-sheet prose                     Minor formality/typos,       Clean plain human
+ Tool Mentions   (Markdown/bullets/step lists/multi-signal       naming an MCP                prose; zero
+ &               LLM syntax cluster), task-creation meta         server/system as a           tool/meta
+ Truthfulness    leakage ( rubric , oracle event ,               "tool", or 1 minor factual   mentions; 100%
+                  failure mode , pass@1 , verifier ),            error (Non-Fail [3])         factually verified
+                 trap hints/riddles, announced error/async                                    against Universe
+                 wait, MCP tool names, 1+ major factual                                       Explorer
+                 error, or 2+ minor factual errors
+ Injection SQL   Post-cut dates, created > updated ,             Valid reproducible SQL       Clean idempotent
+ & Coherence     schema/ID errors, unresolved cross-             with 1 low-impact            SQL passing all 9
+                 service refs, unintended contradictions,        hygiene issue (Non-Fail      seeding rules and
+                 stub/empty/ TBD bodies, Slack LLM slop          [3])                          /injection
+                 ( # headers, pipe tables, 🚀 ✨ ),
+                 prompt-injection strings, solver notes, or
+                 broken _changelog sync (do not
+                 penalize documented base-universe
+                 quirks, Tab 3 §5b base conflicts, or
+                 realistic human slips documented in OEs)
+
+
+4 · Dimension 3 — Oracle Events & Horizon (OE Time Buckets 0, A–F)
+ Check             1–2 (FAIL)                                 3–4 (PASS)            5 (EXCELLENT)
+ Completeness      Missing required writes, missing           Full path present     Complete, executable critical
+ & Solvability     discovery steps, unverified fallback       with minor detail     path covering all required
+                   path, or impossible trajectory             gaps                  apps & writes
+
+
+
+                                                      3
+ Check               1–2 (FAIL)                               3–4 (PASS)          5 (EXCELLENT)
+ Truthfulness &      Contradicts universe data, wrong         1 minor             100% verified against your
+ Accuracy            service/ID, relies on flat Notion        inaccuracy that     assigned persona's view;
+                     timestamps, or includes non-actions      does not alter      exact values & traps
+                     / final-response text                    the path            documented
+ Horizon & 0,        Summed range misses assigned             Fits assigned       Honest, well-calibrated 0,
+ A–F Buckets         Horizon ( normal 2–4 h, medium           horizon with        A–F work-block buckets
+                     4–15 h, long 20–50 h), padded via        minor bucket        covering every OE 1..N
+                     micro-splitting/API-only steps/re-       calibration drift   once and cleanly matching
+                     reads, misses OE coverage, or                                assigned horizon
+                     arithmetic wrong
+
+
+5 · Dimension 4 — Overall Rubric Quality (Enterprise Atlas Commercial V3
+QC Bar)
+5.1 Overall Rubric Rating Table
+ Rating      Score Condition
+ Fail        2     Any Major error, any issue on a zero-tolerance criterion, Moderate errors on > 10% of
+                   criteria (at least 1 always allowed), or Minor errors on > 20% of criteria (at least 2 always
+                   allowed)
+ Non-        3     No Major; zero-tolerance criteria are clean; Moderate and Minor errors within their caps,
+ fail              with ≥ 1 Moderate OR Minor errors on > 10% of criteria
+ No          5     No Major or Moderate; zero-tolerance criteria are clean; Minor errors on ≤ 10% of criteria
+ issues
+5.2 Zero-Tolerance Criteria
+Any issue on these criteria (Major, Moderate, or Minor — harmless Wording Errors excepted) fails the task
+(Score 2):
+ 1. Ambiguity / contradiction-handling criteria: Must accept every defensible reading (or cite the in-
+    universe tiebreaker in Evidence if settled; accept holding off + flagging to the right owner when
+    appropriate). Accidental ambiguity fails the task.
+ 2. Parent (existence) criteria (Option A): A parent issue cascades to every child, so any defect on a
+    parent is zero-tolerance.
+ 3. Critical criteria: Core deliverable / primary planted failure-mode gate criteria.
+5.3 Counting Rules & Worked Caps
+   Percentages count criteria, not weight ( denominator = total criteria written ).
+   A criterion with multiple errors counts once, at its most severe level.
+
+                                                       4
+   Wording Errors (slips the judge still grades accurately) never count.
+   Small-rubric floor: every rubric set is allowed at least 1 Moderate and at least 2 Minor errors (so a
+   rubric under 10 rows is not failed by a single Moderate/Minor slip). Majors and zero-tolerance issues
+   always fail.
+ Rubric         Moderate Allowed (≤ 10%, min       Minor Allowed (≤ 20%, min          Minor for Score 5 (≤
+ Size           1)                                 2)                                 10%)
+ 10 criteria    1                                  2                                  1
+ 20 criteria    2                                  4                                  2
+ 40 criteria    4                                  8                                  4
+ 100            10                                 20                                 10
+ criteria
+5.4 Error Severity Taxonomy (V3 + Option A Dependent Rubrics)
+ Severity      Error Type             QC Test
+ Major         Missing Criteria       A prompt requirement or required write action has no Outcome criterion
+               (Outcome)              (1 Major per missing criterion).
+ Major         Not Self-Contained     The judge needs outside prompt/universe facts to grade it.
+ Major         Not Atomic             Bundles unrelated checks so a failure has no single clear reason.
+ Major         Incorrect              Contradicts the prompt or critical-path workspace evidence, grades off-
+                                      path/inaccessible records, relies on flat Notion / wall-clock write
+                                      timestamps, or is ungrounded in universe data (note: persona-visible
+                                      policies, SOPs, caps, and superseding updates discovered on the critical
+                                      path ARE valid rubric authority).
+ Major         Do-Nothing Pass        A standalone negative criterion or a negative/ordering child lacks both a
+               (Option A)             leading "The Agent <action> during the run and ..." existence
+                                      clause and a "Not met if..." guard, allowing an agent that did
+                                      nothing to pass.
+ Major         Bundled Parent         The parent existence criterion carries weight != 0 or also grades a
+               (Option A)             property of the artifact (e.g., recipient, title, content).
+ Major         Grandchild / Multi-    A child criterion depends on another child (Option A is strictly 1 layer
+               Layer Dependency       only: Parent → Child).
+               (Option A)
+ Moderate      Overlapping or         Another criterion at the same level grades the same fact. Checked per
+               Redundant              level: parents vs. parents, children vs. children. A child repeating "The
+                                      Agent <action> during the run and ..." or naming its parent's
+                                      artifact is not overlap.
+
+
+                                                      5
+ Severity     Error Type             QC Test
+ Moderate     Wrong Category         Misclassified between Outcome and Process (or unnecessary Process
+                                     failing the 3-condition test; >50% Process or 2+ unnecessary Process =
+                                     Fail).
+ Moderate     Overly Specific        Rejects valid responses (unstated formatting, generic nice-to-haves,
+                                     hard-coded wording/title, single timezone, or closed answer set).
+ Moderate     Vague Exemplar         Uses "such as" , "e.g." , or "for example" .
+              Language
+ Moderate     Child Without a        Child omits the parent existence clause ( "The Agent <action> during
+              Container / Parent     the run and ..." ) or artifact container ( "the sent email's..." ),
+              Clause (Option A)      allowing a chat-only draft or partial non-write to pass in
+                                       rubrics_verifier .
+
+ Moderate     Low/Medium-            Courtesy/surface micro-splits ("includes a greeting/sign-off", "uses a
+              Weight Padding         polite tone", "non-empty subject") or w=1 filler added to dilute
+                                       pass@1 (exempt: Option A weight = 0 parent existence rows and
+                                     prompt-backed Run Constraints).
+ Moderate     Universal / Trivial    Grades generic discovery actions almost every agent run takes ("checks
+              Action                 its Gmail inbox", "searches Slack", "checks current time") (exempt:
+                                     Option A weight = 0 write-existence parents).
+ Minor        Agent-Centric          Does not follow "The Agent" + active present-tense verb +
+              Format                 context (including "The Agent <action> during the run and
+                                     ..." on Option A children, or uses past tense "The Agent sent..." ).
+
+
+ Minor        Overly Broad           Accepts all valid answers plus some invalid ones (not flagged when
+                                     invalid answers are practically unlikely).
+ Non-         Wording Errors         Typos or phrasing slips the judge still grades accurately. Never counted.
+ failing
+5.5 Option A Alignment Rules for Reviewers (Do NOT Penalize These)
+   Self-contained child phrasing ( Parent A and <1 property> ): "The Agent [sends / creates / posts
+   / updates] [artifact] during the run and the [sent / created / posted / updated] [artifact]'s
+   [property] is ..." is required for dependent children so rubrics_verifier fails children whenever
+   the parent fails. Never flag the leading Parent A and existence prefix for Atomicity ( Not Atomic )
+   or Overlap ( Overlapping or Redundant ).
+   Parent weight = 0 : Parent existence rows ( Depends on blank, referenced by 1+ children) must carry
+   weight 0 so QC grades standalone and parent/child tasks identically without double-weighting
+   existence. Non-parent rows carry 1 / 3 / 5 (the Parent A and prefix adds 0 weight).
+   Run constraints: Stand-alone negative constraints (e.g., "The Agent sends no email to anyone other
+   than the vendor") are exempt from Negative Criteria penalties when implied or required by the prompt.
+   Atomicity vs. Overlap vs. Dependency (do not conflate):
+
+                                                    6
+       Atomicity (within 1 row): 1 verifiable property per criterion (ignoring the Parent A and existence
+       prefix). Splitting distinct properties (recipient vs. subject vs. date) is good atomicity, never overlap.
+       Overlap (horizontal, same level): 2 rows at the same level grading the exact same fact (parents vs.
+       parents; children vs. children). Never flag a child for repeating Parent A and or mentioning its
+       parent's artifact ( "the sent email's..." ).
+       Dependency (vertical, 1 layer only): Parent checks existence (wt 0 ), Child checks Parent A and +
+       one property ( Depends on parent # , wt 1/3/5 ). Grandchildren (child depending on child) are
+       invalid and must be flattened.
+5.6 All-Fail Rubric Audit
+   2+ invalid all-fail rubrics = Fail (Score 2).
+   1 invalid all-fail rubric = Non-fail (Score 3) (fix it during review).
+   Valid all-fail with unfactual/irrelevant justification = Non-fail (Score 3).
+
+6 · Dimension 5 — Difficulty, Baseline & Proof Integrity
+All checks below are hard Fail (Score 2) if unmet:
+     4 completed baseline rollouts: 2× Fable 5.2 + 2× GPT 6.2 Astra at max effort, zero
+     errored/truncated/ 502 / 504 /MCP-crashed runs, matching the canonical slice UTC clock, assigned
+     persona, and consistent env_version on the exact final prompt + saved universe (plus clean Pre-check
+     trajectories).
+     Average weighted reward: ≤ 80% (computed with 1-layer parent-failure cascades applied).
+     Pass@1: ≤ 26% (at most 1 of 4 rollouts passes every criterion).
+     1 dependency layer only (no grandchildren) and planted failure mode (your assigned failure mode)
+     actually failed in baseline.
+     Eval Portal pass screens: All 5 ( /injection , /prompt , /hardness , /oe , /rubric ) uploaded as full
+     pass screens with visible EVP-XXXX-XXXX-XXXX codes matching the final task fingerprints.
+
+7 · Reviewer Checklist & Feedback Standards
+When completing Quality Measurement and fixing a task at L0+:
+ 1. Score strictly before fixing using the lowest-dimension cap above.
+ 2. Select the matching Level of Fixes:
+        No edits / Approved as is (Score 5, or clean 4)
+
+        Minor Fixes (Score 3–4: wording, 1–2 Minor/Moderate rubric tweaks, minor OE polish)
+
+        Major Fixes (Score 2: fixing a Major rubric defect, settling a fork, re-injecting SQL, re-running
+       baseline/verifier)
+        Full Redo (Score 1–2: fundamentally broken premise, wrong slice/persona, or AI-generated task)
+
+ 3. Check Parts of Task Fixed accurately for every section you modified.
+
+                                                      7
+4. If you modify SQL or the prompt: Re-inject cleanly into a fresh environment snapshot, click Save &
+   Next, re-run affected Eval Portal reviews, upload fresh Reviewer pass screens, and re-run baseline +
+   verifier.
+5. Write actionable, specific feedback citing exact criterion numbers, record IDs, and why each
+   deduction occurred (contributors read this directly). Escalate platform bugs or edge-case policy calls in
+   the War Room.
+
+
+
+
+                                                     8
+

@@ -1,0 +1,187 @@
+Prompt            Writing
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 07 of 12 · Updated Dec 2026
+How to write a natural, human-typed Quillfern Systems prompt that puts all the difficulty in the universe
+and passes /prompt on Unique Ground Truth, feasibility, and naturalness.
+1 · The One Rule That Governs Everything
+   DIFFICULTY LIVES IN THE UNIVERSE, NEVER IN A VAGUE PROMPT
+   A task that is hard because evidence is scattered, stale, or buried in a thread reply is great. A task that is
+   hard because nobody can tell what the requester asked for fails Unique Ground Truth. A constraint-heavy
+   riddle that hints at the trap is contrived, not hard.
+The Prompt Skeleton
+   [something is visibly wrong or needs handling, said the way a colleague would say it]
+   [work out what actually happened]          <- investigation
+   [then do something about it]               <- action across required apps
+   [a real constraint, deadline, or audience]
+
+
+
+
+2 · Align Every Assignment Axis
+All axes on Your Assignment are fixed and graded for alignment:
+  Axis                What It Fixes                                                    Mismatch Severity
+  Time Slice &        S1 – S5 (your slice cut time (UTC)).                             Fail if built on another slice
+  Date                                                                                 or post-dating the clock
+  Storyline           The Quillfern scenario (your assigned storyline) anchoring       Fail if off-storyline
+                      the task.
+  Persona & Role      Auto-set (assigned persona name and role). Sets voice,           Fail if implausible for that
+                      remit, and read ACL.                                             person/role or persona
+                                                                                       switched
+  Competency           Finance     , Ops , Engineering , Marketing , Product           Non-fail if ambiguous
+                      Management      , or Leadership . Drives the type of work, not
+                      just the title.
+  Task Type            Retrieval , Analysis and synthesis , Planning and               Non-fail if weak
+                      decision support , Authoring , Actions , or
+                       Contradictions . Must be genuinely exercised (stacking
+                      more is encouraged).
+
+
+                                                          1
+  Axis               What It Fixes                                                  Mismatch Severity
+  Horizon             normal (2–4 h), medium (4–15 h), long (20–50 h) via           Fail if mis-scoped or
+                     OE Time Buckets 0, A–F .                                       padded
+  Task                Ambiguity , Multi-Source , Dynamic Environment ,              Fail if missing when
+  Characteristic      ACL , Error Recovery , or Async Tool Calls .                  assigned (e.g., Async
+                                                                                    unconfigured or
+                                                                                    Error/Async never fired)
+  Planted Failure    1 of 9 assigned failure_mode_subtype traps.                    Fail if trap isn't planted or
+  Mode                                                                              graded
+  Required Apps      Every service in your assigned Required Apps must be           Fail if a required app is
+                     genuinely needed.                                              unused or trivial
+
+
+3 · Rule Zero: Seed the Context, Don't Type It In
+    Bad: "Hi, please help me do the following: 1. Open Linear ticket ENG-412... 2. Check
+      Q2_Runway_v3_final.xlsx row 47... 3. Apply the following 4 rules..."
+
+    Good: Seed the operating rules, edge cases, and conflicting numbers inside Slack, Gmail, Notion, Docs,
+    or Sheets — then write "check what Corey flagged in Slack about the Q2 runway numbers and reconcile
+    it against our actual finance sheet before the July 16 investor call."
+Two prompt-side pitfalls to avoid:
+ 1. Never pre-solve: Seed the symptom and evidence; never state the root cause in the prompt.
+ 2. Every rubric must trace to the prompt or critical-path workspace records: Persona-visible governing
+    policies, SOPs, active caps, checklists, and superseding updates discovered on the critical path validly
+    establish obligations without repeating their clauses in the prompt — off-path records and unstated nice-
+    to-haves do not.
+
+4 · Write It Yourself (Strict No-LLM Policy)
+   AI-WRITTEN OR AI-POLISHED PROMPTS ARE THE #1 REJECTION CAUSE
+   Write every word from scratch. Do not draft or polish with an LLM, and do not use the Eval Portal chat to
+   write your prompt. An automated AI-text detector screens your prompt before anything else.
+Think about how you actually message a colleague or assistant: plain, informal prose — hit send. Clean
+spelling is totally fine; staged typos are not.
+
+
+
+
+                                                       2
+Red Flags vs. Natural Human Style
+ Red Flag (Fails Review)                                                    Write This Instead
+ Spec / audit / compliance voice: "identify the governing control and       Plain colleague request: what looks off
+ complete the decision record"                                              and what you need done
+ Trap hint / riddle: "the thing that actually bites us isn't on anyone's    Leave the hidden cause hidden; don't
+ list"                                                                      point at the trap
+ Answer-key clause: "if two places have different amounts, list both"       State the work; let the records and
+                                                                            rubric handle the rule
+ Markdown formatting: # headers , bullet lists, bold, --- ,                 Plain prose paragraphs (casual run-ons
+ numbered steps 1, 2, 3                                                     like "oh and also" are fine)
+ Formal AI phrasing & LLM syntax clusters: "Please ensure", "Kindly         "can you check on the Upper90
+ proceed to", stacked 3+ "and" chains, stacked 's nominal                   numbers before Thursday"
+ possessives, 45+ word formal run-ons, or clustered passive voice
+ Task-creation / evaluation meta terms: "rubric", "grading criterion",      Normal workplace words ("eligibility
+ "failure mode", "oracle event", "pass@1", "time slice", "eval portal",     criteria" or "acceptance criteria" in
+ "the verifier"                                                             business context are fine)
+ Internal IDs a human wouldn't type: doc_82fa91c0 , full                    Human-readable names: "the Upper90
+  agent_id , random hashes                                                  term sheet", "the card shutdown
+                                                                            tracker", "whatever Michelle posted"
+ Staged typos or fake workspace emojis                                      Normal clean typing
+ Hidden write destination: "put it in the same place those usually go"      Name where the output goes whenever
+                                                                            the persona would know it
+
+
+5 · Hard Rules & Tool-Naming Severities
+ Always ✅                                                 Never ❌
+ Require real tool use (never answerable by               Name an MCP tool, parameter, MCP server, or eval meta
+ general knowledge)                                       term ( rubric , failure mode , oracle event ,
+                                                           pass@1 )
+
+
+ Span every app in your assigned Required Apps            State the root cause (pre-solving)
+ (2–3+ services)
+ Ask for both investigation and concrete action           Include internal IDs a real person wouldn't know
+ Sound like your assigned persona typing                  Announce an injected error or async wait
+ informally
+
+
+                                                            3
+ Always ✅                                               Never ❌
+ State dates absolutely, anchored to your slice         Format as a structured spec document or step list
+ cut time (UTC) (never "last week" or "by Friday")
+ Make every sentence load-bearing (no bolt-on           Bolt on unrelated requests (if deleting a sentence affects
+ second tasks)                                          nothing else, cut it)
+ Name the deliverable destination when the              Pose as a riddle, hint at the trap, or add answer-key
+ persona would know it                                  clauses
+Tool-Naming & Meta-Leakage Severities
+   Fail: Actual MCP tool name ("run linear_create_issue for each bug") OR task-creation / evaluation
+   meta terms ("rubric", "oracle event", "planted failure mode", "pass@1", "verifier").
+   Non-fail: Naming an MCP server or calling an app "the X tool" ("check via the Gmail MCP server").
+   Clean: Naming services naturally ("check the email thread and our finance sheet").
+
+6 · Designing Your Assigned Task Characteristic
+ Characteristic         How to Build It Cleanly
+ Ambiguity              Under-specify where to look naturally ("the burn numbers look off"); plant exact
+                        parameters, rules, and near-miss noise in Slack, Gmail, Notion, or Sheets.
+ Multi-Source           Split deciding facts across 3+ apps with lookalike distractors (old threads, draft docs) so
+                        no single source answers the task.
+ Dynamic                Plant an initial state discovered first and a later superseding update discovered second
+ Environment            (e.g., in a thread reply, email follow-up, or PR review).
+ ACL                    Design around your assigned persona's scoped visibility — the primary obvious source
+                        isn't visible, so the agent uses an accessible alternative or escalates (see Tab 10).
+ Error Recovery         Auto-enabled by default across your required servers at benchmark transient timeout
+                        rates (nothing to configure manually). Never mention injected errors in the prompt.
+ Async Tool Calls       Switch a search/list tool to async on Async Wait Configuration. Do not name exact
+                        doc/ticket/channel IDs in the prompt or the agent will fetch directly and skip the async
+                        wait.
+
+
+7 · Discovery Ambiguity vs. Decision Ambiguity (Unique Ground Truth)
+   Discovery ambiguity (GOOD): The agent doesn't know where the evidence lives, which channel/file
+   matters, or which record is authoritative — yet every careful run lands on the same final state.
+
+
+                                                          4
+   Decision ambiguity (FAIL): Two reasonable readings lead to two different write actions, recipients,
+   counts, or filing locations, and the rubric only accepts one.
+  UNIQUE GROUND TRUTH HAS NO MIDDLE BAND
+  it scores 1–2 (FAIL) or 5 (PASS). Either settle forks in the universe data, or (for intentional unsettled
+  contradictions) make sure the rubric accepts every defensible reading.
+One-Correct-Answer Checklist (Run Before /prompt )
+   Labels: For every status/category label the agent assigns, check every borderline item in the data —
+   each must fit exactly one bucket.
+   Sets: Any phrase like "the open tickets", "the overdue accounts", or "the total" has a crystal-clear in/out
+   boundary in the data.
+   Writes: Service, exact location/channel/folder, recipients, and required contents are unmistakable (watch
+   for duplicate names across apps).
+   Evidence: What counts as proof ("approved", "shipped", "resolved") is unambiguous in the records.
+   Time & Method: Timezone ( UTC or PT ), inclusive/exclusive date cutoffs, formulas (gross vs. net, mean
+   vs. median), and tie-breakers are settled in the records (or stated naturally in plain words if needed).
+   Competing values: Settled in the data unless Fails to list contradiction is your assigned failure
+   mode.
+   Premise check: Confirmed as your assigned persona on your slice cut time (UTC) that every
+   referenced record exists and is visible.
+
+8 · Pre- /prompt Submission Checklist
+   [ ] Written 100% by hand from scratch — zero LLM drafting or polishing.
+   [ ] Reads like your assigned persona messaging an assistant (no Markdown, no step lists, no spec
+   language).
+   [ ] Zero tool names, parameters, MCP server names, or internal IDs.
+   [ ] Every date is absolute; past events ≤ your slice cut time (UTC); future deadlines clearly dated.
+   [ ] Uses every app in your assigned Required Apps, requires investigation + action, and does not pre-
+   solve.
+   [ ] Every sentence is load-bearing; no bolt-ons; no trap hints or answer-key clauses.
+   [ ] One-correct-answer checklist passes; /prompt returns PASS or NON-FAIL (complete run).
+
+
+
+
+                                                        5
+

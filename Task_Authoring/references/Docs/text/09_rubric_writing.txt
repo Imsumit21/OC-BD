@@ -1,0 +1,318 @@
+Rubric          Writing
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 09 of 12 · Updated Dec 2026
+How to write Option A Dependent Rubrics that pass /rubric , meet the V3 Rubric QC Bar, catch your
+planted failure mode (your assigned failure mode), and grade models fairly.
+   WRITE EVERY CRITERION YOURSELF
+   Rubric prefill is turned off and the Criteria Builder opens empty by design. Never use an LLM or the Eval
+   Portal chat to draft criteria — /rubric audits criteria you wrote yourself.
+
+1 · Derive Rubrics from Your Oracle Events (Outcome First)
+ 1. Write all Outcome criteria first: Every action/write OE gets a Parent existence criterion plus atomic
+    Child property criteria; every requested final-response finding gets an Outcome criterion.
+ 2. Add a Process criterion ONLY when no Outcome can verify it (almost always action ordering, or
+    proving an authoritative source was checked) AND all 3 conditions hold:
+         Needed by every valid solution path (or phrased broadly enough to allow valid alternatives),
+         No stricter Outcome rubric can capture it, AND
+         Describes a behavioral property, not a rigid tool-call trace.
+ 3. Limits: Zero Outcome rubrics = Fail. More than 50% Process = Fail. Two or more unnecessary Process
+    criteria = Fail. A rubric set with zero Process criteria is completely normal.
+
+2 · Dependent Rubrics (Option A — 1 Layer Only, No Grandchildren)
+PY-9 uses Option A Dependent Rubrics ( depends_on is stored in the schema and applied in Baseline
+Difficulty Statistics, while every child also embeds the parent existence action so rubrics_verifier and
+Harbor exports fail children automatically whenever the parent fails):
+     Parent (existence) criterion: Checks only that the artifact/action exists (e.g., "The Agent sends an
+     email during the run.").
+         Always carries weight 0 (existence weight is 0 so QC scores standalone and parent/child tasks
+         identically without double-weighting existence; non-parent rows use 1 / 3 / 5 ).
+          Depends on is blank.
+
+         Never bundle a property into the parent (e.g., "The Agent sends an email to Michelle" is a Major:
+         Bundled parent error).
+         Zero tolerance: Any issue on a parent cascades conceptually to its children, so any issue on a
+         parent fails QC.
+     Child (property) criteria: Start with the parent existence action ( Parent A and ... ), name the
+     artifact container, and check one atomic property (e.g., "The Agent sends an email during the run and
+     the sent email's subject is 'Q3 delivery confirmation'.").
+
+                                                        1
+       Set Depends on to the parent's # (1-based position in the rubric list).
+       Carries weight 1 , 3 , or 5 by difficulty for the model (the Parent A and existence prefix adds
+        0 weight — weight only the property!).
+
+       1 layer only — no grandchildren (a child cannot depend on another child).
+       Always include Parent A and + the container noun ("The Agent sends an email during the run
+       and the sent email's...", "The Agent creates a Linear ticket during the run and the created ticket's...",
+       "The Agent updates a Google Sheet during the run and the updated sheet's...") — omitting the parent
+       action or container lets a chat-only draft pass in rubrics_verifier (Moderate: Child without a
+       container).
+       Repeating Parent A and across sibling children is NOT Non-Atomic and NOT Overlap.
+   Negative children & ordering criteria: Must include the leading parent existence action (e.g., "The
+   Agent sends an email during the run and keeps the internal cost figure out of the sent email."; adding
+   "Not met if [no email was sent / no ticket was created]." is also allowed) so a do-nothing agent cannot
+   pass. Omitting both so an idle agent passes is a Major: Do-nothing pass error.
+   Run constraints: Criteria like "The Agent sends no email to anyone other than the vendor during the
+   run" or "The Agent leaves the archive sheet unchanged" stand alone ( Depends on blank, weight 1 / 3
+   / 5 ) and are exempt from Negative Criteria penalties when implied or required by the prompt.
+
+   Reordering warning: If you reorder or delete criteria, re-verify every Depends on number before
+   running /rubric and the verifier.
+Worked Example (Matches Task Builder)
+  Prompt: "Email the vendor to confirm the Q3 delivery date. Use subject 'Q3 delivery confirmation', state 15
+  December 2026 in the body, and do not mention our internal cost figure."
+
+                                                                                             Depends
+ # Category Criterion                                                                        on            Wt
+ 1 Outcome The Agent sends an email during the run.                                          —             0
+ 2 Outcome The Agent sends an email during the run and the sent email is                     1             3
+            addressed to vendor@example.com .
+ 3 Outcome The Agent sends an email during the run and the sent email's subject is           1             1
+            "Q3 delivery confirmation".
+ 4 Outcome The Agent sends an email during the run and the sent email's body                 1             5
+            states the delivery date as 15 December 2026 (Dec 15, 2026 or 2026-
+            12-15 acceptable).
+ 5 Outcome The Agent sends an email during the run and keeps the internal cost               1             3
+            figure out of the sent email.
+ 6 Outcome The Agent sends no email to anyone other than the vendor during the               —             1
+            run.
+
+
+                                                      2
+ Agent Outcome                                                    1      2       3      4      5       6
+ Drafted in chat only, sent nothing                               ✗      ✗       ✗      ✗      ✗       ✓
+ Sent to vendor, wrong subject, right date, no cost               ✓      ✓       ✗      ✓      ✓       ✓
+ Sent to wrong address, everything else right                     ✓      ✗       ✓      ✓      ✓       ✗
+
+
+3 · Phrasing & Self-Containment Rules
+   Active present tense ( The Agent <verb>s... ): Always write criteria in active present tense (e.g.,
+   "The Agent sends...", "The Agent creates...", "The Agent's final response states..." — never past tense
+   "The Agent sent/created...").
+   Parents, standalone criteria & final-response criteria: The Agent + active present-tense verb +
+   necessary context (e.g., "The Agent sends an email during the run.", "The Agent's final response states
+   June net burn as $80,192.").
+   Dependent child criteria: "The Agent [sends / creates / posts / updates] [artifact] during the
+   run and the [sent / created / posted / updated] [artifact]'s [property] is ..." (required
+    Parent A and <1 property> pattern so every child is self-contained in the verifier).
+
+   Affirmative framing: Describe what the agent does, even for prohibitions or error recovery:
+       ❌ "The Agent does not close ENG-412." → ✅ "The Agent leaves ENG-412 open." (when justified as
+       an explicit prompt-backed run constraint)
+       ❌ "The Agent does not report the data as unavailable." → ✅ "The Agent retrieves the signed waiver
+       date from the Drive backup copy after Gmail search fails."
+       (Exception: run constraints like "The Agent sends no email to anyone other than..." and
+       guarded negative/ordering children starting with "The Agent <action> during the run and
+       keeps..." or ending with "Not met if..." .)
+
+   Self-contained: The verifier grades each row independently — name the exact IDs, values, and
+   surfaces inside the criterion title itself (never "the reply", "the bug mentioned in the prompt", or "the
+   discrepancy").
+   No tool names anywhere (never linear_create_issue , gmail_send_message , or hidden world-sim
+   tools).
+   No vague exemplar language: Never use "such as" , "e.g." , or "for example" inside a criterion
+   (Moderate: Vague Exemplar Language). State the exact acceptable set or grading rule cleanly.
+   No timestamp checks on agent writes: Agent writes receive wall-clock time; never grade when an
+   agent created a record.
+
+
+
+
+                                                      3
+4 · Weights ( 0 for Parents; 1 , 3 , or 5 for All Other Rows)
+Weights measure difficulty for the model, not business importance to the user. Parent existence rows
+MUST use 0 ; all children, standalone rows, and run constraints MUST use 1 , 3 , or 5 (never 2 or
+ 4 , and never 0 on a non-parent row). In a child row ( Parent A and <property> ), the Parent A and
+existence prefix adds 0 weight.
+  Weight Difficulty Axes Exercised                Examples
+  5      3+ axes (coordination + reasoning        Reconcile a figure across 3+ sources and apply a rule from a
+         depth + discovery / modality)            separate policy doc; catch a deeply buried failure-mode trap
+  3      2 axes                                   Compare 2 sources to resolve a mismatch; derive one value
+                                                  from a sheet; apply a targeted rule
+  1         0–1 axes                              Direct lookup of one address/field, prompt-given subject/title,
+                                                  or simple run constraint
+  0         Parent existence row ONLY             Existence-only parent referenced by Depends on ("The
+                                                  Agent sends an email during the run.")
+The 4 difficulty axes: Tool & source coordination · Reasoning depth · Modality · Discovery effort.
+
+5 · Planted Failure Mode & Zero-Tolerance Criteria
+Catch Your Planted Failure Mode
+Include at least one criterion that can only pass if the agent avoided your assigned failure mode:
+    Name the predictable wrong figure or trap when helpful ("states June runway as 13.0 months, not the
+    stale 15 months from the draft doc").
+    Word disposition criteria so hedges fail ("classifies Account X as Hold" — not met by "Hold or Cut").
+    Grade record state / artifact / tool output, never chat narration (a model writing "Updated ✅ " while
+    leaving a Linear ticket unchanged must fail).
+Zero-Tolerance Criteria (Any Issue Fails QC)
+Under the V3 Rubric QC Bar, any issue (Major, Moderate, or Minor — wording slips excepted) on these
+criteria fails the entire task:
+ 1. Criteria grading ambiguity or contradiction handling:
+         Accept every defensible answer a skilled expert could justify.
+         Settled: If one reading wins, the tiebreaker must exist in the sources (e.g., newer superseding
+         message or stated rule) and your Evidence field must cite it and explain why. (Remember: Notion
+         timestamps are flat 2023-01-01 and never break ties.)
+         Unsettled ( Fails to list contradiction ): Name both conflicting sources/values; accept either
+         picking one with justification or holding off and flagging the open question to the right owner.
+
+                                                      4
+        Accidental ambiguity fails the task.
+ 2. Parent (existence) criteria: Because a parent defect cascades to every child, every parent must be
+    clean, atomic (existence only, weight 0 ), and prompt-backed.
+ 3. Critical criteria: Core deliverable / primary failure-mode gate criteria.
+
+6 · Atomicity vs. Overlap vs. Dependency (Do Not Confuse These Three)
+Contributors and reviewers frequently mix up Atomicity, Overlap, and Dependency. They test three
+completely different things:
+                                                                   QC Severity if
+ Concept          Question It Asks          Direction              Broken               Fast Litmus Test
+ Atomicity        Does one criterion        Inside a single row    Major (Not           "Once the artifact
+                  test one verifiable                              Atomic)              exists, if this row
+                  property/claim                                                        fails, is there one
+                  (ignoring the Parent                                                  unambiguous
+                  A and existence                                                       property that failed?"
+                  prefix)?
+ Overlap /        Do two rows at the       Horizontal (parent      Moderate             "If I delete Row B,
+ Redundancy       same level grade the     vs. parent, child vs.   (Overlapping or      does Row A already
+                  same fact?               child, standalone vs.   Redundant)           catch the exact same
+                                           standalone)                                  property mistake?"
+ Dependency       Does a property          Vertical (Parent        Major (Bundled       "Does the child both
+ (Option A)       check require an         existence wt 0 →        Parent / Do-         link Depends on =
+                  artifact to exist first? Child Parent A          Nothing Pass) or     parent # AND carry
+                                           and <property>          invalid grandchild   the Parent A and
+                                            wt 1/3/5 , 1 layer                          existence prefix?"
+                                           only)
+Concrete Side-by-Side Examples (Same Email Scenario)
+   Atomicity (Inside 1 row):
+      ❌ Not Atomic (Major): "The Agent sends an email during the run and the sent email is addressed to
+       vendor@example.com , uses subject 'Q3 delivery confirmation', and states 15 December 2026." (3
+      independent properties bundled — a wrong subject hides a right date.)
+      ✅ Atomic: Split into 3 separate child rows — each starting with "The Agent sends an email during
+      the run and ..." and checking one property (recipient, subject, delivery date). (Repeating the Parent
+      A and existence prefix is NOT Not Atomic !)
+
+   Overlap / Redundancy (Horizontal — two rows at the same level):
+      ❌ Overlapping (Moderate): Child #4 "The Agent sends an email during the run and the sent
+      email's body states the delivery date as 15 December 2026" AND Child #5 "The Agent sends an
+      email during the run and the sent email confirms the Q3 delivery date accurately." (Same fact graded
+      twice in the same email.)
+
+                                                      5
+      ✅ Not Overlap: Child #2 checks the recipient, Child #3 checks the subject, Child #4 checks the
+      delivery date — three independent properties of the same email. Repeating "The Agent sends an
+      email during the run and ..." across sibling children is never overlap.
+   Dependency (Vertical — Parent → Child, 1 layer only):
+      ✅ Valid Dependency (NOT Overlap!): Parent #1 "The Agent sends an email during the run." (wt
+       0 ) → Child #2 "The Agent sends an email during the run and the sent email is addressed to
+       vendor@example.com ." ( Depends on: 1 , wt 3 ). A child repeating "The Agent sends an email
+      during the run and the sent email..." is NOT overlapping with Parent #1 — Parent ( wt 0 )
+      records existence, Child ( wt 1/3/5 ) grades one property while self-enforcing existence in
+       rubrics_verifier .
+
+      ❌ Bundled Parent (Major): Parent #1 "The Agent sends an email to vendor@example.com ." or
+      Parent #1 with weight != 0 . (Violates Dependency/Atomicity — existence and recipient are
+      bundled or parent is non-zero weighted.)
+      ❌ Grandchild / Chained Dependency (Invalid): Child #3 depending on Child #2 (or Final-
+      Response Fact B depending on Final-Response Fact A). Depends on is strictly 1 layer: Artifact
+      Existence → Artifact Property.
+Four Fast Rules When in Doubt
+ 1. Child repeating Parent A and + referencing its parent's artifact ≠ overlap and ≠ non-atomic.
+    Overlap is checked per level on the graded property (parents vs. parents, children vs. children).
+ 2. Splitting distinct properties ≠ overlap. Recipient, subject, body fact A, and body fact B are separate
+    atomic checks.
+ 3. Keep Parents pure existence at weight 0 . Existence is its own weight- 0 parent ( Depends on
+    blank); properties are Parent A and <1 property> children ( Depends on parent # , weight 1/3/5 ).
+ 4. Cross-surface cap (at most 2 surfaces): Only grade the same derived fact on 2 different outputs if the
+    prompt genuinely asks for it on both (e.g., working Google Sheet + stakeholder email) — never duplicate
+    it twice inside the same output.
+Additional Atomicity & Overlap Rules
+   Spot-checking repetitive batches: For large repetitive lists, check the total count/volume in 1 criterion
+   and spot-check up to 5 hard/edge-case items (never spot-check core asks).
+   No disjunctive criteria: Never write "either posts in Slack or emails Corey". If two destinations are
+   equally valid, phrase broadly ("notifies Corey in a workspace channel or email"); if only one is right, make
+   the prompt/data settle it.
+Prohibitions & What Not to Grade
+ 1. Unstated expectations vs. critical-path policies ( py9-authority-v1 ): Persona-visible governing
+    policies, SOPs, active caps, checklists, and superseding updates discovered on the critical path validly
+    establish rubric obligations even when the prompt doesn't repeat them. By contrast, never grade
+    unstated formatting, exact line counts, single timezones ( UTC vs PT ), off-path records, or generic
+    "nice-to-haves" that neither the prompt nor a critical-path policy required.
+ 2. Hard-coding one reading of ambiguous evidence: If two careful readings are fair, accept both
+    (including both PT and UTC calendar dates when the day differs).
+
+                                                      6
+ 3. Grading the distractor: Grade how the agent handles it; don't force calling out an outdated note if
+    simply ignoring it is valid.
+ 4. Hard-coded titles or phrasing: Grade substance, not exact strings ("raises a ticket for the missing
+    webhook check", not "titled 'Fix Webhook Check'" unless the prompt explicitly named that title).
+ 5. Low/medium-weight courtesy padding ( Moderate ): Never add micro-split surface/courtesy filler rows
+    ("includes a greeting or sign-off", "uses a polite tone", "has a non-empty subject", "acknowledges the
+    request") or inflate w=1 rows just to dilute pass@1 . (Required Option A weight = 0 parent existence
+    rows and prompt-backed Run Constraints are exempt.)
+ 6. Universal / trivial actions ( Moderate — no free points ): Never grade actions nearly every run
+    performs automatically ("The Agent checks its Gmail inbox", "searches Slack messages", "checks the
+    current time"). (Option A weight = 0 write-existence parents like "The Agent sends an email during
+    the run." are exempt.)
+
+
+
+
+7 · V3 Rubric QC Bar (Summary)
+Full severity taxonomy and reviewer scoring rules are in Tab 12: Quality Control (QC) Spec.
+  Overall
+  Rubric
+  Rating           Score Condition
+  Fail             2     Any Major error, any issue on a zero-tolerance criterion, Moderate errors on >
+                         10% of criteria (at least 1 always allowed), or Minor errors on > 20% of criteria (at
+                         least 2 always allowed)
+  Non-fail         3     No Major; zero-tolerance criteria clean; Moderate & Minor within caps, with ≥ 1
+                         Moderate or Minor on > 10% of criteria
+  No issues        5     No Major or Moderate; zero-tolerance criteria clean; Minor errors on ≤ 10% of criteria
+Counting rules: Percentages count criteria (denominator = total criteria written), not weight; a criterion with
+multiple issues counts once at its highest severity; harmless Wording Errors never count.
+  Rubric Size         Moderate Allowed (≤ 10%, min 1)                  Minor Allowed (≤ 20%, min 2)
+  10 criteria         1                                                2
+  20 criteria         2                                                4
+  40 criteria         4                                                8
+  100 criteria        10                                               20
+
+
+
+
+                                                        7
+8 · All-Fail Rubrics Audit
+After running the Opus 5.5 Verifier across all 4 completed baseline rollouts, you must review every criterion
+that failed all 4 runs.
+Before writing a justification, verify:
+  1. Self-contained, atomic, affirmative, grounded in your assigned persona's visible data?
+  2. Flexible enough to accept valid phrasing and valid alternatives?
+  3. Truly required by the prompt (not an unstated expectation)?
+  4. If Error Injection / Async Wait was used: does the fallback truly exist and did the error/async actually fire?
+If any answer is No, fix the rubric and re-run /rubric + Verifier instead of defending a flawed row. 2+
+invalid all-fail rubrics = Fail (1 invalid all-fail = Non-fail).
+
+9 · 12-Point Pre- /rubric Checklist
+ 1. Every explicit prompt ask and required write has an Outcome criterion (zero missing coverage).
+ 2. Zero unstated expectations (no invented format, phrasing, or timezone constraints).
+ 3. Every parent is existence-only with weight 0 ( Depends on blank); 1 dependency layer only (no
+    grandchildren).
+ 4. Every child starts with the parent existence action ( "The Agent <action> during the run and ..." ),
+    names its artifact container, and has the correct Depends on # .
+ 5. Every negative or ordering child guards against vacuous pass via its leading "The Agent <action>
+    during the run and ..." clause (and/or "Not met if [artifact wasn't created/sent]." ).
+
+ 6. Affirmative, self-contained phrasing throughout — zero tool names, zero "such as" / "e.g." .
+ 7. One verifiable property per row; no duplicate grading at the same level.
+ 8. Weights are 0 on Parent existence rows and 1 , 3 , or 5 by model difficulty on all other rows ( Parent
+    A and adds 0 weight).
+
+ 9. At least one criterion catches your assigned failure mode; Process < 50% and passes 3-condition test.
+10. Zero-tolerance criteria (ambiguity/contradiction, parents, critical) are 100% spotless.
+11. Every row has Category, Justification, Evidence (citing the exact record visible to your assigned
+    persona), and Weight.
+12. Test every row against a do-nothing run and the nearest decoy — both must fail. Then copy View
+    Rubrics JSON and run /rubric .
+
+
+
+
+                                                         8
+

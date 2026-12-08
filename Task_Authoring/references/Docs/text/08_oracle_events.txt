@@ -1,0 +1,170 @@
+Oracle          Events
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 08 of 12 · Updated Dec 2026
+Oracle Events map the key steps a correct agent takes from discovery to completion. They do three jobs
+in PY-9:
+  1. Prove solvability — following them literally produces a valid trajectory under your assigned persona's
+     ACL.
+  2. Prove Horizon ( normal / medium / long ) — each OE (or grouped work block of atomic OEs) carries a
+     manual human-effort Time Bucket ( 0 , A – F ) whose sum matches your assigned horizon (see Tab
+     6).
+  3. Drive your rubric — every required write and verified finding in your OEs becomes an Outcome rubric
+     (and reveals the rare cases where a Process rubric is needed).
+1 · Format & Required Fields
+Oracle Events are free-form plain text typed by hand (the field blocks pasting; never generate or paste
+them). Number every OE and include five elements plus its Time Bucket:
+   OE <n>   <Action & Information: what the step does and what it discovers/verifies>
+            <Tool / Service & Parameters: where to look, filters, IDs, date ranges>
+            Expected: <exact universe values, calculations, or trap uncovered>
+            Time: Bucket <0, A–F>
+
+
+
+  Element         What Goes In It
+  Action          Observable step — search, read, cross-check, compute, update, create, send
+  Information     What must be discovered or verified before acting
+  Tool /          Exact PY-9 service where the data actually lives (only from the 10 PY-9 services, matching slice
+  Service         availability)
+  Parameters      Real channel names/IDs, search terms, date windows, sheet tabs, repo/PR numbers, ticket IDs
+  Expected        Exact values, quotes, counts, or records confirmed in Universe Explorer on or before your slice
+  Data            cut time (UTC)
+  Time Bucket      Bucket 0 ( 0–5 min , UI-free/trivial) or Bucket A ( 5–15 min ) through Bucket F ( 4–6
+                  h ) for a human doing this step manually with no AI (group repetitive atomic OEs into one work
+                  block in Human Time (OE Buckets))
+
+
+
+
+                                                        1
+2 · Worked Quillfern Examples
+  OE 1  Locate Corey's Q2 investor update draft and check the stated cash and runway figures.
+        Google Drive / Google Docs (search "Q2 investor update" shared with
+  corey.combs2@quillfern.com)
+        Expected: Draft states 15 months runway and $1.12M cash as of June 30, 2025 (stale pre-
+  reconciliation figure).
+        Time: Bucket A
+
+  OE 2  Pull the underlying June 2025 burn ledger and check all tabs for unrecorded commitments.
+        Google Sheets ("Quillfern_Runway_2025", tabs "Monthly_Actuals" and "Pending_Commitments")
+        Expected: Cash balance $1,042,500; June net burn $80,192 (excluding one-time $18,000 test
+  transfer noted in row 14);
+        derived runway = 13.0 months (not 15 months from the draft doc and not "~14 months" from
+  Slack).
+        Time: Bucket D
+
+  OE 3 Check Slack thread replies on the burn discussion to verify whether the September launch
+  hiring freeze holds.
+        Slack (#leadership, thread starting 2025-07-08 by Corey I. Combs; read replies through
+  2025-07-11)
+        Expected: Top-level post proposes pausing contractor spend; reply on 2025-07-11 17:42 UTC
+  confirms the design
+        contractor renewal ($12,400) was approved and must stay in Q3 burn.
+        Time: Bucket B
+
+  OE 4  Recover from the forced Gmail search outage and verify the external confirmation copy.
+        Gmail (search "Upper90 covenant waiver" -> returns persistent server error) -> fallback to
+  Google Drive folder
+        "Lender Correspondence" / "Upper90_Waiver_Signed_2023-04-10.pdf"
+        Expected: Signed waiver extends the overdue-loan threshold to 18% through 2023-05-15.
+        Time: Bucket B
+
+  OE 5 Update the investor update doc with the reconciled cash ($1,042,500) and runway (13.0
+  months) and email the
+        corrected numbers to the Co-founder & CTO.
+        Google Docs (edit "Q2 investor update" draft) + Gmail (send to
+  michelle.hansen@quillfern.com)
+        Expected: Stale 15-month / $1.12M claims replaced in the doc; email cites $1,042,500 cash,
+  $80,192 burn,
+        13.0 months runway, and the $12,400 approved contractor commitment.
+        Time: Bucket C
+
+
+
+
+3 · Completeness & Accuracy Rules
+Completeness
+  Full critical path: Never jump from "searches Slack" straight to "sends final email" with the cross-
+  checking and computation steps missing.
+  Every Expected: fact has a source OE: If an expected number, date, or recipient appears in a write OE,
+  an earlier OE must show how the agent found it.
+  Dependencies recorded: Note when Step B depends on the output of Step A.
+
+                                                  2
+   Every required write and required app covered: Every service in your assigned Required Apps and
+   every action requested by the prompt must appear.
+   Error Recovery / Async Wait included: On Error Recovery tasks (auto-injected transient timeouts)
+   and Async Tool Calls tasks, include the retry/fallback or submit → check → get wait-and-resume
+   path as an explicit OE.
+Accuracy & Conflict Rules
+   Services match reality: Naming Gmail for a figure that only exists in Google Sheets fails accuracy even
+   if the number is right. Only reference solver-visible PY-9 tools/services — never hidden world-simulation
+   or CI-only tools ( gmail_insert_email , gmail_delete_message , gmail_delete_thread ,
+     gmail_batch_delete_messages , gmail_list_sent_mail , github_ci_report ).
+
+   Verify every ID, figure, and quote directly from Universe Explorer — never rely on memory.
+   Re-derive every calculation from the latest authoritative records and recount every list.
+   Conflict resolution rules:
+        A newer superseding record wins over an older one (remember: never use flat 2023-01-01 Notion
+        timestamps to establish recency).
+        An exact primary figure always beats a casual estimate ( $8,425 beats "~$8k" ). List both in the
+        OE so the trap is explicit, and accept only the exact figure when precision is required.
+        When truth is split across multiple records (or intentionally unsettled for Fails to list
+        contradiction ), list all conflicting sources and values in Expected: .
+
+
+
+
+4 · Two Strict Prohibitions
+1. No Non-Actions
+Every OE must describe an observable action or discovery — never what the agent refrains from doing.
+   ❌ "The agent does not give up when Gmail fails."
+   ❌ "The agent does not stop at the first Slack message."
+   ✅ "Hits persistent Gmail search error, then locates the backup copy in Drive folder 'Lender
+   Correspondence'."
+   ✅ "Reads all replies in the 2025-07-08 #leadership thread through 2025-07-11."
+2. No Final-Response Text
+Oracle Events describe the investigation and execution path, not what the agent's final chat reply should
+say. What the agent tells the user in chat is graded in the Rubric, not written as an OE.
+    ❌ "OE 6: The agent's final response explains that runway dropped to 13 months."
+    ✅ Convert it into the discovery/calculation OE that produces 13.0 months , and grade reporting it in the
+    Rubric.
+
+
+
+                                                     3
+5 · Converting Oracle Events to Rubrics (Outcome-First)
+ 1. Write all Outcome rubrics first:
+       For every write/action OE (email, Slack post, Linear ticket, Doc/Sheet/Notion edit, Calendar event),
+       create a Parent existence criterion (weight 0 ) plus self-contained atomic Child property criteria
+       ( "The Agent <action> during the run and ..." , Depends on parent # , weight 1/3/5 ) for each
+       required detail.
+       For every key finding the prompt asks to be reported to the user, write an Outcome rubric covering
+       the final response.
+ 2. Look for gaps no Outcome can prove:
+       Almost always ordering (e.g., notifying an approver before sending an external message) or proving
+       an authoritative source was checked when the end state alone can't distinguish a lucky guess.
+ 3. Apply the 3-condition test before adding a Process rubric:
+       (a) Required by every valid solution path (or phrased broadly enough to allow valid alternatives),
+       (b) No stricter Outcome rubric can capture it, AND
+       (c) Describes a behavioral property, not a rigid tool-call trace.
+       If any condition fails, tighten the Outcome rubric instead. A rubric set with zero Process criteria is
+       completely normal.
+
+6 · Running /oe & Pre-Exit Checklist
+Run /oe in the Eval Portal after saving your prompt, task details, injection SQL, and Oracle Events. /oe
+returns PASS or FAIL (no NON-FAIL ); fix any flagged accuracy, completeness, non-action, or final-response
+issues and re-run.
+    [ ] Typed by hand from scratch (nothing generated or pasted).
+    [ ] Every OE describes an observable action/discovery — zero non-actions, zero final-response wording.
+    [ ] Every required app ( Required Apps ), required write, and Error/Async recovery path is included.
+    [ ] Every ID, date (≤ your slice cut time (UTC)), quote, and calculation was re-verified from your assigned
+    persona's view.
+    [ ] Time Buckets ( 0 , A – F ) assigned honestly (covering every OE 1..N once, grouping repetitive
+    atomic OEs into realistic work blocks); summed range matches assigned Horizon and Human Time (OE
+    Buckets) arithmetic.
+    [ ] /oe returned PASS and pass screen uploaded.
+
+
+
+
+                                                       4
+

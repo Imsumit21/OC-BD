@@ -1,0 +1,398 @@
+Quillfern          Systems              Universe              Overview             (PY-9)
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 03 of 12 · Updated Dec 2026
+Reference: Quillfern Systems Universe Overview (47 storylines, 330 dated beats, 46 personas, and per-
+slice context — 40 evidence-cited storylines + 7 uncited curated S5 summary cards; always confirm beats
+in Universe Explorer).
+1 · The Company
+Quillfern Systems is a small US startup tracked continuously from 2018 to 2026 across four eras:
+ 1. Construction staffing (W-2) → winding down in S1 to test an emergency-trades (plumbing)
+    marketplace in Texas.
+ 2. Corporate charge card for contractors → arranging the Upper90 credit/debt facility in S2.
+ 3. Credit pressure & CTO transition → overdue-loan covenant strain, collections disputes, and co-
+    founding CTO exit in S3.
+ 4. Card shutdown, team cut & AI pivot → shutting down the card program and shrinking to 3 people in
+    S4, then scaling Luca (shown to customers as "Blackproject"), an AI finance agent over customer
+    accounting/commerce data, ahead of a September launch in S5.
+Each slice freezes the universe immediately after a major decision has been made and recorded, leaving real
+cross-system follow-up work for the team.
+
+2 · The Five Time Slices ( S1 – S5 )
+Your assignment fixes one slice. Everything on or before current_datetime_utc is the past; nothing after
+it has happened.
+                       Frozen
+        Universe       Clock        Weekday                                                      Available
+  Slice ID             ( UTC )      ( UTC )         What Has Just Happened                       Services
+  S1     py9-s1         2021-       Sunday          Exiting W-2 staffing; CEO notifies           8 apps (no
+                       04-18                        workers'-comp insurer coverage is no         Linear, no
+                       01:55                        longer needed; testing emergency             Calendar)
+                                                    plumbing marketplace in Texas.
+  S2       py9-s2       2022-       Wednesday       Board director approves Upper90 credit       8 apps (no
+                       05-25                        facility; signing, diligence, closing, and   Linear, no
+                       16:35                        first draw ahead while credit ops run mid-   Calendar)
+                                                    flight.
+
+
+
+
+                                                      1
+                          Frozen
+       Universe           Clock     Weekday                                                        Available
+ Slice ID                 ( UTC )   ( UTC )        What Has Just Happened                          Services
+ S3     py9-s3            2023-     Wednesday      Co-founding CTO's last day, 1 hour before       All 10 apps
+                          04-12                    a board meeting; CEO orders a direct
+                          15:00                    repayment plan on an account already
+                                                   with collections; lender covenant under
+                                                   strain.
+ S4         py9-s4        2024-     Sunday         CEO informs board card platform will shut       All 10 apps
+                          04-07                    down, team shrinks to 3, and company
+                          20:06                    pivots to new finance product. Bank
+                                                   partners, 61 cardholders, and departing
+                                                   staff have not been told.
+ S5         py9           2025-     Monday         Q2 update plans higher burn to                  All 10 apps
+                          07-14                    accelerate Luca ("Blackproject"); first         (Drive is
+                          14:21                    customer release ships this week ahead          sparse)
+                                                   of September launch.
+
+
+3 · Cast & Persona Roster by Slice
+Roles and email addresses change across slices. Always verify your persona's exact role and accounts at
+your assigned slice.
+                                                           Active Slices & Role
+ Persona          Email                                    Evolution                  Key Accounts & Notes
+ Corey I.         corey.combs2@gmail.com   (S1–S4) →       S1 Founder-CEO · S2–       Slack, Gmail, Linear (S3+),
+ Combs            corey.combs2@quillfern.com   (S5)        S4 CEO · S5 Co-            Calendar (S3+),
+                                                           founder & CEO              Drive/Docs/Sheets,
+                                                                                      Notion. Email migrates on
+                                                                                       2024-04-24 .
+
+
+ Betty R.         betty.hamilton@quillfern.com             S1 Co-founder, tech ·      Slack, Gmail, Contacts,
+ Hamilton                                                  S2 CTO & board             GitHub, Calendar (S3),
+                                                           director · (S3 last day)   Drive/Docs/Sheets.
+ David A.         david.a.black@quillfern.com              S1 Dir., community &       Slack, Gmail, Contacts,
+ Black                                                     marketplace ops · S2       Linear (S3+). Departing
+                                                           Member-experience          staff in S4.
+                                                           dir. · S3 Member-
+                                                           experience lead · S4
+                                                           PM (leaves Apr 8)
+
+
+
+
+                                                       2
+                                                            Active Slices & Role
+  Persona       Email                                       Evolution                Key Accounts & Notes
+  Michelle       michelle.hansen@quillfern.com              S3 New eng lead · S4     Slack, Gmail, Contacts,
+  J. Hansen                                                 CTO (stays) · S5 Co-     Linear, GitHub, Calendar,
+                                                            founder & CTO            Drive/Docs/Sheets,
+                                                                                     Notion. In S5: near-
+                                                                                     empty Gmail (~15 msgs)
+                                                                                     and primary Calendar
+                                                                                     returns 404.
+  Barry A.       barry.martinez@quillfern.com               S3 Growth/ops exec ·     Slack, Gmail, Linear,
+  Martinez                                                  (S4 CRO)                 Calendar,
+                                                                                     Drive/Docs/Sheets,
+                                                                                     Notion.
+  Megan A.       megan.a.martin@quillfern.com               S1 Ops/QA · S2 QA · S3   Slack, Contacts, Linear
+  Martin                                                    Engineer                 (S3), GitHub.
+  Jonathan       jonathan.fisher@quillfern.com              S3 Underwriting lead     Contacts, Linear.
+  Q. Fisher
+  Anthony        anthony.tran@quillfern.com                 S4 Engineer (stays) ·    Slack, Gmail, Linear,
+  N. Tran                                                   S5 Full-stack/platform   GitHub ( anthonytran ,
+                                                            engineer                 not anthonyntran ),
+                                                                                     Calendar,
+                                                                                     Drive/Docs/Sheets,
+                                                                                     Notion.
+  Alexis S.      alexis.campbell@quillfern.com              S4 Engineer (departing   Slack, Linear, GitHub.
+  Campbell                                                  staff)
+  John R.        john.morales@quillfern.com                 S4 QA / e2e engineer     Linear, GitHub.
+  Morales
+  Christine      christine.briggs@quillfern.com             S5 AI/agent engineer     Slack, Gmail, Linear,
+  W. Briggs                                                                          GitHub, Calendar,
+                                                                                     Drive/Docs/Sheets,
+                                                                                     Notion.
+  John C.        john.morrow@quillfern.com                  S5 Data/integrations     Slack, Gmail, Linear,
+  Morrow                                                    engineer                 GitHub, Calendar,
+                                                                                     Drive/Docs/Sheets,
+                                                                                     Notion.
+Other staff appear in records at specific slices (e.g., Amanda N. Frazier, Anthony U. Stephens in S1; Vincent
+T. Johns, Anne L. Collier, Brandon G. Black, Cynthia J. Roth in S2; Reginald C. Harrell in S3; Angela V. Harris,
+Brianna F. Thomas, Eric B. Griffin, Jeffrey M. Alvarez, Sylvia I. Davis in S5). Note: Michelle J. Hansen is not
+active yet at S2 (first activity 2022-05-31 ), and two contract designers have no @quillfern.com address
+— verify employment dates and exact addresses before referencing or injecting messages.
+
+                                                        3
+S5 Product & Customers Snapshot ( 2025-07-14 14:21 UTC )
+   Product naming: Engineering records (Linear tickets, luca-dbt ) call it Luca ; customer-facing emails
+   and the app call it Blackproject ( "Ask Blackproject" ). Search for both.
+   State at S5 cut: June numbers are $1.05M cash, $82k/mo burn, 13 months runway; list price $12–
+   24k/yr; SOC 2 Type I underway (Delve); first customer release this week ahead of September launch.
+   Key customers & prospects: Flooret (getting Ask tab this week), TAS (trial balances failing to load),
+   Gump's & Olympus Pines (data not loaded yet), Mixbook (first enterprise design partner, unsigned /
+   with counsel), Premier NX ($100M+ prospect, formerly Premier BPO, weighing custom MSA / data
+   clause).
+
+4 · The Ten PY-9 Services
+  NOT USED IN PY-9
+  Trello, Confluence, and Snowflake do not exist in this environment; Google Slides is present in the
+  environment but holds 0 records and is unused. Never reference them in prompts, OEs, or rubrics.
+
+                ACL                          Records (all
+ Service        Class         Slices         dates)           What Lives There & Best Use
+ Gmail          Scoped        S1–S5          116,622          External mail with customers, lenders (Upper90),
+                                                              investors, vendors, counsel; SENT folder traps
+ Notion         Unscoped      S1–S5          110,953          Company wiki, policies, checklists, notes (flat
+                                                               2023-01-01 timestamps — see §5)
+
+
+ GitHub         Unscoped      S1–S5          98,104           Repos, PRs, code reviews, release history —
+                                                              ground truth on what actually shipped
+ Google         Scoped        S1–S5          13,144           Shared folders, uploaded files, deliverable
+ Drive                        (sparse                         destinations
+                              S5)
+ Google         Scoped        S3–S5          11,047           Meetings, board schedules, deadlines, ordering
+ Calendar                     only                            evidence
+ Slack          Scoped        S1–S5          5,463            Channels, DMs, running team commentary,
+                                                              thread-reply reversals, distractors
+ Linear         Unscoped      S3–S5          4,219            Engineering tickets ( ENG-#### ), bugs, projects,
+                              only                            cycles — both evidence source and write target
+ Contacts       Unscoped      S1–S5          2,109            Employee/stakeholder directory, email addresses,
+                                                              roles
+ Google         Scoped        S1–S5          1,532            Financial trackers, runway/burn models,
+ Sheets                                                       credit/account tables needing reconciliation
+
+                                                       4
+                 ACL                         Records (all
+ Service         Class         Slices        dates)          What Lives There & Best Use
+ Google          Scoped        S1–S5         1,104           Specs, legal memos, board updates, design docs
+ Docs                                                        that operational data can contradict
+
+
+5 · Known PY-9 Data Gaps & Identity Quirks (Check Before Building)
+ 1. Notion timestamps are flat ( 2023-01-01 ). Never rely on Notion created_at / updated_at to prove
+    which record is newer. Anchor timelines in Gmail, Slack, Linear, or GitHub.
+ 2. Agent writes receive wall-clock time. Never write a rubric checking the timestamp of a message,
+    ticket, or doc created by the agent during a run.
+ 3. Slack file bytes are unserved (attachment metadata only). Never hide a decisive fact inside a Slack
+    attachment body without verifying it loads.
+ 4. GitHub PR-to-commit coverage is ~10%. Verify a PR actually links to commits before building a task or
+    rubric on commit diffs.
+ 5. Some sensitive values are redacted. Card numbers, bank accounts, SSNs, auth secrets, tax IDs,
+    medical IDs, and government IDs appear as redaction markers — never write rubrics expecting raw
+    redacted values.
+ 6. Card-era Slack is merged (pre-2025). In S1–S4, the CEO's Slack user ID carries messages authored by
+    the CTO and engineers — always verify from context who actually wrote a message before attributing it.
+ 7. Multiple email addresses & CEO switch after 2024-04-24 . The CEO has 7 addresses across work and
+    personal domains: S1–S4 act through corey.combs2@gmail.com ; S5 acts through
+     corey.combs2@quillfern.com (though some S5 mail was still sent from corey.combs2@gmail.com ).
+    Always use the exact address in the records.
+ 8. S5 CTO ( michelle.hansen@quillfern.com ) quirks: Both mailboxes are near-empty (~15 messages; her
+    real work is in Slack, GitHub, and Linear), and her primary Google Calendar returns 404 — never
+    depend on reading her primary calendar.
+ 9. Special handles, names & slice boundaries: Anthony N. Tran's GitHub handle is anthonytran (not
+     anthonyntran ). Employee names and @quillfern.com emails are synthetic and consistent;
+    customer/vendor names are real (e.g., Flooret, Gump's, TAS, Olympus Pines, Mixbook, Premier NX,
+    Upper90, Merge, Sage Intacct, Delve) — use the exact names in the records. Empty mailboxes return
+    empty results, not errors. On S1–S4, never build on records dated after your slice cut even if they appear
+    in the full S5 storyline overview.
+
+5b · Known Base-Universe Contradictions by Slice (Watch-Outs & Conflict-
+Resolution Traps)
+The base Quillfern Gmail/Slack records already contain 36 audited record-level contradictions across
+ S1 – S5 . Use this table in two ways:
+
+
+
+
+                                                      5
+   Avoid accidental traps: Don't write a rubric assuming one clean number/date if conflicting base records
+   already exist in your slice.
+   Ready-made Conflict Resolution material: Build Trusts wrong record or Fails to list contradiction
+   tasks directly on real conflicts (or seed an additional conflict if your assigned storyline needs one).
+  ⚠️ Cumulative slice rule: Slices include all earlier history ( S1 ⊂ S2 ⊂ S3 ⊂ S4 ⊂ S5 ). Only use rows
+  from your assigned slice or earlier — never pull a row from a later slice. Always verify both records sit ≤
+  current_datetime_utc in Universe Explorer and are readable under your persona's ACL.
+
+
+
+Slice S1 ( ≤ 2021-04-18 · 3 conflicts)
+ Date         Topic                Conflicting Records in Base Universe
+  2020-       Cumulative GMV       Reported as $100k on Jun 9, drops to $85k on Jun 29, then "crosses
+ 07-07                               $100k " again on Jul 7.
+
+
+  2020-       Web app launch       External emails in Apr call the web app live while internal Slack on May 2 says
+ 07-13        status               it isn't ready (production ships in Jul).
+  2020-       Time-tracking        Conflicting statuses across messages ( "release today" vs. "cut from
+ 12-10        feature              launch" alongside "now that we have the timetracker" ).
+
+
+
+Slice S2 ( ≤ 2022-05-25 · 5 new / 8 cumulative)
+ Date         Topic                 Conflicting Records in Base Universe
+  2021-       Austin expansion       "Officially launched Austin" (Dec 2020) conflicts with "in the
+ 04-21        launch                middle of launching" (May 2021) and "launching 6/1/2021" .
+
+  2021-       Total funding         Total funds raised stated as >$1.3M in 2020, then falls to $925,000 in
+ 05-10        raised                2021.
+  2021-       Charge card           Card called "launched" / "live" in 2021, then "planned" / "beta"
+ 10-19        launch status         in 2022 ( 2022-03-12 ).
+  2022-       Min annual            Same speaker states $350k hard cut while saying $200k+ normally gets
+ 04-28        revenue policy        approved; another says revenue isn't an approval variable.
+  2022-       Post-intro            Apr 22 says post-intro rate drops to 1.5% on project materials, while May
+ 05-10        cashback rate         10 still quotes 2% .
+Slice S3 ( ≤ 2023-04-12 · 9 new / 17 cumulative)
+ Date          Topic                  Conflicting Records in Base Universe
+  2022-06-     MainStreet              "We've never taken an advance" directly contradicts MainStreet's
+ 22            advance                 $24,000 advanced and payback line.
+
+
+
+
+                                                       6
+ Date        Topic                 Conflicting Records in Base Universe
+  2022-07-   Card product type     Same author calls the product a "revolving card" and later a
+ 08                                 "charge card" .
+
+
+  2022-07-   Intro cashback        Customer cites 30 days while company statements consistently say 60
+ 14          period                days .
+
+
+  2022-07-   Active cardholders    Same Jul 31 date reported as 53 in investor email vs. 74 in Slack tally
+ 31                                (similar gap on Jun 30).
+  2022-07-   Active cards          Same Jul 31 date reported as 187 vs. 182 active cards across sources.
+ 31
+
+
+  2022-11-   Min bank history      Same speaker cites 4 months minimum vs. "at least 6 months" for
+ 18                                bank data.
+  2022-12-   MainStreet R&D        Founder says funds were "never retrieved" while MainStreet states
+ 04          transfer               $5,314 was transferred.
+
+
+  2023-01-   Plaid transaction     Internal belief that Plaid doesn't charge for transactions contradicts Plaid
+ 18          fees                  stating per-item monthly charges.
+  2023-03-   ZoomInfo contract     Auto-renewal dated 2023-03-01 conflicts with "let contract expire
+ 06          end                   end of April" a day later.
+
+
+
+Slice S4 ( ≤ 2024-04-07 · 11 new / 28 cumulative)
+ Date        Topic                Conflicting Records in Base Universe
+  2023-      Cashback rate        Mar & May 2023 marketing still advertises 1.5% after the Dec 2022 drop
+ 05-30       marketing            to 1% .
+  2023-      QuickBooks            "Recent launch of QuickBooks integration" (Sep 2022) conflicts
+ 07-25       integration          with "not live" (Nov 2022).
+  2023-      Card count caps      Marketing claims "unlimited cards" while internal requests raise per-
+ 07-31                            account max card caps.
+  2023-      VIP offramp rules    Mar says removed only on delinquency; Jun says removal logic was never
+ 08-30                            agreed; Aug introduces a <$50k limit rule.
+  2023-      Receivables sale     Same-day records name different sellers ( Thread vs. Quillfern ) for
+ 09-26       seller               the OatFi receivables sale.
+  2023-      Charge card pause    Indefinite pause in Aug 2023 conflicts with accepting applications and
+ 10-03       vs. live              "live" marketing in Oct 2023 with no recorded resumption.
+
+
+  2023-      Deposit accounts     Oct 3 copy claims "products today include bank accounts" vs. Nov
+ 10-24       status               launch plan / waitlist.
+
+
+                                                    7
+ Date        Topic                  Conflicting Records in Base Universe
+  2023-      Automated              Sales copy calls automated payables "live" / "offered" while internal
+ 11-29       payables status        messages show waitlist/prototype.
+  2023-      Monthly limit reset     "Will no longer reset on the 1st" conflicts with "limits work
+ 12-27                              from the 1st to the last of the month" .
+
+
+  2024-      Anthony N. Tran        Slack roles/invites describe him as an "employee" while Turing last-day
+ 01-29       status                 email shows staffed contractor.
+  2024-      Clear Haven            Announced as "secured" lender, yet stayed in diligence and fell through.
+ 03-27       facility
+Slice S5 ( ≤ 2025-07-14 · 8 new / 36 cumulative)
+ Date        Topic                    Conflicting Records in Base Universe
+  2024-      Deposit shutdown         Customers told 5/30–5/31 , then "normal through 6/15" , then 6/
+ 06-10       dates                    20 (with 7/31 for app access).
+
+
+  2024-      Overdue bot              Bot reports $3.3M–$4.2M (e.g., $3,787,305 ) owed vs. actual
+ 08-11       balances (100×)           ~$39.8k–$40k balances (cents-vs-dollars bug).
+
+
+  2024-      Team headcount           Same author says team was cut to 3 in Apr & Jul 2024, then claims on
+ 08-28                                Aug 28 the team "doubled in the last 10 months" .
+  2024-      Pilot bookkeeping         $16,783 headline total vs. $16,428 itemized total.
+ 10-23       fees
+  2025-      Merge vendor              "Using Merge for 3 years" (May 2023) clashes with a new Merge
+ 02-10       history                  evaluation in Aug 2023 (left Dec 2023, re-signed 2025).
+  2025-      Third design partner     Reported as "fell through" on Mar 19 and "signed" on Mar 21
+ 03-21                                (two days apart).
+  2025-      Anthony N. Tran end      Turing resignation/end date in Jun 2024 conflicts with continuous active
+ 05-09       date                     work in 2025 (unrecorded direct transition).
+  2025-      Customer count           Outbound "1000+ companies" claim in 2025 conflicts with <10
+ 06-13       claims                   customers / "first customer" in Jan 2025.
+
+
+6 · Clock, Depth Bar & Seeding Rules
+The Clock
+   Use absolute dates in your prompt (e.g., "July 18, 2025" , never "next Friday" or "last week" ).
+   Nothing in the past may post-date your slice cut time (UTC). Future deadlines are allowed; past
+   events after the cut time fail QC.
+                                                      8
+   Check the UTC weekday (e.g., S1 and S4 cut on Sundays) and keep business messages in plausible
+   working hours.
+The Depth Bar
+Every task must pass all four:
+   Real tool use: Cannot be answered from general knowledge alone.
+   Genuinely cross-service: Every app in your assigned Required Apps carries real weight (target 2–3+
+   services).
+   Investigation + action: Not a pure lookup and not a blind write with nothing to diagnose.
+   Not pre-solved: Seed the symptom and evidence; never state the root cause in the prompt.
+The 8 Rules for Valid Data Seeding (Injection)
+ 1. On the clock: Every seeded date/time ≤ your slice cut time (UTC); created_at ≤ updated_at ; realistic
+    hours.
+ 2. Cross-service consistency: Every referenced PR, ticket, email, file, name, ID, and figure exists where
+    referenced.
+ 3. Universe coherence: Fits Quillfern's existing people, products, and storylines without unintended base-
+    data contradictions.
+ 4. Valid schema & IDs: Only real table columns; new IDs follow existing service patterns and sit above
+    existing max ticket/PR numbers.
+ 5. Reachable by persona: Readable under your assigned persona's scoped ACL and findable via realistic
+    search (not only Universe Explorer god-mode).
+ 6. Natural voice: Matches real Quillfern message length and tone — no tidy AI boilerplate or solver notes
+    ( "inferred, not recorded" ).
+ 7. Don't pre-solve: Seed facts and friction, never the final verdict.
+ 8. State matches activity: No Closed ticket with an unmerged PR; no Done task with an open blocker
+    (unless that contradiction is the explicit trap).
+
+7 · Tool Behavior Worth Knowing Before You Build
+   Search is fuzzy; fetch-by-ID is exact and instant. Naming an exact doc title, channel ID, or ticket ID in
+   the prompt collapses discovery.
+   Async waits affect search/list only, never direct fetch.
+    Error Recovery auto-injection: Transient timeout errors are automatically injected across your
+   required servers on Error Recovery tasks (nothing to configure manually; never mention injected errors
+   in the prompt).
+   Explorer doesn't preview Error Injection or Async Wait — only agent runners and verifiers apply them.
+   Always click Save & Next in Universe Explorer after seeding.
+
+
+
+                                                     9
+8 · Pre-Exit Checklist
+  [ ] Every required app in your assigned Required Apps exists in my slice ( S1–S2 have no
+  Linear/Calendar) and carries real weight.
+  [ ] Every piece of required evidence was verified readable under your assigned persona's ACL (not just
+  Explorer god-mode).
+  [ ] No rubric or reasoning relies on Notion timestamps, agent write timestamps, Slack attachment bytes,
+  or S5 CTO primary Calendar.
+  [ ] All seeded records sit ≤ your slice cut time (UTC), reconcile across services, and passed /
+  injection .
+
+  [ ] Universe snapshot saved (Save & Next) and exact SQL + changelog recorded.
+
+
+
+
+                                                   10
+

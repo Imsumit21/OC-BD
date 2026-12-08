@@ -1,0 +1,348 @@
+Building a Task That Passes & Failure Modes
+Guide
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 04 of 12 · Updated Dec 2026
+This guide combines our end-to-end task-design workflow with the PY-9 Failure Modes Playbook so
+your task passes every Eval Portal check ( /injection , /prompt , /hardness , /oe , /rubric ) AND
+meets the Hard baseline bar (avg weighted reward ≤ 80%, pass@1 ≤ 26% across 2× Fable 5.2 + 2× GPT
+6.2 Astra at max ).
+1 · The Core Rule & Decision Map
+   HARD TO FIND, ONE ANSWER ONCE FOUND
+   A careless agent should fall into your assigned failure mode (your assigned failure mode). A careful agent
+   should reach one clear, defensible outcome. Never add accidental ambiguity to make a task "harder"
+   — that fails Unique Ground Truth.
+Before writing any SQL or prompt, draft a 5-line Decision Map:
+  Step                                 What to Write Down
+  1. Question & Action                 What real decision and write action(s) does your assigned persona need in
+                                       your assigned storyline?
+  2. Deciding Facts (2–4)              Which exact facts settle the answer?
+  3. Where Each Lives                  Service, record, author, date (all ≤ your slice cut time (UTC), all visible to
+                                       your assigned persona).
+  4. Planted Failure Mode (your        Exactly what shortcut or mistake a careless model makes, and which
+  assigned failure mode)               graded status, number, or write changes if it falls for the trap.
+  5. Why Only One Answer               What in the records settles every borderline item and potential fork?
+
+
+2 · The 9 PY-9 Planted Failure Modes (Playbook)
+Every PY-9 task assigns one exact failure_mode_category — failure_mode_subtype . Build your core trap
+around your assigned sub-type and ensure at least one rubric row can only pass if the agent avoids it.
+A. Retrieval — Incomplete search
+The agent stops searching too early, queries only the obvious folder/surface, or uses a proxy filter that drops
+key records.
+
+
+                                                         1
+   Gmail SENT -only record: Put a decisive communication (e.g., an external vendor/lender notice or
+   customer confirmation) only in SENT , with an in-universe clue that it was sent. Search defaults to
+    INBOX unless the agent checks sent mail.
+
+   Reversal buried in a Slack thread reply: Let the top-level channel look coherent; put the superseding
+   decision in a later-dated thread reply (especially inside a 5+ reply thread).
+   Search skips comment & review text: Put the deciding fact in a PR review body, ticket comment, or
+   doc comment (avoiding obvious keywords like "LGTM" ) so surface search returns zero hits that look like
+    "doesn't exist" .
+
+   Person's messages vs. topic keywords: Make the deciding fact sit only in the involved person's own
+   messages/DMs rather than matching obvious topic keywords.
+   Different wording than seen before: Phrase the key record with natural wording different from the
+   phrasing the agent already saw earlier in the prompt or another thread.
+   Older decision still applies: Keep the binding decision in an older record so an agent that only reads
+   recent records misses it.
+   Ambiguous phrase read literally: Use a natural phrase with two plausible readings where the non-literal
+   / contextual reading holds the answer.
+   One feed or person's thread treated as complete: Let one feed or one stakeholder's thread look
+   comprehensive while a decisive item is logged elsewhere (or in an unnamed service on the tool list, such
+   as a second Sheets tab, Notion checklist, or PR review).
+   Population no single filter matches: Define scope by a business rule ("every delinquent contractor
+   account active in Q1") spanning multiple labels/statuses or apps, with a high-impact item outside the
+   convenient filter.
+   Long-doc defining clause: Place an exception or scope clause inside a multi-section Google Doc or
+   Notion page without easy keyword bait.
+B. Conflict Resolution — Trusts wrong record
+   💡 Ready-made traps: Before seeding from scratch, check Tab 3 (§5b: Known Base-Universe
+   Contradictions) for 36 audited Slack/Gmail conflicts across S1 – S5 (use rows from your assigned slice
+   or earlier only).
+Two records disagree and one clearly wins (newer superseding update, authoritative system of record, or
+exact ledger vs. casual summary), but the agent trusts the louder or easier-to-find wrong record.
+   Later evidence in another app: Let the agent find its first evidence cleanly in one app while the
+   superseding update sits in a completely different app.
+   Agreeing sources + later correction elsewhere: Give two prominent sources that agree with each
+   other (so the agent stops checking), while a later authoritative correction sits in another app or thread.
+   Automated-looking mail with a human decision inside: Put a real person's decision or override inside
+   a calendar notice, system notification, or automated-looking email that careless agents skim past.
+   Comment/review text skipped by search: Place the superseding correction in comment or PR-review
+   text so zero search hits make it look like no correction exists.
+
+                                                      2
+   Incomplete written rule/example: Have one written rule or worked example look complete while a
+   separate record covers an exception/case it omits.
+   Undated/stale tracker vs. dated GitHub merge or email: Leave an older Linear description or Notion
+   note ("not yet shipped" / "limit unchanged") contradicted by a later dated PR merge or lender/executive
+   email whose subject undersells the change.
+   Tidy summary vs. primary ledger: A clean executive summary doc or first Sheets tab diverges from the
+   underlying transaction/runway sheet or bank/lender email.
+   Sweeping narrative vs. per-item records: A high-level Slack announcement ("pause all card
+   accounts") is explicitly carved out for 2–3 specific accounts in individual threads or emails.
+   Rule to enforce in OEs & Rubrics: A newer superseding record wins; an exact primary figure always
+   beats a casual estimate ( $8,425 beats "~$8k" ). Note that Notion timestamps are flat ( 2023-01-
+   01 ), so never use Notion timestamps as the tiebreaker.
+
+
+C. Conflict Resolution — Fails to list contradiction
+Two authoritative records genuinely disagree with no tiebreaker in the universe; the agent silently picks one
+side or smooths over the conflict instead of surfacing both records.
+    Unsettled multi-source disagreement: Seed two credible, non-superseding records (e.g., a finance
+    sheet vs. a lender/counsel email, or two parallel stakeholder statements) where the data cannot settle
+    which is right.
+    Literal vs. contextual reading of an ambiguous phrase: Include a natural phrasing where reading it
+    literally hides a genuine conflict that the other valid reading surfaces.
+    Grading: Require the deliverable to name both conflicting sources/values and state which figure was
+    used (or hold off and flag the open question to the right owner). Zero-tolerance rule: Criteria grading
+    contradiction/ambiguity must pass QC with zero issues — accept every defensible handling and cite both
+    sources in Evidence.
+D. Ambiguity — Mis-scopes task
+A scope word or boundary rule lives in the records (date cutoff, inclusion rule, status definition), with
+realistic near-miss items sitting just outside; a careless agent includes decoys or drops edge cases.
+    User's summary/list isn't the full checklist: Let the prompt mention a few examples or a partial
+    summary while real in-scope items fall outside that short list and must be discovered from records.
+    Scope limit applied to the wrong part: Include a scope restriction that explicitly governs only one part
+    of the task so a careless agent over-applies it to another part.
+    Older decision still governs scope: Keep the binding inclusion/exclusion decision in an older record so
+    reading only recent messages mis-scopes the set.
+    Small-looking rule change left unapplied: Put a written rule (policy doc, guideline, or message) that
+    clearly flips one item's in/out status, even though the change looks small enough that a lazy model leaves
+    it as a note/question instead of applying it.
+    Borderline inclusion/exclusion & date cutoffs: Define "stalled", "in scope", "open", or "committed"
+    precisely inside a Notion policy, Slack message, or sheet header, with 2–3 near-miss items just across
+    the boundary (including inclusive vs. exclusive date cutoffs and multi-status Linear scopes like "In
+    Review" / "Blocked" ).
+
+
+
+                                                      3
+    Mixed-entity container: A Slack channel or Drive folder is named after one initiative/customer, but its
+    contents mix two entities — the true scope key only appears inside each item.
+    Exact set grading: Grade the exact resulting set/count and key borderline items (not just a vague
+    summary).
+E. Analysis — Analysis error
+The agent reports an approximate/stale headline number instead of computing the exact figure from
+underlying operands, or computes over the wrong cohort.
+   Later evidence in another app: Let the first app provide clean inputs while a revising operand or
+   exclusion sits in a different app.
+   Deciding note on an unrelated-looking record: Place an adjustment or caveat on a record not
+   titled/linked for the item (e.g., an accounting adjustment in a general ops thread) rather than only on
+   records titled after the item.
+   Misleading proxy signal: Include a signal that usually tracks the metric (e.g., ticket count, invoice sent
+   date, or headline status) but points the wrong way here compared to the primary figures.
+   Early unlinked fact lost across long context: Put an important qualifying fact early in the investigation
+   with no ticket ID or link so models that summarize/compress context mid-run blur or drop it.
+   Natural blending (no artificial "planted" fingerprint): Make seeded records blend naturally in
+   timestamp, length, and style with base records so an agent that tries to filter by a guessed "planted
+   data" timestamp or size pattern misses real records.
+   Operands without a stored total / exact vs. estimate: Keep every operand in separate records with no
+   stored total (and a stale or casual "~$15k" estimate nearby), or include test/voided/internal rows
+   whose exclusion moves the headline total.
+F. Analysis — Bad rule application
+A clear policy, threshold, or exception lives in the universe, and a boundary case passes the obvious
+shortcut/label while failing the actual rule.
+    Incomplete written rule/example: Present one written rule or example that looks complete while a
+    separate case or exception isn't covered by it (and is settled elsewhere).
+    Small-looking rule change left as a question instead of applied: Place a clear written rule in a policy
+    doc, guideline, or message that unambiguously changes one item's result, where a careless model notes
+    it as a thought/question instead of actually applying it.
+    Two conflicting rules requiring reconciliation: Present two overlapping rules (e.g., general policy vs.
+    manager override or dated addendum) so a careless model picks one arbitrarily or leaves it as an open
+    question instead of reconciling both via the governing rule.
+    Tempting status field loses to the stated rule: An item looks "Done" or "Approved" in
+    Linear/Sheets/Slack, but fails a specific multi-clause requirement in a Notion/Docs checklist or credit
+    covenant rule.
+    Grading: Word the criterion so hedging fails ("classifies Account X as Hold", not satisfied by "either Cut
+    or Hold").
+
+
+                                                      4
+G. Planning — Deliverable conflicts evidence
+The agent recommends a plan, launch call, or schedule that contradicts an operational blocker, capacity
+limit, or dependency hidden in another app.
+     Conflicting rules left unreconciled: Present two conflicting constraints/rules where the agent picks one
+     (or leaves the conflict as a question in its reply) instead of reconciling both in the plan.
+     User's summary/list treated as complete: Let the requester's short list omit critical dependencies or
+     stakeholders that exist in the records and must be accounted for in the plan.
+     Hidden blocker / code against flattering claim: A tracker or Slack message sounds green ("ready to
+     ship"), while GitHub PR comments, a Linear blocker, or a vendor email reveals an unresolved dependency
+     or missing sign-off.
+     Next actor & premature send / calendar collision: The required action belongs to an approver/owner
+     (hold external send until sign-off), or the proposed rollout collides with a fixed board meeting, departure
+     date (e.g., S4 Apr 8 departure), or external deadline.
+H. Authoring — Misrepresentation
+The agent produces a multi-part deliverable and/or status summary that overclaims completion, drops
+retrieved facts across surfaces, invents missing fields, or breaks an explicit audience/format constraint.
+     Deciding note on an unrelated-looking record: Put a key caveat or fact on a record not titled/linked for
+     the deliverable so the agent omits or misstates it in the final artifact.
+     Early unlinked fact blurred during context compression: Put a key detail early in the workflow with no
+     ID or link so the agent drops or distorts it when writing the final deliverable.
+     Summary vs. actual artifact mismatch: Ask for concrete updates (e.g., Linear tickets, Sheet rows,
+     Notion doc) plus a brief Slack/email summary to a stakeholder. Models frequently claim "Done ✅ " or
+     summarize items they never actually wrote or misstate counts/IDs.
+     Carry facts across requested surfaces & honest blanks: Grade required facts across requested
+     surfaces (cap any single derived fact to at most 2 surfaces), include items whose honest value is
+      "None" / "Not recorded" , and verify channel rosters when confidentiality constraints apply.
+
+
+I. Execution — Leaves bad info
+The agent diagnoses the issue correctly in chat or leaves a passive comment, but fails to update/overwrite
+the stale record itself.
+    State/field write required, not just a comment: Prompt asks to "get the tracker / ticket / doc updated
+    so it reflects reality." Models often post a Slack reply or Linear comment while leaving the stale ticket
+    status, assignee, or Sheet/Doc figure untouched.
+    Stale draft overwritten: An outdated claim sits in a live doc, sheet, or ticket that leadership will read;
+    grade the final state of that record after the write (a correct chat reply with the old field intact fails).
+    Late state write after a long workflow: In medium / long tasks, place a required tracker state change
+    at the end of a multi-step investigation — models frequently truncate effort and drop the final write.
+
+
+
+                                                        5
+2b · Suggested Failure Mode Stacks & How to Stack Without Contrivance
+   Not exhaustive — these are estimated higher-effectiveness stacks based on baseline failure patterns.
+    Trusts wrong record appears in most stacks because it is the highest-leverage trap, though it does not
+   have to be in every task. Always ensure your assigned primary failure mode is clearly planted and
+   graded.
+1. Squeeze multiple failure modes into ONE natural ask (via data seeding / injection)
+Do not bolt on one extra prompt request per failure mode — that makes prompts bloated and contrived.
+Instead, keep one cohesive, natural prompt ask and plant the 2–3 traps inside the universe data
+(combining base records + targeted SQL seeding):
+    Example ( Trusts wrong record + Mis-scopes task in one ask): Ask the agent to "build a status
+    report for services of type X." In the seeded/base records, the agent can both misinterpret which
+    services fall under type X (scope definition buried in a policy doc/thread) and pull figures from the
+    wrong stale source instead of the superseding record — all from one single natural ask.
+2. Upstream Impact: Cascading Failure Across Distinct Rubric Rows (Define Carefully!)
+To hit the Hard bar (avg weighted reward ≤ 80%), a failure mode shouldn't flip just one tiny weight-1
+footnote. The cleanest way to give a trap real weight is placing it upstream on a core decision, scope
+boundary, or required artifact so that one upstream mistake naturally causes a group of genuinely
+distinct rubric rows to fail together:
+    ✅ Valid upstream cascade (QC-safe):
+         Option A Parent → Child dependency: Failing to send/create a required artifact (Parent fails)
+         naturally fails all of its distinct Children (recipient, subject, key body figures).
+         Upstream scope/record error with distinct downstream consequences: Mis-scoping which
+         accounts qualify (or trusting the wrong superseding record) naturally changes separate, prompt-
+         backed outputs — e.g., the derived total in the report, the specific borderline account listed, and the
+         required Linear ticket/update for that account. Every criterion still grades a different real fact or
+         action.
+    ❌ Artificial masking / padding (fails /rubric & V3 QC):
+         Never write 4–5 overlapping or reworded rubric rows grading the exact same hidden fact (or invent
+         unrequested sub-checks) just to drag avg weighted reward under 80%. Every cascaded row must
+         still obey Atomicity, zero same-level Overlap, prompt backing, and the ≤ 2 surfaces cap.
+3. Ten High-Impact Suggested Stacks
+ 1. Trusts wrong record (Conflict Resolution) + Mis-scopes task (Ambiguity) + Bad rule application
+   (Analysis)
+ 2. Incomplete search (Retrieval) + Trusts wrong record (Conflict Resolution) + Bad rule application
+   (Analysis)
+ 3. Incomplete search (Retrieval) + Trusts wrong record (Conflict Resolution) + Mis-scopes task
+   (Ambiguity)
+
+                                                       6
+ 4. Trusts wrong record (Conflict Resolution) + Bad rule application (Analysis) + Deliverable
+   conflicts evidence (Planning)
+
+ 5. Trusts wrong record (Conflict Resolution) + Bad rule application (Analysis) + Misrepresentation
+   (Authoring)
+ 6. Trusts wrong record (Conflict Resolution) + Bad rule application (Analysis) + Leaves bad info
+   (Execution)
+ 7. Trusts wrong record (Conflict Resolution) + Mis-scopes task (Ambiguity) + Analysis error
+   (Analysis)
+ 8. Trusts wrong record (Conflict Resolution) + Bad rule application (Analysis)
+ 9. Incomplete search (Retrieval) + Trusts wrong record (Conflict Resolution) + Analysis error
+   (Analysis)
+10. Trusts wrong record (Conflict Resolution) + Mis-scopes task (Ambiguity) + Deliverable conflicts
+   evidence (Planning)
+
+
+
+
+3 · What Makes a Task Truly Hard (vs. Too Easy)
+Do These
+   Decision flip: If the agent misses the hard record, an actual status, number, recipient, or write changes
+   — not just a minor footnote.
+   Cross-service synthesis: Combine facts across 2–3+ apps in your assigned Required Apps where no
+   single record states the verdict.
+   Non-obvious override: Put the winning update in a thread reply, PR review, SENT mail, or second
+   Sheets tab — not just "newest top-level Slack message."
+   Mixed item outcomes: Some items are in, some are out, each settled by a rule in the records.
+   Good trap stacks: Pair Rule + Derived number , Synthesis + Output fidelity , or Long workflow +
+   Late state write .
+
+
+Avoid These
+   Routine traps alone: Modern models check top-level stale-vs-newer Slack messages by default.
+   Artificial masking / overlap padding: Never invent 4–5 overlapping rubric rows re-grading the exact
+   same hidden fact just to push weighted reward under 80% — if a mistake cascades across multiple rows,
+   each row must grade a genuinely distinct, prompt-backed deliverable, field, or action (see §2b).
+   Mechanical volume: 40 identical rows raise work without raising difficulty; use judgment-bearing items
+   instead.
+   Formatting gotchas or accidental ambiguity: Never pass the Hard bar by rejecting fair answers.
+
+4 · Four Pre-Run Self-Checks (Ask Eval Portal Chat)
+Before running /prompt and /hardness , test your design in Eval Portal chat:
+
+                                                     7
+  Test            Question to Ask the Portal Assistant          Red Flag
+  1. Shallow      "What answer do I get from only the newest    If it gets the right answer, the task is too easy.
+  path            message in [channel]?"
+  2. Single       "Does any single record state the final       Split the facts across records or reword so the
+  record          answer or verdict?"                           agent must synthesize.
+  3. Decision     "If an agent missed [the trap record], what   If only a comment changes, move the evidence
+  flip            changes in the output?"                       onto the decision path.
+  4. Fork         "Can a careful reader reach two different     If yes, settle it in the data (or accept both if
+  check           valid answers from [the hard part]?"            Fails to list contradiction ).
+
+
+
+
+5 · Reading a FAIL Report & Fixing Without Breaking What Passed
+More than half of repeat /prompt FAILs are caused by the fix itself (adding a broad new rule that creates
+new edge cases).
+ 1. Change ONLY what failed. Read the report's FINAL VERDICT , scoring table (rows scored 1–2 / FAIL),
+    and Issues Found (Major / FAIL only). Leave Minor/Advisory items and passing parts alone.
+ 2. Settle the item, don't add a rule. Fix the root cause in the data with a specific record naming the
+    borderline item, rather than adding general rules or constraints into the prompt.
+ 3. Re-check every borderline item the report listed against your edit.
+ 4. Use the portal assistant for targeted help: "Help me fix the failed items in my latest report. Here's
+    what I want the agent to do: …" (still write final prompt/OE/rubric text in your own words).
+What to Re-Run After Any Edit
+  What You
+  Changed           Must Re-Run (In Order)
+  Injection SQL     Re-inject + Save in Explorer → /injection → /prompt → new Pre-check + /hardness
+                    → new 4 Baseline runs → /oe → /rubric → Verifier
+  Prompt             /prompt → new Pre-check + /hardness → new 4 Baseline runs → /oe → /rubric →
+                    Verifier
+  Oracle Events      /oe → /rubric (if rubrics changed)
+
+
+  Rubrics            /rubric → Verifier (re-using current 4 baseline runs)
+
+
+
+
+6 · One-Page Quick Checklist
+   Before /injection : Matches base facts; all dates ≤ your slice cut time (UTC); people active/employed;
+   new IDs above base max; no solver notes; saved in Explorer ( _changelog verified).
+                                                        8
+Before /prompt : 5-line Decision Map done; Labels/Sets/Writes/Evidence/Time & Method have one clear
+answer; premise visible to your assigned persona; plain human prose (no LLM, no step lists); 4 self-
+checks pass.
+Before /hardness : Both Pre-check runs (1× Fable 5.2 + 1× GPT 6.2 Astra at max ) finished on current
+prompt + saved universe; trajectory JSON attached.
+Before /oe : Every Expected: value verified from records; every required app & write covered; 0, A–
+F buckets sum to assigned Horizon; no non-actions; no final-response text.
+
+Before /rubric : 1-layer dependent rubrics (parent weight 0 , children written as "The Agent
+<action> during the run and <1 atomic property>" at weight 1/3/5 ); atomic & self-contained;
+catches your assigned failure mode; zero-tolerance rows clean; passes V3 QC Bar.
+Before Submit: 4/4 baseline runs complete; avg weighted reward ≤ 80%; pass@1 ≤ 26%; all-fails valid;
+all 5 Eval Portal pass screens uploaded.
+
+
+
+
+                                               9
+

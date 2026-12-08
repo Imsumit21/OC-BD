@@ -1,0 +1,43 @@
+# Whitelist: only tooling, plans and reference text are tracked. Universe data stays on this computer.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/claude/
+!/Task_Authoring/
+!/universe_export/
+!/Evals/
+
+# Agent harness folder: only skill links and project instructions, never local settings
+!/.claude/
+/.claude/*
+!/.claude/skills/
+!/.claude/CLAUDE.md
+
+# universe_export: the tools, the README and the test are tracked
+/universe_export/*
+!/universe_export/README.md
+!/universe_export/tools/
+!/universe_export/tests/
+# per slice: only its identity, manifest and schema (no rows)
+!/universe_export/py9-*/
+/universe_export/py9-*/*
+!/universe_export/py9-*/slice.json
+!/universe_export/py9-*/manifest.json
+!/universe_export/py9-*/_schema/
+/universe_export/py9-*/_schema/first_run/
+
+# Task_Authoring: screenshots and large run files stay local
+/Task_Authoring/references/Docs/Changes_PY9_V3/Screenshots/
+/Task_Authoring/tasks/*/pass_screens/*
+!/Task_Authoring/tasks/*/pass_screens/README.md
+/Task_Authoring/tasks/*/Working_Files/scratch/
+
+# Caches and OS files
+__pycache__/
+*.py[cod]
+.DS_Store
+._*
+*.sqlite
+*.sqlite-journal
+*.building

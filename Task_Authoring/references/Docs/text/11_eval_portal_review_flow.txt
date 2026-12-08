@@ -1,0 +1,155 @@
+Eval      Portal      &     Automated                 Review            Flow
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 11 of 12 · Updated Dec 2026
+Portal URL: https://eval-portal.scale.com/
+How to explore Quillfern Systems data, run all five automated reviews ( /injection , /prompt , /
+hardness , /oe , /rubric ), and upload your pass screens directly inside the task builder.
+
+
+
+1 · The Flow at a Glance
+ 1. Log in to https://eval-portal.scale.com/ with your Outlier email (add +outlier before @ , or your Outlier
+    ID +outlier ) and your attempt ID from the task page.
+ 2. Explore the data in chat (no slash command) while researching your storyline and checking persona
+    visibility.
+ 3. Save your task inputs in the chat (paste text or attach files with 📎 ).
+ 4. Run all 5 reviews in order: /injection → /prompt → /hardness → /oe → /rubric .
+ 5. Screenshot the full pass screen (with verification code EVP-XXXX-XXXX-XXXX visible) for every review
+    that returns PASS (or NON-FAIL with a complete run).
+ 6. Upload each pass screen directly in the matching task builder step ( /<review> Screenshot
+    Upload ).
+
+
+   ONLY THE FULL PASS SCREEN COUNTS AS PROOF
+   Report cards, chat snippets, and FAIL screenshots are rejected. There is no separate external Google
+   Form — upload screenshots directly into the task builder.
+
+
+2 · Exploring Quillfern Data in the Portal
+Ask plain questions in the chat (no / command) to query your assigned slice ( py9-s1 … py9-s4 , py9 ):
+  What You Want               Example Query
+  Check persona visibility    "What can corey.combs2@quillfern.com see about Q2 burn and runway? List
+  (ACL)                       channel/source, date, and author."
+  Cross-check an entity       "Find every record across services mentioning Upper90 before 2023-04-12
+                              15:00 UTC and flag any disagreements."
+
+
+  Verify employment &         "Was David A. Black still employed and in #ops on 2024-04-07 ?"
+  membership
+  Spot borderline items       "Which open Linear issues in S5 sit in In Review or Blocked ?"
+
+
+
+                                                      1
+  What You Want                Example Query
+  Check base-data issues       "Are there any existing base-data contradictions around the September launch
+                               date before I build on it?"
+
+   EXPLORE, NEVER GENERATE
+   You may use the Eval Portal to inspect data, check facts, and run reviews. You may never use it to draft or
+   polish your prompt, Oracle Events, or rubric criteria.
+
+
+3 · Saving Your Task Inputs
+Paste or attach each input in the chat; it appears under Saved inputs in the sidebar. Sending an input again
+replaces the previous version — always confirm the newest saved version matches what is in your task
+builder before starting a review.
+Include all PY-9 task details when saving your assignment metadata:
+    Time Slice & UTC Date ( time_slice , current_datetime_utc , universe_id )
+    Storyline ( storyline_id — storyline_title )
+    Persona & Role ( persona_name , persona_role , persona_email )
+    Competency, Task Type, Horizon ( normal / medium / long )
+    Task Characteristic & Planted Failure Mode ( failure_mode_category — failure_mode_subtype )
+    Required Apps ( Required Apps )
+    Error Injection / Async Wait config (auto-ON benchmark transient rates for Error Recovery , or Async
+    Tool Calls selection) and Reference Files (if uploaded)
+
+
+
+
+4 · The Five Automated Reviews
+Type the command, confirm all required inputs show as saved, and click Start review. Each review takes
+roughly 20–40 minutes, and an attempt runs one review at a time (you may close the tab while it runs;
+results save automatically).
+  Command        When to Run            What It Checks                       Required Inputs
+  /              After writing SQL &    Valid schema, real IDs,               01_Universe_Inject.sql       + task
+  injection      injecting in           chronology (≤ slice UTC), cross-     details
+                 Explorer               service consistency, coherence
+  /prompt        After writing the      Unique Ground Truth, feasibility     Exact prompt + task details +
+                 prompt                 under your assigned persona          injection SQL (+ any reference files)
+                                        ACL, naturalness (no LLM),
+                                        assignment alignment
+
+
+                                                        2
+  Command        When to Run          What It Checks                       Required Inputs
+  /              After Pre-check      Whether the task genuinely           Pre-check trajectory JSON
+  hardness       runs (1× Fable 5.2   triggers substantive failures        downloaded & attached as a file
+                 + 1× GPT 6.2         (hard enough to run full baseline)
+                 Astra)
+  /oe            After writing        Completeness, universe               Exact Oracle Events + prompt +
+                 Oracle Events &      accuracy, solvability, no non-       SQL + task details
+                  0, A–F Buckets      actions, no final-response text
+  /rubric        After building 1-    Atomicity, self-containment,         Full JSON copied from View
+                 layer Dependent      weights, dependencies,               Rubrics JSON + prompt + OEs +
+                 Rubrics              grounding, V3 QC alignment           SQL
+Verdicts
+      PASS: Passes. Screenshot the full pass screen and upload it in the task builder.
+     NON-FAIL (with a complete run): Counts as passing for /injection , /prompt , /hardness , and /
+    rubric . ( /oe returns only PASS or FAIL .)
+
+     FAIL : Hard block with no override. Reviews are deterministic — do not re-run unchanged. Fix the root
+    cause, send the updated artifact to the portal, and re-run.
+Need help with a platform issue (crashed review or missing pass card)? Type /admin followed by your
+message. For questions about a failed item, ask in chat without a command (e.g., "Why did criterion 4
+fail?" ).
+
+
+
+
+5 · Capturing & Uploading Pass Screens
+When a review passes, a Pass Screen pops up showing:
+    Verdict and review name (e.g., PASS · /prompt · COMPLETE )
+    Verification code ( EVP-XXXX-XXXX-XXXX )
+    Attempt ID, user, timestamp, duration, and report hash
+Screenshot the entire pass screen with the EVP-XXXX-XXXX-XXXX code clearly readable, then upload it in
+the corresponding /<review> Screenshot Upload step in the task builder.
+Closed the pop-up by mistake? Reopen it anytime from Passes in the Eval Portal sidebar or click Show pass
+screen on the pass card in chat.
+
+6 · Re-Run Cascade & Fingerprint Rules
+The task builder generates fingerprints for your Injection SQL, Prompt, Oracle Events, and Rubrics. Every
+uploaded pass screen must correspond to your final submitted version. If you revise an artifact after
+passing, re-run every downstream check that depends on it:
+
+                                                      3
+ If You
+ Edit…           Re-Run in Order
+ Injection       Re-inject + Save in Explorer → /injection → /prompt → new Pre-check + /hardness →
+ SQL             new 4 Baseline runs → /oe → /rubric → Verifier
+ Prompt           /prompt → new Pre-check + /hardness → new 4 Baseline runs → /oe → /rubric →
+                 Verifier
+ Oracle           /oe → /rubric (if rubrics changed)
+ Events
+ Rubrics          /rubric   → Verifier (on current 4 baseline runs)
+L0+ Reviewers
+If you modify Injection SQL, Prompt, OEs, or Rubrics during review:
+     If you touch the universe or SQL, re-inject cleanly into a fresh snapshot and save before re-running
+     trajectories.
+     Upload fresh pass screens in the Reviewer /<review> Screenshot Upload steps whenever you revise
+     an artifact.
+
+7 · Pre-Submission Portal Checklist
+   [ ] Logged into https://eval-portal.scale.com/ with my Outlier email ( +outlier ) and this exact attempt
+   ID.
+   [ ] Saved inputs in the portal match my final submitted SQL, prompt, Oracle Events, and Rubrics JSON
+   verbatim.
+   [ ] All five reviews ( /injection , /prompt , /hardness , /oe , /rubric ) returned PASS (or NON-FAIL
+   with a complete run).
+   [ ] Full pass-screen screenshot (with EVP-XXXX-XXXX-XXXX visible) uploaded inside the task builder for
+   all five reviews.
+
+
+
+
+                                                         4
+

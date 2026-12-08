@@ -1,0 +1,15 @@
+{
+ "slice": "s1",
+ "folder": "py9-s1",
+ "universe": "py9-s1",
+ "cutoff": "2021-04-18 01:55:00+00",
+ "started_utc": "2026-12-08T14:40:00+00:00",
+ "env": null,
+ "gmail_latest": "2021-04-18T01:41:53+00:00",
+ "server": "PostgreSQL 16.15 on x86_64-pc-linux-musl",
+ "note": "First download, made before the tool recorded database fingerprints; base universe py9-s1 (v2), Snapshot: None.",
+ "params": {
+  "target_mb": 20,
+  "max_rows": 50000
+ }
+}

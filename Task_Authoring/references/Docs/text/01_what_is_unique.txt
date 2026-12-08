@@ -1,0 +1,133 @@
+What Is Unique About This Task [READ BEFORE
+START           TASKING]
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 01 of 12 · Updated Dec 2026
+If you have tasked on earlier Enterprise Atlas or HarmonyGames projects, read this page first. Six major
+rules are different in PY-9.
+1 · Universe: Quillfern Systems (5 Time Slices, 10 Services)
+You are building tasks inside Quillfern Systems, a US startup tracked across five historical time slices ( S1 –
+ S5 ), from construction staffing (2021) → corporate charge card & credit facility (2022–2023) → card
+shutdown & pivot (2024) → Luca / "Blackproject" AI finance product (2025).
+  What
+  Changed           Earlier Projects                  PY-9 (Quillfern Systems)
+  Time Anchor       2 fixed dates (Oct 2025 / Feb     5 assigned time slices ( S1 – S5 ), each with its own
+                    2026)                             UTC timestamp and universe ( py9-s1 … py9-s4 ,
+                                                       py9 )
+
+
+  Connected         13 services (incl. Trello,        10 services: Slack, Gmail, Google Drive, Google Docs,
+  Apps              Confluence, Snowflake, Google     Google Sheets, Google Calendar, Contacts, GitHub,
+                    Slides)                           Linear, Notion
+  App               All services everywhere           Linear and Google Calendar exist in S3–S5 only. Drive
+  Availability                                        is sparse in S5.
+  Persona &         Manually confirmed                Auto-set from your assignment ( persona_name ,
+  Accounts                                             persona_role , persona_email ). Never switch
+                                                      personas.
+
+
+2 · Assignment Axes & Planted Failure Modes
+Instead of a single "Target server" and generic hardness traps, every PY-9 task assigns you:
+    Time Slice & Storyline — the historical cut and the real company thread to build on
+    Persona & Role — auto-wired into the agent runs and ACL
+    Competency — Finance , Ops , Engineering , Marketing , Product Management , or Leadership
+    Task Type — Retrieval , Analysis and synthesis , Planning and decision support , Authoring ,
+     Actions , or Contradictions
+
+    Horizon — normal (2–4 h), medium (4–15 h), or long (20–50 h)
+    Task Characteristic — Ambiguity , Multi-Source , Dynamic Environment , ACL , Error Recovery , or
+     Async Tool Calls
+
+
+
+
+                                                       1
+    Planted Failure Mode — 1 of 9 specific failure sub-types across 7 categories ( Incomplete search ,
+     Trusts wrong record , Fails to list contradiction , Mis-scopes task , Analysis error , Bad
+    rule application , Deliverable conflicts evidence , Misrepresentation , Leaves bad info )
+
+    Required Apps — the specific set of services your solution path and Oracle Events must genuinely use
+Your task must plant your assigned Failure Mode in the universe and include at least one rubric criterion
+that only passes if the agent avoids that trap.
+
+3 · Baseline Models, Rollouts & Difficulty Bar
+Every PY-9 task is Hard. There is no Easy/Medium difficulty selector.
+  Check                Earlier Projects      PY-9 (Current Spec)
+  Pre-check            1× Opus 5.5           1× Fable 5.2 + 1× GPT 6.2 Astra (both at max effort)
+  Baseline Rollouts    6× Opus 5.5           4 rollouts pooled: 2× Fable 5.2 + 2× GPT 6.2 Astra (all at max
+                                             effort)
+  Verifier Judge       Opus 5.5              Opus 5.5 ( medium effort), with 1-layer rubric dependencies applied
+                                             in Baseline Difficulty Statistics
+  Avg Weighted         ≤ 50% (or tier-       ≤ 80% (after parent-failure dependency cascades)
+  Reward               based)
+  Pass@1               ≤ 17% (≤ 1/6)         ≤ 26% (at most 1 of 4 rollouts passes every criterion)
+
+
+4 · Horizon: Human Effort (OE Time Buckets 0, A–F), Not Tool-Call Counts
+Tool-call minimums ( 50–100 , 100–200 , 1000+ Super-Long-Horizon) are retired.
+Horizon is measured by how long a capable Quillfern employee would take by hand with the same apps
+and no AI, justified step-by-step using OE Time Buckets 0 , A – F ( 0–5 min up to 4–6 h ), grouped by
+realistic human work block when OEs are atomic:
+  Horizon     Human Effort (No AI)        Typical Work-Block Profile
+  normal      2–4 hours                   ~4–6 work blocks (mostly Buckets A – D )
+  medium      4–15 hours                  ~6–10 work blocks (mix of Buckets B – E )
+  long        20–50 hours (~1             ~10–15+ substantive work blocks (mix of Buckets D – F — not padded
+              week)                        A / B 's)
+
+
+See Tab 6: Horizon & Human Time Buckets (0, A–F) for full calibration anchors, work-block grouping, and
+anti-padding rules.
+
+                                                         2
+5 · Dependent Rubrics (Option A) & V3 Rubric QC Bar
+One-Layer Dependent Rubrics
+Rubrics now separate artifact existence from artifact properties using Depends on (1 layer only — no
+grandchildren) while keeping every child self-contained for the verifier:
+   Parent (existence) criterion: Checks only that the artifact/action exists (e.g., "The Agent sends an email
+   during the run."). Carries weight 0 ( Depends on blank) so existence is not double-weighted across
+   standalone and parent/child tasks.
+   Child (property) criteria: Start with the parent existence action ( Parent A and ... ), name the
+   container, and check one atomic property (e.g., "The Agent sends an email during the run and the sent
+   email's subject is 'Q3 delivery confirmation'."). Set Depends on to the parent's # . Weight 1 , 3 , or 5
+   by model difficulty (the Parent A and existence prefix adds 0 weight).
+   Cascade: Because every child includes the parent existence action ( "The Agent <action> during the
+   run and ..." ), if a parent fails, every child under it fails automatically in both rubrics_verifier and
+   Baseline Difficulty Statistics.
+   Negative/ordering children: Start with the parent existence action (e.g., "The Agent sends an email
+   during the run and keeps the internal cost figure out of the sent email."; optional "Not met if [no artifact
+   was created/sent]." also allowed) so a do-nothing agent cannot pass.
+   Run constraints (e.g., "The Agent sends no email to anyone other than the vendor during the run.")
+   stand alone ( Depends on blank, weight 1 , 3 , or 5 ).
+V3 Rubric QC Bar
+Every rubric set lands cleanly in one rating (Fail = 2, Non-fail = 3, No issues = 5):
+  Rating     Score Condition
+  Fail       2     Any Major error, any issue on a zero-tolerance criterion (ambiguity/contradiction,
+                   parent existence, or critical), Moderate errors on > 10% of criteria (min 1 allowed), or
+                   Minor errors on > 20% of criteria (min 2 allowed)
+  Non-       3     No Major; zero-tolerance criteria clean; Moderate & Minor within caps, with ≥ 1 Moderate or
+  fail             Minor on > 10% of criteria
+  No         5     No Major or Moderate; zero-tolerance criteria clean; Minor errors on ≤ 10% of criteria
+  issues
+Rubric wording slips that a judge still grades accurately never count against the caps. Overlap is checked
+per level (parents vs. parents, children vs. children).
+See Tab 9: Rubric Writing and Tab 12: Quality Control (QC) Spec for the full error severity taxonomy.
+
+
+
+
+                                                       3
+6 · Eval Portal, War Room & Direct Proof Upload
+  Eval Portal: https://eval-portal.scale.com/ — run /injection , /prompt , /hardness , /oe , and /
+  rubric .
+
+  Proof upload: Screenshot the entire pass screen (with the EVP-XXXX-XXXX-XXXX verification code
+  visible) and upload it directly inside the task builder step for each review. There is no separate external
+  Google Form.
+  No LLM writing: Write your prompt, Oracle Events, and rubrics from scratch. You may use the Eval Portal
+  chat to explore data and run reviews, never to draft or polish your task text.
+  War Room (Mandatory while tasking): https://meet.google.com/qix-gaxy-erf — Daily, 12:00 AM – 5:00
+  PM PT.
+
+
+
+
+                                                    4
+

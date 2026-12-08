@@ -1,0 +1,174 @@
+Horizon           &  Human             Time        Buckets              (0,   A–F)
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 06 of 12 · Updated Dec 2026
+(Replaces the retired "How to Achieve Min Tool Calls" guideline.)
+In PY-9 (Quillfern Systems), Horizon is no longer measured by tool-call counts ( 50–100 , 100–200 , or
+ 1000+ Super-Long-Horizon). Instead, Horizon measures real human effort by hand (no AI), proved step-
+by-step through your Oracle Event (OE) Time Buckets ( 0 , A – F ).
+1 · The Three PY-9 Horizons
+Every task is assigned one of three horizons ( normal , medium , or long ). There is no Super-Long-
+Horizon.
+              Human Effort
+              (By Hand, No
+  Horizon     AI)                 Typical Work-Block Profile                Reference
+  normal      2–4 hours           ~4–6 work blocks (mostly Buckets          Standard multi-source workflow
+                                   A – D )
+
+
+  medium      4–15 hours          ~6–10 work blocks (mix of Buckets         Deeper cross-system reconciliation
+                                   B – E )                                  / multi-artifact work
+  long        20–50 hours         ~10–15+ substantive work blocks (mix      Multi-workstream investigation,
+              (~1 week)           of Buckets D – F — not 40 padded          reconciliation, and multi-artifact
+                                   A / B 's)                                execution
+
+
+2 · OE Time Buckets (0, A–F) & Quillfern Calibration Anchors
+Estimate how long a capable Quillfern employee (familiar with the company's apps, working manually with
+no AI assistance) would spend completing each step or work block — including reading noisy threads,
+checking dead ends, verifying conflicting figures, and executing writes.
+         Human           Low–
+         Time            High
+  Bucket (No AI)         (h)       What Counts at This Level             Quillfern Calibration Examples
+  0      0–5 min           0 –     UI-free steps an agent needs via      Looking up Slack user IDs or Linear
+         (Trivial /      0 h       API but a human sees instantly        status IDs; retrying a timed-out search;
+         API-only)                 (user/status IDs, channel lists), a   reading a 5-line template; posting a 1-
+                                   forced-error retry, or a 1–2 min      line link in Slack.
+                                   quick peek / single-line post.
+
+
+
+                                                        1
+       Human      Low–
+       Time       High
+Bucket (No AI)    (h)     What Counts at This Level          Quillfern Calibration Examples
+A      5–15       0.1     Quick single-source read/lookup,   Reading a short policy doc or sheet tab;
+       min        –       short straightforward              checking Gmail SENT + Contacts for 1
+                  0.25    message/write, or a fast           contact; sharing 1 Google Doc with 15–
+                  h       mechanical UI batch on one         20 people in one Share dialog; toggling
+                          screen.                            ~10–15 Linear ticket statuses.
+B       15–30     0.25    Focused check across 1–2           Reading a focused DM history or small
+        min       – 0.5   sources, simple error-recovery     email batch; pivoting to Drive after a
+                  h       fallback, or ~5–10 quick           Gmail search outage; creating ~6–10
+                          structured writes.                 calendar holds or filling one column of a
+                                                             tracker.
+C       30 min–   0.5     Noisy thread/channel audit,        Auditing a noisy #leadership or
+        1h        – 1.0   cross-checking 2–3 sources to       #product-eng thread with buried
+                  h       resolve a conflict, or ~15–25      reversals against Linear; filtering 15+
+                          simple writes / 2–4 tailored       calendar/vendor emails; creating ~25
+                          messages.                          calendar reminders or drafting 3 careful
+                                                             external emails to Upper90 or
+                                                             customers.
+D       1–2 h     1.0     Multi-app audit (3+ apps),         Auditing 8–12 open Linear tickets
+                  – 2.0   authoring a structured             against GitHub PRs and Slack threads;
+                  h       memo/spec/handoff doc or           writing a clean launch-readiness or
+                          verified tracker, or a medium      engineering handoff doc; preparing
+                          batch of manual artifact edits.    ~20–25 templated notice docs by hand.
+E       2–4 h     2.0     Deep cross-system                  Reconciling contractor credit balances,
+                  – 4.0   investigation, PR/commit           monthly burn/runway, or 30+ vendor
+                  h       forensic audit, or quantitative    contracts across Sheets, emails, and
+                          reconciliation across dozens of    Slack adjustments; tracing a multi-PR
+                          records or multiple versions.      Luca ("Blackproject") bug across
+                                                             GitHub commits, Linear, and incident
+                                                             threads; building an S4 wind-down
+                                                             register.
+F       4–6 h     4.0     Major multi-hour workstream        Auditing 20+ external partner/investor
+                  – 6.0   combining multi-version            threads end-to-end across Gmail,
+                  h       synthesis and substantial multi-   Slack, Contacts, and Drive; drafting 15+
+                          artifact execution.                heavily customized outreach emails
+                                                             with distinct terms; full multi-version
+                                                             financial model reconciliation + board
+                                                             memo + executive follow-ups.
+
+
+
+
+                                              2
+3 · Work-Block Rule (1-to-1 vs. Grouping Atomic OEs)
+Contributors naturally write OEs at different granularities — some tasks have 12 coarse OEs, while others
+have 40–100 atomic API-level OEs. Bucket by realistic human work block so both styles produce the
+same honest hour total:
+ 1. Coarse / workstream OEs → 1 bucket per OE:
+         Example: OE 1 → Bucket A , OE 4 → Bucket E .
+ 2. Atomic / repetitive OEs → group the OE range into one human work block:
+         If your OEs list 14 separate linear_update_issue calls ( OE 23–36 ) or 19 separate Drive shares of
+         the same Doc ( OE 62–80 ), do not assign 14–19 separate buckets. Group the range into the single
+         human UI pass ( OE 23–36 → Bucket A , OE 62–80 → Bucket A ).
+         Similarly, group closely related 2-minute setup reads on the same file ( OE 1–2 → Bucket 0 or OE 1–
+         3 → Bucket A ).
+
+ 3. Full coverage, zero overlap: Every OE number 1..N must appear exactly once (either individually or
+    inside a grouped range) in Human Time (OE Buckets) — no skipped OEs and no double-counting.
+ 4. Sum low ends and high ends:
+         Low ends: 0: 0 , A: 0.1 , B: 0.25 , C: 0.5 , D: 1 , E: 2 , F: 4
+         High ends: 0: 0 , A: 0.25 , B: 0.5 , C: 1 , D: 2 , E: 4 , F: 6
+ 5. Enter the breakdown and totals in Human Time (OE Buckets) (the field blocks pasting — type it
+    yourself and verify your arithmetic). Confirm the summed range fits your assigned Horizon (midpoint
+    inside the band — a slight overhang on the low or high end is normal, e.g., 2.3–5.0 h [midpoint 3.65
+    h ] fits normal ):
+
+          normal : 2–4 h
+
+          medium : 4–15 h
+
+          long : 20–50 h (~1 week)
+
+
+
+
+4 · Worked Horizon Budgets (Coarse & Atomic Styles)
+Example 1 — normal (Target: 2–4 h, 1-to-1 Coarse OEs)
+    OE 1  → Bucket B ( 0.25–0.5 h ): Search Slack + Gmail SENT to confirm which Upper90 term revision
+   was actually approved.
+    OE 2 → Bucket D ( 1.0–2.0 h ): Reconcile the 6 active accounts in Google Sheets against underwriting
+   emails and Slack exceptions to derive the exact exposure figure.
+    OE 3 → Bucket C ( 0.5–1.0 h ): Check the buried #leadership thread reversal and verify the final
+   credit-limit waiver.
+    OE 4 → Bucket B ( 0.25–0.5 h ): Update the stale cells in the finance sheet and send the verified
+   summary email to the CEO.
+   Total: 2.0–4.0 h → Fits normal (2–4 h).
+
+
+                                                     3
+Example 2 — medium (Target: 4–15 h, Atomic OEs Grouped by Work Block)
+   OE 1–2   → Bucket 0 ( 0–0 h ): Look up user ID and workflow state IDs (visible immediately in UI).
+    OE 3–4 → Bucket A ( 0.1–0.25 h ): Page through assigned Linear tickets and list open items.
+
+    OE 5–8 → Bucket C ( 0.5–1.0 h ): Read four Slack bug/policy threads with buried reversals.
+
+    OE 9–20 → Bucket E ( 2.0–4.0 h ): Forensic GitHub audit across merged PRs, comments, and silent
+   reverts on main .
+    OE 21–22 → Bucket C ( 0.5–1.0 h ): Inspect open WIP PRs and latest ticket repro notes.
+
+    OE 23–36 → Bucket A ( 0.1–0.25 h ): Update 14 Linear ticket statuses in one board pass.
+
+    OE 37 → Bucket D ( 1.0–2.0 h ): Author the Engineering handoff doc covering all 14 open tickets.
+
+    OE 38 → Bucket 0 ( 0–0 h ): Post the doc title in Slack.
+
+   Total: 4.2–8.5 h → Fits medium (4–15 h).
+Example 3 — long (Target: 20–50 h, ~1 Week)
+   2× Bucket C ( 1.0–2.0 h ) + 4× Bucket D ( 4.0–8.0 h ) + 5× Bucket E ( 10.0–20.0 h ) + 2× Bucket F
+   ( 8.0–12.0 h )
+   Total: 23.0–42.0 h → Fits long (20–50 h).
+
+5 · Calibration & Anti-Padding Rules (QC Enforced)
+   Use Bucket 0 for UI-free / API-only steps: Never give a human time budget to steps that exist only
+   because an agent calls APIs (looking up Slack user IDs, Linear state IDs, or retrying a timed-out query).
+   Group repetitive mechanical clicks: Sharing 1 doc with 20 people or clicking 15 Linear dropdowns is
+   one Bucket A, not 15–20 separate buckets.
+   No double-counting: Don't count reading the exact same thread or spreadsheet twice under two
+   separate OEs.
+   No human wait time: Waiting for a coworker to reply, waiting for a meeting next week, or waiting for CI
+   to build does not count toward manual effort.
+   Error Recovery / Async workarounds DO count honestly: Retrying the exact same call after a transient
+   timeout is Bucket 0; discovering a broken tool and pivoting to a verified fallback path gets its own
+   realistic bucket (typically Bucket B or Bucket C).
+   Real judgment, not mechanical repetition: A long task should come from multi-workstream
+   synthesis, reconciliation, and decision-making across Quillfern's systems — not 30 copy-paste updates.
+   Match the arithmetic: Your work-block buckets in Human Time (OE Buckets) must cover every OE
+    1..N once and add up exactly to your stated low and high totals.
+
+
+
+
+                                                    4
+

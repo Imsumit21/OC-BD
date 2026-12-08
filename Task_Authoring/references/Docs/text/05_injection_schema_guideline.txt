@@ -1,0 +1,249 @@
+Injection Schema Guideline (PY-9 — Quillfern
+Systems)
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 05 of 12 · Updated Dec 2026
+How to add or update Quillfern Systems universe records using reproducible SQL, confirm them in
+ _changelog , and pass /injection in the Eval Portal.
+
+
+   TERMINOLOGY
+   Call this data seeding or injection (not "SQL injection"). Your injection SQL is the only record of your
+   universe edits — reviewers re-inject it into a fresh environment when re-running. If it does not reproduce
+   your universe cleanly, the task fails.
+
+1 · End-to-End Injection Workflow
+You can draft SQL via the Eval Portal chat or Universe Explorer's Chatbot Agent, but you are responsible for
+verifying every table name, column, ID, and timestamp.
+ 1. Describe the scenario in the Eval Portal chat (who says/updates what, where, and when — on or before
+    your slice cut time (UTC)).
+ 2. Verify every ID and column against the live database in Universe Explorer → Database → Tables (never
+    invent IDs for existing channels, users, threads, repos, or teams).
+ 3. Save as 01_Universe_Inject.sql wrapped in BEGIN; ... COMMIT; with idempotent DELETE before
+     INSERT for any new row ID.
+
+ 4. Run /injection in Eval Portal and fix until it returns PASS (or NON-FAIL with a complete run).
+ 5. Run the SQL in Universe Explorer:
+        Open the Database tab → click Query.
+        Paste your full SQL and click Run Query.
+         No records found is normal and NOT an error for INSERT / UPDATE / DELETE statements (only
+         SELECT returns rows).
+
+ 6. Confirm in _changelog :
+        In the left panel under Tables, open _changelog .
+        Confirm every INSERT , UPDATE , and DELETE appears with its table name and row ID. If a change is
+        missing, it did not apply.
+ 7. Save & Record:
+        Click Save & Next in Universe Explorer to capture the universe snapshot (otherwise agent runners will
+        run against the unedited base universe!).
+        Paste your exact SQL and matching changelog summary into Injection SQL & Changelog in the task
+        builder.
+
+
+
+                                                         1
+  PASSING `/INJECTION` ONLY VALIDATES YOUR SQL
+  — it does not inject records into your task environment. You must run the SQL in Universe Explorer and click
+  Save & Next.
+
+
+2 · Writing Valid SQL (6 Steps + Template)
+1. Use two-part table names ( service.table_name ), e.g. slack.slack_messages ,
+    gmail.gmail_messages , linear.linear_issues .
+
+2. Copy real foreign-key IDs from Universe Explorer ( channel_id , user_id , thread_id , repo_id ,
+    team_id ). Only invent fresh, unused IDs for newly inserted rows, and keep new Linear issue or GitHub PR
+   numbers above the existing base maximum.
+3. Use exact SQL column names (note JSON/snake_case differences in §4 below). Text goes in single
+   quotes; numbers, TRUE , and FALSE do not; _json columns take quoted JSON strings like '[]' or
+    '{}' .
+
+4. Keep timestamps ≤ your slice cut time (UTC), e.g. '2025-07-11 16:30:00+00' for S5 ( created_at ≤
+   updated_at , realistic working hours).
+
+5. Respect Quillfern identity rules:
+       Use corey.combs2@gmail.com for Corey in S1–S4 and corey.combs2@quillfern.com in S5.
+       Use active employees at your slice only (see Tab 3).
+       Never inject Linear or Calendar rows in S1 or S2 (those apps exist in S3–S5 only).
+6. Make scripts idempotent so re-running never creates duplicate rows:
+  BEGIN;
+
+  -- Safe re-run: remove only the newly introduced row ID first
+  DELETE FROM gmail.gmail_messages
+  WHERE id = 'msg_py9_s5_custom_001';
+
+  -- Insert into an existing thread visible to the assigned persona
+  INSERT INTO gmail.gmail_messages (
+     id,
+     thread_id,
+     user_email,
+     subject,
+     body_text,
+     internal_date
+  ) VALUES (
+     'msg_py9_s5_custom_001',
+     'EXISTING_THREAD_ID_FROM_EXPLORER',
+     'corey.combs2@quillfern.com',
+     'Re: Q2 burn update & September launch timeline',
+     'Following up on the updated numbers before Monday...',
+     '2025-07-11 18:15:00+00'
+  );
+
+  COMMIT;
+
+
+
+
+                                                       2
+3 · PY-9 Services & Table Reference (10 Services)
+   REMOVED FROM EARLIER HARMONYGAMES GUIDES
+   Trello, Confluence, Google Slides, and Snowflake do not exist in PY-9. Never write SQL against them.
+
+               Schema
+ Service       Prefix           Slices      Writable Tables
+ GitHub         github.         S1–S5        github_branches , github_commit_map , github_commits ,
+                                             github_issues , github_labels , github_pr_comments ,
+                                             github_pull_request_commits , github_pull_requests ,
+                                             github_releases , github_repositories ,
+                                             github_review_comments , github_reviews , github_tags ,
+                                             github_timeline_events , github_users
+
+
+ Gmail          gmail.          S1–S5        gmail_attachments , gmail_label_user_counters ,
+                                             gmail_labels , gmail_messages , gmail_threads ,
+                                             gmail_users
+
+
+ Slack          slack.          S1–S5        slack_channels    , slack_drafts , slack_emojis ,
+                                             slack_files    , slack_messages , slack_scheduled_messages ,
+                                             slack_users
+
+
+ Linear         linear.         S3–S5        linear_attachments    , linear_comments , linear_issues ,
+                                             linear_projects    , linear_team_memberships , linear_teams ,
+                                             linear_users
+
+
+ Google         gcal.           S3–S5        gcal_calendars    , gcal_events (Note: S5 CTO primary calendar
+ Calendar                                   returns 404)
+ Google         gdrive.         S1–S5        drive_files    , drive_sheets , drive_users
+ Drive                          (sparse
+                                S5)
+ Google         gdocs.          S1–S5        docs_documents
+ Docs
+ Google         gsheets.        S1–S5        sheets_spreadsheets    , sheets_sheets
+ Sheets
+ Contacts       contacts.       S1–S5        contacts
+
+
+ Notion         notion.         S1–S5       Inspect live tables in Universe Explorer → Database → Tables (e.g.,
+                                             SELECT table_name FROM information_schema.tables WHERE
+                                            table_schema = 'notion'; or browse the notion schema tree).
+                                            Reminder: base Notion timestamps are flat ( 2023-01-01 ), so never
+                                            rely on Notion dates for recency.
+Skip _changelog in your SQL — it is populated automatically when you run queries.
+
+                                                        3
+Inspecting Any Table Schema Quickly in Universe Explorer
+Before writing an INSERT or UPDATE for Notion or any unfamiliar table, run a quick read query in Database →
+Query:
+  SELECT column_name, data_type, is_nullable
+  FROM information_schema.columns
+  WHERE table_schema = 'notion'
+  ORDER BY table_name, ordinal_position;
+
+
+
+Or SELECT * FROM <schema.table> LIMIT 3; to mirror the exact existing ID formats and JSON structures.
+
+4 · Common JSON & Column Name Mappings (Watch Out!)
+Exported JSON fields often differ from the SQL column names. Always use the SQL Column Name:
+ Table                                JSON / Export Field Name                 Use This SQL Column Name
+  github.github_commits                parent_shas                             parent_shas_json
+
+
+  github.github_pull_requests          assignee_logins            , labels ,   assignee_logins_json     ,
+                                       requested_reviewer_logins               labels_json   ,
+                                                                               requested_reviewer_logins_json
+
+
+  github.github_repositories           topics                                  topics_json
+
+
+  github.github_timeline_events        data                                    data_json
+
+
+  gmail.gmail_labels                   labelListVisibility            ,        label_list_visibility        ,
+                                       messageListVisibility              ,    message_list_visibility          ,
+                                       messagesTotal      ,                    messages_total     ,
+                                       messagesUnread         ,                messages_unread     ,
+                                       threadsTotal   ,                        threads_total     , threads_unread
+                                       threadsUnread
+
+
+  gmail.gmail_messages                 bcc   , cc , headers ,                  bcc_json , cc_json ,
+                                       labelIds    , reply_to , to             headers_json , label_ids_json ,
+                                                                               reply_to_json , to_json
+
+
+  gmail.gmail_users                    emailAddress   , historyId ,            email_address , history_id ,
+                                       messagesTotal   ,                       messages_total , threads_total
+                                       threadsTotal
+
+
+  linear.linear_issues                 labels   , links ,                      labels_json   , links_json ,
+                                       relations                               relations_json
+
+  linear.linear_projects               labels                                  labels_json
+
+
+  slack.slack_channels                 created   , creator ,                   created_ts   , creator_id ,
+                                       members                                 members_json
+
+
+
+
+                                                      4
+ Table                                 JSON / Export Field Name          Use This SQL Column Name
+ slack.slack_files                      user                              user_id
+
+
+ slack.slack_messages                   attachments   , channel ,         attachments_json   , channel_id ,
+                                        files                             files_json
+
+
+
+
+5 · Rules That /injection Enforces
+1. On the clock: Every timestamp ≤ your slice cut time (UTC); created_at ≤ updated_at ; replies/comments
+   never pre-date their parent.
+2. Cross-service consistency: Every PR, ticket, thread, channel, or file mentioned in text actually exists
+   where referenced.
+3. Quantitative & factual coherence: Figures match base records unless the disagreement is the intentional
+   task trap (and when changing a fact, update every copy — forwards, Drive/Sheets versions, calendar
+   invites). Realistic human workplace slips (an email rounding "~$8k" vs. an itemized sheet, or a slightly
+   stale ticket status) are advisory when plausible or documented in OEs as part of the trap, not automatic
+   failures.
+4. Valid schema & IDs: No invented columns; new ticket/PR numbers follow the base maximum and existing
+   ID patterns.
+5. Persona reachability: Every required seeded record is readable under your assigned persona's scoped
+   ACL (e.g., persona is in members_json for Slack, on to_json / cc_json / user_email for Gmail, shared
+   on Drive), and any file path referenced in VFS/Drive resolves cleanly.
+6. Substantive workplace bodies (no stubs): Every seeded Slack message, Linear issue/comment, Gmail
+   message, Notion block, GitHub PR/issue, and Google Doc must contain real workplace content — never
+    NULL /empty bodies, "TBD" / "TODO" placeholders, or 1–2 word stubs (short authentic PR reviews like
+    "LGTM!" are fine).
+
+7. Natural human voice (no LLM slop): Match authentic Quillfern messages — no solver notes ( "simply
+   group these" , "inferred, not recorded" ), no Markdown # headings or pipe tables inside Slack
+   messages, no decorative 🚀 ✨ emoji clusters, and no "I hope this email finds you well" LLM
+   boilerplate (formal legal, lender, or board emails remain fine).
+8. Don't pre-solve & zero prompt injection: Seed the evidence and friction, never the final answer — and
+   never include direct or indirect prompt-injection text, verifier overrides, zero-width characters, or hidden
+   HTML comment directives ( <!-- ... --> ) steering the agent or judge.
+9. State matches lifecycle: No Closed ticket linked to an unmerged PR; no Done item with an open
+   blocker (unless that exact contradiction is your planted failure mode).
+
+
+
+
+                                                      5
+

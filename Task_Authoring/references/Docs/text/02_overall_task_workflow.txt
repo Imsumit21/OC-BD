@@ -1,0 +1,219 @@
+Overall          Task     Workflow
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 02 of 12 · Updated Dec 2026
+The master end-to-end guide for Enterprise Atlas Commercial — PY-9 (Quillfern Systems). Follow the
+four stages in order and consult the specialist tab whenever one is referenced.
+Mandatory Support: War Room
+Join the War Room whenever you are tasking (Daily, 12:00 AM – 5:00 PM PT). QMs and experienced CBs
+provide live feedback on prompt design, failure-mode traps, rubrics, and platform blockers. Your first task is
+live-reviewed by a QM.
+
+The Four Stages at a Glance
+                                                                                                  Specialist
+  Stage            Task Builder Flow                             What You Produce                 Guide
+  1. Explore &     Assignment → Persona ACL → Failure Mode       Verified storyline, seeded       Tabs 3, 4, 5,
+  Seed             → Universe Explorer → Error/Async (opt.) →    data, reproducible SQL,          6, 10
+                   Reference Files (opt.) → Injection SQL        optional friction config
+  2. Prompt &      Write Prompt → /injection → /prompt           Human-written prompt,            Tabs 4, 7, 11
+  Pre-check        → 2 Pre-check Runs (Fable 5.2 + GPT 6.2       verified Eval Portal passes,
+                   Astra) → /hardness                            difficulty proof
+  3. Baseline,     Trigger 4 Baseline Rollouts (don't wait!) →   4 baseline trajectories,         Tabs 6, 8, 9,
+  OEs &            Write Oracle Events + 0, A–F Buckets →        verified OEs & human time        11
+  Rubrics           /oe → Write Dependent Rubrics → /            range, V3-compliant rubrics
+                   rubric
+
+
+  4. Verify &      Run Opus 5.5 Verifier → Rate All-Fail         Verified Hard metrics (avg ≤     Tabs 9, 12
+  Prove            Rubrics → Difficulty Check → Submit           80%, pass@1 ≤ 26%), zero
+                                                                 invalid all-fails
+
+   DON'T SIT AND WATCH BASELINE RUNS
+   Trigger the 2 Fable 5.2 and 2 GPT 6.2 Astra baseline rollouts and click Next immediately. Write your
+   Oracle Events and rubrics while they run in the background.
+
+
+Stage 1: Explore & Seed the Universe
+1.1 Read Your Assignment
+All 10 axes are fixed for you and must align across your prompt, seeded data, OEs, and rubrics:
+
+                                                           1
+ Axis                 What It Fixes
+ Time Slice & Date     S1 – S5 and exact current_datetime_utc ( py9-s1 … py9-s4 , py9 ). Nothing in
+                      the past may post-date this timestamp.
+ Slice Context &      Real Quillfern historical backdrop ( storyline_id + storyline_title ) to anchor your
+ Storyline            task.
+ Persona & Role       Auto-wired ( persona_name , persona_role , persona_email ). Sets voice, remit, and
+                      scoped read ACL. Never switch personas.
+ Competency            Finance , Ops , Engineering , Marketing , Product Management , or
+                       Leadership . Drives the type of work, not just the persona's job title.
+
+
+ Task Type             Retrieval , Analysis and synthesis , Planning and decision support ,
+                       Authoring , Actions , or Contradictions . Must be genuinely exercised (stacking
+                      more is encouraged).
+ Horizon               normal (2–4 h), medium (4–15 h), or long (20–50 h) by hand with no AI, proven via
+                      OE Time Buckets 0, A–F .
+ Task                  Ambiguity , Multi-Source , Dynamic Environment , ACL , Error Recovery , or
+ Characteristic        Async Tool Calls .
+
+
+ Planted Failure      1 of 9 assigned sub-types. Plant it in the records and verify at least one rubric catches it.
+ Mode
+ Required Apps        The set of PY-9 apps ( tool_call_distribution ) that must carry real weight in your
+                      solution path and OEs.
+1.2 Explore in Universe Explorer & Check Persona Visibility
+   Read Tab 3: Quillfern Systems Universe Overview and the Quillfern Systems Universe Overview
+   HTML first.
+   Remember: Universe Explorer is author god-mode. Agents and verifiers only see what your assigned
+   persona can read on scoped services ( Gmail, Slack, Calendar, Drive/Docs/Sheets ). Confirm every
+   required piece of evidence is visible to your assigned persona before designing around it. See Tab 10:
+   Persona ACL Policy.
+   Respect PY-9 slice realities: Linear and Google Calendar exist in S3–S5 only; Drive is sparse in S5;
+   Notion timestamps are flat ( 2023-01-01 ); S5 CTO primary Calendar returns 404.
+1.3 Seed Data (Injection SQL) & Save Universe
+   Put the complexity and your Planted Failure Mode inside the universe records, never in a bloated
+   prompt.
+   Write reproducible SQL following the 8 consistency rules (Tab 5: Injection Schema Guideline), run it in
+   Universe Explorer (or via Chatbot Agent), verify every change in _changelog , and click Save & Next so
+   your universe snapshot is captured.
+
+
+                                                       2
+   Paste your exact SQL and matching changelog into Injection SQL & Changelog. Reviewers re-inject this
+   SQL into a fresh environment when re-running; if it does not reproduce your universe, the task fails.
+1.4 Error Injection & Async Wait, and Reference Files
+   Error Injection & Async Wait (shown only for Error Recovery or Async Tool Calls tasks):
+        Error Recovery tasks: Auto-ON by default (nothing to configure manually — no picker is
+       shown). Benchmark transient timeout errors are injected automatically across your task's required
+       servers (Gmail 15%, Drive/Docs/Sheets 20%, Slack 20%, Linear 15%, GitHub/Calendar/Notion 10%).
+        Async Tool Calls tasks: Select your search/list tool(s) on Async Wait Configuration (default 30–35
+       s wait). Async affects search/list only, never direct fetch — do not put exact IDs/titles in the prompt.
+       All other tasks: This step is hidden automatically — nothing is injected.
+       Universe Explorer does not preview forced errors or async waits; only agent runners and verifiers
+       apply them.
+   Reference Files (optional): Upload attachments only when the scenario genuinely calls for them (and
+   attach the same files in the Eval Portal for /prompt and /oe ).
+
+Stage 2: Write the Prompt & Validate Early
+2.1 Write the Prompt Yourself (No LLM Use)
+   Write every word from scratch in plain, informal first-person prose — like a real Quillfern employee
+   messaging an assistant.
+   AI-written or AI-polished prompts are the #1 rejection cause and are screened automatically.
+   Never name tools, parameters, or MCP servers; never state the root cause; never include internal IDs a
+   colleague wouldn't know; never use Markdown headers/bullets/numbered steps; always use absolute
+   dates anchored to your slice cut time (UTC).
+   Ensure Unique Ground Truth: discovery ambiguity (where to look) is good; decision ambiguity (two valid
+   write paths where the rubric only accepts one) fails. See Tab 7: Prompt Writing.
+2.2 Run /injection and /prompt in the Eval Portal
+   Open Eval Portal, save your task details, injection SQL, and exact prompt, and run /injection , then /
+   prompt .
+
+   Only PASS or NON-FAIL (with a complete run) passes. A FAIL blocks progress — fix the root cause
+   (usually in the data, not by bolting rules onto the prompt) and re-run.
+   Screenshot the full pass screen with verification code ( EVP-XXXX-XXXX-XXXX ) and upload it in the task
+   builder. See Tab 11: Eval Portal & Automated Review Flow.
+2.3 Run the Pre-check & /hardness
+   Before running, confirm you clicked Save & Next in Universe Explorer.
+   Run 1 Fable 5.2 trajectory and 1 GPT 6.2 Astra trajectory (both at max effort).
+   Check whether the models fall into your Planted Failure Mode on substantive work. If either breezes
+   through cleanly, deepen the trap in the universe (not by adding formatting gotchas) and re-run /
+                                                      3
+   injection  → /prompt → pre-check.
+   Download the pre-check trajectory JSON, attach it in Eval Portal, run /hardness , and upload the pass
+   screen. See Tab 4: Building a Task That Passes & Failure Modes Guide.
+
+Stage 3: Baseline Rollouts, Oracle Events & Rubrics
+3.1 Trigger All 4 Baseline Rollouts (Do Not Wait)
+   Run your unmodified prompt across 4 baseline rollouts at max effort:
+       2× Fable 5.2 on the first runner
+       2× GPT 6.2 Astra on the second runner
+   Click Next immediately and complete Steps 3.2–3.4 while they execute.
+   Never tune your prompt to help the baseline pass. The baseline measures difficulty.
+   Once finished, confirm all 4 completed with no errors — and if you configured Error Injection or Async
+   Wait, verify the error or async submit → check → get actually fired in the trajectories.
+3.2 Write Oracle Events & Assign Human Time Buckets (0, A–F)
+   Write the full critical path by hand (field blocks pasting) covering every discovery step, cross-check,
+   workaround, and required write: ```text OE <n> <What the step does & where to look> (<parameters>)
+   Expected: <exact universe values / trap> Time: Bucket <0, A–F> ```
+   No non-actions ("does not give up") and no final-response text.
+   Sum the low and high ends of your 0, A–F buckets (grouping atomic/repetitive OEs into realistic human
+   work blocks when needed) and enter them in Human Time (OE Buckets); the total range must fit your
+   assigned Horizon ( normal 2–4 h, medium 4–15 h, long 20–50 h).
+   Run /oe in Eval Portal and upload the pass screen. See Tab 6 and Tab 8.
+3.3 Write 1-Layer Dependent Rubrics & Run /rubric
+   Derive rubrics directly from your Oracle Events: Outcome first, Process only when no Outcome can
+   verify ordering/verification and all 3 conditions hold.
+   Use Option A Dependent Rubrics (1 layer only — no grandchildren):
+        Parent = existence only (weight 0 , Depends on blank)
+        Child = Parent A and <one atomic property> naming the artifact container ("The Agent sends an
+        email during the run and the sent email's...", Depends on = parent # , weight 1 , 3 , or 5 )
+        Negative/ordering children start with the parent existence action ("The Agent sends an email during
+        the run and keeps..."; optional "Not met if..." also allowed)
+        Run constraints stand alone ( Depends on blank, weight 1 , 3 , or 5 )
+   Include at least one criterion that only passes if the agent avoided your Planted Failure Mode.
+   Zero-tolerance check: double-check every ambiguity/contradiction, parent existence, and critical
+   criterion — any issue on these fails QC.
+
+
+                                                     4
+   Copy the JSON from View Rubrics JSON, run /rubric in Eval Portal, and upload the pass screen. See
+   Tab 9: Rubric Writing.
+
+Stage 4: Verifier, All-Fail Audit & Difficulty Check
+4.1 Run the Verifier
+   Confirm all 4 baseline rollouts are complete and saved.
+   Run Run Verifiers — Baseline once (judge: Opus 5.5 at medium ). Parent/child cascades are applied
+   automatically on the next statistics step.
+4.2 Audit Every All-Fail Rubric
+   On Rate All-Fail Rubrics — BASELINE, inspect every criterion that failed all 4 completed rollouts.
+   Before justifying an all-fail, verify it is self-contained, atomic, grounded in the persona's visible data,
+   flexible on wording/valid alternatives, and genuinely required by the prompt.
+   If any check fails, fix the rubric and re-run /rubric + verifier rather than justifying a broken row. 2+
+   invalid all-fail rubrics fail the task.
+4.3 Confirm Difficulty Check & Submit
+Verify all four checks in Baseline Difficulty Statistics:
+ 1. Completed rollouts: All 4 (2 Fable 5.2 + 2 GPT 6.2 Astra at max ), zero errored runs.
+ 2. Average weighted reward: ≤ 80% (with 1-layer parent dependencies applied).
+ 3. Pass@1: ≤ 26% (at most 1 of 4 rollouts passes every criterion).
+ 4. Dependencies & Failure Mode: 1 layer only (no grandchildren), and the criterion targeting your assigned
+    failure mode genuinely caught failures.
+   IF A BAND FAILS
+   Deepen the trap in the universe or tighten the scenario — never delete valid rubrics or inflate unfair rows
+   to game the numbers.
+
+
+Complete Guideline Index (All 12 Tabs)
+ Tab Document                              What It Covers
+ 1   What Is Unique About This             All PY-9 deltas: Quillfern slices, 9 failure modes, Fable+Astra baseline,
+     Task                                   0, A–F buckets, dependent rubrics, V3 QC bar
+
+
+ 2   Overall Task Workflow                 This document: end-to-end 4-stage pipeline
+ 3   Quillfern Systems Universe            Company history, S1–S5 slices, persona roster, 10 apps, known data
+     Overview                              gaps & identity quirks
+
+                                                         5
+Tab Document                        What It Covers
+4   Building a Task That Passes     Decision map, 9 planted failure-mode playbooks, trap stacking,
+    & Failure Modes Guide           reading & fixing FAIL reports
+5   Injection Schema Guideline      SQL workflow, Universe Explorer _changelog , 10-service table &
+    (PY-9)                          column mappings
+6   Horizon & Human Time             normal / medium / long definitions, 0, A–F calibration anchors,
+    Buckets (0, A–F)                work-block grouping, anti-padding rules, worked budgets
+7   Prompt Writing                  Assignment alignment, naturalness (no LLM), hard rules, 6 task
+                                    characteristics, Unique Ground Truth
+8     Oracle Events                 Format, Quillfern examples, completeness/accuracy, no non-actions,
+                                    converting OEs to rubrics
+9     Rubric Writing                Outcome vs. Process, Option A dependent rubrics, weights 0
+                                    (parents) & 1/3/5 , V3 QC bar, all-fails
+10    Persona ACL Policy            Scoped vs. unscoped matrix (10 apps), Quillfern account quirks,
+                                    Access Control task design
+11    Eval Portal & Automated       Logging in, querying data, running all 5 reviews, pass-screen
+      Review Flow                   screenshots, re-run cascade
+12    Quality Control (QC) Spec &   Holistic 1–5 scoring rubric, V3 Rubric QC Bar & severity taxonomy, L0+
+      Reviewer Guide                reviewer checklist
+
+
+
+
+                                                 6
+

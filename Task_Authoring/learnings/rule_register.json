@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "about": "Every rule a PY-9 task is judged by, with where the rule comes from. Seeded from the 12 guideline documents; extended from stored Eval Portal reports and QC feedback. A rule is 'mechanised' once a local check implements it.",
+ "fields": {
+  "id": "short stable name",
+  "stage": "injection | prompt | hardness | oe | rubric | baseline | qc",
+  "statement": "the rule in one sentence",
+  "source": "guideline document and section, or the report file and line it was first seen in",
+  "wording": "verbatim (the platform's own sentence) | reconstructed",
+  "severity": "fail | non-fail | advisory, as the platform applies it",
+  "mechanised": "id of the local check that implements it, or null when it needs judgement",
+  "first_seen / last_seen / hits": "dates and count of portal reports that applied it",
+  "examples": "report excerpts"
+ },
+ "rules": []
+}

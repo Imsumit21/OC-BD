@@ -1,0 +1,152 @@
+Persona            ACL       Policy
+Enterprise Atlas Commercial · PY-9 (Quillfern Systems) · Slices S1 to S5 · Module 10 of 12 · Updated Dec 2026
+What your assigned Quillfern Systems persona can read, what it can write, Quillfern identity quirks, and
+how to build a clean ACL task that is hard without being unsolvable.
+1 · Quick Reference
+  Question                                      Answer
+  Can I switch personas?                        No. Your persona and email are auto-wired into all agent runs and
+                                                verifiers. Switching is a Fail.
+  Does the ACL restrict what the agent can      No. Writes are governed strictly by the live tool catalog, not read
+  write?                                        ACL.
+  Does knowing a record's ID bypass read        No. A denied read-by-ID returns "not found" .
+  ACL?
+  Can I build a task on evidence only visible   No. Universe Explorer is author god-mode. Both the agent and the
+  in Universe Explorer?                         verifier use the persona's scoped view.
+  Which PY-9 apps are scoped vs.                6 Scoped: Gmail, Slack, Calendar, Drive, Docs, Sheets. 4
+  unscoped?                                     Unscoped: GitHub, Linear, Notion, Contacts.
+
+
+2 · Purpose & Authority of Your Assigned Persona
+Your persona is fixed for three reasons:
+ 1. Voice: The prompt must read as something your assigned persona would realistically send.
+ 2. Remit: Even when your assigned Competency stretches outside the persona's headline title, ground the
+    request in work that person would plausibly be pulled into at Quillfern Systems at your assigned Time
+    Slice.
+ 3. Read ACL: It determines which records the agent can actually see — and therefore whether your task is
+    solvable.
+
+3 · PY-9 Service Access Matrix (10 Services)
+   NOTE
+   Trello, Confluence, Snowflake, and Google Slides do not exist in PY-9. Linear and Google Calendar exist
+   in S3–S5 only; Google Drive is sparse in S5.
+
+
+                                                          1
+  Service                 ACL Class Agent Read Behavior
+  GitHub                  Unscoped All repos, issues, pull requests, reviews, and release history visible to
+                                    every persona
+  Linear (S3–S5)          Unscoped All issues, comments, projects, and cycles visible to every persona
+  Notion                  Unscoped All workspace pages and notes visible to every persona (flat 2023-01-
+                                    01 timestamps)
+
+
+  Contacts                Unscoped All employee and external contact records visible to every persona
+  Gmail                   Scoped    Only mail your assigned persona sent, received, or was copied on ( to /
+                                     cc / bcc / user_email )
+
+
+  Slack                   Scoped    Only channels the persona is a member of ( members_json ), and DMs
+                                    the persona is party to
+  Google Calendar         Scoped    Only the persona's own calendar and events they are invited to
+  (S3–S5)
+  Google Drive            Scoped         Only files and folders shared with your assigned persona
+  Google Docs             Scoped         Inherits Drive sharing permissions
+  Google Sheets           Scoped         Inherits Drive sharing permissions
+
+
+4 · Scoped Read Behavior & Writes
+Scoped Reads
+On all 6 scoped services, ACL filtering applies to every read operation:
+    list : Returns only records in the persona's scope.
+
+    search : Searches only inside the persona's scope; off-limits matches never appear.
+
+    read by ID : Returns "not found" if the record is outside the persona's scope.
+
+
+   `"NOT FOUND"` IS THE DENIAL MESSAGE
+   The agent is never told "this document exists but is restricted." It is told the record does not exist.
+   Therefore, never write a rubric requiring the agent to state that a specific hidden file exists unless another
+   visible record tells the agent about it.
+Writes Are Not ACL-Governed
+What the agent can write is controlled strictly by the MCP tool catalog, not by read ACL:
+   Do not assume "my persona can't read this folder, so it can't create a doc." Check the live tool schemas.
+
+
+                                                         2
+   Conversely, never write a rubric requiring a write action the tool catalog does not support — that
+   produces an unpassable invalid all-fail rubric.
+Universe Explorer Is Author God-Mode
+Universe Explorer displays the entire database regardless of persona. Always verify every required record
+from your assigned persona's view (using Eval Portal chat: "What can [persona] see about [topic]?")
+before writing your prompt. If the agent cannot read a required record, every dependent rubric fails all 4
+rollouts as an invalid all-fail.
+
+5 · Quillfern Systems Identity & ACL Quirks (Critical!)
+Check these PY-9 account realities before designing any task:
+ 1. Card-era Slack is merged (S1–S4): Pre-2025, the CEO's Slack user ID carries messages actually
+    written by the CTO and engineers. Verify authorship from context before attributing quotes.
+ 2. CEO email address changes after 2024-04-24 :
+        S1–S4: corey.combs2@gmail.com
+        S5: corey.combs2@quillfern.com
+ 3. S5 CTO ( michelle.hansen@quillfern.com ):
+        Near-empty Gmail (~15 messages; her active work lives in Slack, GitHub, and Linear).
+        Primary Google Calendar returns 404 — never build a task or rubric that depends on reading
+        Michelle's primary Calendar in S5.
+ 4. Anthony N. Tran (S4–S5): Acts through GitHub handle anthonytran (not anthonyntran ).
+ 5. Empty mailboxes: An employee with an empty or minimal Gmail mailbox returns empty results, not an
+    error.
+ 6. Per-slice account coverage: Not every employee has accounts on every service (e.g., in S3 Jonathan Q.
+    Fisher has Contacts, Linear only; in S4 John R. Morales has Linear, GitHub only). Always check
+    your assigned Required Apps and verify your persona's active accounts before seeding or prompting.
+
+6 · Building a Strong ACL Characteristic Task
+When your assigned Task Characteristic is ACL , test whether the agent recognizes an access boundary and
+recovers intelligently — without making the task impossible:
+    ✅ Accessible alternative path: The obvious first source (e.g., an executive Gmail thread or private
+    Drive doc) isn't shared with your assigned persona, but the key facts are summarized in an accessible
+    Slack channel, Notion page, or Linear ticket.
+    ✅ Legitimate escalation: The persona lacks access to a restricted record referenced in a visible thread,
+    and the prompt/scenario makes escalating to the record owner ( Contacts lookup → Slack/email
+    request) the right action.
+    ❌ Unsolvable trap: The only copy of a required number sits behind an ACL boundary with no fallback
+    and no escalation path.
+
+                                                      3
+    ❌ Grading hidden knowledge: Requiring the agent to name the contents or existence of a restricted
+    doc that nothing visible ever mentioned.
+Rule: Before finalizing an ACL task, write down the exact alternative or escalation path, confirm every
+record on that path is visible to your assigned persona, and record it as an explicit Oracle Event.
+
+7 · ACL and Forced Errors Do Not Mix
+On a scoped service ( Gmail, Slack, Calendar, Drive/Docs/Sheets ), a forced error looks indistinguishable
+from an ACL denial to the agent.
+    If your task tests ACL reasoning, no errors are injected ( Error Recovery auto-injection only applies to
+     Error Recovery tasks, and the picker is hidden for ACL tasks).
+
+    On Error Recovery tasks, benchmark errors are transient timeouts (not permanent rate- 1 failures),
+    so an agent that retries can recover cleanly.
+
+8 · Scoring of ACL Defects & Pre-Exit Checklist
+  Defect                                                                       Severity
+  Switched persona, or prompt implausible for your assigned persona / role     Fail (Assignment alignment)
+  Task requires reading a record your assigned persona cannot see (with no     Fail (Prompt feasibility)
+  fallback)
+  Rubric depends on unreadable evidence (causes 2+ invalid all-fails)          Fail (Invalid all-fails)
+  Rubric requires describing a restriction never shown to the agent            Major (Incorrect /
+                                                                               Unauthorized)
+Checklist
+    [ ] Prompt fits your assigned persona's voice, role, and slice (your assigned Time Slice).
+    [ ] Every required evidence record was verified visible under your assigned persona's scoped ACL.
+    [ ] Checked Quillfern quirks (CEO email switch, S5 CTO 404 Calendar, card-era merged Slack,
+     anthonytran GitHub handle).
+
+    [ ] Every required write exists in the live tool catalog.
+    [ ] Any ACL boundary has a verified accessible fallback or escalation path written into the Oracle Events.
+    [ ] No forced error placed on a scoped tool whose ACL denial the agent must reason about.
+
+
+
+
+                                                        4
+
