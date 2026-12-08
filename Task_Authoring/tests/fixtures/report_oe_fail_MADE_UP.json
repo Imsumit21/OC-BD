@@ -1,0 +1,10 @@
+{
+ "_fixture": "MADE-UP TEST FIXTURE: not a real Eval Portal report. The field names are a guess.",
+ "review": "/oe",
+ "attempt_id": "FIXTURE-ATTEMPT-0000",
+ "verdict": "FAIL",
+ "issues": [
+  {"severity": "FAIL", "description": "OE 6 is a non-action: it says what the agent does not do instead of an observable step."},
+  {"severity": "FAIL", "description": "OE 9 names Gmail for a figure that only exists in Google Sheets."}
+ ]
+}

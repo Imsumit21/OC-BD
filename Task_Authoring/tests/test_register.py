@@ -1,0 +1,179 @@
+"""The seeded rule register: every citation holds, the fields are sound, and matching behaves."""
+
+import copy
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _support import REFERENCES, REGISTER  # noqa: E402
+
+import assignment  # noqa: E402
+import register  # noqa: E402
+
+GUIDELINES = sorted(p.name for p in (REFERENCES / "Docs" / "text").glob("*.txt"))
+CHANGES = "Docs/Changes_PY9_V3/Changes_PY9_V3.md"
+
+
+class Seeded(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.register = register.load(REGISTER)
+        cls.rules = cls.register["rules"]
+        cls.by_id = {r["id"]: r for r in cls.rules}
+
+    def test_every_citation_is_found_in_its_document(self):
+        problems = register.validate(self.register, REFERENCES, known_checks=set(assignment.CHECKS))
+        self.assertEqual(problems, [])
+
+    def test_seeded_from_all_twelve_guidelines_and_the_changes_notes(self):
+        self.assertEqual(len(GUIDELINES), 12)
+        cited = {r["source"]["doc"] for r in self.rules} | {a["doc"] for r in self.rules for a in r.get("also", [])}
+        for name in GUIDELINES:
+            self.assertIn(f"Docs/text/{name}", cited)
+        self.assertIn(CHANGES, cited)
+        primary = {r["source"]["doc"] for r in self.rules}
+        self.assertGreaterEqual(len(primary & {f"Docs/text/{n}" for n in GUIDELINES}), 11)
+        self.assertIn(CHANGES, primary)
+
+    def test_every_rule_says_whether_a_program_could_check_it(self):
+        for rule in self.rules:
+            self.assertIn(rule["program_checkable"], register.CHECKABLE, rule["id"])
+            self.assertGreater(len(rule["check_note"]), 10, rule["id"])
+            self.assertTrue(rule["source"]["section"] and rule["source"]["quote"], rule["id"])
+        counts = register.stats(self.register)["by_program_checkable"]
+        self.assertEqual(set(counts), set(register.CHECKABLE))
+
+    def test_every_stage_has_rules(self):
+        self.assertEqual(set(register.stats(self.register)["by_stage"]), set(register.STAGES))
+        self.assertGreaterEqual(len(self.rules), 200)
+
+    def test_mechanised_points_at_real_checks_and_back(self):
+        mechanised = {r["id"]: r["mechanised"] for r in self.rules if r["mechanised"]}
+        self.assertEqual(set(mechanised), set(assignment.CHECKS.values()))
+        for rule_id, check in mechanised.items():
+            self.assertEqual(assignment.CHECKS[check], rule_id)
+
+    def test_committed_register_carries_no_report_evidence_yet(self):
+        # No real portal report exists. Evidence from a made-up fixture must never be committed.
+        for rule in self.rules:
+            self.assertEqual((rule["hits"], rule["examples"], rule["first_seen"], rule["last_seen"]),
+                             (0, [], None, None), rule["id"])
+
+    def test_document_conflicts_are_recorded(self):
+        ids = {c["id"] for c in self.register["conflicts"]}
+        self.assertLessEqual({"weight-basis", "bucket-zero", "seat-list", "gmail-internal-date"}, ids)
+        both = self.by_id["rubric.weight_by_model_difficulty"], self.by_id["rubric.weight_by_criticality"]
+        self.assertNotEqual(both[0]["source"]["doc"], both[1]["source"]["doc"])
+
+    def test_wording_label_is_honest(self):
+        from common import norm
+        for rule in self.rules:
+            same = norm(rule["statement"]).rstrip(".") == norm(rule["source"]["quote"]).rstrip(".")
+            self.assertEqual(rule["wording"], "verbatim" if same else "reconstructed", rule["id"])
+
+
+class Validation(unittest.TestCase):
+    def setUp(self):
+        self.register = copy.deepcopy(register.load(REGISTER))
+
+    def problems(self):
+        return register.validate(self.register, REFERENCES, known_checks=set(assignment.CHECKS))
+
+    def test_a_changed_quote_is_caught(self):
+        self.register["rules"][0]["source"]["quote"] = "words the document does not contain"
+        self.assertTrue(any("quote not found" in p for p in self.problems()))
+
+    def test_a_wrong_section_or_document_is_caught(self):
+        self.register["rules"][0]["source"]["section"] = "99 · No Such Section"
+        self.register["rules"][1]["source"]["doc"] = "Docs/text/13_missing.txt"
+        problems = self.problems()
+        self.assertTrue(any("section heading not found" in p for p in problems))
+        self.assertTrue(any("document not found" in p for p in problems))
+
+    def test_duplicate_ids_bad_enums_and_unknown_checks_are_caught(self):
+        self.register["rules"][1]["id"] = self.register["rules"][0]["id"]
+        self.register["rules"][2]["program_checkable"] = "maybe"
+        self.register["rules"][3]["mechanised"] = "no.such_check"
+        problems = "\n".join(self.problems())
+        for fragment in ("duplicate id", "program_checkable is 'maybe'", "check that does not exist"):
+            self.assertIn(fragment, problems)
+
+    def test_a_rule_from_a_report_needs_its_excerpt(self):
+        rule = self.register["rules"][0]
+        rule["source"] = {"report": "tasks/x/portal_reports/r.md"}
+        self.assertTrue(any("needs the excerpt" in p for p in self.problems()))
+        rule["source"]["excerpt"] = "the finding's words"
+        self.assertEqual(self.problems(), [])
+
+
+class Matching(unittest.TestCase):
+    """Wordings are made up. They show the matcher's behaviour; they are not real portal findings."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.matcher = register.Matcher(register.load(REGISTER))
+
+    def top(self, text, review=None):
+        found = self.matcher.match(text, review)
+        return found[0]["rule"] if register.is_match(found) else None
+
+    def test_the_platforms_own_defect_names_match(self):
+        for review, text, rule in (
+            ("rubric", 'Moderate: criterion 7 uses "such as" (Vague Exemplar Language).', "rubric.no_vague_exemplars"),
+            ("rubric", "Major — Not Atomic: criterion 3 checks the recipient and the subject together.", "rubric.atomic"),
+            ("rubric", "Criterion 5 depends on criterion 4, which is itself a child (Grandchild).", "rubric.one_layer_only"),
+            ("rubric", "Do-Nothing Pass: criterion 9 passes for a run that sent nothing.", "rubric.negative_child_guarded"),
+            ("prompt", 'Meta leakage: the prompt uses the word "rubric", a task-creation meta term.', "prompt.no_meta_terms"),
+            ("prompt", "The prompt names the tool linear_create_issue.", "prompt.no_tool_names"),
+            ("prompt", 'Relative phrasing: "last week" is used instead of an absolute date.', "prompt.absolute_dates"),
+            ("prompt", "Unique Ground Truth: two careful readings lead to different recipients.", "prompt.unique_ground_truth"),
+            ("oe", "OE 6 is a non-action: it says what the agent does not do.", "oe.no_non_actions"),
+            ("injection", "The seeded email body is just 'TBD'.", "injection.no_stub_bodies"),
+            ("injection", "Column 'channel' does not exist; the SQL column is channel_id.", "injection.real_columns"),
+        ):
+            self.assertEqual(self.top(text, review), rule, text)
+
+    def test_text_about_something_else_matches_nothing(self):
+        for text in ("The weather in Texas is pleasant in April.",
+                     "The attachment named in the request is larger than the upload limit of the review sandbox.",
+                     "", "12345 67890"):
+            self.assertIsNone(self.top(text, "prompt"), text)
+
+    def test_a_common_single_word_is_not_a_keyword(self):
+        # "weight" is in many rules, so it must not count as a keyword hit on its own
+        found = self.matcher.match("The weight of the evidence is unclear.", "rubric")
+        self.assertFalse(any(item["keywords"] for item in found))
+
+    def test_review_stage_discounts_but_does_not_hide(self):
+        text = 'criterion 7 uses "such as" (Vague Exemplar Language)'
+        on = self.matcher.match(text, "rubric")[0]
+        off = self.matcher.match(text, "injection")[0]
+        self.assertEqual(on["rule"], off["rule"])
+        self.assertGreaterEqual(on["score"], off["score"])
+
+
+class Recording(unittest.TestCase):
+    def setUp(self):
+        self.register = copy.deepcopy(register.load(REGISTER))
+
+    def test_a_report_counts_once_per_rule_and_can_be_forgotten(self):
+        sha_a, sha_b = "a" * 64, "b" * 64
+        register.record(self.register, "prompt.no_markdown", "r1.md", sha_a, "2026-12-09", "first")
+        register.record(self.register, "prompt.no_markdown", "r1.md", sha_a, "2026-12-09", "second finding, same report")
+        rule = register.record(self.register, "prompt.no_markdown", "r2.md", sha_b, "2026-12-11", "x" * 900)
+        self.assertEqual((rule["hits"], rule["first_seen"], rule["last_seen"]), (2, "2026-12-09", "2026-12-11"))
+        self.assertEqual(len(rule["examples"][-1]["excerpt"]), 400)
+        self.assertEqual(register.validate(self.register, REFERENCES), [])
+        register.forget(self.register, sha_a)
+        self.assertEqual((rule["hits"], rule["first_seen"]), (1, "2026-12-11"))
+        register.forget(self.register, sha_b)
+        self.assertEqual((rule["hits"], rule["first_seen"], rule["last_seen"], rule["examples"]), (0, None, None, []))
+
+    def test_unknown_rule(self):
+        with self.assertRaises(KeyError):
+            register.record(self.register, "no.such_rule", "r.md", "c" * 64, "2026-12-09", "text")
+
+
+if __name__ == "__main__":
+    unittest.main()

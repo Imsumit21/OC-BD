@@ -1,7 +1,7 @@
 # Task folder
 
-Copy this folder to `Task_Authoring/tasks/<label>/` to start a task. The numbered files are the
-ones that go into the task builder; `Working_Files/` holds what the pipeline produces.
+`/task-new <label>` copies this folder to `Task_Authoring/tasks/<label>/`. The numbered files are
+the ones that go into the task builder; `Working_Files/` holds what the pipeline produces.
 
 | File | What it is | Who writes it |
 |---|---|---|

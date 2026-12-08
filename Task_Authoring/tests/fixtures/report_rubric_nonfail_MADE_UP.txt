@@ -1,0 +1,11 @@
+MADE-UP TEST FIXTURE: not a real Eval Portal pass screen. The layout is a guess from guideline 11 section 5.
+
+NON-FAIL · /rubric · COMPLETE
+Verification code: EVP-FIXT-0000-TEST
+Attempt ID: FIXTURE-ATTEMPT-0000
+User: fixture
+Timestamp: 2026-12-08 11:02:33 UTC
+Duration: 27m
+Report hash: 9f8e7d6c5b4a
+
+Moderate: criterion 7 uses "such as" (Vague Exemplar Language).

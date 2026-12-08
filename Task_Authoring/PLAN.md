@@ -1,6 +1,7 @@
 # Task authoring pipeline for PY-9: plan
 
-Written 2026-12-08. Status: Phase 0 done; Phases 1–5 not started.
+Written 2026-12-08. Status: Phases 0 and 1 built (2026-12-08); Phases 2–5 not started. Phase 1's
+report intake is unproven until the first real portal report: see "Status of Phase 1" at the end.
 
 ## Goal
 
@@ -54,9 +55,11 @@ They follow the four official stages (guideline 02). Each command writes into th
 Three files in `learnings/` and one loop.
 
 - `rule_register.json`: every rule a task is judged by. Each entry has the stage, the rule in one
-  sentence, where it comes from, whether the wording is the platform's own or reconstructed, how
-  the platform scores it, and the local check that implements it (or none, when it needs
-  judgement).
+  sentence, where it comes from (document, section and a quote that `register.py validate` finds
+  in that document), whether the wording is the platform's own or reconstructed, how the platform
+  scores it, whether a program could check it, and the local check that implements it (or none).
+  It also lists the places where two documents disagree.
+- `candidate_rules.jsonl`: report findings that matched no rule, waiting to be confirmed.
 - `LEARNINGS.md`: one section per task: what failed, the stored report that shows it, the root
   cause, the fix that worked, the general rule.
 - `predictions.jsonl`: for each portal round, what the local checks predicted and what the portal
@@ -67,8 +70,10 @@ The loop, after each portal report:
 1. **File it** unchanged under the task's `portal_reports/`, bound to the task's attempt id.
 2. **Read it**: verdict, review version, scoring table, issues found.
 3. **Match** each issue to a register rule. A match updates `last_seen` and `hits`.
-4. **Anything unmatched is a new rule.** It enters the register with the report excerpt as its
-   source and `wording: verbatim` or `reconstructed`.
+4. **Anything unmatched is a candidate rule**, listed in `candidate_rules.jsonl` with the report
+   excerpt and the nearest existing rules. Once confirmed it enters the register with that excerpt
+   as its source and `wording: verbatim` or `reconstructed`. It is not added automatically: the
+   matching is lexical, and a misread finding must not become a rule.
 5. **Mechanise what a program can decide.** New checks start in warn mode. A check moves to
    blocking only after it agrees with the stored reports in a backtest.
 6. **Record the prediction pair**, so the gap between local checks and the portal is a number.
@@ -91,10 +96,35 @@ Before the first report exists, the register is seeded from the 12 guideline doc
 | Phase | Builds | Done when |
 |---|---|---|
 | 0 | Repo structure, git, reference documents as text, task template, this plan | Done 2026-12-08 |
-| 1 | `/task-new`, assignment validation, rule register seeded from the guidelines, `/task-report` intake, learnings files | A real assignment validates and a stored report files cleanly |
+| 1 | `/task-new`, assignment validation, rule register seeded from the guidelines, `/task-report` intake, learnings files | A real assignment validates and a stored report files cleanly. **Built 2026-12-08.** The task builder's layout validates; no real report has been filed yet |
 | 2 | `/task-explore`, persona visibility from guideline 10, `/task-inject` with SQL lint and scratch-database apply | An S1 scenario goes from assignment to linted SQL |
 | 3 | Checks for the prompt, Oracle Events, human time and rubrics | Each check runs on a hand-written file and cites a register rule for every finding |
 | 4 | `/task-precheck` and `/task-baseline` | They reproduce the portal's difficulty numbers from the run files |
 | 5 | Backtests, a stage gate, `/task-archive`, official `Evals/` wired in | A new check cannot go blocking without a backtest |
 
-Phase 1 can start now. Phases 2 and 3 need one real assignment to build against.
+Phase 2 can start: the assignment layout is known and S1 is downloaded. Phase 3 needs hand-written
+files to check, so it follows the first task through its stages.
+
+## Status of Phase 1
+
+Built 2026-12-08, on branch `phase-1`. Tools in `tools/`, skills in `skills/`, tests in `tests/`
+(`python3 -I -B -m unittest discover -s Task_Authoring/tests`).
+
+| Part | State |
+|---|---|
+| `/task-new <label>` | Works. Copies the template, reads `00_Assignment.md`, writes `Working_Files/00_Task_Context.json` |
+| Assignment validation | Works on the task builder's layout, pasted by the user on 2026-12-08, and on the same structure generated for all 33 seats across S1–S5. Allowed values are extracted from `references/` on every run (`tools/reference.py`); a document whose layout changes stops the run |
+| `rule_register.json` | 230 rules and 9 document conflicts, seeded from the 12 guidelines, the Changes notes and the overview page. Every citation is machine-checked. 15 rules are implemented by the assignment checks; the rest wait for Phases 2–4 |
+| `/task-report <file>` | Stores any file unchanged and repeatably. **Its reader is a guess**: no real PY-9 report existed. It was tested on made-up reports only |
+| `predictions.jsonl`, `LEARNINGS.md` format | In place and checked by `tools/learnings.py check`. Both are empty |
+
+Open after Phase 1:
+
+- **Fit the report reader to the first real report** of each review type, and re-fit the matching
+  threshold (`MATCH_AT` in `tools/register.py`), which was set on made-up wordings.
+- **Two document conflicts need an answer from a QM** before Phase 3 can check them: what a rubric
+  weight measures (`weight-basis`), and whether bucket 0 exists (`bucket-zero`). Both are in the
+  register's `conflicts`.
+- **Severity labels are a reading of the documents.** Where a guideline says "never" or lists a
+  thing a review enforces, the rule is marked `fail`; reports will confirm or correct that.
+- **The storyline is recorded, not checked**: the references hold no storyline catalogue.
