@@ -1,0 +1,14 @@
+{"t" : "notion.notion_pages", "rows" : 3168, "row_bytes" : 1504280, "max_row" : 476}
+{"t" : "notion.notion_properties", "rows" : 1560, "row_bytes" : 241991, "max_row" : 201}
+{"t" : "notion.notion_property_values", "rows" : 17401, "row_bytes" : 8550631, "max_row" : 3508}
+{"t" : "notion.notion_users", "rows" : 49, "row_bytes" : 10839, "max_row" : 232}
+{"t" : "public._changelog", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack._universe_scalars", "rows" : 1, "row_bytes" : 41, "max_row" : 41}
+{"t" : "slack.slack_channels", "rows" : 439, "row_bytes" : 141837, "max_row" : 2443}
+{"t" : "slack.slack_drafts", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack.slack_emojis", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack.slack_file_shares", "rows" : 7347, "row_bytes" : 792819, "max_row" : 109}
+{"t" : "slack.slack_files", "rows" : 7308, "row_bytes" : 17467657, "max_row" : 3626}
+{"t" : "slack.slack_messages", "rows" : 187289, "row_bytes" : 275996360, "max_row" : 28813}
+{"t" : "slack.slack_meta", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack.slack_scheduled_messages", "rows" : 0, "row_bytes" : 0, "max_row" : 0}

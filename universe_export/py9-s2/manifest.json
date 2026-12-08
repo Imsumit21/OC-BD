@@ -1,0 +1,2105 @@
+{
+ "slice": "S2",
+ "folder": "py9-s2",
+ "base_universe": "py9-s2",
+ "cutoff_utc": "2022-05-25 16:35:00+00",
+ "database_fingerprint": "22720:0",
+ "server": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+ "format": "one JSON object per line; keys are the exact SQL column names (row_to_json)",
+ "excluded": "tables *._clock_binding and *._files (raw file bytes); generated columns",
+ "assembled_utc": "2026-12-08T18:41:10+00:00",
+ "row_count_check": "PASS",
+ "values_after_clock": [
+  {
+   "column": "gcal.gcal_events.start_ts",
+   "rows_after_clock": 256,
+   "latest": "2025-12-02T01:45:00+00:00"
+  },
+  {
+   "column": "gcal.gcal_events.end_ts",
+   "rows_after_clock": 256,
+   "latest": "2025-12-02T03:15:00+00:00"
+  }
+ ],
+ "tables": {
+  "contacts._universe_scalars": {
+   "rows": 2,
+   "expected_rows": 2,
+   "file_bytes": 111,
+   "sha256": "c13b0cb0b2e8f1492fc4fa63a6fe5208a956c99b071fea6024c7da7b42727f39",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "contacts._workspace_contract": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 42,
+   "sha256": "03d333efcc8cab0fc309303512a6d37f162082112d77b8bfa5a75ac7d5ad4292",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "version"
+   ]
+  },
+  "contacts.contact_group_members": {
+   "rows": 2029,
+   "expected_rows": 2029,
+   "file_bytes": 253625,
+   "sha256": "63ab96f37f11a02362a4b0523915e836fe36404f4021db3d63ee53f3f978299a",
+   "primary_key": [
+    "membership_id"
+   ],
+   "columns": [
+    "membership_id",
+    "group_id",
+    "contact_id"
+   ]
+  },
+  "contacts.contact_groups": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "group_id"
+   ],
+   "columns": [
+    "group_id",
+    "name",
+    "owner_email",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  "contacts.contacts": {
+   "rows": 2109,
+   "expected_rows": 2109,
+   "file_bytes": 875151,
+   "sha256": "6f151f2ec5fd4aaaabf0f15d0aa01c78bc3259cce3b2958ca894e381324e5bd3",
+   "primary_key": [
+    "contact_id"
+   ],
+   "columns": [
+    "contact_id",
+    "first_name",
+    "last_name",
+    "is_user",
+    "gender",
+    "age",
+    "nationality",
+    "city_living",
+    "country",
+    "status",
+    "job",
+    "description",
+    "phone",
+    "email",
+    "address",
+    "created_at",
+    "updated_at",
+    "source",
+    "owner_email"
+   ]
+  },
+  "contacts.google_accounts": {
+   "rows": 80,
+   "expected_rows": 80,
+   "file_bytes": 8036,
+   "sha256": "e0c0bc94662d3de3494a0f420c3eebf097a0ed3dfda68b7b02bfa837eaeec5a4",
+   "primary_key": [
+    "component",
+    "key"
+   ],
+   "columns": [
+    "component",
+    "key",
+    "email"
+   ]
+  },
+  "gcal._universe_scalars": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "gcal.gcal_acl_rules": {
+   "rows": 214,
+   "expected_rows": 214,
+   "file_bytes": 38606,
+   "sha256": "c8ec987a97680e5cb6f23dd82e47955bc7ee43040024638847510c3d58c72f01",
+   "primary_key": [
+    "calendar_id",
+    "rule_id"
+   ],
+   "columns": [
+    "calendar_id",
+    "rule_id",
+    "scope_type",
+    "scope_value",
+    "role"
+   ]
+  },
+  "gcal.gcal_calendar_list": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "user_email",
+    "calendar_id"
+   ],
+   "columns": [
+    "user_email",
+    "calendar_id",
+    "deleted",
+    "color_id",
+    "hidden",
+    "selected",
+    "summary_override",
+    "default_reminders_json",
+    "notification_settings_json"
+   ]
+  },
+  "gcal.gcal_calendars": {
+   "rows": 107,
+   "expected_rows": 107,
+   "file_bytes": 34099,
+   "sha256": "55e6df51f2de152ea06e8d59c3051375288c0bca712027c4fbfb0fb85799fb8b",
+   "primary_key": [
+    "calendar_id"
+   ],
+   "columns": [
+    "calendar_id",
+    "summary",
+    "owner_email",
+    "shared_with_emails_json",
+    "visibility",
+    "description",
+    "time_zone",
+    "primary",
+    "access_role",
+    "domain_role"
+   ]
+  },
+  "gcal.gcal_events": {
+   "rows": 4625,
+   "expected_rows": 4625,
+   "file_bytes": 8820152,
+   "sha256": "09b049aa19838791ce008ec2774d241d4b9896b840e5d80d961ac2b0504aeb82",
+   "primary_key": [
+    "event_id"
+   ],
+   "columns": [
+    "event_id",
+    "calendar_id",
+    "summary",
+    "description",
+    "location",
+    "start_ts",
+    "end_ts",
+    "start_json",
+    "end_json",
+    "organizer_email",
+    "creator_email",
+    "attendees_json",
+    "status",
+    "visibility",
+    "transparency",
+    "rrule_json",
+    "recurring_event_id",
+    "original_start_json",
+    "sequence",
+    "created",
+    "updated",
+    "hangout_link",
+    "ical_uid",
+    "extras_json"
+   ]
+  },
+  "gcal.google_accounts": {
+   "rows": 84,
+   "expected_rows": 84,
+   "file_bytes": 8548,
+   "sha256": "42ac9bb1818bce21554090a31f186b9a3abaa58421753f53a9bc8a422d07e447",
+   "primary_key": [
+    "component",
+    "key"
+   ],
+   "columns": [
+    "component",
+    "key",
+    "email"
+   ]
+  },
+  "gdocs._universe_scalars": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "gdocs._workspace_contract": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 41,
+   "sha256": "7db97a06aa80e94b298e7455b6bdb0500533e9808bee0eff4f88e3df05077433",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "version"
+   ]
+  },
+  "gdocs.docs_documents": {
+   "rows": 570,
+   "expected_rows": 570,
+   "file_bytes": 7289560,
+   "sha256": "1e62ec044eba8dde13dc2cacc718282b9afe4c20d1c92288d81e1db803f820a1",
+   "primary_key": [
+    "document_id"
+   ],
+   "columns": [
+    "document_id",
+    "title",
+    "owner_email",
+    "shared_with_emails_json",
+    "visibility",
+    "body_text",
+    "style_runs_json",
+    "revision_id",
+    "drive_file_id",
+    "created_time",
+    "modified_time",
+    "text_style_runs_json"
+   ]
+  },
+  "gdocs.google_accounts": {
+   "rows": 30,
+   "expected_rows": 30,
+   "file_bytes": 2962,
+   "sha256": "e5a8ff9b13d29dcb1374c46d2e6358dd83b32e25fa5350a3722643e720cb248e",
+   "primary_key": [
+    "component",
+    "key"
+   ],
+   "columns": [
+    "component",
+    "key",
+    "email"
+   ]
+  },
+  "gdrive._universe_scalars": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "gdrive._workspace_contract": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 42,
+   "sha256": "a053e400af17ef08dec883ff2e44ec9f1641b229f34756cd30a9e3927f4ae3ed",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "version"
+   ]
+  },
+  "gdrive.drive_files": {
+   "rows": 9114,
+   "expected_rows": 9114,
+   "file_bytes": 112463648,
+   "sha256": "4cb4a00178d4e8c382f8e7714921d899c08fb7f5892ca8b6f54ee85d7aabf21e",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "mime_type",
+    "parents_json",
+    "owner_email",
+    "shared_with_emails_json",
+    "shared_roles_json",
+    "visibility_role",
+    "shared_groups_json",
+    "visibility",
+    "owners_json",
+    "modified_time",
+    "created_time",
+    "size",
+    "trashed",
+    "explicitly_trashed",
+    "starred",
+    "content_path",
+    "web_view_link",
+    "icon_link",
+    "description",
+    "drive_id",
+    "shared_drive_id",
+    "content_text"
+   ]
+  },
+  "gdrive.drive_shared_drives": {
+   "rows": 19,
+   "expected_rows": 19,
+   "file_bytes": 1659,
+   "sha256": "e86914d31ac7f609c8eb02fd6ed84a93b25b074bd6763a713b6f634e1a36b776",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "domain"
+   ]
+  },
+  "gdrive.drive_sheets": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "spreadsheet_id",
+    "sheet_id"
+   ],
+   "columns": [
+    "spreadsheet_id",
+    "sheet_id",
+    "title",
+    "index",
+    "row_count",
+    "column_count"
+   ]
+  },
+  "gdrive.drive_users": {
+   "rows": 69,
+   "expected_rows": 69,
+   "file_bytes": 8873,
+   "sha256": "0245440215f1b08957ef513b07c9174c86ced548b0345cf3ed68722c8a97a1b9",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "email",
+    "display_name",
+    "photo_link"
+   ]
+  },
+  "gdrive.google_accounts": {
+   "rows": 115,
+   "expected_rows": 115,
+   "file_bytes": 11484,
+   "sha256": "d3813f617cb903d1c8e769383b51859346d6bceabb411632c3aa1215d2efdbb1",
+   "primary_key": [
+    "component",
+    "key"
+   ],
+   "columns": [
+    "component",
+    "key",
+    "email"
+   ]
+  },
+  "github._universe_scalars": {
+   "rows": 2,
+   "expected_rows": 2,
+   "file_bytes": 93,
+   "sha256": "2666a415277b66b0fa1b4ccbf7bee454a6d52f80b59a5c28b77c5b39a1e691f5",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "github.github_branches": {
+   "rows": 468,
+   "expected_rows": 468,
+   "file_bytes": 121370,
+   "sha256": "1bf92979a10c31f0e2979504762c471d3970664130a7e1308cbc68b6365c43a0",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "name",
+    "head_sha",
+    "protected",
+    "is_default"
+   ]
+  },
+  "github.github_check_runs": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "head_sha",
+    "name",
+    "status",
+    "conclusion",
+    "started_at",
+    "completed_at",
+    "details_url",
+    "external_id",
+    "output_title",
+    "output_summary",
+    "output_text",
+    "app_slug",
+    "seq",
+    "sim_duration_seconds",
+    "sim_conclusion",
+    "runner_job_id",
+    "pull_number"
+   ]
+  },
+  "github.github_ci": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "name",
+    "duration_seconds",
+    "conclusion",
+    "position",
+    "run"
+   ]
+  },
+  "github.github_commit_map": {
+   "rows": 6530,
+   "expected_rows": 6530,
+   "file_bytes": 1089740,
+   "sha256": "0f0135d3ce0cf718e54ca6f7e0857140c176e5c98039d10fba4207059fa845ae",
+   "primary_key": [
+    "repo_id",
+    "old_sha"
+   ],
+   "columns": [
+    "repo_id",
+    "old_sha",
+    "new_sha"
+   ]
+  },
+  "github.github_commit_statuses": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "sha",
+    "state",
+    "context",
+    "description",
+    "target_url",
+    "creator_login",
+    "created_at",
+    "updated_at",
+    "seq"
+   ]
+  },
+  "github.github_commits": {
+   "rows": 8698,
+   "expected_rows": 8698,
+   "file_bytes": 4788707,
+   "sha256": "79bc9a34344731bf744bb78585959adc8bbba34c737ce1a780638c5f8b80c921",
+   "primary_key": [
+    "sha"
+   ],
+   "columns": [
+    "sha",
+    "repo_id",
+    "message",
+    "authored_date",
+    "committed_date",
+    "author_login",
+    "author_name",
+    "author_email",
+    "committer_login",
+    "committer_name",
+    "committer_email",
+    "parent_shas_json"
+   ]
+  },
+  "github.github_issue_types": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "org",
+    "node_id",
+    "name",
+    "description",
+    "color",
+    "is_enabled",
+    "created_at",
+    "updated_at",
+    "seq"
+   ]
+  },
+  "github.github_issues": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "number",
+    "title",
+    "state",
+    "author_login",
+    "body",
+    "labels_json",
+    "assignee_logins_json",
+    "pull_request_id",
+    "created_at",
+    "updated_at",
+    "closed_at",
+    "state_reason",
+    "milestone_number",
+    "duplicate_of_number",
+    "parent_issue_number",
+    "sub_issue_position"
+   ]
+  },
+  "github.github_labels": {
+   "rows": 7,
+   "expected_rows": 7,
+   "file_bytes": 1147,
+   "sha256": "f4a5c813eaf1e5a80d9ed72f4e1397c558bd7f237ed2d11c9f291bb64c6b8eed",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "name",
+    "color",
+    "description"
+   ]
+  },
+  "github.github_org_memberships": {
+   "rows": 58,
+   "expected_rows": 58,
+   "file_bytes": 5291,
+   "sha256": "6579d8971567152cfa95a085336c07a1f7dee68d4ffece382e4d1449e339cbb1",
+   "primary_key": [
+    "org",
+    "login"
+   ],
+   "columns": [
+    "org",
+    "login",
+    "role",
+    "state"
+   ]
+  },
+  "github.github_pr_comments": {
+   "rows": 348,
+   "expected_rows": 348,
+   "file_bytes": 132836,
+   "sha256": "d2db0ad6f652067ac83a24b6b81b11ea271378f2c1dd2f134c605638634197f7",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "pr_id",
+    "author_login",
+    "body",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  "github.github_pull_request_commits": {
+   "rows": 5953,
+   "expected_rows": 5953,
+   "file_bytes": 1138671,
+   "sha256": "fac6db38677acd8158e034e5d4403cf90b7755f98c5bd98c6f54eeda9d8021d4",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "pr_id",
+    "commit_sha",
+    "position"
+   ]
+  },
+  "github.github_pull_requests": {
+   "rows": 1503,
+   "expected_rows": 1503,
+   "file_bytes": 1527607,
+   "sha256": "6b286bd51a0dcc12ba0fcaf89cb2e1dda7aaa135f6ff0b9a135d2a867da5ed5a",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "number",
+    "title",
+    "state",
+    "merged",
+    "draft",
+    "locked",
+    "maintainer_can_modify",
+    "author_login",
+    "merged_by_login",
+    "body",
+    "base_ref",
+    "head_ref",
+    "base_sha",
+    "head_sha",
+    "merge_commit_sha",
+    "additions",
+    "deletions",
+    "changed_files",
+    "labels_json",
+    "assignee_logins_json",
+    "requested_reviewer_logins_json",
+    "created_at",
+    "updated_at",
+    "merged_at",
+    "closed_at",
+    "html_url",
+    "requested_team_slugs_json",
+    "ci_head_sha",
+    "ci_visit_seq"
+   ]
+  },
+  "github.github_reactions": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "subject_type",
+    "subject_id",
+    "content",
+    "user_login",
+    "created_at"
+   ]
+  },
+  "github.github_releases": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "tag_name",
+    "name",
+    "body",
+    "draft",
+    "prerelease",
+    "author_login",
+    "created_at",
+    "published_at",
+    "target_commitish"
+   ]
+  },
+  "github.github_repositories": {
+   "rows": 12,
+   "expected_rows": 12,
+   "file_bytes": 7245,
+   "sha256": "8526f17da01870b2a7815a20d68dfbe75f4f223d13bb6c3cdcd5a9c97192de8e",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "full_name",
+    "owner_login",
+    "description",
+    "default_branch",
+    "language",
+    "topics_json",
+    "visibility",
+    "license_key",
+    "archived",
+    "disabled",
+    "is_template",
+    "fork",
+    "parent_full_name",
+    "size",
+    "stargazers_count",
+    "watchers_count",
+    "forks_count",
+    "open_issues_count",
+    "created_at",
+    "updated_at",
+    "pushed_at",
+    "html_url"
+   ]
+  },
+  "github.github_review_comments": {
+   "rows": 489,
+   "expected_rows": 489,
+   "file_bytes": 751345,
+   "sha256": "657902c264d85f1399101dce17f039d4fabb1986262d38f9ff878a2d4f9ef64b",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "pr_id",
+    "author_login",
+    "body",
+    "path",
+    "diff_hunk",
+    "line",
+    "position",
+    "commit_id",
+    "in_reply_to_id",
+    "created_at",
+    "pull_request_review_id",
+    "side",
+    "start_line",
+    "start_side",
+    "subject_type",
+    "seq"
+   ]
+  },
+  "github.github_reviews": {
+   "rows": 864,
+   "expected_rows": 864,
+   "file_bytes": 242661,
+   "sha256": "55a932fbcdf8a57d304d4196cab3966c2dae0f23b48fd7a8fdae009fd5ea4e81",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "pr_id",
+    "author_login",
+    "state",
+    "body",
+    "submitted_at",
+    "commit_id",
+    "seq"
+   ]
+  },
+  "github.github_tags": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "repo_id",
+    "name",
+    "sha",
+    "tag_sha",
+    "message",
+    "tagger_name",
+    "tagger_email",
+    "tagger_date"
+   ]
+  },
+  "github.github_teams": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "org",
+    "name",
+    "slug",
+    "description",
+    "member_logins_json",
+    "seq"
+   ]
+  },
+  "github.github_timeline_events": {
+   "rows": 6671,
+   "expected_rows": 6671,
+   "file_bytes": 1941307,
+   "sha256": "15dd59210d78fdb81475d073d1642666b69f86d66c8da034c8a070645775ba6e",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "pr_id",
+    "event",
+    "actor_login",
+    "created_at",
+    "data_json"
+   ]
+  },
+  "github.github_user_emails": {
+   "rows": 72,
+   "expected_rows": 72,
+   "file_bytes": 8871,
+   "sha256": "7b0da8f10e3d86400c1a54e4816b047f42457960c3b0fd76054e81a7faaf3070",
+   "primary_key": [
+    "login",
+    "email"
+   ],
+   "columns": [
+    "login",
+    "email",
+    "primary",
+    "verified",
+    "visibility"
+   ]
+  },
+  "github.github_users": {
+   "rows": 85,
+   "expected_rows": 85,
+   "file_bytes": 29930,
+   "sha256": "b7c2a11ff55b765d47b60c8be889b32f24316090069b260f1a95c592b65e65b9",
+   "primary_key": [
+    "login"
+   ],
+   "columns": [
+    "login",
+    "github_id",
+    "node_id",
+    "type",
+    "site_admin",
+    "name",
+    "email",
+    "public_repos",
+    "public_gists",
+    "followers",
+    "following",
+    "created_at",
+    "updated_at",
+    "avatar_url",
+    "html_url"
+   ]
+  },
+  "gmail._universe_scalars": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 48,
+   "sha256": "6a04567be73dd3f7149427a1253ca4e1f5450ac109d1b705ba178bed2a16fe91",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "gmail._workspace_contract": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 41,
+   "sha256": "3144b5ae21d309ecfe746f38cfd01e335b9fd8acc886eac9694e03dd681e1f13",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "version"
+   ]
+  },
+  "gmail.gmail_attachments": {
+   "rows": 30291,
+   "expected_rows": 30291,
+   "file_bytes": 8572029,
+   "sha256": "6ed0ec206a18fa6de0cdd56a6b9f8236ca8691bac4397b941be913e9a25045c4",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "message_id",
+    "filename",
+    "mime_type",
+    "size",
+    "data_b64"
+   ]
+  },
+  "gmail.gmail_label_mailbox_views": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "label_id",
+    "user_email"
+   ],
+   "columns": [
+    "label_id",
+    "user_email",
+    "name",
+    "message_list_visibility",
+    "label_list_visibility",
+    "color_text",
+    "color_background"
+   ]
+  },
+  "gmail.gmail_label_user_counters": {
+   "rows": 78,
+   "expected_rows": 78,
+   "file_bytes": 12584,
+   "sha256": "dd9d0f45fb184ed6cae8bbf8dec29c9abbc3878ffa443c3f1278687215af5699",
+   "primary_key": [
+    "label_id",
+    "user_email"
+   ],
+   "columns": [
+    "label_id",
+    "user_email",
+    "messages_total",
+    "messages_unread",
+    "threads_total",
+    "threads_unread"
+   ]
+  },
+  "gmail.gmail_labels": {
+   "rows": 100,
+   "expected_rows": 100,
+   "file_bytes": 27206,
+   "sha256": "049fafb573f51c29f7ef8c186429892ce0de44131427578c82403cd3d39fb6ad",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "type",
+    "message_list_visibility",
+    "label_list_visibility",
+    "messages_total",
+    "messages_unread",
+    "threads_total",
+    "threads_unread",
+    "color_text",
+    "color_background"
+   ]
+  },
+  "gmail.gmail_messages": {
+   "rows": 48220,
+   "expected_rows": 48220,
+   "file_bytes": 555495262,
+   "sha256": "acdccf2c0d75b1e0114417ad9810afacf3f026373066bfa4f38fd0bfe74ea5a1",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "thread_id",
+    "user_email",
+    "label_ids_json",
+    "trash_removed_labels_json",
+    "snippet",
+    "history_id",
+    "internal_date",
+    "date",
+    "size_estimate",
+    "subject",
+    "from_email",
+    "from_name",
+    "to_json",
+    "cc_json",
+    "bcc_json",
+    "reply_to_json",
+    "body_text",
+    "body_html",
+    "headers_json",
+    "payload_json",
+    "in_reply_to",
+    "references",
+    "mbox_from",
+    "date_parsed_source",
+    "attachments_meta_json"
+   ]
+  },
+  "gmail.gmail_sent_log": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "seq"
+   ],
+   "columns": [
+    "seq",
+    "message_id",
+    "user_email",
+    "thread_id",
+    "rfc_message_id",
+    "from_email",
+    "from_name",
+    "to_json",
+    "cc_json",
+    "bcc_json",
+    "subject",
+    "body_text",
+    "body_html",
+    "attachments_json",
+    "internal_date"
+   ]
+  },
+  "gmail.gmail_threads": {
+   "rows": 22720,
+   "expected_rows": 22720,
+   "file_bytes": 5322507,
+   "sha256": "45cf536f7976c2a4da98ea505d8d71e0302dc8f16ddc4d49c9857501168a337c",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "user_email",
+    "snippet",
+    "history_id"
+   ]
+  },
+  "gmail.gmail_users": {
+   "rows": 69,
+   "expected_rows": 69,
+   "file_bytes": 10016,
+   "sha256": "75cbf27cb42b5614547ad60acfbee8c8541c639278b5ce19e606b66bbe7d5cf5",
+   "primary_key": [
+    "email_address"
+   ],
+   "columns": [
+    "email_address",
+    "name",
+    "messages_total",
+    "threads_total",
+    "history_id",
+    "created_at"
+   ]
+  },
+  "gmail.google_accounts": {
+   "rows": 69,
+   "expected_rows": 69,
+   "file_bytes": 6799,
+   "sha256": "45b18870ec3deb635d10e6e1d60dcc00804a18a5518a3828317b7ac108dba11d",
+   "primary_key": [
+    "component",
+    "key"
+   ],
+   "columns": [
+    "component",
+    "key",
+    "email"
+   ]
+  },
+  "gsheets._universe_scalars": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "gsheets._workspace_contract": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 43,
+   "sha256": "e73f704a7e4c773e892f96ffcaa5c4ef7a21683f55e362aea9884aa9126d1f64",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "version"
+   ]
+  },
+  "gsheets.google_accounts": {
+   "rows": 41,
+   "expected_rows": 41,
+   "file_bytes": 4039,
+   "sha256": "162533c4e30196aef351e65975ba7c407481bfca50b0c87258b459d505ac9e68",
+   "primary_key": [
+    "component",
+    "key"
+   ],
+   "columns": [
+    "component",
+    "key",
+    "email"
+   ]
+  },
+  "gsheets.sheets_sheets": {
+   "rows": 2012,
+   "expected_rows": 2012,
+   "file_bytes": 106051799,
+   "sha256": "e61f0da331721248feae3607f4568cd129c616c5963ab2b4f73d461114a15735",
+   "primary_key": [
+    "spreadsheet_id",
+    "sheet_id"
+   ],
+   "columns": [
+    "spreadsheet_id",
+    "sheet_id",
+    "title",
+    "index",
+    "row_count",
+    "column_count",
+    "grid_json"
+   ]
+  },
+  "gsheets.sheets_spreadsheets": {
+   "rows": 516,
+   "expected_rows": 516,
+   "file_bytes": 205776,
+   "sha256": "809dccbca0328689fb53abaff59929ada8447e38c4938db02a142eb99afe1a7e",
+   "primary_key": [
+    "spreadsheet_id"
+   ],
+   "columns": [
+    "spreadsheet_id",
+    "title",
+    "owner_email",
+    "shared_with_emails_json",
+    "visibility",
+    "drive_file_id",
+    "created_time",
+    "modified_time"
+   ]
+  },
+  "gslides._universe_scalars": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "gslides._workspace_contract": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 43,
+   "sha256": "439d5db18f132bf46d84303bec3e10edffd4cd2324fb7a4dd2bb2354968bfb49",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "version"
+   ]
+  },
+  "gslides.google_accounts": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "component",
+    "key"
+   ],
+   "columns": [
+    "component",
+    "key",
+    "email"
+   ]
+  },
+  "gslides.slides_page_elements": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "presentation_id",
+    "page_object_id",
+    "object_id"
+   ],
+   "columns": [
+    "presentation_id",
+    "page_object_id",
+    "object_id",
+    "kind",
+    "text",
+    "placeholder_type",
+    "x_emu",
+    "y_emu",
+    "width_emu",
+    "height_emu",
+    "scale_x",
+    "scale_y",
+    "shear_x",
+    "shear_y",
+    "table_json",
+    "ordinal"
+   ]
+  },
+  "gslides.slides_pages": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "presentation_id",
+    "object_id"
+   ],
+   "columns": [
+    "presentation_id",
+    "object_id",
+    "index",
+    "layout",
+    "notes"
+   ]
+  },
+  "gslides.slides_presentations": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "presentation_id"
+   ],
+   "columns": [
+    "presentation_id",
+    "title",
+    "owner_email",
+    "shared_with_emails_json",
+    "visibility",
+    "drive_file_id",
+    "revision_id",
+    "created_time",
+    "modified_time"
+   ]
+  },
+  "linear._universe_scalars": {
+   "rows": 3,
+   "expected_rows": 3,
+   "file_bytes": 135,
+   "sha256": "8ccab1629000c23cdd30f4cbba1213df05fb239ccd0f94515b29a6c51e95261d",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "linear.linear_attachments": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "issue_identifier",
+    "kind",
+    "filename",
+    "mime_type",
+    "size",
+    "surface",
+    "rel_path",
+    "title",
+    "subtitle",
+    "asset_url",
+    "content_b64",
+    "created_at"
+   ]
+  },
+  "linear.linear_comments": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "issue_id",
+    "author_id",
+    "parent_id",
+    "body",
+    "is_edited",
+    "created_at",
+    "updated_at",
+    "sequence"
+   ]
+  },
+  "linear.linear_cycles": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "number",
+    "name",
+    "starts_at",
+    "ends_at",
+    "completed_at",
+    "progress",
+    "team_ids_json"
+   ]
+  },
+  "linear.linear_documents": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "title",
+    "content",
+    "slug_id",
+    "creator_id",
+    "updated_by_id",
+    "project_id",
+    "team_id",
+    "issue_id",
+    "archived_at",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  "linear.linear_issue_labels": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "color",
+    "description",
+    "team_id",
+    "created_at",
+    "updated_at",
+    "retired_at"
+   ]
+  },
+  "linear.linear_issue_relations": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "issue_id",
+    "related_issue_id",
+    "type",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  "linear.linear_issues": {
+   "rows": 396,
+   "expected_rows": 396,
+   "file_bytes": 407804,
+   "sha256": "7142bf6aea909b7343a363ea2dc4270f7caa49f94427607802778f376bc7e0a9",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "uuid",
+    "project_id",
+    "team_id",
+    "parent_id",
+    "assignee_id",
+    "creator_id",
+    "state_id",
+    "cycle_id",
+    "identifier",
+    "number",
+    "title",
+    "description",
+    "priority",
+    "estimate",
+    "due_date",
+    "started_at",
+    "completed_at",
+    "canceled_at",
+    "archived_at",
+    "time_in_status_minutes",
+    "labels_json",
+    "links_json",
+    "relations_json",
+    "state_history_json",
+    "is_archived",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  "linear.linear_pending_uploads": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "asset_id"
+   ],
+   "columns": [
+    "asset_id",
+    "issue_id",
+    "filename",
+    "content_type",
+    "size",
+    "title",
+    "subtitle",
+    "created_at",
+    "content_b64"
+   ]
+  },
+  "linear.linear_project_members": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "project_id",
+    "user_id",
+    "created_at"
+   ]
+  },
+  "linear.linear_project_statuses": {
+   "rows": 6,
+   "expected_rows": 6,
+   "file_bytes": 536,
+   "sha256": "793241297c82bc092c51927e20da7c3211feb86538f99f72e862af178a7096a2",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "type",
+    "position"
+   ]
+  },
+  "linear.linear_project_teams": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "project_id",
+    "team_id",
+    "created_at"
+   ]
+  },
+  "linear.linear_projects": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "team_id",
+    "name",
+    "summary",
+    "description",
+    "lead_id",
+    "priority",
+    "state",
+    "start_date",
+    "target_date",
+    "uuid",
+    "icon",
+    "color",
+    "started_at",
+    "completed_at",
+    "canceled_at",
+    "start_date_resolution",
+    "target_date_resolution",
+    "labels_json",
+    "links_json",
+    "is_archived",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  "linear.linear_team_memberships": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 137,
+   "sha256": "f723cb07c22271723dd348244762aa0a89a60029a08dbe6ae4510f55b2d69f87",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "team_id",
+    "user_id",
+    "created_at"
+   ]
+  },
+  "linear.linear_teams": {
+   "rows": 2,
+   "expected_rows": 2,
+   "file_bytes": 390,
+   "sha256": "1bb3ef1314955ef9fd11433a90fd4e4c4e7df07153ed29e7c172be780eaf73bd",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "key",
+    "description",
+    "is_archived",
+    "created_at",
+    "updated_at",
+    "issue_counter"
+   ]
+  },
+  "linear.linear_users": {
+   "rows": 24,
+   "expected_rows": 24,
+   "file_bytes": 6856,
+   "sha256": "820a9cd9f583a9426dbc755da875bc7cf9f370446042b3187d5650afda610f4c",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "email",
+    "name",
+    "display_name",
+    "avatar_url",
+    "is_active",
+    "is_admin",
+    "is_guest",
+    "created_at",
+    "updated_at"
+   ]
+  },
+  "linear.linear_workflow_states": {
+   "rows": 13,
+   "expected_rows": 13,
+   "file_bytes": 1446,
+   "sha256": "cb704e69f8b60e8fbec7c5f2c6f666460139d58661cf3c4caa7bd6a9007b9f31",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "team_id",
+    "name",
+    "type",
+    "position"
+   ]
+  },
+  "linear.linear_workspace": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "url_key",
+    "created_at"
+   ]
+  },
+  "notion._universe_scalars": {
+   "rows": 3,
+   "expected_rows": 3,
+   "file_bytes": 139,
+   "sha256": "bec0d0cebdc45bf13c87e0b727f4f974c79c08a0751acb5927385885b041860f",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "notion.notion_blocks": {
+   "rows": 32867,
+   "expected_rows": 32867,
+   "file_bytes": 33157112,
+   "sha256": "baec2e9add0254e14f27f4b69fbd6d8c5db7be171e23e67a2bee15157c176fad",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "object",
+    "parent_json",
+    "type",
+    "created_time",
+    "created_by_id",
+    "last_edited_time",
+    "last_edited_by_id",
+    "has_children",
+    "archived",
+    "in_trash",
+    "content_json",
+    "text_content",
+    "position"
+   ]
+  },
+  "notion.notion_comments": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "object",
+    "parent_json",
+    "discussion_id",
+    "created_time",
+    "last_edited_time",
+    "created_by_id",
+    "rich_text_json"
+   ]
+  },
+  "notion.notion_databases": {
+   "rows": 280,
+   "expected_rows": 280,
+   "file_bytes": 238451,
+   "sha256": "9640c74862e3a2c141e54a0a0ca5efa90ac6397853ea93a1953bfcdaa5c0c745",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "object",
+    "cover_json",
+    "icon_json",
+    "created_time",
+    "created_by_id",
+    "last_edited_time",
+    "last_edited_by_id",
+    "title_json",
+    "title_text",
+    "description_json",
+    "is_inline",
+    "parent_json",
+    "url",
+    "public_url",
+    "archived",
+    "in_trash"
+   ]
+  },
+  "notion.notion_pages": {
+   "rows": 3168,
+   "expected_rows": 3168,
+   "file_bytes": 1592984,
+   "sha256": "a9525cc646849b21bc76dc7872d5a8ce519a84b6669f37e5344fc082abae8f72",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "object",
+    "created_time",
+    "created_by_id",
+    "last_edited_time",
+    "last_edited_by_id",
+    "cover_json",
+    "icon_json",
+    "parent_json",
+    "archived",
+    "in_trash",
+    "is_locked",
+    "url",
+    "public_url"
+   ]
+  },
+  "notion.notion_properties": {
+   "rows": 1560,
+   "expected_rows": 1560,
+   "file_bytes": 257591,
+   "sha256": "03c6cfb87c501671a2e2f55a6610db9107c3115deb6bdd9b79d9e70e0ba4d363",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "type",
+    "database_id",
+    "config_json"
+   ]
+  },
+  "notion.notion_property_values": {
+   "rows": 17401,
+   "expected_rows": 17401,
+   "file_bytes": 8759443,
+   "sha256": "6e84acdc77221abfa2c493d7f69d233e76f4d1cf845ae52d26a223c070672efd",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "page_id",
+    "property_id",
+    "property_type",
+    "value_json",
+    "title_text"
+   ]
+  },
+  "notion.notion_users": {
+   "rows": 49,
+   "expected_rows": 49,
+   "file_bytes": 11623,
+   "sha256": "2aa03e760fda19cedca5b22ecd9b1c33ecfa35e17ea81b5501b78ff5dd94065a",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "object",
+    "type",
+    "name",
+    "avatar_url",
+    "person_json",
+    "bot_json",
+    "workspace_role"
+   ]
+  },
+  "public._changelog": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "timestamp",
+    "schema_name",
+    "table_name",
+    "operation",
+    "row_id",
+    "summary",
+    "changed_fields"
+   ]
+  },
+  "slack._universe_scalars": {
+   "rows": 1,
+   "expected_rows": 1,
+   "file_bytes": 45,
+   "sha256": "0f0ac125f9a918fb4c15b0b05daff4b828e79a26e1b7c815dd770531b795c912",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "value"
+   ]
+  },
+  "slack.slack_channels": {
+   "rows": 439,
+   "expected_rows": 439,
+   "file_bytes": 154129,
+   "sha256": "bde091179990c386ac4cf48095c55e0382bab32834d2f846b4b055ea1ec8c9ec",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "is_channel",
+    "is_private",
+    "is_im",
+    "is_mpim",
+    "is_archived",
+    "is_general",
+    "num_members",
+    "topic",
+    "purpose",
+    "created_ts",
+    "creator_id",
+    "members_json"
+   ]
+  },
+  "slack.slack_drafts": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "user_id",
+    "channel_id",
+    "text",
+    "thread_ts",
+    "created",
+    "updated"
+   ]
+  },
+  "slack.slack_emojis": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "name"
+   ],
+   "columns": [
+    "name",
+    "url",
+    "alias_for",
+    "user_id",
+    "created"
+   ]
+  },
+  "slack.slack_file_shares": {
+   "rows": 7347,
+   "expected_rows": 7347,
+   "file_bytes": 851595,
+   "sha256": "fbc62d7118e68e8baed6e13d7ebbf510627b6a52c95c8bce744c5927d0c70def",
+   "primary_key": [
+    "file_id",
+    "channel_id"
+   ],
+   "columns": [
+    "file_id",
+    "channel_id",
+    "message_ts",
+    "user_id"
+   ]
+  },
+  "slack.slack_files": {
+   "rows": 7308,
+   "expected_rows": 7308,
+   "file_bytes": 17891521,
+   "sha256": "8e7f8eb41b26cf518cde49ebda73a5ff6dba37a7f3f10f4572c022d188c505e4",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "title",
+    "mimetype",
+    "filetype",
+    "size",
+    "user_id",
+    "channel_id",
+    "message_ts",
+    "created",
+    "is_public",
+    "url_private",
+    "permalink",
+    "preview",
+    "content_path",
+    "content_inline",
+    "mode",
+    "is_deleted",
+    "is_tombstoned",
+    "date_delete",
+    "url_private_download",
+    "permalink_public",
+    "pretty_type",
+    "public_url_shared",
+    "editable",
+    "is_external",
+    "external_type",
+    "file_access",
+    "thumbs_json"
+   ]
+  },
+  "slack.slack_messages": {
+   "rows": 187289,
+   "expected_rows": 187289,
+   "file_bytes": 284986232,
+   "sha256": "d86a8f51295256446fc76f8aed0c58b11f817aa7cbc851eecc308c4d274cde48",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "ts",
+    "channel_id",
+    "type",
+    "user_id",
+    "text",
+    "thread_parent_id",
+    "thread_ts_legacy",
+    "reply_count",
+    "reply_users_count",
+    "latest_reply",
+    "is_activity_message",
+    "subtype",
+    "reactions_json",
+    "files_json",
+    "attachments_json",
+    "attachment_text",
+    "created_at",
+    "edited_ts",
+    "edited_user",
+    "bot_id",
+    "client_msg_id",
+    "permalink",
+    "metadata_json"
+   ]
+  },
+  "slack.slack_meta": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "key"
+   ],
+   "columns": [
+    "key",
+    "value"
+   ]
+  },
+  "slack.slack_scheduled_messages": {
+   "rows": 0,
+   "expected_rows": 0,
+   "file_bytes": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "channel_id",
+    "user_id",
+    "text",
+    "post_at",
+    "created",
+    "thread_ts",
+    "reply_broadcast"
+   ]
+  },
+  "slack.slack_users": {
+   "rows": 655,
+   "expected_rows": 655,
+   "file_bytes": 200800,
+   "sha256": "0ac334a0c0abf656d50f6f97087aedce3a3dc9402370e8f31c9eb370b72f2075",
+   "primary_key": [
+    "id"
+   ],
+   "columns": [
+    "id",
+    "name",
+    "real_name",
+    "display_name",
+    "email",
+    "avatar_url",
+    "is_bot",
+    "is_admin",
+    "is_restricted",
+    "is_ultra_restricted",
+    "deleted",
+    "timezone"
+   ]
+  }
+ }
+}

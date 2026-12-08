@@ -19,8 +19,21 @@ data, the authoring pipeline, and the official review skills.
 - **Look up a rule:** `Task_Authoring/references/Docs/text/` holds the 12 guideline documents as
   plain text.
 
-## What is not in git
+## What is in git
 
-The universe data (`universe_export/py9-*/raw`, `chunks`, `search.sqlite`), the zips in
-`universe_export/outbox/`, and screenshots stay on this computer. Each slice's `manifest.json` and
-`_schema/schema.json` are tracked, so the schema and the file checksums travel with the repo.
+Each slice's `slice.json`, `manifest.json` and `_schema/schema.json` are tracked, so the schema and
+the file checksums travel with the repo.
+
+S2 is also tracked in full as its verified download chunks (`universe_export/py9-s2/chunks/` and
+`queries/`, about 1.1 GB, each file under GitHub's 100 MB limit). The table files and the search
+database are rebuilt from them:
+
+```sh
+cd universe_export
+python3 -I tools/grab.py assemble --slice s2   # writes py9-s2/raw/, checks row counts, rewrites manifest.json
+git diff py9-s2/manifest.json                  # only "assembled_utc" may change; a changed sha256 means a bad rebuild
+python3 -I tools/search.py build s2            # writes py9-s2/search.sqlite
+```
+
+Not in git: every other slice's rows, every `raw/` folder and `search.sqlite`, the zips in
+`universe_export/outbox/`, and screenshots.

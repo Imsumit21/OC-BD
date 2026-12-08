@@ -1,0 +1,14 @@
+{
+ "slice": "s2",
+ "folder": "py9-s2",
+ "universe": "py9-s2",
+ "cutoff": "2022-05-25 16:35:00+00",
+ "started_utc": "2026-12-08T17:18:23+00:00",
+ "env": "22720:0",
+ "gmail_latest": "2022-05-25T16:33:25+00:00",
+ "server": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+ "params": {
+  "target_mb": 40.0,
+  "max_rows": 100000
+ }
+}
