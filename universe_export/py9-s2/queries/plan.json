@@ -1,0 +1,535 @@
+[
+ {
+  "id": "a-schema",
+  "kind": "schema",
+  "tables": []
+ },
+ {
+  "id": "b-size-01",
+  "kind": "size",
+  "tables": [
+   "contacts._universe_scalars",
+   "contacts._workspace_contract",
+   "contacts.contact_group_members",
+   "contacts.contact_groups",
+   "contacts.contacts",
+   "contacts.google_accounts",
+   "gcal._universe_scalars",
+   "gcal.gcal_acl_rules",
+   "gcal.gcal_calendar_list",
+   "gcal.gcal_calendars",
+   "gcal.gcal_events",
+   "gcal.google_accounts",
+   "gdocs._universe_scalars",
+   "gdocs._workspace_contract",
+   "gdocs.docs_documents",
+   "gdocs.google_accounts"
+  ]
+ },
+ {
+  "id": "b-size-02",
+  "kind": "size",
+  "tables": [
+   "gdrive._universe_scalars",
+   "gdrive._workspace_contract",
+   "gdrive.drive_files",
+   "gdrive.drive_shared_drives",
+   "gdrive.drive_sheets",
+   "gdrive.drive_users",
+   "gdrive.google_accounts",
+   "github._universe_scalars",
+   "github.github_branches",
+   "github.github_check_runs",
+   "github.github_ci",
+   "github.github_commit_map",
+   "github.github_commit_statuses",
+   "github.github_commits",
+   "github.github_issue_types",
+   "github.github_issues"
+  ]
+ },
+ {
+  "id": "b-size-03",
+  "kind": "size",
+  "tables": [
+   "github.github_labels",
+   "github.github_org_memberships",
+   "github.github_pr_comments",
+   "github.github_pull_request_commits",
+   "github.github_pull_requests",
+   "github.github_reactions",
+   "github.github_releases",
+   "github.github_repositories",
+   "github.github_review_comments",
+   "github.github_reviews",
+   "github.github_tags",
+   "github.github_teams",
+   "github.github_timeline_events",
+   "github.github_user_emails",
+   "github.github_users"
+  ]
+ },
+ {
+  "id": "b-size-04",
+  "kind": "size",
+  "tables": [
+   "gmail._universe_scalars",
+   "gmail._workspace_contract",
+   "gmail.gmail_attachments",
+   "gmail.gmail_label_mailbox_views",
+   "gmail.gmail_label_user_counters",
+   "gmail.gmail_labels",
+   "gmail.gmail_messages",
+   "gmail.gmail_sent_log",
+   "gmail.gmail_threads",
+   "gmail.gmail_users",
+   "gmail.google_accounts",
+   "gsheets._universe_scalars",
+   "gsheets._workspace_contract",
+   "gsheets.google_accounts"
+  ]
+ },
+ {
+  "id": "b-size-05",
+  "kind": "size",
+  "tables": [
+   "gsheets.sheets_sheets",
+   "gsheets.sheets_spreadsheets",
+   "gslides._universe_scalars",
+   "gslides._workspace_contract",
+   "gslides.google_accounts",
+   "gslides.slides_page_elements",
+   "gslides.slides_pages",
+   "gslides.slides_presentations",
+   "linear._universe_scalars",
+   "linear.linear_attachments",
+   "linear.linear_comments",
+   "linear.linear_cycles",
+   "linear.linear_documents",
+   "linear.linear_issue_labels",
+   "linear.linear_issue_relations"
+  ]
+ },
+ {
+  "id": "b-size-06",
+  "kind": "size",
+  "tables": [
+   "linear.linear_issues",
+   "linear.linear_pending_uploads",
+   "linear.linear_project_members",
+   "linear.linear_project_statuses",
+   "linear.linear_project_teams",
+   "linear.linear_projects",
+   "linear.linear_team_memberships",
+   "linear.linear_teams",
+   "linear.linear_users",
+   "linear.linear_workflow_states",
+   "linear.linear_workspace",
+   "notion._universe_scalars",
+   "notion.notion_blocks",
+   "notion.notion_comments",
+   "notion.notion_databases"
+  ]
+ },
+ {
+  "id": "b-size-07",
+  "kind": "size",
+  "tables": [
+   "notion.notion_pages",
+   "notion.notion_properties",
+   "notion.notion_property_values",
+   "notion.notion_users",
+   "public._changelog",
+   "slack._universe_scalars",
+   "slack.slack_channels",
+   "slack.slack_drafts",
+   "slack.slack_emojis",
+   "slack.slack_file_shares",
+   "slack.slack_files",
+   "slack.slack_messages",
+   "slack.slack_meta",
+   "slack.slack_scheduled_messages"
+  ]
+ },
+ {
+  "id": "b-size-08",
+  "kind": "size",
+  "tables": [
+   "slack.slack_users"
+  ]
+ },
+ {
+  "id": "x001-pack",
+  "kind": "pack",
+  "tables": [
+   "contacts._universe_scalars",
+   "contacts._workspace_contract",
+   "contacts.contact_group_members",
+   "contacts.contacts",
+   "contacts.google_accounts",
+   "gcal._universe_scalars",
+   "gcal.gcal_acl_rules",
+   "gcal.gcal_calendars",
+   "gcal.gcal_events",
+   "gcal.google_accounts",
+   "gdocs._universe_scalars",
+   "gdocs._workspace_contract",
+   "gdocs.docs_documents",
+   "gdocs.google_accounts",
+   "gdrive._universe_scalars"
+  ],
+  "rows": 9855,
+  "bytes": 17367607
+ },
+ {
+  "id": "x002-pack",
+  "kind": "pack",
+  "tables": [
+   "gdrive._workspace_contract"
+  ],
+  "rows": 1,
+  "bytes": 82
+ },
+ {
+  "id": "x003-gdrive.drive_files-1of2",
+  "kind": "slice",
+  "tables": [
+   "gdrive.drive_files"
+  ],
+  "k": 0,
+  "n_chunks": 2
+ },
+ {
+  "id": "x004-gdrive.drive_files-2of2",
+  "kind": "slice",
+  "tables": [
+   "gdrive.drive_files"
+  ],
+  "k": 1,
+  "n_chunks": 2
+ },
+ {
+  "id": "x005-pack",
+  "kind": "pack",
+  "tables": [
+   "gdrive.drive_shared_drives",
+   "gdrive.drive_users",
+   "gdrive.google_accounts",
+   "github._universe_scalars",
+   "github.github_branches",
+   "github.github_commit_map",
+   "github.github_commits",
+   "github.github_labels",
+   "github.github_org_memberships",
+   "github.github_pr_comments",
+   "github.github_pull_request_commits",
+   "github.github_pull_requests",
+   "github.github_repositories",
+   "github.github_review_comments",
+   "github.github_reviews"
+  ],
+  "rows": 25135,
+  "bytes": 10489831
+ },
+ {
+  "id": "x006-pack",
+  "kind": "pack",
+  "tables": [
+   "github.github_timeline_events",
+   "github.github_user_emails",
+   "github.github_users",
+   "gmail._universe_scalars",
+   "gmail._workspace_contract",
+   "gmail.gmail_attachments",
+   "gmail.gmail_label_user_counters",
+   "gmail.gmail_labels"
+  ],
+  "rows": 37299,
+  "bytes": 11711273
+ },
+ {
+  "id": "x007-gmail.gmail_messages-1of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 0,
+  "n_chunks": 14
+ },
+ {
+  "id": "x008-gmail.gmail_messages-2of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 1,
+  "n_chunks": 14
+ },
+ {
+  "id": "x009-gmail.gmail_messages-3of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 2,
+  "n_chunks": 14
+ },
+ {
+  "id": "x010-gmail.gmail_messages-4of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 3,
+  "n_chunks": 14
+ },
+ {
+  "id": "x011-gmail.gmail_messages-5of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 4,
+  "n_chunks": 14
+ },
+ {
+  "id": "x012-gmail.gmail_messages-6of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 5,
+  "n_chunks": 14
+ },
+ {
+  "id": "x013-gmail.gmail_messages-7of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 6,
+  "n_chunks": 14
+ },
+ {
+  "id": "x014-gmail.gmail_messages-8of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 7,
+  "n_chunks": 14
+ },
+ {
+  "id": "x015-gmail.gmail_messages-9of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 8,
+  "n_chunks": 14
+ },
+ {
+  "id": "x016-gmail.gmail_messages-10of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 9,
+  "n_chunks": 14
+ },
+ {
+  "id": "x017-gmail.gmail_messages-11of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 10,
+  "n_chunks": 14
+ },
+ {
+  "id": "x018-gmail.gmail_messages-12of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 11,
+  "n_chunks": 14
+ },
+ {
+  "id": "x019-gmail.gmail_messages-13of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 12,
+  "n_chunks": 14
+ },
+ {
+  "id": "x020-gmail.gmail_messages-14of14",
+  "kind": "slice",
+  "tables": [
+   "gmail.gmail_messages"
+  ],
+  "k": 13,
+  "n_chunks": 14
+ },
+ {
+  "id": "x021-pack",
+  "kind": "pack",
+  "tables": [
+   "gmail.gmail_threads",
+   "gmail.gmail_users",
+   "gmail.google_accounts",
+   "gsheets._universe_scalars",
+   "gsheets._workspace_contract",
+   "gsheets.google_accounts"
+  ],
+  "rows": 22901,
+  "bytes": 6007705
+ },
+ {
+  "id": "x022-gsheets.sheets_sheets-1of3",
+  "kind": "slice",
+  "tables": [
+   "gsheets.sheets_sheets"
+  ],
+  "k": 0,
+  "n_chunks": 3
+ },
+ {
+  "id": "x023-gsheets.sheets_sheets-2of3",
+  "kind": "slice",
+  "tables": [
+   "gsheets.sheets_sheets"
+  ],
+  "k": 1,
+  "n_chunks": 3
+ },
+ {
+  "id": "x024-gsheets.sheets_sheets-3of3",
+  "kind": "slice",
+  "tables": [
+   "gsheets.sheets_sheets"
+  ],
+  "k": 2,
+  "n_chunks": 3
+ },
+ {
+  "id": "x025-pack",
+  "kind": "pack",
+  "tables": [
+   "gsheets.sheets_spreadsheets",
+   "gslides._universe_scalars",
+   "gslides._workspace_contract",
+   "linear._universe_scalars",
+   "linear.linear_issues",
+   "linear.linear_project_statuses",
+   "linear.linear_team_memberships",
+   "linear.linear_teams",
+   "linear.linear_users",
+   "linear.linear_workflow_states",
+   "notion._universe_scalars",
+   "notion.notion_blocks",
+   "notion.notion_databases",
+   "notion.notion_pages",
+   "notion.notion_properties"
+  ],
+  "rows": 38841,
+  "bytes": 36287859
+ },
+ {
+  "id": "x026-pack",
+  "kind": "pack",
+  "tables": [
+   "notion.notion_property_values",
+   "notion.notion_users",
+   "slack._universe_scalars",
+   "slack.slack_channels",
+   "slack.slack_file_shares",
+   "slack.slack_files"
+  ],
+  "rows": 32545,
+  "bytes": 28357214
+ },
+ {
+  "id": "x027-slack.slack_messages-1of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 0,
+  "n_chunks": 8
+ },
+ {
+  "id": "x028-slack.slack_messages-2of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 1,
+  "n_chunks": 8
+ },
+ {
+  "id": "x029-slack.slack_messages-3of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 2,
+  "n_chunks": 8
+ },
+ {
+  "id": "x030-slack.slack_messages-4of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 3,
+  "n_chunks": 8
+ },
+ {
+  "id": "x031-slack.slack_messages-5of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 4,
+  "n_chunks": 8
+ },
+ {
+  "id": "x032-slack.slack_messages-6of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 5,
+  "n_chunks": 8
+ },
+ {
+  "id": "x033-slack.slack_messages-7of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 6,
+  "n_chunks": 8
+ },
+ {
+  "id": "x034-slack.slack_messages-8of8",
+  "kind": "slice",
+  "tables": [
+   "slack.slack_messages"
+  ],
+  "k": 7,
+  "n_chunks": 8
+ },
+ {
+  "id": "x035-pack",
+  "kind": "pack",
+  "tables": [
+   "slack.slack_users"
+  ],
+  "rows": 655,
+  "bytes": 208005
+ }
+]

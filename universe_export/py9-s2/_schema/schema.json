@@ -1,0 +1,8500 @@
+[
+ {
+  "schema": "contacts",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "contacts",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "contacts",
+  "table": "_workspace_contract",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "contacts",
+  "table": "contact_group_members",
+  "est_rows": 2029,
+  "size": "536 kB",
+  "columns": [
+   {
+    "name": "membership_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "group_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "contact_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (membership_id)"
+  ],
+  "pk": [
+   "membership_id"
+  ]
+ },
+ {
+  "schema": "contacts",
+  "table": "contact_groups",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "group_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (group_id)"
+  ],
+  "pk": [
+   "group_id"
+  ]
+ },
+ {
+  "schema": "contacts",
+  "table": "contacts",
+  "est_rows": 2109,
+  "size": "448 kB",
+  "columns": [
+   {
+    "name": "contact_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "first_name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_user",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gender",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "age",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "nationality",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "city_living",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "country",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "status",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "job",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "phone",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "address",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "source",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (contact_id)"
+  ],
+  "pk": [
+   "contact_id"
+  ]
+ },
+ {
+  "schema": "contacts",
+  "table": "google_accounts",
+  "est_rows": 80,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "component",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (component, key)"
+  ],
+  "pk": [
+   "component",
+   "key"
+  ]
+ },
+ {
+  "schema": "gcal",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gcal",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gcal",
+  "table": "gcal_acl_rules",
+  "est_rows": 214,
+  "size": "152 kB",
+  "columns": [
+   {
+    "name": "calendar_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "rule_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "scope_type",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "scope_value",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "role",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (calendar_id, rule_id)",
+   "FOREIGN KEY (calendar_id) REFERENCES gcal.gcal_calendars(calendar_id)"
+  ],
+  "pk": [
+   "calendar_id",
+   "rule_id"
+  ]
+ },
+ {
+  "schema": "gcal",
+  "table": "gcal_calendar_list",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "user_email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "calendar_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "deleted",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "hidden",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "selected",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "summary_override",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "default_reminders_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "notification_settings_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (user_email, calendar_id)",
+   "FOREIGN KEY (calendar_id) REFERENCES gcal.gcal_calendars(calendar_id)"
+  ],
+  "pk": [
+   "user_email",
+   "calendar_id"
+  ]
+ },
+ {
+  "schema": "gcal",
+  "table": "gcal_calendars",
+  "est_rows": 107,
+  "size": "120 kB",
+  "columns": [
+   {
+    "name": "calendar_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "summary",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_with_emails_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "primary",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "access_role",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "domain_role",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (calendar_id)"
+  ],
+  "pk": [
+   "calendar_id"
+  ]
+ },
+ {
+  "schema": "gcal",
+  "table": "gcal_events",
+  "est_rows": 4625,
+  "size": "7016 kB",
+  "columns": [
+   {
+    "name": "event_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "calendar_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "summary",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "location",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "start_ts",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "end_ts",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "start_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "end_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "organizer_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "creator_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "attendees_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "status",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "transparency",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "rrule_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "recurring_event_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "original_start_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sequence",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "hangout_link",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "ical_uid",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "extras_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (event_id)",
+   "FOREIGN KEY (calendar_id) REFERENCES gcal.gcal_calendars(calendar_id)"
+  ],
+  "pk": [
+   "event_id"
+  ]
+ },
+ {
+  "schema": "gcal",
+  "table": "google_accounts",
+  "est_rows": 84,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "component",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (component, key)"
+  ],
+  "pk": [
+   "component",
+   "key"
+  ]
+ },
+ {
+  "schema": "gdocs",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gdocs",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gdocs",
+  "table": "_workspace_contract",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gdocs",
+  "table": "docs_documents",
+  "est_rows": 570,
+  "size": "3672 kB",
+  "columns": [
+   {
+    "name": "document_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_with_emails_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "style_runs_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "revision_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "drive_file_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "modified_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "text_style_runs_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (document_id)"
+  ],
+  "pk": [
+   "document_id"
+  ]
+ },
+ {
+  "schema": "gdocs",
+  "table": "google_accounts",
+  "est_rows": -1,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "component",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (component, key)"
+  ],
+  "pk": [
+   "component",
+   "key"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "_files",
+  "est_rows": 7438,
+  "size": "6260 MB",
+  "columns": [
+   {
+    "name": "path",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sha256",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mtime",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "character varying(16)",
+    "not_null": true,
+    "generated": false,
+    "default": "'sql'::character varying"
+   },
+   {
+    "name": "content",
+    "type": "bytea",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (path)"
+  ],
+  "pk": [
+   "path"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "_workspace_contract",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "drive_files",
+  "est_rows": 9114,
+  "size": "19 MB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mime_type",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parents_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_with_emails_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_roles_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility_role",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_groups_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owners_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "modified_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "trashed",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "explicitly_trashed",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "starred",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_path",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "web_view_link",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "icon_link",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "drive_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_drive_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "drive_shared_drives",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "domain",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "drive_sheets",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "spreadsheet_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sheet_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "index",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "row_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "column_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (spreadsheet_id, sheet_id)"
+  ],
+  "pk": [
+   "spreadsheet_id",
+   "sheet_id"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "drive_users",
+  "est_rows": 69,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "display_name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "photo_link",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gdrive",
+  "table": "google_accounts",
+  "est_rows": 115,
+  "size": "80 kB",
+  "columns": [
+   {
+    "name": "component",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (component, key)"
+  ],
+  "pk": [
+   "component",
+   "key"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_branches",
+  "est_rows": 468,
+  "size": "200 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "head_sha",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "protected",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_default",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_check_runs",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "head_sha",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "status",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "conclusion",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "started_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "completed_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "details_url",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "external_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "output_title",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "output_summary",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "output_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "app_slug",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "seq",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sim_duration_seconds",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sim_conclusion",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "runner_job_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pull_number",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_ci",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "duration_seconds",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "conclusion",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "position",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "run",
+    "type": "json",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_commit_map",
+  "est_rows": 6530,
+  "size": "4392 kB",
+  "columns": [
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "old_sha",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "new_sha",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (repo_id, old_sha)"
+  ],
+  "pk": [
+   "repo_id",
+   "old_sha"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_commit_statuses",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sha",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "context",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "target_url",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "creator_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "seq",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_commits",
+  "est_rows": 8698,
+  "size": "4224 kB",
+  "columns": [
+   {
+    "name": "sha",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "message",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "authored_date",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "committed_date",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_name",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "committer_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "committer_name",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "committer_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_shas_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (sha)"
+  ],
+  "pk": [
+   "sha"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_issue_types",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "org",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "node_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_enabled",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "seq",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_issues",
+  "est_rows": -1,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "number",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "labels_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "assignee_logins_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pull_request_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "closed_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state_reason",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "milestone_number",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "duplicate_of_number",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_issue_number",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sub_issue_position",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_labels",
+  "est_rows": -1,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_org_memberships",
+  "est_rows": 58,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "org",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "login",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "role",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (org, login)"
+  ],
+  "pk": [
+   "org",
+   "login"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_pr_comments",
+  "est_rows": 348,
+  "size": "248 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pr_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_pull_request_commits",
+  "est_rows": 5953,
+  "size": "2520 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pr_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "commit_sha",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "position",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_pull_requests",
+  "est_rows": 1503,
+  "size": "2160 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "number",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "merged",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "draft",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "locked",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "maintainer_can_modify",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "merged_by_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "base_ref",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "head_ref",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "base_sha",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "head_sha",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "merge_commit_sha",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "additions",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "deletions",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "changed_files",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "labels_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "assignee_logins_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "requested_reviewer_logins_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "merged_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "closed_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "html_url",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "requested_team_slugs_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "ci_head_sha",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "ci_visit_seq",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_reactions",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subject_type",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subject_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_releases",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "tag_name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "draft",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "prerelease",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "published_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "target_commitish",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_repositories",
+  "est_rows": -1,
+  "size": "64 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "full_name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_login",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "default_branch",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "language",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "topics_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "license_key",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "archived",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "disabled",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_template",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "fork",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_full_name",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "stargazers_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "watchers_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "forks_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "open_issues_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pushed_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "html_url",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_review_comments",
+  "est_rows": 489,
+  "size": "1072 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pr_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "path",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "diff_hunk",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "line",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "position",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "commit_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "in_reply_to_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pull_request_review_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "side",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "start_line",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "start_side",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subject_type",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "seq",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_reviews",
+  "est_rows": 864,
+  "size": "552 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pr_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "submitted_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "commit_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "seq",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_tags",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "repo_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sha",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "tag_sha",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "message",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "tagger_name",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "tagger_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "tagger_date",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_teams",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "org",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "slug",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "member_logins_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "seq",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_timeline_events",
+  "est_rows": 6671,
+  "size": "2816 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pr_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "event",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "actor_login",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "data_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_user_emails",
+  "est_rows": 72,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "login",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "primary",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "verified",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (login, email)"
+  ],
+  "pk": [
+   "login",
+   "email"
+  ]
+ },
+ {
+  "schema": "github",
+  "table": "github_users",
+  "est_rows": 85,
+  "size": "64 kB",
+  "columns": [
+   {
+    "name": "login",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "github_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "node_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "site_admin",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "public_repos",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "public_gists",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "followers",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "following",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "avatar_url",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "html_url",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (login)"
+  ],
+  "pk": [
+   "login"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "_files",
+  "est_rows": 34365,
+  "size": "2895 MB",
+  "columns": [
+   {
+    "name": "path",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sha256",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mtime",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "character varying(16)",
+    "not_null": true,
+    "generated": false,
+    "default": "'sql'::character varying"
+   },
+   {
+    "name": "content",
+    "type": "bytea",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (path)"
+  ],
+  "pk": [
+   "path"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "_workspace_contract",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_attachments",
+  "est_rows": 30291,
+  "size": "14 MB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "message_id",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "filename",
+    "type": "character varying(512)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mime_type",
+    "type": "character varying(128)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "data_b64",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (message_id) REFERENCES gmail.gmail_messages(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_label_mailbox_views",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "label_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_email",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "message_list_visibility",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "label_list_visibility",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color_text",
+    "type": "character varying(16)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color_background",
+    "type": "character varying(16)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (label_id, user_email)"
+  ],
+  "pk": [
+   "label_id",
+   "user_email"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_label_user_counters",
+  "est_rows": 78,
+  "size": "40 kB",
+  "columns": [
+   {
+    "name": "label_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_email",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "messages_total",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "messages_unread",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "threads_total",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "threads_unread",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (label_id, user_email)"
+  ],
+  "pk": [
+   "label_id",
+   "user_email"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_labels",
+  "est_rows": 100,
+  "size": "88 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(16)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "message_list_visibility",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "label_list_visibility",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "messages_total",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "messages_unread",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "threads_total",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "threads_unread",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color_text",
+    "type": "character varying(16)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color_background",
+    "type": "character varying(16)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_messages",
+  "est_rows": 48048,
+  "size": "566 MB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "thread_id",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_email",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "label_ids_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "trash_removed_labels_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "snippet",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "history_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "internal_date",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "date",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size_estimate",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subject",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "from_email",
+    "type": "character varying(512)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "from_name",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "to_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "cc_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "bcc_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "reply_to_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body_html",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "headers_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "payload_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "in_reply_to",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "references",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mbox_from",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "date_parsed_source",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "attachments_meta_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body_text_fts",
+    "type": "tsvector",
+    "not_null": false,
+    "generated": true,
+    "default": "to_tsvector('english'::regconfig, COALESCE(body_text, ''::text))"
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (thread_id) REFERENCES gmail.gmail_threads(id)",
+   "FOREIGN KEY (user_email) REFERENCES gmail.gmail_users(email_address)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_sent_log",
+  "est_rows": -1,
+  "size": "40 kB",
+  "columns": [
+   {
+    "name": "seq",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": "nextval('gmail.gmail_sent_log_seq_seq'::regclass)"
+   },
+   {
+    "name": "message_id",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_email",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "thread_id",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "rfc_message_id",
+    "type": "character varying(512)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "from_email",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "from_name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "to_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "cc_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "bcc_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subject",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body_html",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "attachments_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "internal_date",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (seq)",
+   "UNIQUE (message_id)"
+  ],
+  "pk": [
+   "seq"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_threads",
+  "est_rows": 22720,
+  "size": "6520 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_email",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "snippet",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "history_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (user_email) REFERENCES gmail.gmail_users(email_address)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "gmail_users",
+  "est_rows": 69,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "email_address",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "messages_total",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "threads_total",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "history_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (email_address)"
+  ],
+  "pk": [
+   "email_address"
+  ]
+ },
+ {
+  "schema": "gmail",
+  "table": "google_accounts",
+  "est_rows": 69,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "component",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (component, key)"
+  ],
+  "pk": [
+   "component",
+   "key"
+  ]
+ },
+ {
+  "schema": "gsheets",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gsheets",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gsheets",
+  "table": "_workspace_contract",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gsheets",
+  "table": "google_accounts",
+  "est_rows": -1,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "component",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (component, key)"
+  ],
+  "pk": [
+   "component",
+   "key"
+  ]
+ },
+ {
+  "schema": "gsheets",
+  "table": "sheets_sheets",
+  "est_rows": 2012,
+  "size": "24 MB",
+  "columns": [
+   {
+    "name": "spreadsheet_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sheet_id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "index",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "row_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "column_count",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "grid_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (spreadsheet_id, sheet_id)",
+   "FOREIGN KEY (spreadsheet_id) REFERENCES gsheets.sheets_spreadsheets(spreadsheet_id)"
+  ],
+  "pk": [
+   "spreadsheet_id",
+   "sheet_id"
+  ]
+ },
+ {
+  "schema": "gsheets",
+  "table": "sheets_spreadsheets",
+  "est_rows": 516,
+  "size": "400 kB",
+  "columns": [
+   {
+    "name": "spreadsheet_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_with_emails_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "drive_file_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "modified_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (spreadsheet_id)"
+  ],
+  "pk": [
+   "spreadsheet_id"
+  ]
+ },
+ {
+  "schema": "gslides",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "gslides",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gslides",
+  "table": "_workspace_contract",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "gslides",
+  "table": "google_accounts",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "component",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (component, key)"
+  ],
+  "pk": [
+   "component",
+   "key"
+  ]
+ },
+ {
+  "schema": "gslides",
+  "table": "slides_page_elements",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "presentation_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "page_object_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "object_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "kind",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "placeholder_type",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "x_emu",
+    "type": "double precision",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "y_emu",
+    "type": "double precision",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "width_emu",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "height_emu",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "scale_x",
+    "type": "double precision",
+    "not_null": true,
+    "generated": false,
+    "default": "1"
+   },
+   {
+    "name": "scale_y",
+    "type": "double precision",
+    "not_null": true,
+    "generated": false,
+    "default": "1"
+   },
+   {
+    "name": "shear_x",
+    "type": "double precision",
+    "not_null": true,
+    "generated": false,
+    "default": "0"
+   },
+   {
+    "name": "shear_y",
+    "type": "double precision",
+    "not_null": true,
+    "generated": false,
+    "default": "0"
+   },
+   {
+    "name": "table_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "ordinal",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (presentation_id, page_object_id, object_id)",
+   "FOREIGN KEY (presentation_id, page_object_id) REFERENCES gslides.slides_pages(presentation_id, object_id)"
+  ],
+  "pk": [
+   "presentation_id",
+   "page_object_id",
+   "object_id"
+  ]
+ },
+ {
+  "schema": "gslides",
+  "table": "slides_pages",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "presentation_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "object_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "index",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "layout",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "notes",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (presentation_id, object_id)",
+   "FOREIGN KEY (presentation_id) REFERENCES gslides.slides_presentations(presentation_id)"
+  ],
+  "pk": [
+   "presentation_id",
+   "object_id"
+  ]
+ },
+ {
+  "schema": "gslides",
+  "table": "slides_presentations",
+  "est_rows": -1,
+  "size": "72 kB",
+  "columns": [
+   {
+    "name": "presentation_id",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "character varying",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "owner_email",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "shared_with_emails_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "visibility",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "drive_file_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "revision_id",
+    "type": "character varying",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "modified_time",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (presentation_id)"
+  ],
+  "pk": [
+   "presentation_id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "_files",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "path",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sha256",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mtime",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "character varying(16)",
+    "not_null": true,
+    "generated": false,
+    "default": "'sql'::character varying"
+   },
+   {
+    "name": "content",
+    "type": "bytea",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (path)"
+  ],
+  "pk": [
+   "path"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_attachments",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "issue_identifier",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "kind",
+    "type": "character varying(32)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "filename",
+    "type": "character varying(512)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mime_type",
+    "type": "character varying(128)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "surface",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "rel_path",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subtitle",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "asset_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_b64",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_comments",
+  "est_rows": -1,
+  "size": "40 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "issue_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "author_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "body",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_edited",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sequence",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (issue_id) REFERENCES linear.linear_issues(id)",
+   "FOREIGN KEY (author_id) REFERENCES linear.linear_users(id)",
+   "FOREIGN KEY (parent_id) REFERENCES linear.linear_comments(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_cycles",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "number",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "starts_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "ends_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "completed_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "progress",
+    "type": "double precision",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_ids_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_documents",
+  "est_rows": -1,
+  "size": "72 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "slug_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "creator_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_by_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "project_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "issue_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "archived_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_issue_labels",
+  "est_rows": -1,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "retired_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (team_id) REFERENCES linear.linear_teams(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_issue_relations",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "issue_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "related_issue_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(16)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "UNIQUE (issue_id, related_issue_id, type)",
+   "FOREIGN KEY (issue_id) REFERENCES linear.linear_issues(id)",
+   "FOREIGN KEY (related_issue_id) REFERENCES linear.linear_issues(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_issues",
+  "est_rows": 396,
+  "size": "608 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "uuid",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "project_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "assignee_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "creator_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state_id",
+    "type": "character varying(100)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "cycle_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "identifier",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "number",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "character varying(500)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "priority",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "estimate",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "due_date",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "started_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "completed_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "canceled_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "archived_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_in_status_minutes",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "labels_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "links_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "relations_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state_history_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_archived",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (project_id) REFERENCES linear.linear_projects(id)",
+   "FOREIGN KEY (team_id) REFERENCES linear.linear_teams(id)",
+   "FOREIGN KEY (parent_id) REFERENCES linear.linear_issues(id)",
+   "FOREIGN KEY (assignee_id) REFERENCES linear.linear_users(id)",
+   "FOREIGN KEY (creator_id) REFERENCES linear.linear_users(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_pending_uploads",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "asset_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "issue_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "filename",
+    "type": "character varying(512)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_type",
+    "type": "character varying(128)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subtitle",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_b64",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (asset_id)"
+  ],
+  "pk": [
+   "asset_id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_project_members",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "project_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "UNIQUE (project_id, user_id)",
+   "FOREIGN KEY (project_id) REFERENCES linear.linear_projects(id)",
+   "FOREIGN KEY (user_id) REFERENCES linear.linear_users(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_project_statuses",
+  "est_rows": -1,
+  "size": "40 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(100)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(20)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "position",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "UNIQUE (name)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_project_teams",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "project_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "UNIQUE (project_id, team_id)",
+   "FOREIGN KEY (project_id) REFERENCES linear.linear_projects(id)",
+   "FOREIGN KEY (team_id) REFERENCES linear.linear_teams(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_projects",
+  "est_rows": -1,
+  "size": "48 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "summary",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "lead_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "priority",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "state",
+    "type": "character varying(100)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "start_date",
+    "type": "character varying(20)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "target_date",
+    "type": "character varying(20)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "uuid",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "icon",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "color",
+    "type": "character varying(16)",
+    "not_null": true,
+    "generated": false,
+    "default": "'#bec2c8'::character varying"
+   },
+   {
+    "name": "started_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "completed_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "canceled_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "start_date_resolution",
+    "type": "character varying(16)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "target_date_resolution",
+    "type": "character varying(16)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "labels_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "links_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_archived",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (team_id) REFERENCES linear.linear_teams(id)",
+   "FOREIGN KEY (lead_id) REFERENCES linear.linear_users(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_team_memberships",
+  "est_rows": -1,
+  "size": "56 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (team_id) REFERENCES linear.linear_teams(id)",
+   "FOREIGN KEY (user_id) REFERENCES linear.linear_users(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_teams",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "key",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_archived",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "issue_counter",
+    "type": "integer",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_users",
+  "est_rows": -1,
+  "size": "64 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "display_name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "avatar_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_active",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_admin",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_guest",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated_at",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_workflow_states",
+  "est_rows": -1,
+  "size": "56 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "team_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(100)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(20)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "position",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "UNIQUE (team_id, name)",
+   "FOREIGN KEY (team_id) REFERENCES linear.linear_teams(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "linear",
+  "table": "linear_workspace",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "url_key",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "notion_blocks",
+  "est_rows": 32867,
+  "size": "26 MB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "object",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_by_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_edited_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_edited_by_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "has_children",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "archived",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "in_trash",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "text_content",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "position",
+    "type": "double precision",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "notion_comments",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "object",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "discussion_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_edited_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_by_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "rich_text_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "notion_databases",
+  "est_rows": 280,
+  "size": "232 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "object",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "cover_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "icon_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_by_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_edited_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_edited_by_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "description_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_inline",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "public_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "archived",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "in_trash",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "notion_pages",
+  "est_rows": 3168,
+  "size": "1264 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "object",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_by_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_edited_time",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "last_edited_by_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "cover_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "icon_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "parent_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "archived",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "in_trash",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_locked",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "public_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "notion_properties",
+  "est_rows": 1560,
+  "size": "384 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "database_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "config_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "notion_property_values",
+  "est_rows": 17401,
+  "size": "8312 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "page_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "property_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "property_type",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "notion",
+  "table": "notion_users",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "object",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "avatar_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "person_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "bot_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "workspace_role",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "public",
+  "table": "_changelog",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "bigint",
+    "not_null": true,
+    "generated": false,
+    "default": "nextval('agent_env_internal._changelog_id_seq'::regclass)"
+   },
+   {
+    "name": "timestamp",
+    "type": "timestamp with time zone",
+    "not_null": true,
+    "generated": false,
+    "default": "now()"
+   },
+   {
+    "name": "schema_name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "table_name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "operation",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "row_id",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "summary",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "changed_fields",
+    "type": "jsonb",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "_clock_binding",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "gateway_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "time_zone",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "_files",
+  "est_rows": 6829,
+  "size": "3313 MB",
+  "columns": [
+   {
+    "name": "path",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "sha256",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mtime",
+    "type": "timestamp with time zone",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "origin",
+    "type": "character varying(16)",
+    "not_null": true,
+    "generated": false,
+    "default": "'sql'::character varying"
+   },
+   {
+    "name": "content",
+    "type": "bytea",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (path)"
+  ],
+  "pk": [
+   "path"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "_universe_scalars",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_channels",
+  "est_rows": 439,
+  "size": "264 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_channel",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_private",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_im",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_mpim",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_archived",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_general",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "num_members",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "topic",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "purpose",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_ts",
+    "type": "double precision",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "creator_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "members_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (creator_id) REFERENCES slack.slack_users(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_drafts",
+  "est_rows": -1,
+  "size": "24 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "channel_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "text",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "thread_ts",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created",
+    "type": "bigint",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "updated",
+    "type": "bigint",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (user_id) REFERENCES slack.slack_users(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_emojis",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "name",
+    "type": "character varying(128)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "alias_for",
+    "type": "character varying(128)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (name)"
+  ],
+  "pk": [
+   "name"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_file_shares",
+  "est_rows": 7347,
+  "size": "1040 kB",
+  "columns": [
+   {
+    "name": "file_id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "channel_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "message_ts",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (file_id, channel_id)"
+  ],
+  "pk": [
+   "file_id",
+   "channel_id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_files",
+  "est_rows": 7308,
+  "size": "11 MB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(512)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "title",
+    "type": "character varying(512)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mimetype",
+    "type": "character varying(128)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "filetype",
+    "type": "character varying(32)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "size",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "channel_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "message_ts",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_public",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "url_private",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "permalink",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "preview",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_path",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "content_inline",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "mode",
+    "type": "character varying(32)",
+    "not_null": true,
+    "generated": false,
+    "default": "'hosted'::character varying"
+   },
+   {
+    "name": "is_deleted",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": "false"
+   },
+   {
+    "name": "is_tombstoned",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": "false"
+   },
+   {
+    "name": "date_delete",
+    "type": "bigint",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "url_private_download",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "permalink_public",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "pretty_type",
+    "type": "character varying(128)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "public_url_shared",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "editable",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_external",
+    "type": "boolean",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "external_type",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "file_access",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "thumbs_json",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_messages",
+  "est_rows": 187289,
+  "size": "266 MB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "ts",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "channel_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "type",
+    "type": "character varying(50)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "text",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "thread_parent_id",
+    "type": "character varying(64)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "thread_ts_legacy",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "reply_count",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "reply_users_count",
+    "type": "integer",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "latest_reply",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_activity_message",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "subtype",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "reactions_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "files_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "attachments_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "attachment_text",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp with time zone",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "edited_ts",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "edited_user",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "bot_id",
+    "type": "character varying(36)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "client_msg_id",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "permalink",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "metadata_json",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "text_fts",
+    "type": "tsvector",
+    "not_null": false,
+    "generated": true,
+    "default": "to_tsvector('english'::regconfig, COALESCE(text, ''::text))"
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "UNIQUE (channel_id, ts)",
+   "FOREIGN KEY (channel_id) REFERENCES slack.slack_channels(id)",
+   "FOREIGN KEY (user_id) REFERENCES slack.slack_users(id)",
+   "FOREIGN KEY (thread_parent_id) REFERENCES slack.slack_messages(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_meta",
+  "est_rows": -1,
+  "size": "16 kB",
+  "columns": [
+   {
+    "name": "key",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (key)"
+  ],
+  "pk": [
+   "key"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_scheduled_messages",
+  "est_rows": -1,
+  "size": "32 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(64)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "channel_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "user_id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "text",
+    "type": "text",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "post_at",
+    "type": "bigint",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "created",
+    "type": "bigint",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "thread_ts",
+    "type": "character varying(50)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "reply_broadcast",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": "false"
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)",
+   "FOREIGN KEY (user_id) REFERENCES slack.slack_users(id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ },
+ {
+  "schema": "slack",
+  "table": "slack_users",
+  "est_rows": 655,
+  "size": "312 kB",
+  "columns": [
+   {
+    "name": "id",
+    "type": "character varying(36)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "real_name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "display_name",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "email",
+    "type": "character varying(255)",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "avatar_url",
+    "type": "text",
+    "not_null": false,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_bot",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_admin",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "is_restricted",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": "false"
+   },
+   {
+    "name": "is_ultra_restricted",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": "false"
+   },
+   {
+    "name": "deleted",
+    "type": "boolean",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   },
+   {
+    "name": "timezone",
+    "type": "character varying(100)",
+    "not_null": true,
+    "generated": false,
+    "default": null
+   }
+  ],
+  "keys": [
+   "PRIMARY KEY (id)"
+  ],
+  "pk": [
+   "id"
+  ]
+ }
+]
