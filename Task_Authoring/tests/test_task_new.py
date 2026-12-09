@@ -1,4 +1,4 @@
-"""/task-new: the folder it creates, the context it writes, and what it refuses to touch."""
+"""/create-goal: the folder it creates, the context it writes, and what it refuses to touch."""
 
 import contextlib
 import io

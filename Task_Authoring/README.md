@@ -3,22 +3,29 @@
 The authoring pipeline for PY-9 (Quillfern Systems) tasks. It prepares and checks each part of a
 task before the Eval Portal reviews it, and records what every portal report teaches.
 
-**Status: Phase 1 of 5 is built.** `/task-new` and `/task-report` work, and the rule register is
-seeded. Research, injection, the checks on your hand-written files and the run analysis are
-Phases 2–5. `PLAN.md` has the design, the build order and what is still unproven.
+**Status: all five phases are built; no PY-9 task has gone through them yet.** One command per
+stage, from the pasted assignment to the archived task, under the names the earlier project used
+(`/create-scenario`, `/create-injection`, `/create-prompt-writing`, …). The readers of portal
+reports, run files and the verifier screen were fitted to the earlier project's files and have not
+seen a PY-9 one: `PLAN.md` lists what is proven and what is not.
+
+**New here? Read `Guide/00_Start_Here.md`**, then `Guide/How_To_Author_A_Task.md`. This page is the
+reference for the folder.
 
 ## Layout
 
 | Path | Contents |
 |---|---|
-| `PLAN.md` | The pipeline design, the stages, how it learns, the phases and their status |
+| `Guide/` | The contributor guide: `00_Start_Here.md` (quick-start), `How_To_Author_A_Task.md` (order, checks, loop-backs), `Manual_Commands.md` (the raw command behind each skill) |
+| `PLAN.md` | The pipeline design, how it learns, the phases and what is proven |
 | `references/Docs/` | The 12 official guideline documents (`pdf/`, and `text/` for searching) and the "Changes in PY-9 & V3" notes |
 | `references/universe/` | The Quillfern universe overview page and the catalogue of agent tools |
 | `references/Task_Template/` | The folder a new task starts from |
 | `tools/` | The programs behind the commands. Python standard library only |
-| `skills/` | The command definitions (`task-new`, `task-report`) and `install.py`, which links them into `.claude/skills` |
+| `skills/` | The command definitions, one per stage, and `install.py`, which links them into `.claude/skills` |
 | `tests/` | The tests and their fixtures |
-| `learnings/` | `rule_register.json`, `candidate_rules.jsonl`, `predictions.jsonl`, `LEARNINGS.md`; see `learnings/README.md` |
+| `learnings/` | `rule_register.json`, `candidate_rules.jsonl`, `predictions.jsonl`, `check_modes.json`, `LEARNINGS.md`; see `learnings/README.md` |
+| `references/Docs/Prior_Pipeline/` | Lessons carried over from the earlier project, each marked unconfirmed in PY-9 |
 | `tasks/` | One folder per task |
 
 ## Who writes what
@@ -31,7 +38,7 @@ tests prove it. It drafts and checks everything else, including the injection SQ
 ## Set up once
 
 ```sh
-python3 -I Task_Authoring/skills/install.py        # links /task-new and /task-report into .claude/skills
+python3 -I Task_Authoring/skills/install.py        # links the fifteen commands into .claude/skills
 ```
 
 The links are relative and are committed, so a fresh clone already has them; run it again after
@@ -40,7 +47,7 @@ adding a skill. `--uninstall` removes only the links it made.
 ## Start a task
 
 ```
-/task-new <label>            for example  /task-new david_kpi_scoreboard
+/create-goal <label>            for example  /create-goal david_kpi_scoreboard
 ```
 
 or `python3 -I Task_Authoring/tools/task_new.py <label>`.
@@ -48,7 +55,7 @@ or `python3 -I Task_Authoring/tools/task_new.py <label>`.
 1. The first run copies `references/Task_Template` to `tasks/<label>/`.
 2. Paste the "task assigned inputs" block from the task builder into `tasks/<label>/00_Assignment.md`,
    exactly as shown, and add the attempt ID from the task page on the `Platform attempt ID:` line.
-3. Run `/task-new <label>` again. It checks the assignment and writes
+3. Run `/create-goal <label>` again. It checks the assignment and writes
    `tasks/<label>/Working_Files/00_Task_Context.json`.
 
 What it checks, with every allowed value read from `references/` at run time:
@@ -67,6 +74,79 @@ Status `ready` means go on; `invalid` names the wrong value and the rule; `block
 is not downloaded; `no_assignment` means nothing is pasted yet. Lines it could not place are
 listed as `NOT READ`, never dropped.
 
+## The stages
+
+Each command is a skill (`skills/<name>/SKILL.md`) around one tool. The order, what has to hold
+before you move on and where to go on a failure are in `Guide/How_To_Author_A_Task.md`; the raw
+commands are in `Guide/Manual_Commands.md`.
+
+| # | Command | Tool | What it does | Portal review |
+|---|---|---|---|---|
+| 0 | `/create-goal <label>` | `task_new.py`, `visibility.py` | Creates the folder, checks the pasted assignment, prints what the persona can reach | |
+| 1 | `/create-scenario <label>` | `task_explore.py`, `visibility.py` | Evidence dossier: storyline hits in the task's slice, each marked by whether the persona can read it; the decision map | |
+| 2 | `/create-injection <label>` | `task_inject.py` | Lints `01_Universe_Inject.sql` (drafting it with Claude is allowed) and previews what the agent would find | `/injection` |
+| 2a | `/create-error-async <label>` *(skipped by default)* | | What an Error Recovery or Async Tool Calls task has to meet | |
+| 2b | `/create-reference-files <label>` *(skipped by default)* | | Where an optional attachment goes and what must be true of it | |
+| 3 | `/create-prompt-writing <label>` | `prompt_check.py --brief` | The brief: what the assignment demands of the prompt | |
+| 3c | `/create-prompt-writing <label> check` | `prompt_check.py` | Checks the `04_Prompt.txt` you wrote | `/injection` + `/prompt` |
+| 4 | `/create-hardening <label>` | `task_precheck.py`, `runs.py` | Reads the two pre-check run files | `/hardness` |
+| 6 | `/create-oe-writing <label>` | `oe_check.py --ledger` | The fact ledger: verified facts for every decision-map record | |
+| 6c | `/create-oe-writing <label> check` | `oe_check.py` | Checks the `08_Oracle_Events.md` you typed | |
+| 7 | `/create-humantime <label>` | `oe_check.py --time` | The bucket arithmetic for `05_Human_Time.md` | `/oe` |
+| 8 | `/create-rubric-writing <label>` | `rubric_check.py --facts` | The gradable facts the Oracle Events commit the rubric to | |
+| 8c | `/create-rubric-writing <label> check` | `rubric_check.py` | Checks the `09_Rubrics.json` export | `/rubric` |
+| 10 | `/create-allfail <label>` | `task_baseline.py` | The all-fail sheet: every row that failed all four runs, with the verifier's words | |
+| 11 | `/create-difficulty <label>` | `task_baseline.py` | Reward per run, the average, pass@1 | |
+| any | `/task-report <file>` | `task_report.py` | Files a portal report; run after every round | |
+| any | `/task-status <label>` | `gate.py`, `backtest.py` | Which passes still stand, and the next step | |
+| last | `/task-archive <label>` | `task_archive.py` | Moves the task to `tasks/_completed/` and opens its section in `LEARNINGS.md` | |
+
+Steps 5 and 9 are platform steps (trigger the baseline; run the verifier). There is no `draft`
+form: the prompt, the Oracle Events, the buckets and the criteria are written by you.
+
+Every tool is also a plain command: `python3 -I Task_Authoring/tools/<tool> <label>`. Each writes
+its result to `tasks/<label>/Working_Files/` and a JSON record to `Working_Files/checks/`.
+
+### What a check result means
+
+- **BLOCK**: the file cannot work as written (SQL naming a column that does not exist, a rubric
+  file with no readable row). 35 checks are of this kind.
+- **WARN**: a rule a portal review enforces looks broken. It names the rule in
+  `learnings/rule_register.json`, which cites the document and section. 93 checks are of this kind.
+  A warning becomes blocking only through `tools/backtest.py promote`, after the portal has
+  confirmed that check twice with no false alarm.
+- **INFO**: something to look at that is not a breach by itself.
+- **PASS** means these checks found nothing. It does not mean the portal will pass the file: whether
+  a prompt has one answer, an Oracle Event path is complete, or a rubric is fair is not something a
+  program decides. Each skill tells Claude to review those by reading, and to report findings, not
+  wording.
+
+### The decision map
+
+`Working_Files/01_Decision_Map.md` is created by `/create-scenario` and filled in by you and Claude:
+the five lines of guideline 04 section 1, and under `## Records` one line per record the task
+relies on:
+
+```text
+slack.slack_messages  a97750770a028d7ac60e9886290b591b  # the reply with the revised figure
+```
+
+Later stages read that list: the fact ledger quotes each record, the Oracle Events check verifies
+cited ids against it, and the run readers report the first call at which each model opened it.
+
+### After any edit
+
+```sh
+python3 -I Task_Authoring/tools/gate.py <label>
+```
+
+A pass stands only while every file that review depends on is unchanged since its report was filed.
+An edit to the SQL reopens all five reviews; to the prompt, `/prompt`, `/hardness`, `/oe` and
+`/rubric`; to the Oracle Events or the human time, `/oe`; to the rubric, `/rubric`. The baseline
+numbers go stale with the SQL, the prompt or the rubric (guideline 11 section 6). A task whose SQL holds no statement is a no-injection task and
+does not wait for `/injection`. Save each pass screen in `pass_screens/` with the review's name in
+the file name (`prompt_pass.png`).
+
 ## File a portal report
 
 ```
@@ -77,10 +157,13 @@ or `python3 -I Task_Authoring/tools/task_report.py <file> --task <label>`.
 
 It stores the file byte for byte in `tasks/<label>/portal_reports/` (never overwriting, never twice),
 reads the review type, verdict and findings, matches the findings to the rule register, lists the
-rest in `learnings/candidate_rules.jsonl`, and adds a line to `learnings/predictions.jsonl`.
+rest in `learnings/candidate_rules.jsonl`, and adds a line to `learnings/predictions.jsonl` that
+pairs the portal's verdict with the local check of the same bytes, when there was one. File the
+report **before** editing the reviewed file again.
 
-**The reader is a guess until a real report exists.** Open the stored report and check what it
-read; correct it by filing the same file again with `--review`, `--verdict`, `--match N=<rule id>`
+**The reader has not seen a PY-9 report.** It was fitted to 333 reports of the earlier project, whose
+layout the PY-9 review skills also describe. Open the stored report and check what it read; correct
+it by filing the same file again with `--review`, `--verdict`, `--match N=<rule id>`
 or `--candidate N`. Filing again never double-counts. `--dry-run` writes nothing; `--verify`
 re-hashes every stored report.
 
@@ -99,9 +182,13 @@ python3 -I Task_Authoring/tools/reference.py          # the allowed values and w
 python3 -I -B -m unittest discover -s Task_Authoring/tests
 python3 -I Task_Authoring/tools/register.py validate      # every rule's citation, against its document
 python3 -I Task_Authoring/tools/learnings.py check
+python3 -I Task_Authoring/tools/backtest.py report        # how often each local check agreed with the portal
 ```
 
-The tests read the real reference documents and write only to a temporary folder; they need no
-universe data. Fixtures named `MADE_UP` were invented for the tests and say so in their first
-lines. `assignment_s1_builder_layout_PASTED.md` is the task builder's layout as you pasted it.
-There is no real portal report in the repository yet.
+The tests read the real reference documents and write only to a temporary folder. They run on a
+small made-up slice built in that folder, so they need no universe data; `test_real_slices.py`
+additionally checks the facts the tools assume (the clock cut, Slack and Gmail id conventions, which
+seats own a mailbox) on every slice that is downloaded, and skips the rest. Fixtures named
+`MADE_UP` were invented for the tests and say so in their first lines.
+`assignment_s1_builder_layout_PASTED.md` is the task builder's layout as you pasted it. There is no
+real PY-9 portal report, run file or verifier screen in the repository yet.

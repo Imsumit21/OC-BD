@@ -272,6 +272,35 @@ class Recording(Base):
         self.file(RUBRIC_NONFAIL)                                   # 09_Rubrics.json is still the template's "[]"
         self.assertIsNone(self.predictions()[1]["reviewed_sha256"])
 
+    def test_a_printed_hash_is_compared_with_the_file_in_the_forms_a_portal_may_hash(self):
+        prompt = self.task / "04_Prompt.txt"
+        prompt.write_bytes(b"words the user typed")                                   # no final newline
+        import hashlib
+        as_portal = hashlib.sha256(b"words the user typed\n").hexdigest()               # the portal added one
+        report_file = self.tmp / "printed.md"
+        report_file.write_text(f"## PROMPT EVALUATION REPORT\n### FINAL VERDICT: PASS\nReviewed prompt SHA-256: {as_portal[:12]}\n")
+        record, _ = self.file(report_file)
+        self.assertEqual(record["reviewed"]["printed_hashes"], {"04_Prompt.txt": "current"})
+        self.assertEqual((self.task / record["reviewed"]["copy"]).read_bytes(), b"words the user typed")
+        prompt.write_bytes(b"words the user typed, then edited")
+        record, _ = self.file(report_file)
+        self.assertEqual(record["reviewed"]["printed_hashes"], {"04_Prompt.txt": "differs"})
+        self.assertTrue(any("reviewed other bytes" in n for n in record["notes"]))
+        self.assertEqual(len(list((self.task / "Working_Files" / "reviewed").iterdir())), 2)   # both revisions kept
+
+    def test_a_local_check_of_the_same_bytes_is_paired_with_the_portal_verdict(self):
+        import taskfiles
+        (self.task / "04_Prompt.txt").write_text("words the user typed\n")
+        taskfiles.save_check(self.task, "prompt", ["04_Prompt.txt"], [taskfiles.finding("prompt.x", "prompt.absolute_dates", "warn", "m")],
+                             predicts="FAIL", now="2026-12-09T09:00:00Z")
+        record, _ = self.file(PROMPT_FAIL)
+        self.assertEqual(record["local_check"]["verdict"], "FAIL")
+        line = self.predictions()[0]
+        self.assertEqual((line["local"]["verdict"], line["portal"]["verdict"], line["agree"]), ("FAIL", "FAIL", True))
+        (self.task / "04_Prompt.txt").write_text("edited after the check\n")
+        record, _ = self.file(RUBRIC_NONFAIL)
+        self.assertIsNone(record["local_check"])
+
     def test_report_for_another_attempt_is_stored_with_a_note(self):
         other = self.tmp / "other_attempt.md"
         other.write_text(PROMPT_FAIL.read_text().replace("FIXTURE-ATTEMPT-0000", "FIXTURE-ATTEMPT-9999"))
@@ -315,7 +344,7 @@ class CommandLine(Base):
         code, out, _ = self.cli(str(PROMPT_FAIL), "--task", self.LABEL)
         self.assertEqual(code, 0)
         for fragment in ("REPORT FILED", "review    /prompt", "verdict   FAIL", "MATCH prompt.no_meta_terms",
-                         "CANDIDATE RULE", "The reader is a guess"):
+                         "CANDIDATE RULE", "not yet to a PY-9 one"):
             self.assertIn(fragment, out)
         code, out, _ = self.cli(str(PROMPT_FAIL), "--task", self.LABEL, "--json", "--dry-run")
         self.assertEqual(json.loads(out)["verdict"], "FAIL")

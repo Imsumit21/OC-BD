@@ -121,6 +121,23 @@ def check_learnings_md(text):
     return problems
 
 
+def unfilled(text):
+    """Lessons whose title or a field is still empty (as /task-archive leaves them). -> ['<section> / lesson <n>: <fields>']"""
+    out, body = [], re.sub(r"```.*?```", "", text, flags=re.S)
+    for part in re.split(r"^(?=## )", body, flags=re.M)[1:]:
+        heading = part.splitlines()[0].strip()
+        if heading == FORMAT_HEADING:
+            continue
+        for lesson in re.split(r"^(?=### )", part, flags=re.M)[1:]:
+            title = lesson.splitlines()[0]
+            empty = [name for name, value in re.findall(r"^- \*\*(.+?):\*\*(.*)$", lesson, flags=re.M) if not value.strip()]
+            if not re.sub(r"^###\s*\d*\.?", "", title).strip():
+                empty.insert(0, "title")
+            if empty:
+                out.append(f"{heading[3:]} / lesson {title[4:].strip() or '?'}: {', '.join(empty)}")
+    return out
+
+
 def section_skeleton(label, slice_name, attempt_id, date):
     lines = [f"## {label} · {slice_name} · attempt {attempt_id} · {date}", "", "### 1. "]
     lines += [f"- **{field}:** " for field in LESSON_FIELDS]
@@ -151,6 +168,9 @@ def main(argv):
         problems = check_all()
         for problem in problems:
             print("PROBLEM " + problem)
+        notes = LEARNINGS / LEARNINGS_MD
+        for open_lesson in unfilled(notes.read_text(encoding="utf-8")) if notes.is_file() else []:
+            print("TO WRITE " + open_lesson)
         print(f"{len(read_jsonl(LEARNINGS / PREDICTIONS))} prediction lines, "
               f"{len(read_jsonl(LEARNINGS / CANDIDATES))} candidate rules, {len(problems)} problems")
         return 1 if problems else 0

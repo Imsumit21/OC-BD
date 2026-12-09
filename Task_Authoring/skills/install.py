@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Link the Task_Authoring skills into <workspace>/.claude/skills, so /task-new and /task-report work.
+"""Link the Task_Authoring skills into <workspace>/.claude/skills, so /create-goal, /create-scenario and the other commands work.
 
     python3 -I Task_Authoring/skills/install.py               link every skill folder that holds a SKILL.md
     python3 -I Task_Authoring/skills/install.py --dry-run     show what would change

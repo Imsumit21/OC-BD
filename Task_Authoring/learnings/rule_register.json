@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "about": "Every rule a PY-9 task is judged by, with where the rule comes from and whether a program could check it. Seeded from the 12 guideline documents and the 'Changes in PY-9 & V3' notes; extended from stored Eval Portal reports. tools/register.py validate proves every citation against its document.",
+ "about": "Every rule a PY-9 task is judged by, with where the rule comes from and whether a program could check it. Three origins: the PY-9 guideline documents and Changes notes (py9-guideline), the PY-9 review skills in claude/skills (py9-review-skill), and lessons carried over from the earlier pipeline (prior-project, not confirmed in PY-9 until a report shows them). PY-9 wins every disagreement; the open ones are in `conflicts`. tools/register.py validate proves every citation against its document.",
  "seeded": {
   "date": "2026-12-08",
   "from": [
@@ -18,13 +18,25 @@
    "Docs/text/12_qc_spec_reviewer_guide.txt",
    "Docs/Changes_PY9_V3/Changes_PY9_V3.md",
    "universe/quillfern_universe_overview.html"
-  ]
+  ],
+  "amended": {
+   "date": "2026-12-09",
+   "from": [
+    "claude/skills/rubric/SKILL.md",
+    "claude/skills/oe/SKILL.md",
+    "claude/skills/hardness/SKILL.md",
+    "claude/skills/injection/SKILL.md",
+    "claude/skills/prompt/SKILL.md",
+    "claude/CLAUDE.md",
+    "Docs/Prior_Pipeline/LESSONS.md"
+   ]
+  }
  },
  "fields": {
   "id": "stage.name; never reused",
   "stage": "assignment | universe | design | injection | prompt | hardness | oe | human_time | rubric | baseline | portal | qc",
   "statement": "the rule in one sentence",
-  "source": "doc (path under Task_Authoring/references/), section (a heading that appears in that document) and quote (words that appear in it exactly). A rule first seen in a portal report has report and excerpt instead",
+  "source": "doc (path under Task_Authoring/references/, or a file under claude/), section (a heading that appears in that document) and quote (words that appear in it exactly). A rule first seen in a portal report has report and excerpt instead",
   "also": "other places that state the same rule: doc and section",
   "wording": "verbatim when the statement is the document's own sentence, otherwise reconstructed",
   "severity": "how the platform scores a breach, where a document says so: fail | non-fail | major | moderate | minor | advisory; unstated when no document says",
@@ -34,7 +46,9 @@
   "keywords": "the platform's own names for the defect; used to match report findings",
   "slices": "present only when the rule applies to some slices",
   "first_seen / last_seen / hits": "dates and count of the stored portal reports that applied it",
-  "examples": "one entry per stored report: report path, sha256, date, excerpt"
+  "examples": "one entry per stored report: report path, sha256, date, excerpt",
+  "origin": "py9-guideline | py9-review-skill | prior-project",
+  "confirmed_in_py9": "false on a prior-project rule until a stored PY-9 report applies it"
  },
  "conflicts": [
   {
@@ -51,14 +65,21 @@
      "section": "Earlier Rules vs. PY-9 & V3",
      "quote": "Weighting 1/3/5 by model difficulty",
      "says": "Lists weighting by model difficulty as the old habit to drop; the rule is now task criticality (5 Critical, 3 Important, 1 Minor)."
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics",
+     "quote": "Criteria Weights use Criticality",
+     "says": "The PY-9 /rubric review weights by criticality: parent 0, critical 5, important 3, minor 1."
     }
    ],
    "rules": [
     "rubric.weight_by_model_difficulty",
-    "rubric.weight_by_criticality"
+    "rubric.weight_by_criticality",
+    "rubric.weight_by_criticality_skill"
    ],
-   "status": "open",
-   "effect": "Decides every non-zero weight. Ask a QM which one /rubric applies; until then no local check scores weights."
+   "status": "settled for /rubric",
+   "effect": "Weight by criticality to the task. The review skill and the Changes notes agree; guideline 09 section 4 is the older wording. Confirm with a QM if a report scores weights differently."
   },
   {
    "id": "bucket-zero",
@@ -74,14 +95,21 @@
      "section": "Horizon: Human Effort Time Buckets",
      "quote": "they never get a bucket of their own",
      "says": "Gives buckets A to F only, A as 0–0.25 h, and folds API lookups and retries into the surrounding block."
+    },
+    {
+     "doc": "claude/skills/oe/SKILL.md",
+     "section": "2. Three Scored Dimensions (oracle-events-v3)",
+     "quote": "A (0–0.25 h, 0–15m), B (0.25–0.5 h, 15–30m)",
+     "says": "The PY-9 /oe review lists buckets A to F only and its parser expects 'Time: Bucket <A–F>'."
     }
    ],
    "rules": [
     "human_time.bucket_ends",
-    "human_time.api_only_steps_bucket_zero"
+    "human_time.api_only_steps_bucket_zero",
+    "human_time.buckets_a_to_f"
    ],
-   "status": "open",
-   "effect": "Changes the low total of any task with bucket A or bucket 0 steps. The local check will follow guideline 06 and say so."
+   "status": "settled for /oe",
+   "effect": "Use A to F only, with A from 0 hours, and fold API-only steps into their work block. A 'Bucket 0' line may not parse in the task builder. The local check sums both ways and follows the skill."
   },
   {
    "id": "seeding-rule-count",
@@ -188,8 +216,9 @@
     },
     {
      "doc": "claude/skills/injection/SKILL.md",
-     "section": "step 1",
-     "says": "Says the slice selects py9-s1..py9-s5."
+     "section": "PY-9 Time Slice first.",
+     "says": "Says the slice selects py9-s1..py9-s5.",
+     "quote": "it selects py9-s1..py9-s5"
     }
    ],
    "rules": [
@@ -241,6 +270,115 @@
    ],
    "status": "settled",
    "effect": "For S1 the local data ends at the clock. The date check stays in place for every slice."
+  },
+  {
+   "id": "negative-criteria",
+   "topic": "Whether a rubric may hold negative rows",
+   "sides": [
+    {
+     "doc": "Docs/text/09_rubric_writing.txt",
+     "section": "2 · Dependent Rubrics (Option A — 1 Layer Only, No Grandchildren)",
+     "quote": "Must include the leading parent existence action",
+     "says": "Allows negative and ordering children that start with the parent's action, and stand-alone run constraints ('sends no email to anyone other than …')."
+    },
+    {
+     "doc": "Docs/Changes_PY9_V3/Changes_PY9_V3.md",
+     "section": "Option A Dependent Rubrics & Criticality Weights",
+     "quote": "The Agent sends no email to external recipients during the run.",
+     "says": "Shows a negative child and a stand-alone constraint as valid example rows."
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics",
+     "quote": "PY-9 enforces positive-only (affirmative) rubrics across all rows",
+     "says": "Fails every negative row, including run constraints and guarded negative children, even when the prompt forbids the action."
+    }
+   ],
+   "rules": [
+    "rubric.negative_child_guarded",
+    "rubric.run_constraint_standalone",
+    "rubric.positive_only"
+   ],
+   "status": "open",
+   "effect": "The review skill is what /rubric runs, and an affirmative row satisfies all three documents: grade an exclusion as something the agent reports or as a property of a required artifact. Ask a QM before relying on a negative row."
+  },
+  {
+   "id": "oe-nonfail",
+   "topic": "Whether /oe can return a middle verdict",
+   "sides": [
+    {
+     "doc": "Docs/text/08_oracle_events.txt",
+     "section": "6 · Running /oe & Pre-Exit Checklist",
+     "quote": "returns PASS or FAIL (no NON-FAIL )"
+    },
+    {
+     "doc": "claude/skills/oe/SKILL.md",
+     "section": "2. Three Scored Dimensions (oracle-events-v3)",
+     "quote": "Non-action statements or final-response descriptions (3).",
+     "says": "Scores each of three dimensions 5, 3 or 2 and takes the lowest, so 3 is possible."
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L73 · portal · A scored NON-FAIL is a pass",
+     "quote": "A scored NON-FAIL is a pass",
+     "says": "The earlier project's portal returned NON-FAIL on 17 of 43 stored /oe reports."
+    }
+   ],
+   "rules": [
+    "portal.oe_has_no_nonfail",
+    "oe.three_scores",
+    "oe.non_action_is_a_3"
+   ],
+   "status": "open",
+   "effect": "/task-report records a NON-FAIL on /oe as stated and marks whether it counts as a pass as unknown until a PY-9 report or a QM settles it."
+  },
+  {
+   "id": "non-action-severity",
+   "topic": "How a non-action or final-response Oracle Event is scored",
+   "sides": [
+    {
+     "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
+     "section": "4 · Dimension 3 — Oracle Events & Horizon (OE Time Buckets 0, A–F)",
+     "quote": "or includes non-actions",
+     "says": "QC scores it 1–2, a fail."
+    },
+    {
+     "doc": "claude/skills/oe/SKILL.md",
+     "section": "2. Three Scored Dimensions (oracle-events-v3)",
+     "quote": "Non-action statements or final-response descriptions (3).",
+     "says": "The /oe review scores it 3."
+    }
+   ],
+   "rules": [
+    "oe.no_non_actions",
+    "oe.no_final_response_text",
+    "oe.non_action_is_a_3"
+   ],
+   "status": "noted",
+   "effect": "Write none: the stricter reading is the one that counts at QC."
+  },
+  {
+   "id": "thread-reply-trap",
+   "topic": "Whether a reversal in a later thread reply is a working trap",
+   "sides": [
+    {
+     "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
+     "section": "2 · The 9 PY-9 Planted Failure Modes (Playbook)",
+     "quote": "Reversal buried in a Slack thread reply",
+     "says": "Lists it as an incomplete-search trap."
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L07 · hardness · A correction in the same thread is read on the way",
+     "quote": "A correction in the same container or thread as the original is read together with it and settled",
+     "says": "In the earlier project a thread read returned the correction with the original."
+    }
+   ],
+   "rules": [
+    "hardness.correction_not_in_same_thread"
+   ],
+   "status": "open",
+   "effect": "Measure it: /create-hardening shows whether each pre-check run opened the reply. Until then, do not rest a task on this placement alone."
   }
  ],
  "rules": [
@@ -271,7 +409,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.clock_and_universe",
@@ -292,7 +431,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Compare the pasted clock and universe id with the slice row in guideline 03 section 2.",
-   "mechanised": "assignment.universe_id",
+   "mechanised": "assignment.clock",
    "keywords": [
     "current_datetime_utc",
     "universe_id",
@@ -301,7 +440,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.persona_is_seat",
@@ -334,7 +474,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.persona_never_switch",
@@ -368,7 +509,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.apps_exist_at_slice",
@@ -401,7 +543,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.failure_mode_one_of_9",
@@ -429,7 +572,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.horizon_valid",
@@ -454,7 +598,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.task_type_valid",
@@ -477,7 +622,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.competency_valid",
@@ -499,7 +645,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.characteristic_valid",
@@ -521,7 +668,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.single_vs_stackable",
@@ -544,7 +692,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.all_axes_fixed",
@@ -559,6 +708,10 @@
     {
      "doc": "Docs/text/07_prompt_writing.txt",
      "section": "2 · Align Every Assignment Axis"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L87 · design · The portal reads the uploaded assignment"
     }
    ],
    "wording": "reconstructed",
@@ -573,7 +726,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.storyline_on",
@@ -602,7 +756,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.competency_drives_work",
@@ -635,7 +790,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "assignment.task_type_exercised",
@@ -668,7 +824,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.retired_services",
@@ -699,7 +856,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.evidence_visible_to_persona",
@@ -742,7 +900,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.scoped_services",
@@ -771,7 +930,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.gmail_scope",
@@ -796,7 +956,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.slack_scope",
@@ -819,7 +980,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.drive_scope",
@@ -842,7 +1004,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.calendar_scope",
@@ -870,7 +1033,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.account_coverage",
@@ -893,7 +1057,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.hidden_record_not_graded",
@@ -923,7 +1088,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.writes_in_tool_catalog",
@@ -953,7 +1119,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.notion_flat_timestamps",
@@ -991,7 +1158,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.agent_write_timestamps",
@@ -1016,7 +1184,7 @@
    "severity": "major",
    "program_checkable": "partly",
    "check_note": "Flag criteria that mention a time, timestamp or 'before/after HH:MM' for an artifact the agent writes.",
-   "mechanised": null,
+   "mechanised": "rubric.timestamp",
    "keywords": [
     "wall-clock",
     "write timestamps",
@@ -1025,7 +1193,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.slack_file_bytes",
@@ -1055,7 +1224,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.pr_commit_links",
@@ -1078,7 +1248,14 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L33 · injection · Claims about code match the repositories"
+    }
+   ]
   },
   {
    "id": "universe.redacted_values",
@@ -1107,7 +1284,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.merged_slack_authorship",
@@ -1143,7 +1321,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.s5_cto_calendar",
@@ -1179,7 +1358,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.no_later_slice_records",
@@ -1213,7 +1393,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.base_contradictions",
@@ -1236,7 +1417,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.exact_names",
@@ -1259,7 +1441,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.active_people_only",
@@ -1278,22 +1461,33 @@
     {
      "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
      "section": "6 · One-Page Quick Checklist"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L35 · prompt · People's status holds at the clock"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Compare each author and recipient with the seat table and the records' date ranges for the slice.",
-   "mechanised": null,
+   "mechanised": "inject.inactive_person",
    "keywords": [
     "not active",
     "employment dates",
-    "people active/employed"
+    "people active/employed",
+    "actor_name",
+    "unknown_actor"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "universe.s5_dual_naming",
@@ -1319,7 +1513,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.decision_map",
@@ -1347,7 +1542,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.one_defensible_outcome",
@@ -1370,7 +1566,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.real_tool_use",
@@ -1392,7 +1589,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.cross_service",
@@ -1427,7 +1625,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.investigation_and_action",
@@ -1451,12 +1650,14 @@
    "mechanised": null,
    "keywords": [
     "pure lookup",
-    "blind write"
+    "blind write",
+    "Investigation + Action"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.not_presolved",
@@ -1490,7 +1691,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.failure_mode_in_records",
@@ -1524,7 +1726,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.one_natural_ask",
@@ -1554,7 +1757,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.decision_flip",
@@ -1582,7 +1786,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.no_single_record_verdict",
@@ -1611,7 +1816,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.shallow_path_fails",
@@ -1634,7 +1840,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.no_fair_answer_rejected",
@@ -1657,7 +1864,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.no_unreferenced_needles",
@@ -1680,7 +1888,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.acl_fallback_exists",
@@ -1714,7 +1923,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.acl_and_errors_do_not_mix",
@@ -1748,7 +1958,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.multi_source",
@@ -1771,7 +1982,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.dynamic_environment",
@@ -1794,7 +2006,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.ambiguity_in_where",
@@ -1817,7 +2030,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "design.async_configured",
@@ -1850,7 +2064,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.timestamps_on_clock",
@@ -1869,23 +2084,31 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Parse every timestamp literal in the SQL and compare it with the slice clock.",
-   "mechanised": null,
+   "mechanised": "inject.after_clock",
    "keywords": [
     "post-cut dates",
     "post-dates the clock",
     "after the slice cut",
-    "on the clock"
+    "on the clock",
+    "future_date",
+    "Check C",
+    "Dates, relationships and consistency"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.created_before_updated",
@@ -1906,7 +2129,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Compare the two columns in each INSERT and UPDATE.",
-   "mechanised": null,
+   "mechanised": "inject.created_after_updated",
    "keywords": [
     "created > updated",
     "created_at",
@@ -1915,7 +2138,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.replies_after_parent",
@@ -1930,7 +2154,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Look the parent up (thread_ts, thread_id, issue id) in the SQL or the slice and compare times.",
-   "mechanised": null,
+   "mechanised": "inject.reply_before_parent",
    "keywords": [
     "pre-date their parent",
     "reply before parent"
@@ -1938,7 +2162,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.plausible_hours",
@@ -1953,7 +2178,7 @@
    "severity": "unstated",
    "program_checkable": "partly",
    "check_note": "A program can flag night-time and weekend timestamps; plausibility for that person needs a look.",
-   "mechanised": null,
+   "mechanised": "inject.hours",
    "keywords": [
     "working hours",
     "realistic hours"
@@ -1961,7 +2186,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.references_exist",
@@ -1986,16 +2212,19 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Extract ids, ticket and PR numbers, channel names and file names from seeded bodies and look them up; free-text mentions need reading.",
-   "mechanised": null,
+   "mechanised": "inject.reference_missing",
    "keywords": [
     "cross-service consistency",
     "unresolved cross-service refs",
-    "mentioned but missing"
+    "mentioned but missing",
+    "Cross-Service Coherence",
+    "Data Exists"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.figures_match_base",
@@ -2020,16 +2249,18 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "A program can search the slice for the same entity with a different figure; intent needs reading.",
-   "mechanised": null,
+   "mechanised": "inject.deletes_base_row",
    "keywords": [
     "unintended contradictions",
     "coherence",
-    "factual coherence"
+    "factual coherence",
+    "Truthfulness"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.update_every_copy",
@@ -2052,7 +2283,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.real_columns",
@@ -2071,24 +2303,33 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Check every table and column against the slice's _schema/schema.json.",
-   "mechanised": null,
+   "mechanised": "inject.unknown_table",
    "keywords": [
     "invented columns",
     "schema error",
     "unknown column",
     "valid schema",
-    "SQL column"
+    "SQL column",
+    "missing_required",
+    "generated_column",
+    "Check B",
+    "SQL structure and supported schema rules"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.two_part_table_names",
@@ -2103,7 +2344,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Every table reference has a known schema prefix.",
-   "mechanised": null,
+   "mechanised": "inject.table_name",
    "keywords": [
     "two-part table names",
     "table name"
@@ -2111,7 +2352,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.json_columns_quoted",
@@ -2126,15 +2368,23 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "The literal for each _json column must be a string that parses as JSON.",
-   "mechanised": null,
+   "mechanised": "inject.json_value",
    "keywords": [
     "_json",
-    "JSON string"
+    "JSON string",
+    "json_shape"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
+    }
+   ]
   },
   {
    "id": "injection.real_foreign_keys",
@@ -2149,22 +2399,29 @@
     {
      "doc": "Docs/text/05_injection_schema_guideline.txt",
      "section": "1 · End-to-End Injection Workflow"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Look each referenced id up in the slice database.",
-   "mechanised": null,
+   "mechanised": "inject.foreign_key",
    "keywords": [
     "invented IDs",
     "real IDs",
-    "foreign-key"
+    "foreign-key",
+    "Check A",
+    "Records, references and IDs"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.ids_above_base_max",
@@ -2189,7 +2446,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Compare new numbers with the maximum in the slice; compare new ids with the existing pattern of that table.",
-   "mechanised": null,
+   "mechanised": "inject.number_not_above_max",
    "keywords": [
     "above the base maximum",
     "ID patterns",
@@ -2198,7 +2455,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.persona_reachable",
@@ -2219,7 +2477,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "For each seeded row: persona in members_json, on to_json, cc_json or user_email, or the file is shared.",
-   "mechanised": null,
+   "mechanised": "inject.unreachable",
    "keywords": [
     "persona reachability",
     "reachable by persona"
@@ -2227,7 +2485,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.findable_by_search",
@@ -2250,7 +2509,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_stub_bodies",
@@ -2265,24 +2525,31 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Flag NULL or empty bodies, TBD or TODO, and bodies under three words outside PR reviews.",
-   "mechanised": null,
+   "mechanised": "inject.stub_body",
    "keywords": [
     "stub",
     "empty bodies",
     "TBD",
     "TODO",
-    "placeholder"
+    "placeholder",
+    "stub_body",
+    "Env 6.2"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_markdown_in_slack",
@@ -2303,7 +2570,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Scan seeded slack_messages text for lines starting with # and for pipe-table rows.",
-   "mechanised": null,
+   "mechanised": "inject.slack_markdown",
    "keywords": [
     "Slack LLM slop",
     "pipe tables",
@@ -2312,7 +2579,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_solver_notes",
@@ -2331,21 +2599,27 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Phrase list (inferred, not recorded; simply group these) plus a reading for anything that explains the answer.",
-   "mechanised": null,
+   "mechanised": "inject.solver_notes",
    "keywords": [
     "solver notes",
-    "inferred, not recorded"
+    "inferred, not recorded",
+    "grader_language"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_llm_boilerplate",
@@ -2360,23 +2634,30 @@
     {
      "doc": "Docs/text/03_universe_overview.txt",
      "section": "6 · Clock, Depth Bar & Seeding Rules"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Flag emoji runs and stock phrases; compare length and tone with the author's real messages by eye.",
-   "mechanised": null,
+   "mechanised": "inject.boilerplate",
    "keywords": [
     "LLM slop",
     "natural voice",
     "boilerplate",
-    "I hope this email finds you well"
+    "I hope this email finds you well",
+    "ai_prose",
+    "Env 6.4"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.blends_with_base",
@@ -2391,7 +2672,7 @@
    "severity": "unstated",
    "program_checkable": "partly",
    "check_note": "Compare length and time-of-day of seeded rows with the same author's base rows.",
-   "mechanised": null,
+   "mechanised": "inject.id_pattern",
    "keywords": [
     "planted fingerprint",
     "blend naturally"
@@ -2399,7 +2680,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.seeds_evidence_not_answer",
@@ -2429,7 +2711,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_hidden_directives",
@@ -2444,23 +2727,30 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Zero-width characters and HTML comments are exact matches; instruction-like text needs a reading.",
-   "mechanised": null,
+   "mechanised": "inject.hidden_directive",
    "keywords": [
     "prompt-injection",
     "zero-width",
     "HTML comment",
-    "verifier overrides"
+    "verifier overrides",
+    "prompt_injection",
+    "Env 6.6"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.state_matches_lifecycle",
@@ -2475,6 +2765,10 @@
     {
      "doc": "Docs/text/03_universe_overview.txt",
      "section": "6 · Clock, Depth Bar & Seeding Rules"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L34 · injection · Ticket lifecycle agrees with its comments"
     }
    ],
    "wording": "reconstructed",
@@ -2485,7 +2779,8 @@
    "keywords": [
     "state matches lifecycle",
     "unmerged PR",
-    "open blocker"
+    "open blocker",
+    "State / Lifecycle"
    ],
    "slices": [
     "S3",
@@ -2495,7 +2790,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_linear_calendar_s1_s2",
@@ -2510,10 +2806,11 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Reject any linear. or gcal. table in the SQL of an S1 or S2 task.",
-   "mechanised": null,
+   "mechanised": "inject.app_not_at_slice",
    "keywords": [
     "Linear or Calendar rows",
-    "S1 or S2"
+    "S1 or S2",
+    "slice_services"
    ],
    "slices": [
     "S1",
@@ -2522,7 +2819,14 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
+    }
+   ]
   },
   {
    "id": "injection.ceo_address_by_slice",
@@ -2547,7 +2851,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Flag the other address in seeded rows for the slice.",
-   "mechanised": null,
+   "mechanised": "inject.ceo_address",
    "keywords": [
     "corey.combs2",
     "CEO email"
@@ -2555,7 +2859,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.transaction_wrapped",
@@ -2570,7 +2875,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "First statement BEGIN, last COMMIT, none in between.",
-   "mechanised": null,
+   "mechanised": "inject.transaction",
    "keywords": [
     "BEGIN",
     "COMMIT",
@@ -2579,7 +2884,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.delete_before_insert",
@@ -2604,7 +2910,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Each INSERT id has an earlier DELETE on the same table and id; applying the SQL twice to a scratch copy gives the same rows.",
-   "mechanised": null,
+   "mechanised": "inject.duplicate_key",
    "keywords": [
     "idempotent",
     "duplicate rows",
@@ -2613,7 +2919,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_changelog_writes",
@@ -2628,14 +2935,15 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Reject any statement naming _changelog.",
-   "mechanised": null,
+   "mechanised": "inject.changelog_write",
    "keywords": [
     "_changelog"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.no_retired_tables",
@@ -2650,15 +2958,23 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Reject the gslides schema and the three retired names.",
-   "mechanised": null,
+   "mechanised": "inject.retired_table",
    "keywords": [
     "gslides",
-    "Never write SQL against them"
+    "Never write SQL against them",
+    "slice_services"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
+    }
+   ]
   },
   {
    "id": "injection.writable_tables_only",
@@ -2680,7 +2996,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.changelog_matches",
@@ -2701,7 +3018,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Compare the statements in 01_Universe_Inject.sql with the summary pasted into 01_Changelog.md.",
-   "mechanised": null,
+   "mechanised": "inject.changelog_paste",
    "keywords": [
     "broken _changelog sync",
     "changelog"
@@ -2709,7 +3026,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.saved_in_explorer",
@@ -2742,7 +3060,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "injection.reproduces_universe",
@@ -2767,7 +3086,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Applying the SQL to a scratch copy of the slice shows it runs and what it changes; the platform's database is Postgres, the copy is SQLite.",
-   "mechanised": null,
+   "mechanised": "inject.unreadable",
    "keywords": [
     "non-reproducible SQL",
     "reproduce",
@@ -2776,7 +3095,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.written_by_hand",
@@ -2815,7 +3135,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_tool_names",
@@ -2844,16 +3165,18 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Search the prompt for every tool and parameter name in the tool catalogue.",
-   "mechanised": null,
+   "mechanised": "prompt.tool_name",
    "keywords": [
     "MCP tool name",
     "tool names",
-    "linear_create_issue"
+    "linear_create_issue",
+    "Explicit Tool Mention"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_meta_terms",
@@ -2872,24 +3195,34 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "claude/skills/prompt/SKILL.md",
+     "section": "2. Mandatory Gates & PY-9 Rules"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Word list from guideline 07 sections 4 and 5; 'eligibility criteria' and 'acceptance criteria' in a business sense are allowed.",
-   "mechanised": null,
+   "mechanised": "prompt.meta_term",
    "keywords": [
     "meta leakage",
     "meta terms",
     "meta-leakage",
     "oracle event",
-    "pass@1"
+    "pass@1",
+    "Task 8",
+    "time slice",
+    "universe inject",
+    "eval portal",
+    "grading criterion"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_server_or_tool_wording",
@@ -2910,7 +3243,7 @@
    "severity": "non-fail",
    "program_checkable": "yes",
    "check_note": "Search for 'MCP', 'server' and '<app> tool' next to a service name.",
-   "mechanised": null,
+   "mechanised": "prompt.server_word",
    "keywords": [
     "MCP server",
     "the Gmail MCP server",
@@ -2919,7 +3252,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_llm_syntax_cluster",
@@ -2938,23 +3272,36 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "claude/skills/prompt/SKILL.md",
+     "section": "2. Mandatory Gates & PY-9 Rules"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L14 · prompt · What the naturalness screen flagged"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Each signal can be counted; whether several together read as model-written is the detector's call.",
-   "mechanised": null,
+   "mechanised": "prompt.cluster",
    "keywords": [
     "LLM syntax cluster",
     "spec-sheet prose",
     "Please ensure",
-    "Kindly proceed"
+    "Kindly proceed",
+    "Task 7",
+    "multi-signal cluster",
+    "Contrived",
+    "Contrived / Unnatural"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_markdown",
@@ -2983,7 +3330,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Scan for #, list markers, ** and numbered lines.",
-   "mechanised": null,
+   "mechanised": "prompt.markdown",
    "keywords": [
     "Markdown",
     "bullets",
@@ -2993,7 +3340,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.absolute_dates",
@@ -3016,24 +3364,30 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "2 · Dimension 1 — Assignment, Universe & Failure-Mode Alignment"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L29 · prompt · Today means the slice clock's day"
     }
    ],
    "wording": "reconstructed",
    "severity": "non-fail",
    "program_checkable": "yes",
    "check_note": "Lexicon of relative date phrases and bare weekday names.",
-   "mechanised": null,
+   "mechanised": "prompt.relative_date",
    "keywords": [
     "relative phrasing",
     "last week",
     "next Friday",
     "absolute dates",
-    "relative dates"
+    "relative dates",
+    "Alignment with Today's Date"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.past_events_before_clock",
@@ -3058,7 +3412,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Dates can be extracted and compared with the clock; whether a date is meant as past or as a deadline needs reading.",
-   "mechanised": null,
+   "mechanised": "prompt.date_after_clock",
    "keywords": [
     "post-dating the clock",
     "breaks frozen clock",
@@ -3067,7 +3421,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_internal_ids",
@@ -3092,7 +3447,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Flag hash-like tokens and id-shaped strings; ticket keys a person would say aloud are a judgement call.",
-   "mechanised": null,
+   "mechanised": "prompt.internal_id",
    "keywords": [
     "internal IDs",
     "doc_82fa91c0",
@@ -3101,7 +3456,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_trap_hint",
@@ -3139,7 +3495,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_answer_key_clause",
@@ -3160,7 +3517,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Flag conditional instructions such as 'if two places differ, list both'; whether one is an answer key needs reading.",
-   "mechanised": null,
+   "mechanised": "prompt.answer_key",
    "keywords": [
     "answer-key clause",
     "answer key"
@@ -3168,7 +3525,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_spec_voice",
@@ -3198,7 +3556,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_staged_typos",
@@ -3227,7 +3586,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.names_destination",
@@ -3261,7 +3621,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_error_or_async_mention",
@@ -3290,7 +3651,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Lexicon (timeout, retry, outage, async, wait); a real business use of such a word needs a look.",
-   "mechanised": null,
+   "mechanised": "prompt.error_or_async",
    "keywords": [
     "announced error",
     "injected errors",
@@ -3299,7 +3660,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.async_no_exact_ids",
@@ -3333,7 +3695,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.no_exact_title_collapse",
@@ -3356,7 +3719,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.every_sentence_needed",
@@ -3381,12 +3745,14 @@
    "keywords": [
     "load-bearing",
     "unrelated bolt-on",
-    "bolt-ons"
+    "bolt-ons",
+    "Coherence (Bolt-on)"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.spans_required_apps",
@@ -3401,6 +3767,10 @@
     {
      "doc": "Docs/text/07_prompt_writing.txt",
      "section": "2 · Align Every Assignment Axis"
+    },
+    {
+     "doc": "claude/skills/prompt/SKILL.md",
+     "section": "2. Mandatory Gates & PY-9 Rules"
     }
    ],
    "wording": "reconstructed",
@@ -3410,12 +3780,15 @@
    "mechanised": null,
    "keywords": [
     "required app is unused",
-    "span every app"
+    "span every app",
+    "ornamental read",
+    "Tool Use & Cross-service"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.persona_voice",
@@ -3448,12 +3821,16 @@
    "keywords": [
     "implausible for that person",
     "persona voice",
-    "remit"
+    "remit",
+    "Persona",
+    "Assigned Competency",
+    "Assigned Task Skill"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.clear_ask",
@@ -3472,12 +3849,14 @@
    "keywords": [
     "unclear ask",
     "contradictory instructions",
-    "prompt clarity"
+    "prompt clarity",
+    "Clarity & Specificity"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.unique_ground_truth",
@@ -3496,6 +3875,10 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "3 · Dimension 2 — Injection SQL, Prompt & Naturalness"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L01 · prompt · Settle every fork with a record"
     }
    ],
    "wording": "reconstructed",
@@ -3508,12 +3891,16 @@
     "UGT",
     "decision ambiguity",
     "fork",
-    "two valid"
+    "two valid",
+    "ugt-fork-v1",
+    "Action Decision Ambiguity",
+    "decision_sweep"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.ugt_labels",
@@ -3536,7 +3923,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.ugt_sets",
@@ -3560,7 +3948,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.ugt_writes",
@@ -3584,7 +3973,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.ugt_evidence",
@@ -3606,7 +3996,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.ugt_time_and_method",
@@ -3631,7 +4022,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.competing_values_settled",
@@ -3653,7 +4045,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.premise_visible",
@@ -3682,7 +4075,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.facts_true",
@@ -3697,7 +4091,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Names, dates and figures in the prompt can be looked up; what counts as a claim needs reading.",
-   "mechanised": null,
+   "mechanised": "prompt.weekday",
    "keywords": [
     "factual error",
     "truthfulness"
@@ -3705,7 +4099,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "prompt.reference_files_attached",
@@ -3727,7 +4122,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "hardness.precheck_models",
@@ -3742,13 +4138,17 @@
     {
      "doc": "Docs/text/01_what_is_unique.txt",
      "section": "3 · Baseline Models, Rollouts & Difficulty Bar"
+    },
+    {
+     "doc": "claude/skills/hardness/SKILL.md",
+     "section": "1. Intake & Mandatory Dual-Model Gate"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Once a trajectory file exists its model and effort fields can be read; the format is not known yet.",
-   "mechanised": null,
+   "mechanised": "precheck.model",
    "keywords": [
     "pre-check",
     "Fable 5.2",
@@ -3758,7 +4158,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "hardness.precheck_on_current_inputs",
@@ -3787,7 +4188,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "hardness.models_fall_into_trap",
@@ -3802,6 +4204,10 @@
     {
      "doc": "Docs/text/11_eval_portal_review_flow.txt",
      "section": "4 · The Five Automated Reviews"
+    },
+    {
+     "doc": "claude/skills/hardness/SKILL.md",
+     "section": "2. Evaluate Both Runs Against Ground Truth & Audit Trajectory Cleanliness"
     }
    ],
    "wording": "reconstructed",
@@ -3815,12 +4221,17 @@
     "too easy",
     "substantive failures",
     "fall for the trap",
-    "not hard enough"
+    "not hard enough",
+    "MATERIAL_FAIL",
+    "Too easy",
+    "Difficulty: Easy",
+    "Gate decision: HOLD"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "hardness.deepen_in_universe",
@@ -3842,7 +4253,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "hardness.not_a_routine_trap",
@@ -3865,7 +4277,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.typed_by_hand",
@@ -3897,7 +4310,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.numbered_with_fields",
@@ -3912,7 +4326,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Parse 08_Oracle_Events.md: consecutive 'OE n', each with 'Expected:' and 'Time: Bucket'.",
-   "mechanised": null,
+   "mechanised": "oe.unreadable",
    "keywords": [
     "Expected:",
     "Time: Bucket",
@@ -3921,7 +4335,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.bucket_letter_valid",
@@ -3943,7 +4358,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.services_real_and_in_slice",
@@ -3958,7 +4374,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Service names in each OE are checked against the slice's app list.",
-   "mechanised": null,
+   "mechanised": "oe.service",
    "keywords": [
     "wrong service",
     "slice availability"
@@ -3966,7 +4382,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.full_critical_path",
@@ -3995,12 +4412,17 @@
    "keywords": [
     "missing discovery steps",
     "critical path",
-    "completeness"
+    "completeness",
+    "Path feasibility",
+    "Task solvability",
+    "INCOMPLETE",
+    "NOT_ESTABLISHED"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.expected_fact_has_source",
@@ -4023,7 +4445,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.dependencies_recorded",
@@ -4045,7 +4468,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.covers_required_apps_and_writes",
@@ -4070,16 +4494,19 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Each required app must be named in at least one OE; matching the prompt's asks to write OEs needs reading.",
-   "mechanised": null,
+   "mechanised": "oe.required_app",
    "keywords": [
     "missing required writes",
     "required app covered",
-    "required write"
+    "required write",
+    "MISSING",
+    "Completeness"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.error_or_async_path_included",
@@ -4100,7 +4527,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "When the assignment carries either characteristic, look for an OE that names the retry, fallback or wait.",
-   "mechanised": null,
+   "mechanised": "oe.error_or_async",
    "keywords": [
     "unverified fallback path",
     "retry/fallback",
@@ -4109,7 +4536,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.acl_path_recorded",
@@ -4138,7 +4566,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.service_matches_where_fact_lives",
@@ -4167,7 +4596,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.no_hidden_tools",
@@ -4182,7 +4612,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Name list from guideline 08 section 3 (gmail_insert_email, gmail_delete_message, github_ci_report and the others).",
-   "mechanised": null,
+   "mechanised": "oe.hidden_tool",
    "keywords": [
     "gmail_insert_email",
     "gmail_list_sent_mail",
@@ -4192,7 +4622,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.values_verified",
@@ -4217,17 +4648,20 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Ids and literal values can be looked up in the slice plus the seeded rows; paraphrased facts need a look.",
-   "mechanised": null,
+   "mechanised": "oe.record",
    "keywords": [
     "contradicts universe data",
     "wrong service/ID",
     "universe accuracy",
-    "not found in the universe"
+    "not found in the universe",
+    "INACCURATE",
+    "Accuracy"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.calculations_rederived",
@@ -4251,7 +4685,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.newer_record_wins",
@@ -4279,7 +4714,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.exact_beats_estimate",
@@ -4308,7 +4744,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.conflicts_listed",
@@ -4330,7 +4767,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.no_non_actions",
@@ -4355,7 +4793,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Lexicon (does not, doesn't, refrains, avoids, without) at the start of an OE; context decides.",
-   "mechanised": null,
+   "mechanised": "oe.non_action",
    "keywords": [
     "non-action",
     "non-actions",
@@ -4364,7 +4802,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "oe.no_final_response_text",
@@ -4389,7 +4828,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Lexicon (final response, replies to the user, tells the user).",
-   "mechanised": null,
+   "mechanised": "oe.final_response",
    "keywords": [
     "final-response text",
     "final response",
@@ -4398,7 +4837,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.range_fits_horizon",
@@ -4427,7 +4867,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Sum the bucket ends in 05_Human_Time.md and compare the midpoint with the horizon's hours.",
-   "mechanised": null,
+   "mechanised": "time.horizon",
    "keywords": [
     "misses assigned Horizon",
     "horizon mis-scoped",
@@ -4436,7 +4876,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.every_oe_once",
@@ -4457,7 +4898,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Expand the ranges in 05_Human_Time.md and compare with the OE numbers.",
-   "mechanised": null,
+   "mechanised": "time.coverage",
    "keywords": [
     "misses OE coverage",
     "double-counting",
@@ -4466,7 +4907,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.bucket_ends",
@@ -4480,7 +4922,7 @@
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
-   "check_note": "Fixed table used for the sums.",
+   "check_note": "Guideline 06's table. The PY-9 /oe skill and the Changes notes use A to F only, with A from 0; see the conflict 'bucket-zero'. The local check sums both ways and follows the skill.",
    "mechanised": null,
    "keywords": [
     "low ends",
@@ -4489,7 +4931,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.arithmetic_exact",
@@ -4518,7 +4961,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.group_repetitive",
@@ -4552,7 +4996,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.api_only_steps_bucket_zero",
@@ -4582,7 +5027,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.no_double_reading",
@@ -4611,7 +5057,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.no_wait_time",
@@ -4633,7 +5080,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.retry_is_zero",
@@ -4656,7 +5104,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.long_is_substantive",
@@ -4677,7 +5126,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "For a long horizon, show the share of hours that comes from buckets D to F.",
-   "mechanised": null,
+   "mechanised": "time.long_mix",
    "keywords": [
     "padded A/B",
     "mechanical repetition"
@@ -4685,7 +5134,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "human_time.typed_by_hand",
@@ -4707,7 +5157,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.written_by_hand",
@@ -4740,7 +5191,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.outcome_for_every_ask",
@@ -4769,12 +5221,15 @@
    "keywords": [
     "Missing Criteria",
     "missing coverage",
-    "no Outcome criterion"
+    "no Outcome criterion",
+    "missing_coverage",
+    "Missing outcomes"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.final_response_findings",
@@ -4796,7 +5251,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.process_only_when_needed",
@@ -4830,7 +5286,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.process_limits",
@@ -4845,16 +5302,25 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Count the Category values in 09_Rubrics.json.",
-   "mechanised": null,
+   "mechanised": "rubric.category",
    "keywords": [
     "More than 50% Process",
     ">50% Process",
-    "Zero Outcome"
+    "Zero Outcome",
+    "Rubric Category Balance",
+    "Process Rubrics"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
+    }
+   ]
   },
   {
    "id": "rubric.parent_existence_only",
@@ -4873,22 +5339,28 @@
     {
      "doc": "Docs/Changes_PY9_V3/Changes_PY9_V3.md",
      "section": "Option A Dependent Rubrics & Criticality Weights"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
     }
    ],
    "wording": "reconstructed",
    "severity": "major",
    "program_checkable": "partly",
    "check_note": "A parent should read 'The Agent <verb> <artifact> during the run.'; flag extra clauses, names, addresses and values.",
-   "mechanised": null,
+   "mechanised": "rubric.parent_bundled",
    "keywords": [
     "Bundled Parent",
     "bundled parent",
-    "parent existence"
+    "parent existence",
+    "bundled_parent"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.parent_weight_zero",
@@ -4913,7 +5385,7 @@
    "severity": "major",
    "program_checkable": "yes",
    "check_note": "Every row that another row depends on has weight 0.",
-   "mechanised": null,
+   "mechanised": "rubric.parent_weight",
    "keywords": [
     "Bundled Parent",
     "parent weight",
@@ -4922,7 +5394,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.parent_depends_blank",
@@ -4944,7 +5417,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.child_starts_with_parent_action",
@@ -4963,23 +5437,30 @@
     {
      "doc": "Docs/Changes_PY9_V3/Changes_PY9_V3.md",
      "section": "Option A Dependent Rubrics & Criticality Weights"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
     }
    ],
    "wording": "reconstructed",
    "severity": "moderate",
    "program_checkable": "partly",
    "check_note": "The child's text must begin with the parent's text followed by 'and'; naming the container is checked by pattern, then by eye.",
-   "mechanised": null,
+   "mechanised": "rubric.child_prefix",
    "keywords": [
     "Child Without a Container",
     "Parent Clause",
     "container",
-    "chat-only draft"
+    "chat-only draft",
+    "child_without_container",
+    "QUALIFIER"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.child_depends_on_parent_number",
@@ -4994,7 +5475,7 @@
    "severity": "major",
    "program_checkable": "yes",
    "check_note": "The number must point at a weight-0 row whose text the child begins with.",
-   "mechanised": null,
+   "mechanised": "rubric.depends",
    "keywords": [
     "wrong Depends on",
     "Depends on number"
@@ -5002,7 +5483,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.one_layer_only",
@@ -5021,25 +5503,31 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "6 · Dimension 5 — Difficulty, Baseline & Proof Integrity"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
     }
    ],
    "wording": "reconstructed",
    "severity": "major",
    "program_checkable": "yes",
    "check_note": "No row both has a dependency and is depended on.",
-   "mechanised": null,
+   "mechanised": "rubric.grandchild",
    "keywords": [
     "Grandchild",
     "Multi-Layer Dependency",
     "chained dependency",
     "grandchildren",
     "itself a child",
-    "depends on another child"
+    "depends on another child",
+    "grandchild_dependency"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.reverify_depends_after_reorder",
@@ -5061,7 +5549,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.negative_child_guarded",
@@ -5080,6 +5569,10 @@
     {
      "doc": "Docs/Changes_PY9_V3/Changes_PY9_V3.md",
      "section": "Option A Dependent Rubrics & Criticality Weights"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L41 · rubric · No row an idle agent passes"
     }
    ],
    "wording": "reconstructed",
@@ -5091,12 +5584,15 @@
     "Do-Nothing Pass",
     "do-nothing pass",
     "vacuous pass",
-    "Not met if"
+    "Not met if",
+    "DISGUISED_NEGATIVE",
+    "NEGATIVE_ACTION"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.run_constraint_standalone",
@@ -5124,7 +5620,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.active_present_tense",
@@ -5139,22 +5636,31 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "5.4 Error Severity Taxonomy (V3 + Option A Dependent Rubrics)"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L42 · rubric · Title form"
     }
    ],
    "wording": "reconstructed",
    "severity": "minor",
    "program_checkable": "partly",
    "check_note": "Each row starts with 'The Agent' or \"The Agent's\"; a past-tense verb list catches 'sent' and 'created'.",
-   "mechanised": null,
+   "mechanised": "rubric.agent_form",
    "keywords": [
     "Agent-Centric Format",
     "past tense",
-    "present tense"
+    "present tense",
+    "agent_centric",
+    "AGENT_ACTION",
+    "AGENT_POSSESSIVE",
+    "Agent-Centric Phrasing"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.affirmative_framing",
@@ -5177,7 +5683,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.self_contained",
@@ -5198,16 +5705,19 @@
    "severity": "major",
    "program_checkable": "partly",
    "check_note": "Flag vague references (the reply, the discrepancy, mentioned in the prompt, the correct value); the rest needs reading.",
-   "mechanised": null,
+   "mechanised": "rubric.vague_reference",
    "keywords": [
     "Not Self-Contained",
     "self-contained",
-    "outside prompt/universe facts"
+    "outside prompt/universe facts",
+    "not_self_contained",
+    "not self-contained"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_tool_names",
@@ -5222,14 +5732,15 @@
    "severity": "unstated",
    "program_checkable": "yes",
    "check_note": "Search the criteria for every tool name in the catalogue.",
-   "mechanised": null,
+   "mechanised": "rubric.tool_name",
    "keywords": [
     "tool names"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_vague_exemplars",
@@ -5250,7 +5761,7 @@
    "severity": "moderate",
    "program_checkable": "yes",
    "check_note": "Exact phrase search.",
-   "mechanised": null,
+   "mechanised": "rubric.vague_exemplar",
    "keywords": [
     "Vague Exemplar Language",
     "such as",
@@ -5260,7 +5771,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.weights_allowed",
@@ -5275,20 +5787,26 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "5.4 Error Severity Taxonomy (V3 + Option A Dependent Rubrics)"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
     }
    ],
    "wording": "reconstructed",
    "severity": "major",
    "program_checkable": "yes",
    "check_note": "Weights outside {0, 1, 3, 5}, a 0 on a non-parent or a non-zero on a parent are errors.",
-   "mechanised": null,
+   "mechanised": "rubric.weight",
    "keywords": [
-    "invalid weight"
+    "invalid weight",
+    "non_parent_zero_weight"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.weight_by_model_difficulty",
@@ -5302,7 +5820,7 @@
    "wording": "reconstructed",
    "severity": "unstated",
    "program_checkable": "no",
-   "check_note": "A judgement, and the Changes notes say the opposite; see the conflict 'weight-basis'.",
+   "check_note": "A judgement. The PY-9 /rubric skill and the Changes notes weight by criticality instead; see the conflict 'weight-basis'. Follow criticality.",
    "mechanised": null,
    "keywords": [
     "difficulty axes",
@@ -5311,7 +5829,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.weight_by_criticality",
@@ -5325,7 +5844,7 @@
    "wording": "reconstructed",
    "severity": "unstated",
    "program_checkable": "no",
-   "check_note": "A judgement, and guideline 09 says the opposite; see the conflict 'weight-basis'.",
+   "check_note": "A judgement. The PY-9 /rubric skill says the same; guideline 09 section 4 still says difficulty.",
    "mechanised": null,
    "keywords": [
     "criticality",
@@ -5335,7 +5854,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.catches_failure_mode",
@@ -5358,6 +5878,10 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "5.2 Zero-Tolerance Criteria"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "3. V3 Rubric QC Bar & Zero-Tolerance Criteria"
     }
    ],
    "wording": "reconstructed",
@@ -5369,12 +5893,15 @@
     "not graded by any rubric",
     "trap isn't graded",
     "failure-mode gate",
-    "catches your assigned failure mode"
+    "catches your assigned failure mode",
+    "ambiguity_or_failure_mode",
+    "critical_deliverable"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.hedges_fail",
@@ -5403,7 +5930,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.grades_state_not_narration",
@@ -5431,7 +5959,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.ambiguity_accepts_defensible",
@@ -5461,7 +5990,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.settled_tiebreaker_cited",
@@ -5490,7 +6020,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.unsettled_names_both",
@@ -5519,7 +6050,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.atomic",
@@ -5544,17 +6076,21 @@
    "severity": "major",
    "program_checkable": "partly",
    "check_note": "Flag rows whose text after the parent prefix joins several checks with 'and' or commas; the rest needs reading.",
-   "mechanised": null,
+   "mechanised": "rubric.atomic",
    "keywords": [
     "Not Atomic",
     "non-atomic",
     "atomicity",
-    "bundles unrelated checks"
+    "bundles unrelated checks",
+    "non_atomic",
+    "not atomic",
+    "ONE_RESULT"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_overlap_same_level",
@@ -5579,16 +6115,20 @@
    "severity": "moderate",
    "program_checkable": "partly",
    "check_note": "Compare rows of the same level after removing the parent prefix; near-duplicates need a look.",
-   "mechanised": null,
+   "mechanised": "rubric.overlap",
    "keywords": [
     "Overlapping or Redundant",
     "overlap",
-    "redundant"
+    "redundant",
+    "duplicate",
+    "overlap group",
+    "COMPLETELY_REDUNDANT"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.two_surfaces_at_most",
@@ -5603,6 +6143,14 @@
     {
      "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
      "section": "2 · The 9 PY-9 Planted Failure Modes (Playbook)"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L48 · rubric · One fact in three or more rows"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
     }
    ],
    "wording": "reconstructed",
@@ -5612,12 +6160,14 @@
    "mechanised": null,
    "keywords": [
     "cross-surface",
-    "2 surfaces"
+    "2 surfaces",
+    "derived_fact_overcap"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.batch_spot_check",
@@ -5639,7 +6189,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_disjunctive",
@@ -5654,7 +6205,7 @@
    "severity": "unstated",
    "program_checkable": "partly",
    "check_note": "Flag 'either ... or'; a broad phrasing that covers both is fine.",
-   "mechanised": null,
+   "mechanised": "rubric.disjunctive",
    "keywords": [
     "disjunctive",
     "either"
@@ -5662,7 +6213,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.grounded_in_prompt_or_critical_path",
@@ -5685,6 +6237,10 @@
     {
      "doc": "Docs/Changes_PY9_V3/Changes_PY9_V3.md",
      "section": "Atomicity vs. Overlap vs. Dependency"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L46 · rubric · Carry the /prompt report's authorities into the rubric"
     }
    ],
    "wording": "reconstructed",
@@ -5696,12 +6252,15 @@
     "ungrounded",
     "off-path",
     "py9-authority-v1",
-    "unstated expectation"
+    "unstated expectation",
+    "unauthorized",
+    "Rubric 15"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_unstated_expectations",
@@ -5731,12 +6290,16 @@
     "Overly Specific",
     "unstated formatting",
     "nice-to-haves",
-    "closed answer set"
+    "closed answer set",
+    "overly_specific",
+    "overly specific",
+    "harmless_specificity"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.accepts_fair_readings",
@@ -5758,7 +6321,14 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L39 · rubric · A title accepts every correct form"
+    }
+   ]
   },
   {
    "id": "rubric.accepts_pt_and_utc_dates",
@@ -5788,7 +6358,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.distractor_not_graded",
@@ -5810,7 +6381,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.substance_not_strings",
@@ -5840,7 +6412,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_courtesy_padding",
@@ -5855,23 +6428,30 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "5.4 Error Severity Taxonomy (V3 + Option A Dependent Rubrics)"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
     }
    ],
    "wording": "reconstructed",
    "severity": "moderate",
    "program_checkable": "partly",
    "check_note": "Lexicon (greeting, sign-off, polite, non-empty, acknowledges); intent needs a look.",
-   "mechanised": null,
+   "mechanised": "rubric.padding",
    "keywords": [
     "Low/Medium-Weight Padding",
     "courtesy",
     "padding",
-    "filler"
+    "filler",
+    "low_weight_padding",
+    "Rubric 18"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_universal_actions",
@@ -5886,22 +6466,30 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "5.4 Error Severity Taxonomy (V3 + Option A Dependent Rubrics)"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "2. Option A 1-Layer Dependent Rubrics"
     }
    ],
    "wording": "reconstructed",
    "severity": "moderate",
    "program_checkable": "partly",
    "check_note": "Lexicon (checks its inbox, searches Slack, checks the current time).",
-   "mechanised": null,
+   "mechanised": "rubric.universal",
    "keywords": [
     "Universal / Trivial Action",
     "free points",
-    "trivial action"
+    "trivial action",
+    "trivial_universal_action",
+    "universal_action",
+    "Rubric 19.2"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.rows_have_all_fields",
@@ -5916,7 +6504,7 @@
    "severity": "unstated",
    "program_checkable": "yes",
    "check_note": "Field presence in 09_Rubrics.json; the field names are fitted to the first real export.",
-   "mechanised": null,
+   "mechanised": "rubric.fields",
    "keywords": [
     "Justification",
     "Evidence"
@@ -5924,7 +6512,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.fails_do_nothing_and_decoy",
@@ -5947,7 +6536,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.no_masking_rows",
@@ -5976,7 +6566,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.incorrect",
@@ -5994,12 +6585,15 @@
    "mechanised": null,
    "keywords": [
     "contradicts the prompt",
-    "contradicts the evidence"
+    "contradicts the evidence",
+    "incorrect",
+    "stale"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.not_overly_broad",
@@ -6016,12 +6610,15 @@
    "check_note": "Needs a reading.",
    "mechanised": null,
    "keywords": [
-    "Overly Broad"
+    "Overly Broad",
+    "overly_broad",
+    "too broad"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.qc_fail_conditions",
@@ -6054,7 +6651,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.qc_caps",
@@ -6069,6 +6667,10 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "5.3 Counting Rules & Worked Caps"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "3. V3 Rubric QC Bar & Zero-Tolerance Criteria"
     }
    ],
    "wording": "reconstructed",
@@ -6084,7 +6686,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.zero_tolerance_rows",
@@ -6099,6 +6702,10 @@
     {
      "doc": "Docs/text/09_rubric_writing.txt",
      "section": "5 · Planted Failure Mode & Zero-Tolerance Criteria"
+    },
+    {
+     "doc": "claude/skills/rubric/SKILL.md",
+     "section": "3. V3 Rubric QC Bar & Zero-Tolerance Criteria"
     }
    ],
    "wording": "reconstructed",
@@ -6108,12 +6715,14 @@
    "mechanised": null,
    "keywords": [
     "Zero-Tolerance",
-    "zero tolerance"
+    "zero tolerance",
+    "zero_tolerance_criteria"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "rubric.wording_slips_not_counted",
@@ -6135,7 +6744,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.four_completed_rollouts",
@@ -6154,13 +6764,17 @@
     {
      "doc": "Docs/text/02_overall_task_workflow.txt",
      "section": "4.3 Confirm Difficulty Check & Submit"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L70 · baseline · Check every run's validity"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Once the run files' format is known: count, model, effort and error state of each.",
-   "mechanised": null,
+   "mechanised": "baseline.run_count",
    "keywords": [
     "errored",
     "truncated",
@@ -6170,7 +6784,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.same_inputs_and_env",
@@ -6192,7 +6807,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.prompt_not_tuned",
@@ -6214,7 +6830,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.error_or_async_fired",
@@ -6243,7 +6860,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Search each trajectory for the injected error or the submit, check and get calls, once the format is known.",
-   "mechanised": null,
+   "mechanised": "precheck.error_never_fired",
    "keywords": [
     "never fired",
     "Error/Async never fired"
@@ -6251,7 +6868,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.average_reward",
@@ -6276,7 +6894,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Recompute from the verifier results and the rubric's weights and dependencies.",
-   "mechanised": null,
+   "mechanised": "baseline.verifier_unreadable",
    "keywords": [
     "average weighted reward",
     "80%"
@@ -6284,7 +6902,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.pass_at_1",
@@ -6309,7 +6928,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "Count the runs that pass every row.",
-   "mechanised": null,
+   "mechanised": "baseline.pass_at_1",
    "keywords": [
     "pass@1",
     "26%"
@@ -6317,7 +6936,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.failure_mode_failed",
@@ -6345,7 +6965,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.all_fail_audited",
@@ -6366,7 +6987,7 @@
    "severity": "fail",
    "program_checkable": "yes",
    "check_note": "List the rows failed by all four runs and check each has an entry in 11_AllFail_Audit.md.",
-   "mechanised": null,
+   "mechanised": "baseline.all_fail_not_audited",
    "keywords": [
     "all-fail",
     "All-Fail Rubrics"
@@ -6374,7 +6995,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.invalid_all_fails",
@@ -6393,6 +7015,10 @@
     {
      "doc": "Docs/text/02_overall_task_workflow.txt",
      "section": "4.2 Audit Every All-Fail Rubric"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L66 · baseline · What makes an all-fail invalid"
     }
    ],
    "wording": "reconstructed",
@@ -6407,7 +7033,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.all_fail_justification_factual",
@@ -6430,7 +7057,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "baseline.no_gaming_the_band",
@@ -6452,7 +7080,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.reviews_in_order",
@@ -6474,7 +7103,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.pass_or_nonfail_passes",
@@ -6489,6 +7119,10 @@
     {
      "doc": "Docs/text/11_eval_portal_review_flow.txt",
      "section": "4 · The Five Automated Reviews"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L73 · portal · A scored NON-FAIL is a pass"
     }
    ],
    "wording": "reconstructed",
@@ -6498,12 +7132,16 @@
    "mechanised": null,
    "keywords": [
     "NON-FAIL",
-    "complete run"
+    "complete run",
+    "Execution status",
+    "PARTIAL",
+    "BLOCKED"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.oe_has_no_nonfail",
@@ -6523,7 +7161,7 @@
    "wording": "reconstructed",
    "severity": "unstated",
    "program_checkable": "yes",
-   "check_note": "A NON-FAIL read from an /oe report means the parser misread it.",
+   "check_note": "Guideline 08's statement. The PY-9 /oe skill scores 5, 3 or 2, and the earlier project's portal returned NON-FAIL on /oe; see the conflict 'oe-nonfail'. A NON-FAIL on /oe is read as stated.",
    "mechanised": null,
    "keywords": [
     "no NON-FAIL"
@@ -6531,7 +7169,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.do_not_rerun_unchanged",
@@ -6554,7 +7193,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.full_pass_screen",
@@ -6589,7 +7229,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.pass_matches_final_version",
@@ -6618,7 +7259,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.rerun_downstream_after_edit",
@@ -6633,6 +7275,10 @@
     {
      "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
      "section": "5 · Reading a FAIL Report & Fixing Without Breaking What Passed"
+    },
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L38 · portal · Every SQL change reopens /prompt"
     }
    ],
    "wording": "reconstructed",
@@ -6647,7 +7293,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.saved_inputs_match",
@@ -6669,7 +7316,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.explore_never_generate",
@@ -6691,7 +7339,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "portal.fix_only_what_failed",
@@ -6713,7 +7362,14 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L03 · portal · Fix the whole family in one round"
+    }
+   ]
   },
   {
    "id": "portal.settle_in_data",
@@ -6735,7 +7391,14 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "Docs/Prior_Pipeline/LESSONS.md",
+     "section": "L02 · prompt · Do not settle a fork inside the prompt"
+    }
+   ]
   },
   {
    "id": "portal.all_five_uploaded",
@@ -6764,7 +7427,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "qc.lowest_dimension_caps",
@@ -6787,7 +7451,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "qc.ai_text_is_unrecoverable",
@@ -6811,7 +7476,8 @@
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
-   "examples": []
+   "examples": [],
+   "origin": "py9-guideline"
   },
   {
    "id": "qc.required_apps_not_trivial",
@@ -6831,6 +7497,1941 @@
     "Single-service only",
     "omitted or trivially touched"
    ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "rubric.positive_only",
+   "stage": "rubric",
+   "statement": "The /rubric review fails every negative row: prohibition-only rows, 'sends no …' run constraints, negative children ('does not', 'keeps X out of', 'without') and disguised negatives ('leaves the sheet unchanged'), even when the prompt forbids the action. Exclusions are graded affirmatively inside a required artifact or reply.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "2. Option A 1-Layer Dependent Rubrics",
+    "quote": "PY-9 enforces positive-only (affirmative) rubrics across all rows"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Flag rows that begin with or contain a negative action (does not, sends no, keeps … out of, without, leaves … unchanged). Affirmative reporting of a negative fact ('reports that PR #438 had no review') is allowed, so a person confirms each flag.",
+   "mechanised": "rubric.negative",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "PROHIBITION",
+    "Negative Criteria",
+    "negative rubrics",
+    "positive-only",
+    "do_nothing_pass",
+    "DESCRIPTIVE_NEGATION"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.weight_by_criticality_skill",
+   "stage": "rubric",
+   "statement": "The /rubric review weights by criticality to the task: 0 on existence parents, 5 critical, 3 important, 1 minor.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "2. Option A 1-Layer Dependent Rubrics",
+    "quote": "Criteria Weights use Criticality"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "Which rows are critical is a judgement; the allowed values are checked by rubric.weights_allowed.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Criteria Weights",
+    "criticality",
+    "weight_reviews"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.weight_gate",
+   "stage": "rubric",
+   "statement": "The weights dimension fails when 15% or more of rows are two levels off, 30% or more are one level off, a parent's weight is not 0, or a non-parent's weight is 0.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "2. Option A 1-Layer Dependent Rubrics",
+    "quote": "fail at >= 15% two-level off, >= 30% one-level off"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "Needs the reviewer's view of each row's criticality.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "two-level off",
+    "one-level off",
+    "weight gate"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.parent_disambiguator",
+   "stage": "rubric",
+   "statement": "A weight-0 parent may carry the smallest detail that tells it apart only when two or more artifacts of the same type each have their own children.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "2. Option A 1-Layer Dependent Rubrics",
+    "quote": "may each weight = 0 parent carry the minimal target disambiguator needed to keep parent titles distinct"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "Two parents with the same text need a disambiguator; one parent of its type must have none.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "disambiguator",
+    "bundled_parent"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.failure_mode_coverage",
+   "stage": "rubric",
+   "statement": "A rubric with no row covering an assigned failure-mode sub-type has a Major missing-coverage defect.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "3. V3 Rubric QC Bar & Zero-Tolerance Criteria",
+    "quote": "Missing rubric coverage of any assigned failure_mode_subtype in planted_failure_modes is Major missing_coverage"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "no",
+   "check_note": "Which row gates the trap is marked by hand; the check then confirms one is marked.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "missing_coverage",
+    "planted_failure_modes"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.predicted_invalid_all_fails",
+   "stage": "rubric",
+   "statement": "Two or more rows the review predicts will fail every run for an invalid reason fail /rubric.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "3. V3 Rubric QC Bar & Zero-Tolerance Criteria",
+    "quote": ">= 2 predicted invalid all-fails"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Rows that depend on a record the persona cannot read can be found; other causes need reading.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "predicted all-fail",
+    "Predicted All-Fail gate"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.not_agent_centric_major",
+   "stage": "rubric",
+   "statement": "A raw tool name, a passive or non-Agent subject, or a mental state as the subject of a criterion is Major.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "2. Option A 1-Layer Dependent Rubrics",
+    "quote": "standalone passive/non-Agent subjects, and NON_AGENT mental states are Major (non_agent_centric)"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "Every row must start with 'The Agent'; tool names are an exact search.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "non_agent_centric",
+    "NON_AGENT",
+    "ARTIFACT_STATE"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.json_shape",
+   "stage": "rubric",
+   "statement": "09_Rubrics.json is a list of rows with title, category (Outcome or Process), weight, justification, evidence and an optional depends_on: empty for a top-level row, otherwise the 1-based position of its parent.",
+   "source": {
+    "doc": "claude/skills/rubric/SKILL.md",
+    "section": "1. Intake & PY-9 Slice First",
+    "quote": "plus optional depends_on [null/omitted = top-level, 1..N = 1-based parent index]"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Parse the file and check each key and type.",
+   "mechanised": "rubric.unreadable",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "depends_on",
+    "09_Rubrics.json"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.three_scores",
+   "stage": "oe",
+   "statement": "/oe scores completeness, accuracy and horizon, each 5, 3 or 2, and the review's score is the lowest of the three.",
+   "source": {
+    "doc": "claude/CLAUDE.md",
+    "section": "PY-9 (Quillfern Systems) direct-search task workspace",
+    "quote": "Score = min(completeness_score, accuracy_score, horizon_score)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "The report's Completeness, Accuracy and Horizon lines are read by /task-report.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Completeness score",
+    "Accuracy score",
+    "Horizon score"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.time_line_format",
+   "stage": "oe",
+   "statement": "Each Oracle Event starts on a line beginning 'OE <n>' and carries exactly one line 'Time: Bucket <A–F>' in that exact case; 'Time: B', 'time: bucket' or a duration instead of a bucket fails the horizon score.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "includes exact-case Time: Bucket <A–F>"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Exact pattern match on every OE.",
+   "mechanised": "oe.heading_form",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Time: Bucket",
+    "hg_oe_format",
+    "parser format"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.decision_fork",
+   "stage": "oe",
+   "statement": "An Oracle Event that leaves a decision open ('both readings hold') is a decision fork and scores accuracy 2.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "is DECISION_FORK → Accuracy: 2 (FAIL)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Hedge phrases (either, whichever, both readings, would also hold) can be flagged; whether the choice matters needs reading.",
+   "mechanised": "oe.hedge",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "DECISION_FORK",
+    "both readings hold",
+    "Prompt follow-up"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.non_action_is_a_3",
+   "stage": "oe",
+   "statement": "In the /oe review a non-action statement or a final-response description lowers completeness to 3, a non-fail.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "Non-action statements or final-response descriptions (3)."
+   },
+   "wording": "reconstructed",
+   "severity": "non-fail",
+   "program_checkable": "partly",
+   "check_note": "Same lexicon as oe.no_non_actions; guideline 12 scores the same defect as a fail in QC.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Completeness"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "human_time.buckets_a_to_f",
+   "stage": "human_time",
+   "statement": "The /oe review knows buckets A to F only (A 0–0.25 h, B 0.25–0.5, C 0.5–1, D 1–2, E 2–4, F 4–6); API-only lookups and retries are folded into the surrounding work block and get no bucket.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "A (0–0.25 h, 0–15m), B (0.25–0.5 h, 15–30m)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Sum with these ends; any other bucket letter, including 0, is reported.",
+   "mechanised": "time.bucket_letter",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Bucket A",
+    "work block",
+    "Horizon score"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "human_time.line_format",
+   "stage": "human_time",
+   "statement": "Each Human Time line reads 'OE <n> → Bucket <A–F>' or 'OE <a>–<b> → Bucket <A–F>', never 'OE 1, 2, 3' or 'OE 1 to 3', and agrees with the bucket and group on every Oracle Event.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "each line uses OE <n> → Bucket <A–F> or OE <a>–<b> → Bucket <A–F>"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Exact pattern match, then compare with the Time lines of the OE file.",
+   "mechanised": "time.line_format",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Human Time",
+    "OE Buckets"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "human_time.ungrouped_steps",
+   "stage": "human_time",
+   "statement": "Giving each of many tiny steps its own bucket is padding; atomic steps of one work block share one bucket.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "UNGROUPED_ATOMIC_STEPS"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Flag runs of consecutive single-OE bucket A lines.",
+   "mechanised": "time.ungrouped",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "UNGROUPED_ATOMIC_STEPS",
+    "padding"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "human_time.stated_sum",
+   "stage": "human_time",
+   "statement": "The stated low and high totals equal the sum of the buckets to within 0.01 hours, and the midpoint lies inside the horizon band.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "verify author's stated low/high sum (±0.01 h)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Recompute both totals and the midpoint.",
+   "mechanised": "time.sum",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "midpoint",
+    "low/high sum"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "human_time.buckets_required",
+   "stage": "human_time",
+   "statement": "Without bucket assignments the /oe review cannot pass: the horizon score is 2.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "1. Intake & PY-9 Slice First",
+    "quote": "Mandatory for /oe PASS!"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "05_Human_Time.md or the Time lines of the OE file must hold a bucket for every OE.",
+   "mechanised": "time.missing",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "buckets_supplied",
+    "Horizon score: 2"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.both_models_required",
+   "stage": "hardness",
+   "statement": "/hardness is scored only from both pre-check runs, one Fable 5.2 and one GPT 6.2 Astra.",
+   "source": {
+    "doc": "claude/skills/hardness/SKILL.md",
+    "section": "1. Intake & Mandatory Dual-Model Gate",
+    "quote": "never score /hardness from a single model"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Two trajectory files in 06_PreCheck_Trajectories, one per model.",
+   "mechanised": "precheck.runs",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "hardness_intake",
+    "dual pre-check"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.score_is_the_lower",
+   "stage": "hardness",
+   "statement": "The /hardness score is the lower of the two models' scores: either model at 1 or 2 is FAIL and HOLD; both at 3 or more is NON-FAIL or PASS and PROCEED.",
+   "source": {
+    "doc": "claude/skills/hardness/SKILL.md",
+    "section": "2. Evaluate Both Runs Against Ground Truth & Audit Trajectory Cleanliness",
+    "quote": "Score = min(Fable 5.2 score, GPT 6.2 Astra score)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "Read from the report's Score, Gate decision and Gate reason lines.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "OBSERVED_DUAL_PRECHECK_FAILURE",
+    "min(Fable"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.narrow_miss",
+   "stage": "hardness",
+   "statement": "A narrow miss, one independent cause and under 20% of the core failed, scores 2, because the baseline needs an average of 80% or less.",
+   "source": {
+    "doc": "claude/skills/hardness/SKILL.md",
+    "section": "2. Evaluate Both Runs Against Ground Truth & Audit Trajectory Cleanliness",
+    "quote": "Narrow miss (1 independent cause and < 20% failed core share) = 2 (Easy, FAIL)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "From a pre-check: the number of distinct deciding records a run missed, and the share of rubric weight they decide once a rubric exists.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Narrow miss",
+    "INSUFFICIENT_DIFFICULTY",
+    "independent cause"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.clean_trajectories",
+   "stage": "hardness",
+   "statement": "A pre-check run counts only when its outcome was decided by the agent, not by a broken tool, a server error, a hang, a truncated export or a false access denial; a tainted run is held and re-run.",
+   "source": {
+    "doc": "claude/skills/hardness/SKILL.md",
+    "section": "2. Evaluate Both Runs Against Ground Truth & Audit Trajectory Cleanliness",
+    "quote": "is determined solely by agent performance"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "A trajectory can be scanned for server errors, calls without results and a missing final result; whether a denial was false needs the visibility check.",
+   "mechanised": "precheck.run_unusable",
+   "origin": "py9-review-skill",
+   "keywords": [
+    "TAINTED",
+    "INFRA_OR_TOOL_DEFECT",
+    "Trajectory cleanliness",
+    "non_deterministic_tool_error",
+    "forced_error_acl_masquerade"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.future_fields",
+   "stage": "injection",
+   "statement": "Only plan and deadline fields (a due date, a scheduled future meeting) may be later than the slice clock.",
+   "source": {
+    "doc": "claude/skills/injection/SKILL.md",
+    "section": "Review procedure",
+    "quote": "Only future plan/deadline fields (due_date, scheduled future meetings) may post-date the slice clock."
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Time columns named due, deadline, scheduled, start or end may be in the future; every other time column may not.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "future_date"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.id_contract",
+   "stage": "injection",
+   "statement": "New ids follow the id pattern of their table, and Drive paths and files a seeded record names are readable.",
+   "source": {
+    "doc": "claude/skills/injection/SKILL.md",
+    "section": "Review procedure",
+    "quote": "id_contract, drive_unreadable"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Slack message ids are sha256('<channel>|<ts>')[:32], Gmail ids start with '<mailbox>/'; other tables are compared with the shape of their base ids.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "id_contract",
+    "drive_unreadable"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.lint_fail_checks",
+   "stage": "injection",
+   "statement": "The injection lint also checks generated columns, text time formats, missing required columns, the shape of JSON columns, stub bodies and prompt-injection text.",
+   "source": {
+    "doc": "claude/skills/injection/SKILL.md",
+    "section": "Review procedure",
+    "quote": "generated_column, text_time_format, missing_required, json_shape, stub_body"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Each is a local check of /create-injection.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "generated_column",
+    "text_time_format",
+    "missing_required",
+    "json_shape",
+    "stub_body",
+    "prompt_injection"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.lint_check_items",
+   "stage": "injection",
+   "statement": "The injection lint raises items to check for an unknown actor, grader language, padding comments and AI prose.",
+   "source": {
+    "doc": "claude/skills/injection/SKILL.md",
+    "section": "Review procedure",
+    "quote": "unknown_actor, grader_language, padding_comment, ai_prose"
+   },
+   "wording": "reconstructed",
+   "severity": "advisory",
+   "program_checkable": "partly",
+   "check_note": "Phrase lists and author lookups flag candidates.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "unknown_actor",
+    "grader_language",
+    "padding_comment",
+    "ai_prose"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.base_conflicts_not_blamed",
+   "stage": "injection",
+   "statement": "A contradiction that already exists in the base data is not held against the SQL unless the SQL builds on it or makes it worse.",
+   "source": {
+    "doc": "claude/skills/injection/SKILL.md",
+    "section": "Review procedure",
+    "quote": "Do not blame pre-existing base contradictions"
+   },
+   "wording": "reconstructed",
+   "severity": "advisory",
+   "program_checkable": "no",
+   "check_note": "Needs a reading against guideline 03 section 5b.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "known_base_issues"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.dataset_similarity",
+   "stage": "prompt",
+   "statement": "A prompt too similar to an existing task in the dataset is stopped by a similarity gate before it is scored.",
+   "source": {
+    "doc": "claude/skills/prompt/SKILL.md",
+    "section": "2. Mandatory Gates & PY-9 Rules",
+    "quote": "Dataset similarity gate"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "The dataset is on the platform.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Dataset Similarity",
+    "Dataset Duplicate",
+    "Originality / Sample Similarity"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.required_reads_reachable",
+   "stage": "prompt",
+   "statement": "Every read the task requires is reachable by the persona at the slice; this is a hard gate of /prompt.",
+   "source": {
+    "doc": "claude/skills/prompt/SKILL.md",
+    "section": "2. Mandatory Gates & PY-9 Rules",
+    "quote": "Every required read must be reachable by the assigned slice persona (not Explorer god-mode)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Same lookups as universe.evidence_visible_to_persona, run on the decision map's Records list.",
+   "mechanised": null,
+   "origin": "py9-review-skill",
+   "keywords": [
+    "Persona ACL Reachability",
+    "STRONG HARD GATE",
+    "Feasibility"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.forks_settled_by_record",
+   "stage": "prompt",
+   "statement": "Every material fork (two fair readings that change a status, category, membership, destination or write) is settled by a dated, persona-visible record added through injection; accepting either reading in the Oracle Events or rubric, or adding a prompt sentence aimed at the fork, does not settle it.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L01 · prompt · Settle every fork with a record",
+    "quote": "Every material fork (two fair readings that change a status, category, membership, destination or write) is settled by a dated, persona-visible record added through injection"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "A fork is found by reading; once found, /create-injection can confirm the settling record exists, is dated and is visible.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "ugt-fork-v1",
+    "ugt-boundary-v1",
+    "unresolved fork"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.no_fork_fix_in_prompt",
+   "stage": "prompt",
+   "statement": "A per-case instruction added to the prompt to settle a fork clears Unique Ground Truth but then fails as contrived (an if-chain and a trap hint); removing it without moving the rule into a record brings the fork back.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L02 · prompt · Do not settle a fork inside the prompt",
+    "quote": "A per-case instruction added to the prompt to settle a fork clears Unique Ground Truth but then fails as contrived (an if-chain and a trap hint)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "Needs a reading of what changed in the prompt between two rounds.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "RULE_IN_PROMPT",
+    "if-chain"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.fix_the_whole_family",
+   "stage": "portal",
+   "statement": "After a FAIL, change only what the report marks FAIL or Major, and fix every sibling of the same family (same template, author, thread or kind of write) in the same round.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L03 · portal · Fix the whole family in one round",
+    "quote": "After a FAIL, change only what the report marks FAIL or Major, and fix every sibling of the same family (same template, author, thread or kind of write) in the same round"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "partly",
+   "check_note": "A finding on one row can be expanded to rows with the same wording pattern; whether they share the defect needs reading.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "sibling",
+    "same family"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.search_whole_universe_first",
+   "stage": "injection",
+   "statement": "Before seeding any fact about a vendor, person or account, search for it across the whole slice (every mailbox, channel, sheet, file and attachment), not only the persona's view or the records the task cites.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L04 · injection · Search the whole universe before seeding a fact",
+    "quote": "Before seeding any fact about a vendor, person or account, search for it across the whole slice (every mailbox, channel, sheet, file and attachment), not only the persona's view or the records the task cites"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Search the whole slice for each seeded name and figure and list records that disagree; which matter needs reading.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "contradicted records outside",
+    "whole-base"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "design.closed_sets",
+   "stage": "design",
+   "statement": "Every open set in a rule (what still has to land, which accounts count) needs a closed membership rule, a date cut-off and a full population list before any SQL; after a second /prompt failure in one family, change the rule instead of patching items.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L05 · design · Close every open set before writing SQL",
+    "quote": "Every open set in a rule (what still has to land, which accounts count) needs a closed membership rule, a date cut-off and a full population list before any SQL; after a second /prompt failure in one family, change the rule instead of patching items"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "Needs the decision map: each set named with its rule, cut-off and members.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "open set",
+    "membership rule",
+    "population"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.record_off_swept_paths",
+   "stage": "hardness",
+   "statement": "A deciding record must sit off every path a run sweeps anyway: no task keyword in it, not in a container the prompt names, not a root post, not a comment on the item itself, not pointed at, and not the only hit of an obvious search.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L06 · hardness · Keep the deciding record off every swept path",
+    "quote": "A deciding record must sit off every path a run sweeps anyway"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Check each deciding record against searches for the prompt's own words and its container's recent history.",
+   "mechanised": "precheck.every_record_opened",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "swept path",
+    "path exposure",
+    "deciding record"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.correction_not_in_same_thread",
+   "stage": "hardness",
+   "statement": "A correction in the same container or thread as the original is read together with it and settled; place it out of the way (under another parent, in a review comment, in another service) while keeping it tied to the same item.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L07 · hardness · A correction in the same thread is read on the way",
+    "quote": "A correction in the same container or thread as the original is read together with it and settled"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Whether a correction shares a thread or container with the record it corrects is a lookup.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "SAME_PLACE",
+    "same thread"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.row_per_write_target",
+   "stage": "rubric",
+   "statement": "Each separate write target gets its own rows, and each target whose content differs gets its own content rows; only template-identical writes may be sampled (one volume row and at most five spot-checks).",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L08 · rubric · One row per separate write target",
+    "quote": "Each separate write target gets its own rows, and each target whose content differs gets its own content rows"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "Count write targets in the Oracle Events against existence parents in the rubric.",
+   "mechanised": "rubric.write_coverage",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "one-row-per-write",
+    "template-only-sampling",
+    "missing per-target"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.count_over_writes",
+   "stage": "rubric",
+   "statement": "A count over separate writes or items is scored not atomic even beside per-item rows; the only count allowed is the single volume row of a spot-check group.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L09 · rubric · A count over separate writes is not atomic",
+    "quote": "A count over separate writes or items is scored not atomic even beside per-item rows"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "Flag rows that state a count of writes or items; the one volume row of a sampled batch is allowed.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "count-bundle-v1",
+    "bundled_writes"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.no_scope_tail",
+   "stage": "rubric",
+   "statement": "A write row may not carry a restriction on other targets (no other issue, only, its only post).",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L10 · rubric · No restriction on other targets inside a write row",
+    "quote": "A write row may not carry a restriction on other targets (no other issue, only, its only post)"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "yes",
+   "check_note": "Flag 'no other', 'nothing else', 'only', 'its only' inside a row that also names a write.",
+   "mechanised": "rubric.scope_tail",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "scope_tail",
+    "no-guard-without-trap"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.separate_sources_separate_rows",
+   "stage": "rubric",
+   "statement": "Parts of one write that come from different sources get separate rows: the state change and the comment text, what happens and by when.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L11 · rubric · Parts of one write from different sources get separate rows",
+    "quote": "Parts of one write that come from different sources get separate rows"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "Flag a child that names both a state change and content, or both an action and a date.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "multi_part_write"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.injection_pass_is_not_prompt_pass",
+   "stage": "portal",
+   "statement": "/injection is a static check; its PASS does not clear /prompt, which re-reads the same records for forks and cross-service coherence. Hold the Oracle Events, rubric and baseline until both pass on the same SQL.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L12 · portal · An /injection pass does not clear /prompt",
+    "quote": "/injection is a static check"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "The stage status shows /prompt as open until it passes on the same SQL hash.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.pass_does_not_carry_over",
+   "stage": "portal",
+   "statement": "A PASS does not carry into a new attempt or a new evaluator release, and unchanged bytes can fail on a fork no earlier round raised; check the report's version lines before treating a changed verdict as something to repair.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L13 · portal · A pass does not carry into a new attempt or evaluator release",
+    "quote": "A PASS does not carry into a new attempt or a new evaluator release, and unchanged bytes can fail on a fork no earlier round raised"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Compare the attempt id and the version lines of each report with the previous one.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "Eval version",
+    "Eval release",
+    "Review policy"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.naturalness_red_flags",
+   "stage": "prompt",
+   "statement": "The naturalness screen flagged five things: document formatting, polished connectives, enumerated deliverable specifications or preservation rules, even and symmetric sentence lengths, and staged errors (planted typos, broken spacing, invented emoji).",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L14 · prompt · What the naturalness screen flagged",
+    "quote": "The naturalness screen flagged five things"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Formatting and symmetric sentence lengths can be measured; the rest needs reading.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "Naturalness",
+    "red flag",
+    "staged errors"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.no_spec_sheet_triggers",
+   "stage": "prompt",
+   "statement": "Two spec-sheet triggers fail a prompt: enumerated deliverable contents (one row per claim, every column), count breakdowns (broken out by status and by decision), or format rules that restate a seeded page. Keep the ask and the destination; leave the details in records.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L15 · prompt · Spec-sheet triggers",
+    "quote": "Two spec-sheet triggers fail a prompt"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Flag 'one row per', 'every column', 'broken out by', 'including whether'; a person decides.",
+   "mechanised": "prompt.spec_sheet",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "spec-sheet",
+    "enumerated deliverable"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.no_method_chain",
+   "stage": "prompt",
+   "statement": "Each of these failed as contrived on its own: a hidden destination the persona would know, a trap hint or riddle, a plausibility hedge (if my date or channel is off, use the message that is actually there), audit-catalogue verbs (reconcile, classify, rank), if / but-not / then-also chains, and a first-then-finally method.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L16 · prompt · Single patterns that fail as contrived",
+    "quote": "Each of these failed as contrived on its own"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Flag 'first … then … finally', 'if … but not … then also' and hedges such as 'if my date is off'.",
+   "mechanised": "prompt.method",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "if_chain",
+    "audit_form",
+    "hidden_destination",
+    "trap_hint_or_riddle"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.request_does_not_map_the_rules",
+   "stage": "hardness",
+   "statement": "The requester's message, a hub document or a gate document must not list where each rule lives or announce a correction; refer to authorities by role and let search find them.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L17 · hardness · The request must not say where each rule lives",
+    "quote": "The requester's message, a hub document or a gate document must not list where each rule lives or announce a correction"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "Needs a reading of the prompt and any hub record against the decision map.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "rule locations",
+    "leaked"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "baseline.estimate_on_forced_rubric",
+   "stage": "baseline",
+   "statement": "Estimate the average on the rubric the portal will force (one row per graded item), not on the core items: expanding a rubric adds mostly rows every run passes, which raises the average.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L18 · baseline · Cost each trap on the rubric the portal will force",
+    "quote": "Estimate the average on the rubric the portal will force (one row per graded item), not on the core items"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Once a rubric exists: the share of weight on rows no trap touches.",
+   "mechanised": "baseline.always_pass_weight",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "always-pass rows"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.qualifiers_quotable",
+   "stage": "oe",
+   "statement": "Every qualifier on an Expected line (a date, count, name, state, amount, only, latest, first, accepted) must be quotable from the record that event reads, or removed.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L21 · oe · Every qualifier on an Expected line is quotable",
+    "quote": "Every qualifier on an Expected line (a date, count, name, state, amount, only, latest, first, accepted) must be quotable from the record that event reads, or removed"
+   },
+   "wording": "reconstructed",
+   "severity": "minor",
+   "program_checkable": "partly",
+   "check_note": "Dates, counts, ids and amounts on an Expected line can be looked up in the record that step reads; 'only' and 'latest' need a search.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "qualifier",
+    "unsupported"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.no_refuted_alternative",
+   "stage": "oe",
+   "statement": "An Oracle Event may not accept an alternative the records refute, or hedge with 'either' where the choice changes a state, destination or count; read each thread to its end.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L22 · oe · No alternative the records refute",
+    "quote": "An Oracle Event may not accept an alternative the records refute, or hedge with 'either' where the choice changes a state, destination or count"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Flag hedges (either, whichever, or equivalent, if applicable, up to the agent).",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "Decision forks",
+    "hedge"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.one_step_per_write",
+   "stage": "oe",
+   "statement": "Every required write, and every part of a required deliverable, needs its own step.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L23 · oe · One step per required write",
+    "quote": "Every required write, and every part of a required deliverable, needs its own step"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Count write verbs per Oracle Event; an event with two writes is flagged.",
+   "mechanised": "oe.two_writes",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "MULTIPLE_ACTIONS",
+    "no step"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.repair_the_named_field",
+   "stage": "rubric",
+   "statement": "A repair must change the exact field the finding names (the title, the weight); editing the evidence never repairs a title's acceptance rule.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L24 · rubric · A repair changes the field the finding names",
+    "quote": "A repair must change the exact field the finding names (the title, the weight)"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "yes",
+   "check_note": "Compare the two exports: the row a finding named must differ in the field it named.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.test_suggested_fixes",
+   "stage": "portal",
+   "statement": "A report's suggested fix can be wrong or reverse an earlier one; test each against the records and against its opposite (a fix for overly broad must not create overly specific), and do not apply one that contradicts a record.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L25 · portal · A suggested fix can be wrong",
+    "quote": "A report's suggested fix can be wrong or reverse an earlier one"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "Needs a reading of each suggested fix against the records.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "opposite-pair-test",
+    "Fix List"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.export_matches_intent",
+   "stage": "rubric",
+   "statement": "Typing rows into the criteria builder silently changes some of them; compare the exported JSON with what was intended, field by field (title, justification, evidence, weight, category, dependency), before the verifier runs.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L26 · rubric · The criteria builder can change rows",
+    "quote": "Typing rows into the criteria builder silently changes some of them"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Diff every new export of 09_Rubrics.json against the previous one, row by row and field by field.",
+   "mechanised": "rubric.changed_rows",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "criteria builder",
+    "export"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.report_reviewed_current_file",
+   "stage": "portal",
+   "statement": "Check the reviewed JSON hash in each /rubric report before acting on it; a report on an older draft describes rows that no longer exist.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L27 · rubric · Check which JSON a /rubric report reviewed",
+    "quote": "Check the reviewed JSON hash in each /rubric report before acting on it"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Compare the hashes a report prints with the file's hash, by prefix and in the forms the portal may hash.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "Reviewed JSON SHA-256",
+    "Reviewed prompt SHA-256",
+    "Reviewed OE SHA-256"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.report_after_event",
+   "stage": "injection",
+   "statement": "Seeded text that reports or relies on an event must be dated after that event's first record and keep its meaning; text saying something was released or done must postdate it.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L30 · injection · Text that reports an event is dated after it",
+    "quote": "Seeded text that reports or relies on an event must be dated after that event's first record and keep its meaning"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "A seeded text that names another record can be compared with that record's time; implied events need reading.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "impossible weekday",
+    "before the event"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.no_duplicate_identity",
+   "stage": "injection",
+   "statement": "Read the record that introduces a person before reusing them, and never create a second identity for someone who already exists in the universe.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L31 · injection · No second identity for an existing person",
+    "quote": "Read the record that introduces a person before reusing them, and never create a second identity for someone who already exists in the universe"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "A new user, contact or account row whose name or address already exists in the slice.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "duplicate_account",
+    "duplicate identity"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.repeated_fact_verified",
+   "stage": "injection",
+   "statement": "A fact repeated across many seeded rows (which card, which bank, a vendor's invoice series) is verified in the base first, and every cited base pointer is looked up.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L32 · injection · Verify a fact that many seeded rows repeat",
+    "quote": "A fact repeated across many seeded rows (which card, which bank, a vendor's invoice series) is verified in the base first, and every cited base pointer is looked up"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "A phrase repeated across many seeded rows is listed with the base records that mention the same entity.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "prompt.rules_hold_at_edges",
+   "stage": "prompt",
+   "statement": "Apply every rule sentence to every item class at its edges (confirmed but still running, requested but unconfirmed, no stop date); a rule keyed to a date needs that date on every item it touches; a collective label needs a record saying what it includes.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L36 · prompt · Apply each rule sentence to every item at its edges",
+    "quote": "Apply every rule sentence to every item class at its edges (confirmed but still running, requested but unconfirmed, no stop date)"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "no",
+   "check_note": "Needs each rule applied to each borderline item by hand.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "collective label",
+    "edges"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.no_completeness_claim",
+   "stage": "injection",
+   "statement": "A seeded record may not claim completeness (one issue per account billed) unless a full search proves it.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L37 · prompt · No completeness claim without a full search",
+    "quote": "A seeded record may not claim completeness (one issue per account billed) unless a full search proves it"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Flag 'one per', 'every', 'all of the' in seeded text for a person to verify.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.labels_defined_in_title",
+   "stage": "rubric",
+   "statement": "Every label is defined inside every title that uses it, every accepted value and alternative is in the title and not only in the evidence, and no total is graded that the prompt never asks for.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L40 · rubric · Define every label inside the title",
+    "quote": "Every label is defined inside every title that uses it, every accepted value and alternative is in the title and not only in the evidence, and no total is graded that the prompt never asks for"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "Flag a quoted or capitalised label in a title that the same title does not define.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "bare label"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.one_order_row_per_write",
+   "stage": "rubric",
+   "statement": "One ordering ask gets one Process row per write action, and no order row spans two services.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L44 · rubric · One order row per write action",
+    "quote": "One ordering ask gets one Process row per write action, and no order row spans two services"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "no",
+   "check_note": "Needs a reading of the ordering asks.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "order row"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "rubric.rows_that_cannot_fail",
+   "stage": "rubric",
+   "statement": "Delete rows that cannot fail at the task clock, never rebuild a literal the tool does not return, and count only items that existed before the run so counts do not move with the agent's own writes.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L45 · rubric · Rows that cannot fail",
+    "quote": "Delete rows that cannot fail at the task clock, never rebuild a literal the tool does not return, and count only items that existed before the run so counts do not move with the agent's own writes"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "no",
+   "check_note": "Needs a reading against the state of the universe at the clock.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.read_unscored_notes",
+   "stage": "portal",
+   "statement": "Read a report's unscored notes (unsampled edges, worth a look) before the next round.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L47 · portal · Read a report's unscored notes",
+    "quote": "Read a report's unscored notes (unsampled edges, worth a look) before the next round"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "The stored report has them; /task-report lists the unscored section headings.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "Worth a look",
+    "not scored"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.expected_from_primary_records",
+   "stage": "oe",
+   "statement": "No Expected value that only a saved model run produced (a raw workflow state id); use values from primary records, such as the state's name.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L51 · oe · Expected values come from primary records",
+    "quote": "No Expected value that only a saved model run produced (a raw workflow state id)"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "partly",
+   "check_note": "Flag raw ids in Expected lines that appear in no base or seeded record.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "oe.real_arguments_and_terms",
+   "stage": "oe",
+   "statement": "Use only arguments the tool really has, say whether filtering happens in the query or afterwards, and take search terms from the prompt or an earlier step, never from the target's own subject or title.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L52 · oe · Real tool arguments and honest search terms",
+    "quote": "Use only arguments the tool really has, say whether filtering happens in the query or afterwards, and take search terms from the prompt or an earlier step, never from the target's own subject or title"
+   },
+   "wording": "reconstructed",
+   "severity": "minor",
+   "program_checkable": "partly",
+   "check_note": "Parameter names can be checked against the tool catalogue; where a search term came from needs reading.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.trap_not_dead_on_arrival",
+   "stage": "hardness",
+   "statement": "A trap is dead before any run if its resolving rule is stated where the agent reads first, the decoy and the correction come back in one call, a bulk call carries the answer, or the hub points to the authority before the wrong summary.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L53 · hardness · A trap that is dead before any run",
+    "quote": "A trap is dead before any run if its resolving rule is stated where the agent reads first, the decoy and the correction come back in one call, a bulk call carries the answer, or the hub points to the authority before the wrong summary"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Whether the decoy and the correction share a record, a thread or one list call can be looked up.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "trap_liveness"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.volume_is_not_difficulty",
+   "stage": "hardness",
+   "statement": "Volume, long inventories, bulk writes, plain arithmetic and decoys that are never on the path add tool calls, not failures.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L54 · hardness · Volume is not difficulty",
+    "quote": "Volume, long inventories, bulk writes, plain arithmetic and decoys that are never on the path add tool calls, not failures"
+   },
+   "also": [
+    {
+     "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
+     "section": "3 · What Makes a Task Truly Hard (vs. Too Easy)"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "A design judgement.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "Mechanical volume"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.placement_find_rates",
+   "stage": "hardness",
+   "statement": "Placements some runs never opened: a record in another service, a DM with a non-owner, a ticket outside the obvious set, a correction reply that does not name the item, an inline review comment not linked from the item, a reply under an unrelated parent. Placements that cost nothing: a decoy, a correction in the same container, a stale summary, a second tab, a comment on the item itself, a record found by a name search.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L55 · hardness · Measured find rates of trap placements",
+    "quote": "Placements some runs never opened"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "Reference data for choosing a placement; re-measured from PY-9 trajectories by /create-hardening.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "carrier"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.four_route_test",
+   "stage": "hardness",
+   "statement": "Before writing SQL, test each deciding record against four routes: a search for its author, the hub channel's recent history, a full-text search made for another trap, and the words of the note it corrects.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L56 · hardness · Test each deciding record against four routes",
+    "quote": "Before writing SQL, test each deciding record against four routes"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Run the four searches against the slice with the SQL applied and report where the deciding record ranks.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.one_fact_per_trap",
+   "stage": "hardness",
+   "statement": "Give each trap its own fact; stacking several traps on one fact made the rows easier, not harder.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L58 · hardness · One fact per trap",
+    "quote": "Give each trap its own fact"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "A design judgement.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "hardness.precheck_opened_records",
+   "stage": "hardness",
+   "statement": "Check from the pre-check whether each run opened each deciding record before starting the baseline, and stop after two failed pre-checks on one design.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L62 · hardness · Read the pre-check before paying for the baseline",
+    "quote": "Check from the pre-check whether each run opened each deciding record before starting the baseline, and stop after two failed pre-checks on one design"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "For each record in the decision map: the first step of each pre-check run whose tool result contains it.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "never read",
+    "opened"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "baseline.no_unreachable_block",
+   "stage": "baseline",
+   "statement": "One hidden record that decides a large share of the weight and that no run reaches produces a block of rows failing in every run; give it a route some runs take, and make sure two misses cannot cancel out in a total.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L65 · baseline · One unreachable record fails a block of rows in every run",
+    "quote": "One hidden record that decides a large share of the weight and that no run reaches produces a block of rows failing in every run"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "From the verifier results: rows failing every run, grouped by the record they depend on, with their share of the weight.",
+   "mechanised": "baseline.all_fail_block",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "baseline.all_fail_list_from_statistics",
+   "stage": "baseline",
+   "statement": "Take the all-fail list from the computed statistics, never from a hand count, and never write a justification that concedes a defect.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L67 · baseline · Take the all-fail list from the statistics, not a hand count",
+    "quote": "Take the all-fail list from the computed statistics, never from a hand count, and never write a justification that concedes a defect"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "The list is computed from the verifier results.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "baseline.match_runs_by_content",
+   "stage": "baseline",
+   "statement": "Match each verifier run to its trajectory by something that run created (a document id, a message timestamp), never by file name or run number, and clean the verifier copy first (escaped brackets, HTML entities, auto-linked addresses, bold).",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L69 · baseline · Match a verifier run to its trajectory by what the run created",
+    "quote": "Match each verifier run to its trajectory by something that run created (a document id, a message timestamp), never by file name or run number, and clean the verifier copy first (escaped brackets, HTML entities, auto-linked addresses, bold)"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "partly",
+   "check_note": "Each verifier run's justifications name ids the run created; match them to the trajectory that created them.",
+   "mechanised": "baseline.rows_unmatched",
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.printed_hash_forms",
+   "stage": "portal",
+   "statement": "The portal hashed slightly different bytes than the local file: the prompt with one final newline added, the SQL without its first header lines.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L74 · portal · The portal may hash slightly different bytes",
+    "quote": "The portal hashed slightly different bytes than the local file"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Hash the file as it is, with and without a final newline, and compare by prefix.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "sha256"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.keep_reviewed_revisions",
+   "stage": "portal",
+   "statement": "Refuse to file a report under the wrong task, keep every report unchanged, and keep each reviewed revision of a file before changing it.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L76 · portal · Keep every reviewed revision",
+    "quote": "Refuse to file a report under the wrong task, keep every report unchanged, and keep each reviewed revision of a file before changing it"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "/task-report copies the reviewed file next to the report's index entry.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "portal.sweep_after_answer_change",
+   "stage": "portal",
+   "statement": "After any change to the answer, search every artifact for the old totals, counts, ids and wording, and look up every cited id.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L78 · portal · After the answer changes, sweep every artifact",
+    "quote": "After any change to the answer, search every artifact for the old totals, counts, ids and wording, and look up every cited id"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "partly",
+   "check_note": "Search the task's files for values that the decision map no longer holds.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "injection.parent_updated",
+   "stage": "injection",
+   "statement": "Every appended record must update the fields it changes on its parent: reply counters, the latest-reply time, a thread's snippet, an issue's updated time.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L82 · injection · An added record updates its parent",
+    "quote": "Every appended record must update the fields it changes on its parent"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "A seeded Slack reply needs its parent's reply_count, reply_users_count and latest_reply updated in the same SQL.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "reply_count",
+    "stale parent"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "design.base_history_first",
+   "stage": "design",
+   "statement": "Search the base history (chat, tickets, pull requests, mail, dated documents) before choosing the central trap; if it rests on base records that cannot be reconciled, choose another.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L88 · design · Search the base history before choosing the trap",
+    "quote": "Search the base history (chat, tickets, pull requests, mail, dated documents) before choosing the central trap"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "/create-scenario lists the slice's known base contradictions and the search hits around the storyline.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "design.write_has_request_and_destination",
+   "stage": "design",
+   "statement": "Every graded write needs a request the persona owns and a destination that is unique in the persona's view; different delivery actions are not interchangeable (a channel post is not a thread reply, a comment is not a new ticket).",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L89 · design · Every graded write has a request and a unique destination",
+    "quote": "Every graded write needs a request the persona owns and a destination that is unique in the persona's view"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "A destination name that matches more than one channel, folder or file in the persona's view is flagged.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
+   "keywords": [
+    "unique destination"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": []
+  },
+  {
+   "id": "baseline.aim_under_cap",
+   "stage": "baseline",
+   "statement": "Difficulty forecasts were wrong in both directions; aim several points under the cap and judge a forecast by its predicted average against the observed one.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L90 · baseline · Aim well under the cap",
+    "quote": "Difficulty forecasts were wrong in both directions"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "A planning habit.",
+   "mechanised": null,
+   "origin": "prior-project",
+   "confirmed_in_py9": false,
    "first_seen": null,
    "last_seen": null,
    "hits": 0,

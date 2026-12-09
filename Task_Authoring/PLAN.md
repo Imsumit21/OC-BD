@@ -1,7 +1,8 @@
 # Task authoring pipeline for PY-9: plan
 
-Written 2026-12-08. Status: Phases 0 and 1 built (2026-12-08); Phases 2–5 not started. Phase 1's
-report intake is unproven until the first real portal report: see "Status of Phase 1" at the end.
+Written 2026-12-08. Status: **all five phases are built (2026-12-09)** and no PY-9 task has been run
+through them yet. What is proven on real data and what is still unproven is listed under "Status"
+at the end; read that before trusting a check.
 
 ## Goal
 
@@ -37,18 +38,29 @@ They follow the four official stages (guideline 02). Each command writes into th
 
 | # | Command | What the pipeline does | What you do | Portal review |
 |---|---|---|---|---|
-| 0 | `/task-new <label>` | Copies the template, reads `00_Assignment.md`, validates it (persona is a seat at that slice, required apps exist there, failure-mode sub-type is one of the 9), writes `00_Task_Context.json` | Paste the assignment | |
-| 1 | `/task-explore` | Researches the storyline in the slice database: candidate deciding facts with record ids, which of them the persona can see, base contradictions nearby, and trap options for the assigned failure mode. Writes the 5-line `01_Decision_Map.md` and `01_Evidence_Dossier.md` | Choose the scenario and trap | |
-| 2 | `/task-inject` | Drafts `01_Universe_Inject.sql` for the chosen design and lints it: real tables and columns, new ids above the base maximum, every time on or before the slice clock, parents before replies, persona reachability, no Linear or Calendar in S1–S2, no stub bodies. Applies it to a scratch copy of the database to show what the agent will find | Run it in the Explorer, check `_changelog`, Save & Next | `/injection` |
-| 3 | `/task-prompt` | Brief: what the ask must settle, destinations to name, absolute dates, what must not appear. Check: lints `04_Prompt.txt` (relative dates, tool names, meta terms, Markdown, ids, answer-key clauses, the AI-syntax cluster signals) and reviews it for a single ground truth | **Write `04_Prompt.txt`** | `/prompt` |
-| 4 | `/task-precheck` | Reads the two pre-check trajectories: did each model reach the trap, fall into it, and on what step. Says whether the trap needs deepening in the data | Run both pre-checks, download the JSON | `/hardness` |
-| 5 | `/task-oe` | Fact ledger: every step's record ids and exact values, verified against the database plus your SQL. Check: format, `Expected:` values, every required app and write covered, no non-actions, bucket totals inside the horizon | **Write `08_Oracle_Events.md` and `05_Human_Time.md`** | `/oe` |
-| 6 | `/task-rubric` | List of gradable facts from your OEs. Check: Option A structure (weight-0 parents, one-layer children that start with the parent action and name the container), one property per row, weights 1/3/5, no vague exemplars, a row that catches the failure mode, the V3 QC bar tally | **Write the rubrics; paste `09_Rubrics.json`** | `/rubric` |
-| 7 | `/task-baseline` | Reads the four baseline trajectories and the verifier results: completed runs, average weighted reward, pass@1, and an audit sheet for every all-fail row | Run the verifier, rate the all-fails | |
-| 8 | `/task-report <file>` | Files a portal report into the task, reads its verdict and findings, matches them to the rule register, and lists anything new | Save each report | |
-| 9 | `/task-archive` | Moves the finished task to `tasks/_completed/`, writes its section in `LEARNINGS.md` | | |
+| 0 | `/create-goal <label>` | Copies the template, reads `00_Assignment.md`, validates it (persona is a seat at that slice, required apps exist there, failure-mode sub-type is one of the 9), writes `00_Task_Context.json`, prints what the persona can reach | Paste the assignment | |
+| 1 | `/create-scenario` | Researches the storyline in the slice database: storyline hits with record ids, which of them the persona can see, base contradictions nearby, and the guideline's playbook for the assigned failure mode. Writes `01_Evidence_Dossier.md` and the 5-line `01_Decision_Map.md` | Choose the scenario and trap | |
+| 2 | `/create-injection` | Lints `01_Universe_Inject.sql` (Claude may draft it): real tables and columns, id conventions, every time on or before the slice clock, parents before replies, persona reachability, no Linear or Calendar in S1–S2, no stub bodies. Replays it in memory on top of the slice's rows, twice, to show what the agent will find and that a second run changes nothing | Run it in the Explorer, check `_changelog`, Save & Next | `/injection` |
+| 2a, 2b | `/create-error-async`, `/create-reference-files` | Skipped by default. The rules an Error Recovery or Async task, or an attachment, brings | Select the async tool; upload the file | |
+| 3 | `/create-prompt-writing`, then `check` | Brief: what the ask must settle, absolute dates, what must not appear. Check: lints `04_Prompt.txt` (relative dates, tool names, meta terms, Markdown, ids, answer-key clauses, the AI-syntax cluster signals); Claude reads it for a single ground truth | **Write `04_Prompt.txt`** | `/injection` + `/prompt` |
+| 4 | `/create-hardening` | Reads the two pre-check trajectories: which records each model opened and at which call, what it wrote, what taints the run | Run both pre-checks, download the JSON | `/hardness` |
+| 6 | `/create-oe-writing`, then `check` | Fact ledger: every decision-map record's location, author, date, visibility and exact text, from the database plus your SQL. Check: format, `Expected:` lines, every required app covered, no non-actions, cited ids | **Write `08_Oracle_Events.md`** | |
+| 7 | `/create-humantime` | The bucket arithmetic: every OE in one block, the sums, the stated total, the midpoint inside the horizon | **Write `05_Human_Time.md`** | `/oe` |
+| 8 | `/create-rubric-writing`, then `check` | List of gradable facts from your OEs. Check: Option A structure (weight-0 parents, one-layer children that start with the parent action and name the container), weights 1/3/5, positive-only rows, no vague exemplars, the V3 QC bar tally | **Write the rubrics; paste `09_Rubrics.json`** | `/rubric` |
+| 10 | `/create-allfail` | Binds the verifier's rows to the rubric and writes an audit sheet for every all-fail row | Run the verifier, rate the all-fails | |
+| 11 | `/create-difficulty` | Completed runs, average weighted reward with the parent cascade, pass@1 | Confirm the difficulty check | |
+| any | `/task-report <file>` | Files a portal report into the task, reads its verdict and findings, matches them to the rule register, and lists anything new | Save each report | |
+| any | `/task-status` | The stage gate: for each review, whether its pass still stands for the files as they are now, the baseline numbers, and the next step | | |
+| last | `/task-archive` | Moves the finished task to `tasks/_completed/`, opens its section in `LEARNINGS.md` with the facts of every round that did not pass | Write the lessons | |
 
-`/task-report` is the one that runs after every portal round, pass or fail.
+The command names are the earlier project's, kept so contributors do not have to relearn them
+(steps 5 and 9 are platform steps). What changed behind each name is in
+`Guide/00_Start_Here.md` section 10; the order, checks and loop-backs are in
+`Guide/How_To_Author_A_Task.md`.
+
+`/task-report` is the one that runs after every portal round, pass or fail. `/task-status` is the one
+to run after any edit: an edit to the SQL reopens all five reviews, to the prompt four, to the Oracle
+Events `/oe`, to the rubric `/rubric` (guideline 11 section 6).
 
 ## How it learns
 
@@ -85,46 +97,65 @@ Before the first report exists, the register is seeded from the 12 guideline doc
 
 | Missing | Effect | Plan |
 |---|---|---|
-| Official `Evals/` package | The five review skills in `claude/` cannot run locally | Use our own checks; wire the official skills in when the package arrives |
-| Portal report samples | The report parser is a guess until one exists | Build intake to store any file first; fit the parser to the first real reports |
-| Slices S2–S5 | Only S1 tasks can be researched locally | Collect them with the downloader kit in `universe_export/` |
-| Trajectory JSON samples | Pre-check and baseline analysis cannot be built blind | Build stage 4 and 7 after the first pre-check |
+| Official `Evals/` package | The five review skills in `claude/` cannot run locally. Their SKILL.md files are here and were read: 28 register rules come from them | Our own checks; `/task-status` says when `Evals/` appears. Wire the official tools in then |
+| A PY-9 portal report | The report reader is fitted to 333 reports of the earlier project, whose layout the PY-9 skills also describe, but no PY-9 report has been read | Store first, read second; check the reader against the first report of each review |
+| A PY-9 run file | The run reader is fitted to the earlier project's export (258 files). A Fable 5.2 export should match; a GPT 6.2 Astra export may not | An unknown file is reported as `unknown_format`, never guessed. Fit `tools/runs.py` to the first real file |
+| A PY-9 verifier screen | The verifier reader knows the earlier project's two paste layouts | If the paste does not parse it says so and computes nothing |
+| Slices S3–S5 | Tasks on those slices cannot be researched locally. S1 and S2 are here | Collect them with the downloader kit in `universe_export/` |
 | Raw file bytes (`_files`) | Drive file and attachment contents are text-only | Use the extracted text; verify in the Explorer when a task depends on a file |
 
 ## Phases
 
-| Phase | Builds | Done when |
+| Phase | Builds | State |
 |---|---|---|
 | 0 | Repo structure, git, reference documents as text, task template, this plan | Done 2026-12-08 |
-| 1 | `/task-new`, assignment validation, rule register seeded from the guidelines, `/task-report` intake, learnings files | A real assignment validates and a stored report files cleanly. **Built 2026-12-08.** The task builder's layout validates; no real report has been filed yet |
-| 2 | `/task-explore`, persona visibility from guideline 10, `/task-inject` with SQL lint and scratch-database apply | An S1 scenario goes from assignment to linted SQL |
-| 3 | Checks for the prompt, Oracle Events, human time and rubrics | Each check runs on a hand-written file and cites a register rule for every finding |
-| 4 | `/task-precheck` and `/task-baseline` | They reproduce the portal's difficulty numbers from the run files |
-| 5 | Backtests, a stage gate, `/task-archive`, official `Evals/` wired in | A new check cannot go blocking without a backtest |
+| 1 | `/create-goal`, assignment validation, rule register seeded from the guidelines, `/task-report` intake, learnings files | Built 2026-12-08, committed on `phase-1` |
+| 2 | `/create-scenario`, persona visibility from guideline 10, `/create-injection` with SQL lint and in-memory replay | Built 2026-12-09 |
+| 3 | Checks for the prompt, Oracle Events, human time and rubrics | Built 2026-12-09 |
+| 4 | `/create-hardening`, `/create-allfail` and `/create-difficulty` | Built 2026-12-09 |
+| 5 | Backtests, the stage gate (`/task-status`), `/task-archive` | Built 2026-12-09. Wiring in the official `Evals/` waits for the package |
 
-Phase 2 can start: the assignment layout is known and S1 is downloaded. Phase 3 needs hand-written
-files to check, so it follows the first task through its stages.
+## Status
 
-## Status of Phase 1
+Built 2026-12-08 and 2026-12-09. Tools in `tools/` (about 7,000 lines, standard library only),
+one skill per stage in `skills/` (fifteen), a contributor guide in `Guide/`, tests in `tests/`
+(`python3 -I -B -m unittest discover -s Task_Authoring/tests`: 358 tests).
 
-Built 2026-12-08, on branch `phase-1`. Tools in `tools/`, skills in `skills/`, tests in `tests/`
-(`python3 -I -B -m unittest discover -s Task_Authoring/tests`).
+| Part | State | Proven on |
+|---|---|---|
+| `/create-goal`, assignment validation | Works | The task builder's layout as pasted on 2026-12-08, and the same structure generated for all 33 seats across S1–S5 |
+| `rule_register.json` | 310 rules, 13 document conflicts. Three origins: 230 from the guidelines, 28 from the PY-9 review skills in `claude/skills/`, 52 lessons carried over from the earlier project and marked unconfirmed in PY-9. 109 rules are implemented by a check | Every guideline and skill citation is machine-checked against its document |
+| Persona visibility | Works | S1 and S2 data. A Gmail message in someone else's mailbox and a domain-shared Drive file are reported as `unsure` or `confirm`, not as visible |
+| `/create-scenario` | Works | S1 and S2 |
+| `/create-injection` | Works: 34 checks, the SQL replayed twice in memory | The data conventions it enforces hold on every sampled row of S1 and S2 (`tests/test_real_slices.py`). No real injection has gone through `/injection` yet |
+| `/task-report` | Works | 333 reports of the earlier project: review type, verdict and attempt id read correctly on all of them. **No PY-9 report yet** |
+| `/create-prompt-writing`, `/create-oe-writing` with `/create-humantime`, `/create-rubric-writing` | Work: 15, 24 and 24 checks | Made-up test files only, plus the worked rubric example of guideline 09 and two real rubric exports of the earlier project. **No hand-written PY-9 file yet** |
+| `/create-hardening`, `tools/runs.py` | Work | 80 real run files of the earlier project read without a failure; write/read classification fitted to all 313 PY-9 tool names. **No PY-9 run file yet** |
+| `/create-allfail`, `/create-difficulty` | Work | Reproduce the recorded per-run rewards and averages of three finished tasks of the earlier project (37, 73 and 153 rows, six runs each). **No PY-9 verifier screen yet** |
+| `/task-status`, `tools/backtest.py`, `/task-archive` | Work | Tests only |
 
-| Part | State |
-|---|---|
-| `/task-new <label>` | Works. Copies the template, reads `00_Assignment.md`, writes `Working_Files/00_Task_Context.json` |
-| Assignment validation | Works on the task builder's layout, pasted by the user on 2026-12-08, and on the same structure generated for all 33 seats across S1–S5. Allowed values are extracted from `references/` on every run (`tools/reference.py`); a document whose layout changes stops the run |
-| `rule_register.json` | 230 rules and 9 document conflicts, seeded from the 12 guidelines, the Changes notes and the overview page. Every citation is machine-checked. 15 rules are implemented by the assignment checks; the rest wait for Phases 2–4 |
-| `/task-report <file>` | Stores any file unchanged and repeatably. **Its reader is a guess**: no real PY-9 report existed. It was tested on made-up reports only |
-| `predictions.jsonl`, `LEARNINGS.md` format | In place and checked by `tools/learnings.py check`. Both are empty |
+How a check earns the right to block: a structural check (the file cannot work as written) blocks
+from the start; there are 35. Every other check, 93 of them, is a warning until the portal has
+confirmed it twice with no false alarm on the same bytes; `tools/backtest.py promote` is the only way
+to change that, and the modes are kept in `learnings/check_modes.json`.
 
-Open after Phase 1:
+Open:
 
-- **Fit the report reader to the first real report** of each review type, and re-fit the matching
-  threshold (`MATCH_AT` in `tools/register.py`), which was set on made-up wordings.
-- **Two document conflicts need an answer from a QM** before Phase 3 can check them: what a rubric
-  weight measures (`weight-basis`), and whether bucket 0 exists (`bucket-zero`). Both are in the
-  register's `conflicts`.
-- **Severity labels are a reading of the documents.** Where a guideline says "never" or lists a
-  thing a review enforces, the rule is marked `fail`; reports will confirm or correct that.
+- **Check the report reader on the first PY-9 report of each review**, the run reader on the first
+  Fable and Astra files, and the verifier reader on the first verifier screen. Each says plainly when
+  it could not read something; none of them guesses.
+- **Document conflicts the checks had to take a side on** (all listed in the register's
+  `conflicts`): negative rubric rows (guideline 09 allows guarded ones and shows two in its own
+  example; the `/rubric` skill fails every one: the check follows the skill); bucket 0 (guideline 06
+  has it; the `/oe` skill and the Changes notes list A to F only: the check follows the skill and
+  shows both sums); `/oe` NON-FAIL; a reply-only trap in a thread. A QM's answer would settle them.
+- **Severity labels are a reading of the documents.** Reports will confirm or correct them, and the
+  V3 QC tally in `/create-rubric-writing` inherits that uncertainty.
+- **At S1 and S2 only two seats (Corey I. Combs and Betty R. Hamilton) own a Gmail mailbox.** Every
+  other persona reaches Gmail only as a recipient of mail stored in those two. Whether the agent's
+  Gmail tools show such mail to the persona must be confirmed in the Eval Portal chat before a task
+  depends on it.
 - **The storyline is recorded, not checked**: the references hold no storyline catalogue.
+- The 52 carried-over lessons are in `references/Docs/Prior_Pipeline/LESSONS.md` with where each was
+  seen. PY-9 rules win every disagreement; a lesson becomes a confirmed rule only when a PY-9 report
+  shows it.

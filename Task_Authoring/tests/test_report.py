@@ -15,7 +15,8 @@ from _support import FIXTURES  # noqa: E402
 
 import report  # noqa: E402
 
-KEYS = {"format", "readable", "review", "verdict", "details", "scores", "findings", "notes"}
+KEYS = {"format", "readable", "review", "verdict", "details", "scores", "findings", "advisories", "observations",
+        "unscored_sections", "notes"}
 
 
 def read(name):
@@ -38,9 +39,10 @@ class Fixtures(unittest.TestCase):
     def test_markdown_fail_report(self):
         got = read("report_prompt_fail_MADE_UP.md")
         self.assertEqual((got["format"], got["readable"]), ("markdown", True))
-        self.assertEqual((got["review"]["value"], got["review"]["from"]), ("prompt", "review_version line"))
+        self.assertEqual((got["review"]["value"], got["review"]["from"]), ("prompt", "title"))
         self.assertEqual((got["verdict"]["value"], got["verdict"]["from"], got["verdict"]["counts_as_pass"]),
-                         ("FAIL", "FINAL VERDICT line", False))
+                         ("FAIL", "FINAL VERDICT heading", False))
+        self.assertEqual(got["details"]["reviewed_hashes"], {"04_Prompt.txt": "0123456789abcdef"})
         self.assertEqual(got["details"]["attempt_id"], "FIXTURE-ATTEMPT-0000")
         self.assertEqual(got["details"]["review_version"], "prompt-fixture-v0")
         self.assertEqual(got["details"]["clock"], "S1 2021-04-18 01:55 UTC")
@@ -49,6 +51,7 @@ class Fixtures(unittest.TestCase):
         self.assertEqual([(f["n"], f["severity"], f["where"]) for f in got["findings"]], [
             (1, "fail", "scoring table"), (2, "major", "under 'Major'"), (3, "major", "under 'Major'"),
             (4, "minor", "under 'Minor'"), (5, "minor", "under 'Minor'")])
+        self.assertEqual(got["findings"][0]["text"], "Unique Ground Truth scored 2: Two careful readings lead to different recipients")
         self.assertTrue(got["findings"][1]["text"].endswith("while only one is accepted."))   # wrapped line joined
         self.assertEqual(got["notes"], [])
 
@@ -65,9 +68,185 @@ class Fixtures(unittest.TestCase):
     def test_json_report(self):
         got = read("report_oe_fail_MADE_UP.json")
         self.assertEqual((got["format"], got["review"]["value"], got["verdict"]["value"]), ("json", "oe", "FAIL"))
+        self.assertEqual(report.parse((FIXTURES / "report_oe_fail_MADE_UP.json").read_bytes(), "x.json")["review"]["value"], "oe")
         self.assertEqual(len(got["findings"]), 2)
         self.assertEqual({f["where"] for f in got["findings"]}, {"structured data"})
         self.assertIn("non-action", got["findings"][0]["text"])
+
+
+# Reports in the layout of the earlier project's real ones (328 were read to fit the reader). Every word of
+# their content is MADE UP: only the headings, tables and field lines follow the real layout.
+RUBRIC_FAIL = """## RUBRIC EVALUATION REPORT
+### Task: Made-up task
+### Persona: Corey I. Combs - Founder-CEO
+### Total Rubrics: 12 (Outcome: 11, Process: 1)
+Clock: S1 2021-04-18 01:55 UTC
+## Fix List
+The candidate rubric applies every fix below.
+- **R1** (Major, not atomic): the row joins the recipient and the subject. Fix: "a suggested rewrite that is not a finding" (checked)
+- **R4** (Moderate, overly specific): requires the word "final".
+---
+### Phase 1: Structural Validation
+- Five-field completeness: 12 of 12
+### Phase 2: Per-Rubric Quality
+| Row | Issue | Type | Severity |
+|---|---|---|---|
+| R1 | Recipient and subject in one row | non_atomic | Major |
+| R7 | Accepts any spreadsheet | overly_broad | Minor |
+### Phase 4: Issue Tally
+| Severity | Count | % | Fails when | Status |
+|---|---|---|---|---|
+| Major | 1 (R1) | 8.3% | any | FAIL |
+### Phase 5: Scoring
+| Sub-Dimension | Score | Justification |
+|---|---|---|
+| Overall Rubric Quality | 2 | 1 Major row; any Major fails |
+| Predicted All-Fail gate | PASS | No row predicted to fail every run |
+## All Findings
+**R1** · Major non_atomic · the row joins two properties.
+### Worth a look (not scored)
+- R9 might be read two ways.
+### Rejected findings
+- R3: said to be overly broad; rejected after checking the record.
+## Deep Recheck
+| DR# | Pass | Quote | Record | Section | Dimension / issue | Status | Reason |
+|---|---|---|---|---|---|---|---|
+| DR1 | R2 | "x" | rec | 2 | overlap | REJECTED | not the same fact |
+### FINAL VERDICT: FAIL
+Score: 2
+Execution status: COMPLETE
+Review policy: py9-rubric-qc-v3
+Reviewed JSON SHA-256: 0123abcd0123abcd0123abcd0123abcd0123abcd0123abcd0123abcd0123abcd
+Clock: S1 2021-04-18 01:55 UTC
+Evaluator model: Opus 5.5 (claude-opus-5-5)
+Next action: Fix R1 and re-run /rubric
+Evidence limits: None
+"""
+PROMPT_FAIL = """# Prompt Quality Review (Eval 1)
+## PROMPT EVALUATION REPORT
+### Assigned Persona: Corey I. Combs - Founder-CEO (corey.combs2@gmail.com)
+- Attempt: 6750f0c1a2b3c4d5e6f70812 (chat review)
+### Injection Gate
+Eval 0 verdict: PASS, with **FINAL VERDICT: PASS**, COMPLETE
+## Phase 4: Final Evaluation
+**Scoring Table:**
+| Dimension | Sub-Dimension | Score (1-5) | Justification |
+|---|---|---|---|
+| Prompt | Unique Ground Truth | 2 | Two readings change the recipient |
+| Prompt | Persona | 5 | **Persona:** PASS (5) |
+| Universe | Cross-Service Coherence | 5 | consistent |
+### Issues Found:
+| # | Issue | Severity | Dimension |
+|---|---|---|---|
+| I1 | The label "open accounts" has no boundary in the records | Major | UGT |
+| A1 | A date is written as "last week" | Advisory | Clarity |
+### Recommended Improvements:
+1. I1: seed a record that defines the label.
+### FINAL VERDICT: FAIL
+
+Score: 2
+
+Execution status: COMPLETE
+
+Reviewed prompt SHA-256: abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789
+"""
+INJECTION_FAIL = """# /injection — Injection data-integrity review
+## 6. Checks
+| Check | Result | Evidence / unresolved required check |
+|---|---|---|
+| A — Records, references and IDs | PASS | ok |
+| C — Dates, relationships and consistency | **FAIL** | see F1 |
+## 7. Findings
+### F1 · Check C · FAIL: impossible weekday in the handoff emails
+- **Where:** statements 7 to 12.
+- **Evidence:** 2021-04-16 is a Friday.
+- **Smallest fix:** replace the weekday in all rows.
+### Advisories (do not affect the verdict)
+- **A1 · schema snapshot:** the snapshot is a day old.
+### FINAL VERDICT: FAIL
+Execution status: COMPLETE
+"""
+HARDNESS_FAIL = """# /hardness review (py9-dual-precheck-v1)
+## 1. Scope
+- Review: chat review, attempt 6750f0c1a2b3c4d5e6f70812; `/hardness`
+## 4. Observed failures and causes
+**F1. Fable missed the correction in the DM.** Deciding record: SQL l.22.
+
+**F2. Astra used the stale total.** It read only the summary.
+### FINAL VERDICT: FAIL
+Clock: S1 2021-04-18 01:55 UTC
+Score: 2
+Execution status: COMPLETE
+Difficulty: Easy
+Gate decision: HOLD
+Gate reason: INSUFFICIENT_DIFFICULTY
+Trajectory cleanliness: CLEAN
+"""
+
+
+class RealLayouts(unittest.TestCase):
+    def parse(self, text, name=""):
+        return report.parse(text.encode(), name)
+
+    def test_rubric_report(self):
+        got = self.parse(RUBRIC_FAIL)
+        self.assertEqual((got["review"]["value"], got["review"]["from"], got["verdict"]["value"]), ("rubric", "title", "FAIL"))
+        self.assertEqual((got["details"]["score"], got["details"]["review_policy"], got["verdict"]["run_state"]),
+                         ("2", "py9-rubric-qc-v3", "COMPLETE"))
+        self.assertEqual(got["details"]["reviewed_hashes"], {"09_Rubrics.json": "0123abcd" * 8})
+        self.assertEqual([(f["text"][:2], f["severity"]) for f in got["findings"]],
+                         [("R1", "major"), ("R4", "moderate"), ("R7", "minor"), ("Ov", "fail")])
+        self.assertNotIn("suggested rewrite", got["findings"][0]["text"])        # the fix text is not part of a finding
+        every = " ".join(f["text"] for f in got["findings"])
+        for absent in ("R3", "R9", "DR1", "Five-field", "8.3%", "applies every fix"):
+            self.assertNotIn(absent, every)
+        self.assertEqual(got["unscored_sections"], ["Worth a look (not scored)"])
+        self.assertEqual([s["dimension"] for s in got["scores"]], ["Overall Rubric Quality", "Predicted All-Fail gate"])
+
+    def test_prompt_report_ignores_a_quoted_verdict_and_separates_advisories(self):
+        got = self.parse(PROMPT_FAIL, "6750f0c1a2b3c4d5e6f70812_1_prompt (2).md")
+        self.assertEqual((got["review"]["value"], got["verdict"]["value"], got["verdict"]["from"]),
+                         ("prompt", "FAIL", "FINAL VERDICT heading"))
+        self.assertEqual((got["details"]["score"], got["verdict"]["run_state"]), ("2", "COMPLETE"))
+        self.assertEqual(got["details"]["attempt_id"], "6750f0c1a2b3c4d5e6f70812")
+        self.assertEqual([f["text"] for f in got["findings"]],
+                         ["Unique Ground Truth scored 2: Two readings change the recipient",
+                          'I1: The label "open accounts" has no boundary in the records [UGT]'])
+        self.assertEqual([f["severity"] for f in got["findings"]], ["fail", "major"])
+        self.assertEqual(len(got["advisories"]), 1)
+        self.assertIn("last week", got["advisories"][0]["text"])
+        self.assertEqual(got["details"]["reviewed_hashes"]["04_Prompt.txt"][:8], "abcdef01")
+
+    def test_injection_report_keeps_a_finding_with_its_evidence_and_drops_the_fix(self):
+        got = self.parse(INJECTION_FAIL)
+        self.assertEqual((got["review"]["value"], got["verdict"]["value"]), ("injection", "FAIL"))
+        self.assertEqual(len(got["findings"]), 2)
+        self.assertTrue(got["findings"][0]["text"].startswith("C — Dates, relationships and consistency scored FAIL"))
+        finding = got["findings"][1]
+        self.assertTrue(finding["text"].startswith("F1 · Check C · FAIL: impossible weekday"))
+        self.assertIn("2021-04-16 is a Friday", finding["text"])
+        self.assertNotIn("replace the weekday", finding["text"])
+        self.assertEqual(finding["severity"], "fail")
+        self.assertEqual(len(got["advisories"]), 1)
+
+    def test_hardness_report_separates_the_gate_from_what_the_models_got_wrong(self):
+        got = self.parse(HARDNESS_FAIL)
+        self.assertEqual((got["review"]["value"], got["verdict"]["value"]), ("hardness", "FAIL"))
+        self.assertEqual(len(got["findings"]), 1)
+        self.assertEqual(got["findings"][0]["text"],
+                         "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Easy · Trajectory cleanliness: CLEAN")
+        self.assertEqual([o["text"][:3] for o in got["observations"]], ["F1.", "F2."])
+        self.assertEqual((got["details"]["gate_decision"], got["details"]["difficulty"]), ("HOLD", "Easy"))
+
+    def test_file_name_conventions_of_stored_reports(self):
+        for name, review, verdict in (("3_rubric_FAIL2_r5.md", "rubric", "FAIL"), ("2_oe_PASS5_r1.md", "oe", "PASS"),
+                                      ("1a_hardness_NONFAIL_r2.md", "hardness", "NON-FAIL"), ("0_injection_PASS_rev3b.md", "injection", "PASS")):
+            got = self.parse("no layout at all", name)
+            self.assertEqual((got["review"]["value"], got["verdict"]["value"]), (review, verdict), name)
+
+    def test_a_report_quoted_in_a_code_fence_is_not_read_as_this_one(self):
+        got = self.parse("## OE EVALUATION REPORT\n```\n### FINAL VERDICT: FAIL\n```\n### FINAL VERDICT: PASS\nExecution status: COMPLETE\n")
+        self.assertEqual((got["review"]["value"], got["verdict"]["value"]), ("oe", "PASS"))
 
 
 class Verdicts(unittest.TestCase):

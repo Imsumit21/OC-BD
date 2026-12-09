@@ -39,9 +39,12 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shutil  # noqa: E402
+
 import learnings  # noqa: E402
 import register  # noqa: E402
 import report  # noqa: E402
+import taskfiles  # noqa: E402
 from common import (LEARNINGS, TASKS, TEMPLATE, now_utc, read_json, rel, sha256_bytes, sha256_file,  # noqa: E402
                     write_json_atomic)
 
@@ -60,7 +63,7 @@ def find_task(label, tasks_dir=TASKS, source=None):
     if label:
         task_dir = tasks_dir / label
         if not (task_dir / "00_Assignment.md").is_file():
-            raise Refused(f"there is no task folder {rel(task_dir)}. Start it with /task-new {label}.")
+            raise Refused(f"there is no task folder {rel(task_dir)}. Start it with /create-goal {label}.")
         return task_dir
     for start in ([Path(source).resolve()] if source else []) + [Path.cwd().resolve()]:
         for parent in [start] + list(start.parents):
@@ -71,7 +74,7 @@ def find_task(label, tasks_dir=TASKS, source=None):
     if len(found) == 1:
         return found[0]
     raise Refused("which task does this report belong to? Pass --task <label>. Task folders: "
-                  + (", ".join(p.name for p in found) or "none yet; start one with /task-new <label>"))
+                  + (", ".join(p.name for p in found) or "none yet; start one with /create-goal <label>"))
 
 
 def safe_name(name):
@@ -142,6 +145,31 @@ def reviewed(task_dir, review):
         if files:
             return name, sha256_bytes("\n".join(f"{p.relative_to(path)}:{sha256_file(p)}" for p in files).encode())
     return name, None
+
+
+def hash_forms(path):
+    """SHA-256 of a file in the forms a portal may hash: as it is, with or without a final newline, without a
+    byte-order mark, and for SQL without its first comment lines. The earlier portal did each of these."""
+    data = Path(path).read_bytes()
+    forms = {data, data.rstrip(b"\r\n"), data.rstrip(b"\r\n") + b"\n", data.lstrip(b"\xef\xbb\xbf"), data.replace(b"\r\n", b"\n")}
+    if str(path).endswith(".sql"):
+        lines = data.split(b"\n")
+        for skip in range(1, min(9, len(lines))):
+            forms.add(b"\n".join(lines[skip:]))
+            forms.add(b"\n".join(lines[skip:]).rstrip(b"\r\n"))
+    return {sha256_bytes(form) for form in forms}
+
+
+def printed_hash_check(task_dir, printed):
+    """Compare the hashes a report prints with the task's files now. -> {file: "current" | "differs" | "no file"}"""
+    out = {}
+    for name, prefix in (printed or {}).items():
+        path = Path(task_dir) / name
+        if not path.is_file():
+            out[name] = "no file"
+        else:
+            out[name] = "current" if any(form.startswith(prefix.lower()) for form in hash_forms(path)) else "differs"
+    return out
 
 
 def _load_index(task_dir):
@@ -222,8 +250,17 @@ def intake(source, task=None, review=None, verdict=None, matches=None, candidate
         notes.append(f"the report names attempt '{in_report}', this task is attempt '{in_task}': check that the report "
                      "belongs here")
     if not context:
-        notes.append("the task has no context yet (run /task-new for it); the report is not bound to an attempt id")
+        notes.append("the task has no context yet (run /create-goal for it); the report is not bound to an attempt id")
     name, file_sha = reviewed(task_dir, kind)
+    printed = printed_hash_check(task_dir, parsed["details"].get("reviewed_hashes"))
+    for printed_name, state in printed.items():
+        if state == "differs":
+            notes.append(f"the report printed a hash for {printed_name} that the file no longer has, in any form tried: it reviewed "
+                         "other bytes than the file holds now. Act on it only after checking which version it read")
+    local_run = taskfiles.check_for_hash(task_dir, name, file_sha, kind) if name and file_sha else None
+    local = ({"verdict": local_run["predicts"], "check": local_run["verdict"], "rules": local_run["rules"],
+              "checks": local_run.get("checks", []), "at": local_run["at"]}
+             if local_run else None)
     if kind and file_sha is None:
         notes.append(f"{name} is empty, missing or still the untouched template, so this round has no reviewed-file hash")
     record = {
@@ -235,8 +272,12 @@ def intake(source, task=None, review=None, verdict=None, matches=None, candidate
         "run_state": parsed["verdict"]["run_state"], "counts_as_pass": passes, "round": None,
         "attempt": {"task": in_task, "report": in_report,
                     "agree": (in_report == in_task) if in_report and in_task else None},
-        "reviewed": {"file": name, "sha256": file_sha},
+        "reviewed": {"file": name, "sha256": file_sha, "printed_hashes": printed, "copy": None},
+        "inputs": taskfiles.artifact_hashes(task_dir),       # every review file as it was when this report was filed
+        "local_check": local,
         "details": parsed["details"], "scores": parsed["scores"], "findings": findings,
+        "advisories": parsed["advisories"], "observations": parsed["observations"],
+        "unscored_sections": parsed["unscored_sections"],
         "overrides": chosen, "notes": notes,
     }
     # the index keeps filing order; a report filed again keeps its place. Rounds are counted per review, in that
@@ -251,6 +292,13 @@ def intake(source, task=None, review=None, verdict=None, matches=None, candidate
         entry["round"] = counted[entry["review"]]
     if dry_run:
         return record, how
+    source_file = task_dir / name if name else None
+    if source_file and source_file.is_file() and file_sha:               # keep the revision this round reviewed
+        kept = task_dir / "Working_Files" / "reviewed" / f"{file_sha[:12]}_{name}"
+        if not kept.exists():
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source_file, kept)
+        record["reviewed"]["copy"] = f"Working_Files/reviewed/{kept.name}"
     write_json_atomic(task_dir / INDEX, index)
 
     reference_name = rel(stored)
@@ -270,7 +318,7 @@ def intake(source, task=None, review=None, verdict=None, matches=None, candidate
     learnings.replace_rows(learnings_dir / learnings.CANDIDATES, new_candidates,
                            lambda row: row.get("report_sha256") == sha)
     line = learnings.prediction(
-        task_dir.name, assigned.get("slice"), in_task, kind, name, file_sha, local=None, at=record["filed_at"],
+        task_dir.name, assigned.get("slice"), in_task, kind, name, file_sha, local=local, at=record["filed_at"],
         portal={"verdict": result, "counts_as_pass": passes, "report": reference_name, "report_sha256": sha,
                 "rules": sorted({f["match"]["rule"] for f in findings if f["match"]}),
                 "unmatched": len(new_candidates)})
@@ -318,10 +366,16 @@ def render(record, how, task_dir, dry_run=False):
             verdict = "CANDIDATE RULE" + (f" (nearest: {near})" if near else " (nothing near)")
         lines.append(f"   {f['n']:>2} [{f['severity'] or '-'}] {verdict}")
         lines.append(f"      \"{f['text'][:150]}{'…' if len(f['text']) > 150 else ''}\"")
+    if record.get("advisories") or record.get("observations"):
+        lines.append(f"  also      {len(record.get('advisories') or [])} advisory item(s), {len(record.get('observations') or [])} "
+                     "observation(s) of what the model got wrong; they are in the index, not matched to rules")
+    if record.get("local_check"):
+        lines.append(f"  local     the local check of these exact bytes said {record['local_check']['check']}"
+                     + (f" and expected {record['local_check']['verdict']}" if record["local_check"]["verdict"] else ""))
     for note in record["notes"]:
         lines.append("  NOTE " + note)
-    lines.append("  The reader is a guess until a real report has been fitted. Open the stored file and check the review, "
-                 "the verdict and each match; correct with --review, --verdict, --match N=rule, --candidate N.")
+    lines.append("  The reader was fitted to the earlier project's reports, not yet to a PY-9 one. Open the stored file and check "
+                 "the review, the verdict and each match; correct with --review, --verdict, --match N=rule, --candidate N.")
     return "\n".join(lines)
 
 

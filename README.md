@@ -7,15 +7,15 @@ data, the authoring pipeline, and the official review skills.
 
 | Path | What it is | State |
 |---|---|---|
-| `universe_export/` | Downloads a slice's database tables from Universe Explorer, verifies them, makes them searchable, and packs them for sharing. Self-contained: its own README, tools and test | Working. S1 downloaded and searchable |
-| `Task_Authoring/` | The authoring pipeline: plan, guideline documents, task template, tools, learnings, tasks | Phase 1 of 5 built: `/task-new`, `/task-report`, the rule register |
+| `universe_export/` | Downloads a slice's database tables from Universe Explorer, verifies them, makes them searchable, and packs them for sharing. Self-contained: its own README, tools and test | Working. S1 and S2 downloaded and searchable on this machine |
+| `Task_Authoring/` | The authoring pipeline: plan, guideline documents, task template, tools, learnings, tasks | All five phases built: one command per stage under the earlier project's names (`/create-scenario`, `/create-injection`, …), the rule register, the stage gate, and a contributor guide in `Task_Authoring/Guide/`. Not yet run on a real task |
 | `claude/` | The official review skills (`/injection`, `/prompt`, `/hardness`, `/oe`, `/rubric`) | Cannot run: they need the official `Evals/` package beside this folder |
 | `Evals/` | The official evaluation package | Not received yet |
 
 ## Where to start
 
 - **Get or search universe data:** `universe_export/README.md`.
-- **Author a task:** `Task_Authoring/README.md`, then `Task_Authoring/PLAN.md`.
+- **Author a task:** `Task_Authoring/Guide/00_Start_Here.md`, then `Task_Authoring/Guide/How_To_Author_A_Task.md`.
 - **Look up a rule:** `Task_Authoring/references/Docs/text/` holds the 12 guideline documents as
   plain text.
 

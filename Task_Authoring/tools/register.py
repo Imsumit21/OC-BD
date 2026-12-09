@@ -48,8 +48,9 @@ MATCH_AT = 0.42          # provisional: fitted to made-up findings only
 OFF_STAGE = 0.75
 REQUIRED = ("id", "stage", "statement", "source", "wording", "severity", "program_checkable", "check_note",
             "mechanised", "first_seen", "last_seen", "hits", "examples")
+# "no" and "not" are kept: "Not Atomic" and "not self-contained" are the platform's own names for defects
 STOP = frozenset("""a an and are as at be been but by can do does for from has have if in into is it its may more most
-must no not of on only or other so such than that the their them then there these they this to under until up was
+must of on only or other so such than that the their them then there these they this to under until up was
 were what when where which while who will with without you your""".split())
 
 
@@ -66,6 +67,8 @@ def save(register, path=REGISTER):
 @functools.lru_cache(maxsize=64)
 def _doc_text(references_dir, doc):
     path = Path(references_dir) / doc
+    if not path.is_file() and doc.startswith("claude/"):
+        path = Path(references_dir).parent.parent / doc         # the PY-9 review skills, beside Task_Authoring/
     if not path.is_file():
         return None
     text = path.read_text(encoding="utf-8", errors="replace")
@@ -138,7 +141,7 @@ def validate(register, references_dir=REFERENCES, known_checks=None):
         if len(conflict.get("sides", [])) < 2:
             problems.append(f"{where}: needs at least two sides")
         for side in conflict.get("sides", []):
-            if side.get("doc", "").startswith(("Docs/", "universe/")):
+            if side.get("doc", "").startswith(("Docs/", "universe/", "claude/skills/")):
                 problems += _cite_problems(where, side, references_dir, need_quote=bool(side.get("quote")))
             elif not side.get("says"):
                 problems.append(f"{where}: a side outside references/ must say what it states")
@@ -165,7 +168,7 @@ def words(text):
 class Matcher:
     def __init__(self, register):
         self.rules = register["rules"]
-        self.bags, self.phrases, df = {}, {}, Counter()
+        self.bags, self.phrases, df, labels = {}, {}, Counter(), set()
         for rule in self.rules:
             source = rule.get("source", {})
             text = " ".join([rule["statement"], source.get("quote") or source.get("excerpt") or "",
@@ -173,10 +176,12 @@ class Matcher:
             bag = set(words(text))
             self.bags[rule["id"]] = bag
             self.phrases[rule["id"]] = [" ".join(words(k)) for k in rule.get("keywords", []) if words(k)]
+            labels |= {" ".join(words(k)) for k in rule.get("keywords", []) if "_" in k or (k.isupper() and len(k) >= 3)}
             df.update(bag)
-        # a one-word keyword counts only when the word is rare in the register ("Trello" yes, "weight" no)
+        # a one-word keyword counts only when the word is rare in the register ("Trello" yes, "weight" no), or when
+        # it is one of the platform's labels: an acronym or a snake_case name ("UGT", "non_atomic")
         for rule_id, phrases in self.phrases.items():
-            self.phrases[rule_id] = [p for p in phrases if " " in p or df[p] <= 3]
+            self.phrases[rule_id] = [p for p in phrases if " " in p or df[p] <= 3 or p in labels]
         self.count = max(1, len(self.rules))
         self.idf = {w: math.log(1 + self.count / n) for w, n in df.items()}
         self.rare = math.log(1 + self.count)
@@ -200,7 +205,8 @@ class Matcher:
             overlap = self._weight(shared)
             cosine = overlap / math.sqrt(self._weight(bag) * self._weight(rule_bag))
             covered = overlap / self._weight(rule_bag)
-            score = min(1.0, max(cosine, 0.8 * covered) + (0.3 + 0.1 * (len(hits) - 1) if hits else 0.0))
+            # one of the platform's own labels in the finding is enough on its own to reach MATCH_AT
+            score = min(1.0, max(cosine, 0.8 * covered) + (0.45 + 0.1 * (len(hits) - 1) if hits else 0.0))
             if review in REVIEW_STAGES and rule["stage"] not in REVIEW_STAGES[review]:
                 score *= OFF_STAGE
             scored.append({"rule": rule["id"], "score": round(score, 3),
@@ -257,8 +263,8 @@ def main(argv):
         return 2
     register = load()
     if argv[0] == "validate":
-        import assignment
-        problems = validate(register, known_checks=set(assignment.CHECKS))
+        import backtest
+        problems = validate(register, known_checks=set(backtest.catalog()))
         for problem in problems:
             print("PROBLEM " + problem)
         print(f"{len(register['rules'])} rules, {len(register.get('conflicts', []))} conflicts, "

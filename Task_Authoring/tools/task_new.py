@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""/task-new <label>: start a task folder from the template, read its assignment, write the task context.
+"""/create-goal <label>: start a task folder from the template, read its assignment, write the task context.
 
     python3 -I Task_Authoring/tools/task_new.py <label> [--assignment FILE] [--json]
 
@@ -145,14 +145,14 @@ def render(context, notes):
     status = context["status"]
     path = f"{context['task_dir']}/{ASSIGNMENT_FILE}"
     if status == "no_assignment":
-        lines.append(f"Next: paste the assignment into {path}, then run /task-new {context['label']} again.")
+        lines.append(f"Next: paste the assignment into {path}, then run /create-goal {context['label']} again.")
     elif status == "invalid":
         lines.append(f"Next: correct {path} (paste it again exactly as the task builder shows it), or raise the "
-                     f"mismatch in the War Room. Then run /task-new {context['label']} again.")
+                     f"mismatch in the War Room. Then run /create-goal {context['label']} again.")
     elif status == "blocked":
         lines.append("Next: download the slice (universe_export/README.md), then run this again.")
     else:
-        lines.append("Next: research the storyline in the slice database (/task-explore, Phase 2).")
+        lines.append("Next: research the storyline in the slice database (/create-scenario).")
     return "\n".join(lines)
 
 

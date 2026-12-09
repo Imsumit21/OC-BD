@@ -5,7 +5,7 @@ description: "File an Eval Portal report into its task and record what it teache
 
 # /task-report <file>
 
-Stage 8 of the pipeline in `Task_Authoring/PLAN.md`, run after every portal round. A report is
+Run after every portal round, at any step of `Task_Authoring/Guide/How_To_Author_A_Task.md`. A report is
 evidence: it is stored byte for byte first, and everything else is an index to it.
 
 ## Steps

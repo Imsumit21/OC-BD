@@ -19,6 +19,20 @@ Pipeline design and build order: `Task_Authoring/PLAN.md`.
   record what it teaches in `Task_Authoring/learnings/`.
 - **Commit only when asked.**
 
+## The stages
+
+One skill per stage, in `Task_Authoring/skills/`, under the names contributors know from the
+earlier project. In order: `/create-goal`, `/create-scenario`, `/create-injection`,
+(`/create-error-async`, `/create-reference-files`: skipped by default), `/create-prompt-writing`,
+`/create-hardening`, `/create-oe-writing`, `/create-humantime`, `/create-rubric-writing`,
+`/create-allfail`, `/create-difficulty`; then `/task-report` (after every portal round),
+`/task-status` (after any edit) and `/task-archive`. Keep these names: do not rename a skill.
+
+The three writing skills have two forms: the bare command prepares facts, `check` checks what the
+user wrote. There is no `draft` in PY-9; a request for one is answered with the facts and the
+reason. A local check's PASS means its mechanical checks found nothing, never that the portal will
+pass the file. The contributor guide is `Task_Authoring/Guide/` (`00_Start_Here.md` first).
+
 ## Looking things up
 
 ```sh
@@ -37,6 +51,12 @@ injection SQL: `universe_export/py9-s1/_schema/schema.json`.
 - Guideline 05's Gmail INSERT example writes a timestamp into `internal_date`. That column is a
   `bigint` of milliseconds; the timestamp belongs in `date`.
 - Linear and Notion store dates as text. Copy the existing string format exactly.
-- The S1 database is already cut at the S1 clock, despite the overview page saying otherwise.
+- The S1 and S2 databases are already cut at their slice clocks, despite the overview page saying
+  otherwise.
+- At S1 and S2 only Corey I. Combs and Betty R. Hamilton own a Gmail mailbox. Every other persona
+  reaches Gmail only as a recipient of mail stored in those two: confirm in the Eval Portal chat
+  before a task depends on such a message.
+- No PY-9 portal report, run file or verifier screen has been read yet. The readers were fitted to
+  the earlier project's files: check each against the first real file and say what it misread.
 - `claude/CLAUDE.md` is the official skills' instruction file. It applies only once `Evals/` is
   installed.

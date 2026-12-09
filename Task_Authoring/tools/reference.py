@@ -309,6 +309,56 @@ def load(references_dir=REFERENCES):
     return _load(str(Path(references_dir).resolve()))
 
 
+def _tidy(block):
+    """A stretch of guideline text without page numbers, form feeds and runs of blank lines."""
+    lines = [line.rstrip() for line in block.splitlines() if not re.fullmatch(r"\s*\d{1,2}\s*", line)]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip("\n")
+
+
+def failure_mode_playbook(subtype, references_dir=REFERENCES):
+    """Guideline 04 section 2's own text for one failure-mode sub-type, word for word. -> (heading, text, source)"""
+    text = _read(references_dir, G04)
+    wanted = next((m for m in load(references_dir)["failure_modes"] if key(m["subtype"]) == key(subtype)), None)
+    if wanted is None:
+        raise ReferenceProblem(f"'{subtype}' is not one of the failure-mode sub-types in {G04}")
+    heading = f"{wanted['letter']}. {wanted['category']} — {wanted['subtype']}"
+    start = text.find(heading)
+    following = re.search(r"^(?:[A-Z]\. [A-Z][A-Za-z ]+ — |2b · )", text[start + len(heading):], re.M)
+    end = start + len(heading) + following.start() if following else len(text)
+    return heading, _tidy(text[start + len(heading):end]), f"{G04}:{_line(text, start)}"
+
+
+def base_contradictions(slice_name, references_dir=REFERENCES):
+    """Guideline 03 section 5b's tables for the slice and every earlier one, word for word (slices are cumulative).
+    -> [(heading, text, source)]. The tables are kept as printed: their columns do not survive a PDF cleanly."""
+    text = _read(references_dir, G03)
+    heads = list(re.finditer(r"^Slice (S[1-5]) \( ≤ [^\n]*\)[ \t]*$", text, re.M))
+    if len(heads) != len(SLICES):
+        raise ReferenceProblem(f"{G03}: expected a 'Slice Sn ( ≤ ... )' heading for each slice in section 5b, found {len(heads)}")
+    stop = text.find("6 · Clock, Depth Bar & Seeding Rules")
+    out = []
+    for i, head in enumerate(heads):
+        if head.group(1) > slice_name:
+            break
+        end = heads[i + 1].start() if i + 1 < len(heads) else (stop if stop > head.end() else len(text))
+        out.append((norm(head.group(0)), _tidy(text[head.end():end]), f"{G03}:{_line(text, head.start())}"))
+    return out
+
+
+@functools.lru_cache(maxsize=4)
+def _tool_names(refs):
+    files = sorted(Path(refs).glob(TOOLS_GLOB))
+    if not files:
+        raise ReferenceProblem(f"reference file is missing: {TOOLS_GLOB}")
+    catalogue = json.loads(files[-1].read_text(encoding="utf-8"))
+    return frozenset(tool["name"] for server in catalogue.get("servers", []) for tool in server.get("tools", []) if tool.get("name"))
+
+
+def tool_names(references_dir=REFERENCES):
+    """Every tool name in the agent tool catalogue (linear_create_issue, gmail_send_message, …)."""
+    return _tool_names(str(Path(references_dir).resolve()))
+
+
 def app_aliases(ref):
     """Every spelling an assignment may use for an app -> the app key ('Google Sheets', 'gsheets', 'Sheets')."""
     aliases = {}

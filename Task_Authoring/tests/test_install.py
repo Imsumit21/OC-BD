@@ -90,16 +90,74 @@ class Install(TempCase):
 
 
 class RealSkills(unittest.TestCase):
-    def test_the_two_phase_1_skills_are_defined(self):
-        self.assertEqual(install.skills_in(BUNDLE / "skills"), ["task-new", "task-report"])
+    # skill -> (the tool it runs, words of its own rule that must stay in the file)
+    SKILLS = {
+        "create-goal": ("task_new.py", r"Never open or write"),
+        "create-scenario": ("task_explore.py", r"No prompt, Oracle Event or rubric\s+wording"),
+        "create-injection": ("task_inject.py", r"Never run SQL against Universe Explorer"),
+        "create-error-async": ("register.py", r"Friction is never a difficulty lever"),
+        "create-reference-files": ("register.py", r"only when the\s+scenario genuinely calls for them"),
+        "create-prompt-writing": ("prompt_check.py", r"Never write prompt text"),
+        "create-hardening": ("task_precheck.py", r"A tainted run is not evidence"),
+        "create-oe-writing": ("oe_check.py", r"Never write or reword an Oracle Event"),
+        "create-humantime": ("oe_check.py", r"Never write, reword or re-letter a bucket line"),
+        "create-rubric-writing": ("rubric_check.py", r"Never write or reword a criterion"),
+        "create-allfail": ("task_baseline.py", r"do not write the entry"),
+        "create-difficulty": ("task_baseline.py", r"Never delete valid rows"),
+        "task-report": ("task_report.py", r"Do not draft or reword"),
+        "task-status": ("gate.py", r"it writes nothing"),
+        "task-archive": ("task_archive.py", r"Commit only when the user asks"),
+    }
+    # the names contributors know from the earlier project; each must still be a skill here
+    EARLIER_PROJECT = ("create-goal", "create-scenario", "create-injection", "create-reference-files", "create-error-async",
+                       "create-prompt-writing", "create-hardening", "create-humantime", "create-oe-writing", "create-rubric-writing",
+                       "create-allfail", "create-difficulty")
 
-    def test_each_skill_names_a_tool_that_exists_and_keeps_the_writing_rule(self):
-        for name, tool in (("task-new", "task_new.py"), ("task-report", "task_report.py")):
+    def test_one_skill_per_stage_is_defined(self):
+        self.assertEqual(install.skills_in(BUNDLE / "skills"), sorted(self.SKILLS))
+
+    def test_each_skill_names_a_tool_that_exists_and_keeps_its_rule(self):
+        for name, (tool, rule) in self.SKILLS.items():
             text = (BUNDLE / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-            self.assertIn(f"python3 -I Task_Authoring/tools/{tool}", text)
+            self.assertIn(f"python3 -I Task_Authoring/tools/{tool}", text, name)
             for path in re.findall(r"Task_Authoring/tools/(\w+\.py)", text):
-                self.assertTrue((BUNDLE / "tools" / path).is_file(), path)
-            self.assertRegex(text, r"(?s)(Never open or write|Do not draft or reword)")
+                self.assertTrue((BUNDLE / "tools" / path).is_file(), f"{name}: {path}")
+            self.assertRegex(text, rule, name)
+
+    def test_every_flag_a_skill_shows_is_one_its_tool_reads(self):
+        for name in self.SKILLS:
+            text = (BUNDLE / "skills" / name / "SKILL.md").read_text(encoding="utf-8").replace("\\\n", " ")
+            for tool, arguments in re.findall(r"python3 -I Task_Authoring/tools/(\w+\.py)([^\n]*)", text):
+                source = (BUNDLE / "tools" / tool).read_text(encoding="utf-8")
+                for flag in re.findall(r"(?<![\w-])--[a-z][a-z-]+", arguments):
+                    self.assertIn(f'"{flag}"', source, f"{name}: {tool} {flag}")
+
+    def test_the_hand_written_stages_say_so_at_the_top(self):
+        for name, phrase in (("create-prompt-writing", "written by the\nuser"), ("create-oe-writing", "typed by the user"),
+                             ("create-humantime", "typed by the user"), ("create-rubric-writing", "written by the user")):
+            head = (BUNDLE / "skills" / name / "SKILL.md").read_text(encoding="utf-8")[:1900]
+            self.assertIn(phrase.replace("\n", " "), head.replace("\n", " "), name)
+
+    def test_the_earlier_projects_command_names_are_kept(self):
+        self.assertLessEqual(set(self.EARLIER_PROJECT), set(install.skills_in(BUNDLE / "skills")))
+
+    def test_the_writing_skills_keep_the_two_forms_and_refuse_a_draft(self):
+        for name in ("create-prompt-writing", "create-oe-writing", "create-rubric-writing"):
+            text = (BUNDLE / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn(f"`/{name} <label>` |", text)
+            self.assertIn(f"`/{name} <label> check` |", text)
+            self.assertRegex(text, rf"`/{name} <label> draft` \| Refused")
+
+    def test_every_rule_a_skill_cites_is_in_the_register(self):
+        import register
+        known = {rule["id"] for rule in register.load(BUNDLE / "learnings" / "rule_register.json")["rules"]}
+        conflicts = {c["id"] for c in register.load(BUNDLE / "learnings" / "rule_register.json")["conflicts"]}
+        for name in self.SKILLS:
+            text = (BUNDLE / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            for rule in re.findall(r"register\.py show ([a-z_]+\.[a-z_]+)", text) + re.findall(r"^\s*\| `([a-z_]+\.[a-z_]+)` \|", text, flags=re.M):
+                self.assertIn(rule, known, f"{name}: {rule}")
+            for conflict in re.findall(r"register conflict `([a-z-]+)`", text) + re.findall(r"\(`([a-z-]+)` in the\s+register\)", text):
+                self.assertIn(conflict, conflicts, f"{name}: {conflict}")
 
 
 if __name__ == "__main__":

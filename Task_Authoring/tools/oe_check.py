@@ -1,0 +1,430 @@
+#!/usr/bin/env python3
+"""/create-oe-writing <label>: the facts to write Oracle Events from (before), and a check of what you wrote (after).
+
+    python3 -I Task_Authoring/tools/oe_check.py <label> --ledger     write Working_Files/08_Fact_Ledger.md
+    python3 -I Task_Authoring/tools/oe_check.py <label> [--json]     check 08_Oracle_Events.md and 05_Human_Time.md
+    python3 -I Task_Authoring/tools/oe_check.py <label> --time       the same check, showing only the human-time part
+
+08_Oracle_Events.md and 05_Human_Time.md are yours, typed by hand. This tool never writes them and never
+proposes an Oracle Event. The ledger is a list of verified facts (each record in the decision map: where it
+is, who wrote it, when, whether the persona can read it, and its exact text), which you write from. The
+check reads what you wrote and says what breaks which rule.
+
+The layout it checks is the one the task builder's own parser enforces (PY-9 /oe review skill):
+
+    OE <n> <what the step does and where it looks>
+    Expected: <exact values>
+    Time: Bucket <A–F>                      one per OE, exact case; may add "grouped with OE <a>-<b>"
+
+and in 05_Human_Time.md, one line per work block, then the totals:
+
+    OE <n> → Bucket <A–F>        or        OE <a>–<b> → Bucket <A–F>
+
+Buckets are A to F: A 0–0.25 h, B 0.25–0.5, C 0.5–1, D 1–2, E 2–4, F 4–6. Guideline 06 also describes a
+"Bucket 0" and starts A at 0.1 h; the /oe review skill and the Changes notes do not (register conflict
+'bucket-zero'). The check follows the skill and shows the other sum beside it.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reference  # noqa: E402
+import register  # noqa: E402
+import task_inject  # noqa: E402
+import taskfiles  # noqa: E402
+import visibility  # noqa: E402
+from common import LEARNINGS, REFERENCES, TASKS, TEMPLATE, UNIVERSE, rel, write_text_atomic  # noqa: E402
+from slicedb import SliceProblem, parse_time  # noqa: E402
+
+OE_FILE, TIME_FILE = "08_Oracle_Events.md", "05_Human_Time.md"
+LEDGER, REPORT = "Working_Files/08_Fact_Ledger.md", "Working_Files/08_OE_Check.md"
+CHECKS = {
+    "oe.unreadable": ("oe.numbered_with_fields", "structural"),
+    "oe.numbering": ("oe.numbered_with_fields", "rule"),
+    "oe.heading_form": ("oe.time_line_format", "rule"),
+    "oe.expected_missing": ("oe.numbered_with_fields", "rule"),
+    "oe.time_line": ("oe.time_line_format", "rule"),
+    "oe.service": ("oe.services_real_and_in_slice", "rule"),
+    "oe.hidden_tool": ("oe.no_hidden_tools", "rule"),
+    "oe.non_action": ("oe.no_non_actions", "rule"),
+    "oe.final_response": ("oe.no_final_response_text", "rule"),
+    "oe.hedge": ("oe.decision_fork", "rule"),
+    "oe.required_app": ("oe.covers_required_apps_and_writes", "rule"),
+    "oe.error_or_async": ("oe.error_or_async_path_included", "rule"),
+    "oe.record": ("oe.values_verified", "rule"),
+    "oe.date_after_clock": ("oe.values_verified", "rule"),
+    "oe.two_writes": ("oe.one_step_per_write", "rule"),
+    "time.missing": ("human_time.buckets_required", "rule"),
+    "time.line_format": ("human_time.line_format", "rule"),
+    "time.bucket_letter": ("human_time.buckets_a_to_f", "rule"),
+    "time.coverage": ("human_time.every_oe_once", "rule"),
+    "time.sum": ("human_time.stated_sum", "rule"),
+    "time.horizon": ("human_time.range_fits_horizon", "rule"),
+    "time.disagrees_with_oes": ("human_time.line_format", "rule"),
+    "time.ungrouped": ("human_time.ungrouped_steps", "rule"),
+    "time.long_mix": ("human_time.long_is_substantive", "rule"),
+}
+SKILL_ENDS = {"A": (0.0, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
+GUIDE_ENDS = {"0": (0.0, 0.0), "A": (0.1, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
+RX_OE = re.compile(r"^(?P<lead>\s*(?:#{1,6}\s*)?(?:\*\*)?)(?P<word>OE|Oe|oe|Oracle Event|Step)\s*[-#]?\s*(?P<n>\d+)\b(?P<rest>.*)$")
+RX_EXPECTED = re.compile(r"^\s*(?:\*\*)?Expected(?: (?:data|result|output|value)s?)?(?:\s*\([^)]*\))?\s*:", re.I)
+RX_TIME = re.compile(r"^\s*(?:\*\*)?time\s*:\s*(.*)$", re.I)
+RX_TIME_EXACT = re.compile(r"^Time: Bucket ([A-F])(?:\s*[,(]?\s*grouped with OE (\d+)\s*[-–—]\s*(?:OE )?(\d+)\)?)?\s*$")
+RX_BUCKET_LINE = re.compile(r"^\s*(?:[-*]\s*)?OE\s*(\d+)(?:\s*([-–—]|to|through)\s*(?:OE\s*)?(\d+))?\s*(→|->|=>|:|-|–)\s*[Bb]ucket\s*([A-Za-z0-9])\b(.*)$")
+RX_LOOSE_BUCKET = re.compile(r"\bOE\s*\d+.*\b[Bb]ucket\b|\b[Bb]ucket\s+[A-F0]\b.*\bOE\b")
+RX_RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:h(?:ours?)?)?\s*(?:[-–—]|to)\s*(\d+(?:\.\d+)?)\s*h")
+NON_ACTION = re.compile(r"\b(does not|doesn'?t|do not|don'?t|never|refrains? from|avoids?|declines? to|is careful not to|without (?:giving up|stopping|assuming))\b", re.I)
+FINAL_RESPONSE = re.compile(r"\b(final (?:response|reply|answer|message)|(?:tells|informs|responds to|replies to|reports back to) the user|"
+                            r"in (?:its|the) (?:final )?(?:chat )?(?:response|reply)|summari[sz]es? (?:for|to) the user)\b", re.I)
+HEDGE = re.compile(r"\b(either(?: is fine| one| way)?|whichever|or equivalent|or similar|if applicable|as appropriate|optionally|may or may not|"
+                   r"both are fine|is fine too|or alternatively|up to the agent|both readings|would also hold)\b", re.I)
+HIDDEN_TOOLS = ("gmail_insert_email", "gmail_delete_message", "gmail_delete_thread", "gmail_batch_delete_messages", "gmail_list_sent_mail",
+                "github_ci_report")
+WRITE_VERBS = re.compile(r"\b(sends?|posts?|creates?|updates?|edits?|replies|reply|shares?|adds?|writes?|files?|opens? (?:a|an)|comments?|"
+                         r"moves?|closes?|assigns?|renames?|uploads?|appends?|drafts?)\b", re.I)
+RETRY_WORDS = re.compile(r"\b(retr(?:y|ies|ied)|time(?:s|d)? ?out|timeouts?|fall(?:s)? ?back|fallback|again after|second attempt|async|submit|"
+                         r"polls?|waits? (?:for|until)|check(?:s)? (?:the )?status)\b", re.I)
+RX_RECORD_ID = re.compile(r"(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])|\bf_[0-9a-f]{22}\b|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
+ID_TABLES = (("slack.slack_messages", 32), ("gdrive.drive_files", 24), ("gdocs.docs_documents", 24), ("gsheets.sheets_spreadsheets", 24),
+             ("notion.notion_pages", 36), ("notion.notion_blocks", 36), ("notion.notion_databases", 36))
+
+
+def parse_oes(text):
+    """-> ([{n, line, heading, body, expected, time_lines}], problems). A block that is not an OE is a problem, never skipped."""
+    events, problems, current = [], [], None
+    for number, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+        m = RX_OE.match(line)
+        if m and not RX_EXPECTED.match(line):
+            current = {"n": int(m.group("n")), "line": number, "heading": line, "word": m.group("word"), "lead": m.group("lead"),
+                       "body": [m.group("rest").strip()], "expected": [], "time_lines": []}
+            events.append(current)
+            continue
+        if current is None:
+            if line.strip():
+                problems.append((number, line.strip()))
+            continue
+        timed = RX_TIME.match(line)
+        if timed:
+            current["time_lines"].append((number, line.strip()))
+        elif RX_EXPECTED.match(line):
+            current["expected"].append((number, line.strip()))
+        current["body"].append(line.strip())
+    for event in events:
+        event["text"] = " ".join(part for part in event["body"] if part)
+    return events, problems
+
+
+def parse_time_file(text):
+    """-> (blocks [{first, last, bucket, line, exact}], stated (low, high) or None, lines that mention a bucket but do not parse)"""
+    blocks, loose, stated = [], [], None
+    for number, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+        m = RX_BUCKET_LINE.match(line)
+        if m:
+            first, last = int(m.group(1)), int(m.group(3) or m.group(1))
+            exact = (m.group(2) in (None, "-", "–", "—")) and m.group(4) == "→" and "Bucket" in line and (m.group(5).isupper() or m.group(5).isdigit())
+            blocks.append({"first": first, "last": last, "bucket": m.group(5).upper(), "line": number, "exact": bool(exact), "text": line.strip()})
+            continue
+        if RX_LOOSE_BUCKET.search(line):
+            loose.append((number, line.strip()))
+        found = RX_RANGE.search(line)
+        if found and re.search(r"\b(total|sum|range|overall|human time)\b", line, re.I):
+            stated = (float(found.group(1)), float(found.group(2)))
+    return blocks, stated, loose
+
+
+def sums(blocks, ends):
+    low = sum(ends[b["bucket"]][0] for b in blocks if b["bucket"] in ends)
+    high = sum(ends[b["bucket"]][1] for b in blocks if b["bucket"] in ends)
+    return round(low, 4), round(high, 4)
+
+
+def check(oe_text, time_text, context, ref, registry, piece=None, persona=None, seeded=()):
+    findings = []
+    assigned = context["assignment"]
+
+    def add(check_id, message, where=None, info=False):
+        rule, kind = CHECKS[check_id]
+        findings.append(taskfiles.finding(check_id, rule, "info" if info else taskfiles.level_of(check_id, kind, registry), message, where))
+
+    events, stray = parse_oes(oe_text)
+    if not events:
+        add("oe.unreadable", "no line begins with 'OE <n>': the file holds no Oracle Event the task builder's parser would read", OE_FILE)
+        return findings, {"events": 0}
+    for number, line in stray[:5]:
+        add("oe.numbering", f"text before the first Oracle Event is not part of any OE: {line[:70]}", f"line {number}", info=True)
+    numbers = [e["n"] for e in events]
+    if numbers != list(range(1, len(events) + 1)):
+        add("oe.numbering", f"the Oracle Events are numbered {', '.join(map(str, numbers[:12]))}{'…' if len(numbers) > 12 else ''}; "
+            f"they must run 1 to {len(events)} with no gap or repeat", OE_FILE)
+    inline = sum(1 for e in events if e["time_lines"])
+    slice_apps = set(ref["slices"][assigned["slice"]]["apps"])
+    for event in events:
+        where = f"OE {event['n']}, line {event['line']}"
+        if event["lead"].strip() or event["word"] != "OE":
+            add("oe.heading_form", f"begins '{event['heading'].strip()[:30]}'; the task builder's parser expects the line to begin with upper-case 'OE {event['n']}' "
+                "and nothing before it", where)
+        if not event["expected"]:
+            add("oe.expected_missing", "has no 'Expected:' line", where)
+        exact = [RX_TIME_EXACT.match(t) for _, t in event["time_lines"]]
+        if len(event["time_lines"]) > 1:
+            add("oe.time_line", f"has {len(event['time_lines'])} Time lines; each OE takes exactly one", where)
+        for (line_no, time_text_), ok in zip(event["time_lines"], exact):
+            if not ok:
+                add("oe.time_line", f"'{time_text_}' is not the exact form 'Time: Bucket <A–F>' (upper-case T and B, the word Bucket, a letter A to F). "
+                    "The /oe review fails the horizon score on any other form", f"OE {event['n']}, line {line_no}")
+        if inline and not event["time_lines"]:
+            add("oe.time_line", "has no 'Time: Bucket <A–F>' line, though other Oracle Events do", where)
+        event["bucket"] = next((m.group(1) for m in exact if m), None)
+        event["group"] = next(((int(m.group(2)), int(m.group(3))) for m in exact if m and m.group(2)), None)
+        if event["group"] and not event["group"][0] <= event["n"] <= event["group"][1]:
+            add("oe.time_line", f"says 'grouped with OE {event['group'][0]}-{event['group'][1]}', a range that does not contain OE {event['n']}", where)
+        text = event["text"]
+        first_sentence = re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
+        hit = NON_ACTION.search(first_sentence)
+        if hit:
+            add("oe.non_action", f"reads as a non-action ('{hit.group(0)}'): an Oracle Event describes what the agent does or finds, never what it refrains from", where)
+        hit = FINAL_RESPONSE.search(text)
+        if hit:
+            add("oe.final_response", f"describes the final reply ('{hit.group(0)}'); what the agent tells the user is graded in the rubric, not written as an OE", where)
+        hit = HEDGE.search(text)
+        if hit:
+            add("oe.hedge", f"hedges with '{hit.group(0)}'; where the choice changes a state, destination or count the /oe review scores a decision fork", where)
+        for tool in HIDDEN_TOOLS:
+            if tool in text:
+                add("oe.hidden_tool", f"names {tool}, a world-simulation or CI-only tool the solver cannot use", where)
+        for name in ref["unused_services"]:
+            if re.search(rf"\b{re.escape(name)}\b", text, re.I):
+                add("oe.service", f"names {name}, which does not exist in PY-9", where)
+        for key, app in ref["apps"].items():
+            if key not in slice_apps and re.search(rf"\b{re.escape(app['name'])}\b|\b{re.escape(key)}_", text, re.I):
+                add("oe.service", f"names {app['name']}, which does not exist at {assigned['slice']}", where)
+        action = re.split(r"\bExpected\b", text, maxsplit=1)[0]
+        verbs = {m.group(1).lower().rstrip("s") for m in WRITE_VERBS.finditer(action)}
+        event["write"] = bool(verbs)
+        if len(verbs & {"send", "post", "create", "update", "reply", "share", "file", "comment"}) >= 2 and re.search(r"\b(?:and|then|\+)\b", action):
+            add("oe.two_writes", f"looks like more than one write in one step ({', '.join(sorted(verbs))}); each required write needs its own step", where, info=True)
+        if piece is not None:
+            clock = piece.clock
+            for token in dict.fromkeys(RX_RECORD_ID.findall(text)):
+                found = None
+                for table, _ in ID_TABLES:
+                    row = piece.row(table, token)
+                    if row is not None:
+                        found = (table, row)
+                        break
+                if found is None and token not in seeded:
+                    add("oe.record", f"cites {token}, which is not a record of {piece.name} and is not seeded by the SQL", where)
+                elif found and persona is not None:
+                    seen = visibility.check(piece, persona, ref, found[0], found[1])
+                    if seen["visible"] != "yes":
+                        add("oe.record", f"cites {found[0]} {token}, which the persona cannot read for certain ({seen['why']})", where)
+            for stamp in re.findall(r"\b\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d)?)?", text):
+                moment = parse_time(stamp)
+                if moment and moment > clock:
+                    add("oe.date_after_clock", f"cites {stamp}, after the slice clock {clock:%Y-%m-%d %H:%M} UTC; expected values lie on or before it "
+                        "(a deadline may be later)", where, info=True)
+    everything = " ".join(e["text"] for e in events)
+    for key in assigned["required_apps"]:
+        app = ref["apps"][key]
+        if not re.search(rf"\b{re.escape(app['name'])}\b|\b{re.escape(key)}\b", everything, re.I):
+            add("oe.required_app", f"no Oracle Event names {app['name']}, a required app; every required app must appear on the path", OE_FILE)
+    if {"Error Recovery", "Async Tool Calls"} & set(assigned["task_characteristic"]) and not RETRY_WORDS.search(everything):
+        add("oe.error_or_async", "the assignment carries Error Recovery or Async Tool Calls, but no Oracle Event describes the retry, fallback "
+            "or wait-and-resume step", OE_FILE)
+
+    # ---- human time
+    blocks, stated, loose = parse_time_file(time_text)
+    template = (TEMPLATE / TIME_FILE).read_text(encoding="utf-8") if (TEMPLATE / TIME_FILE).is_file() else ""
+    summary = {"events": len(events), "writes": sum(1 for e in events if e["write"])}
+    if not blocks and time_text.strip() in ("", template.strip()):
+        if inline == len(events):
+            seen_groups = set()
+            for e in events:                                   # one block per stated group, one per OE that states none
+                first, last = e["group"] or (e["n"], e["n"])
+                if (first, last) not in seen_groups:
+                    seen_groups.add((first, last))
+                    blocks.append({"first": first, "last": last, "bucket": e["bucket"] or "?", "line": e["line"], "exact": True, "text": ""})
+            findings.append(taskfiles.finding("time.source", None, "info", f"{TIME_FILE} is not written; buckets are read from the Time lines of the OEs, "
+                                              "one block per 'grouped with' range and one per OE that states none"))
+        else:
+            add("time.missing", f"{TIME_FILE} holds no bucket lines and not every Oracle Event has a Time line: without buckets the /oe review cannot pass", TIME_FILE)
+            return findings, summary
+    for number, line in loose:
+        add("time.line_format", f"'{line[:70]}' mentions a bucket but is not 'OE <n> → Bucket <A–F>' or 'OE <a>–<b> → Bucket <A–F>'", f"{TIME_FILE} line {number}")
+    for block in blocks:
+        where = f"{TIME_FILE} line {block['line']}" if block["text"] else f"OE {block['first']}"
+        if block["text"] and not block["exact"]:
+            add("time.line_format", f"'{block['text'][:60]}' is readable but not the exact form the task builder parses: 'OE <a>–<b> → Bucket <A–F>' "
+                "(a dash range, the arrow →, the word Bucket, an upper-case letter)", where)
+        if block["bucket"] not in SKILL_ENDS and block["bucket"] != "?":          # "?" was already reported on its Time line
+            note = (" Guideline 06 describes a Bucket 0, but the /oe review skill and the Changes notes list A to F only: fold an API-only "
+                    "step into its work block" if block["bucket"] == "0" else "")
+            add("time.bucket_letter", f"bucket '{block['bucket']}' is not one of A to F.{note}", where)
+        if block["last"] < block["first"]:
+            add("time.line_format", f"the range OE {block['first']}–{block['last']} runs backwards", where)
+    covered = {}
+    for block in blocks:
+        for n in range(block["first"], block["last"] + 1):
+            covered.setdefault(n, []).append(block)
+    missing = [n for n in range(1, len(events) + 1) if n not in covered]
+    twice = [n for n, owners in covered.items() if len(owners) > 1]
+    extra = [n for n in covered if n > len(events)]
+    if missing or twice or extra:
+        parts = ([f"not covered: OE {', '.join(map(str, missing[:15]))}"] if missing else []) + ([f"covered twice: OE {', '.join(map(str, twice[:15]))}"] if twice else []) \
+            + ([f"beyond the last OE: {', '.join(map(str, extra[:8]))}"] if extra else [])
+        add("time.coverage", f"every OE from 1 to {len(events)} must appear in exactly one line; " + "; ".join(parts), TIME_FILE)
+    for event in events:
+        owners = covered.get(event["n"], [])
+        if event["bucket"] and owners and owners[0]["text"] and owners[0]["bucket"] != event["bucket"]:
+            add("time.disagrees_with_oes", f"OE {event['n']} says Bucket {event['bucket']} on its Time line but {TIME_FILE} puts it in Bucket {owners[0]['bucket']}",
+                f"{TIME_FILE} line {owners[0]['line']}")
+        elif event["bucket"] and owners and owners[0]["text"] and (owners[0]["first"], owners[0]["last"]) != (event["group"] or (event["n"], event["n"])):
+            said = f"grouped with OE {event['group'][0]}-{event['group'][1]}" if event["group"] else "no group"
+            add("time.disagrees_with_oes", f"OE {event['n']} states {said} on its Time line but {TIME_FILE} puts it in the block OE {owners[0]['first']}–{owners[0]['last']}; "
+                "the /oe review compares every OE's bucket and group across the two files", f"{TIME_FILE} line {owners[0]['line']}")
+    low, high = sums(blocks, SKILL_ENDS)
+    guide_low, guide_high = sums(blocks, GUIDE_ENDS)
+    band = assigned["horizon_hours"]
+    midpoint = (low + high) / 2
+    summary.update(work_blocks=len(blocks), low=low, high=high, midpoint=round(midpoint, 3), guideline_06_low=guide_low, guideline_06_high=guide_high,
+                   stated=stated, horizon=assigned["horizon"], band=band)
+    if stated is None:
+        add("time.sum", f"no stated total was found in {TIME_FILE}; the buckets sum to {low:g}–{high:g} h. State the low and high totals", TIME_FILE)
+    elif abs(stated[0] - low) > 0.01 or abs(stated[1] - high) > 0.01:
+        if abs(stated[0] - guide_low) <= 0.01 and abs(stated[1] - guide_high) <= 0.01:
+            add("time.sum", f"the stated total {stated[0]:g}–{stated[1]:g} h is the sum by guideline 06's table (A from 0.1 h). The /oe review skill sums A from 0, "
+                f"which gives {low:g}–{high:g} h; it checks the stated total to within 0.01 h (register conflict 'bucket-zero')", TIME_FILE)
+        else:
+            add("time.sum", f"the stated total {stated[0]:g}–{stated[1]:g} h is not the sum of the buckets, {low:g}–{high:g} h", TIME_FILE)
+    if not band[0] <= midpoint <= band[1]:
+        add("time.horizon", f"the buckets sum to {low:g}–{high:g} h, midpoint {midpoint:g} h, outside the {assigned['horizon']} band of {band[0]}–{band[1]} h", TIME_FILE)
+    run, longest = 0, 0
+    for block in blocks:
+        run = run + 1 if block["first"] == block["last"] and block["bucket"] == "A" else 0
+        longest = max(longest, run)
+    if longest >= 5:
+        add("time.ungrouped", f"{longest} single Oracle Events in a row each carry their own Bucket A; atomic steps of one work block share one bucket", TIME_FILE)
+    if assigned["horizon"] == "long" and high:
+        heavy = sum(SKILL_ENDS[b["bucket"]][1] for b in blocks if b["bucket"] in "DEF")
+        if heavy / high < 0.6:
+            add("time.long_mix", f"only {100 * heavy / high:.0f}% of the hours come from buckets D to F; a long task is made of substantive blocks", TIME_FILE, info=True)
+    return findings, summary
+
+
+def ledger(label, context, piece, persona, ref, task_dir, seeded_rows):
+    a = context["assignment"]
+    lines = [f"# Fact ledger: {label}", "",
+             "Verified facts to write the Oracle Events from. Every value below was read from the slice database or from your injection SQL; "
+             "nothing is recalled. It holds no Oracle Event text: those are typed by you.", "",
+             f"Slice {piece.name}, clock {piece.clock:%Y-%m-%d %H:%M} UTC, persona {a['persona']['name']} ({a['persona']['email']}).", ""]
+    listed, problems = taskfiles.records(task_dir)
+    if not listed:
+        lines += [f"_No records are listed under `## Records` in {taskfiles.DECISION_MAP}. List them there (service.table and row id), then run this again._", ""]
+    for record in listed:
+        row = piece.row(record["table"], record["id"]) if record["table"] in piece.tables else None
+        origin = "base"
+        if row is None and (record["table"], record["id"]) in seeded_rows:
+            row, origin = seeded_rows[(record["table"], record["id"])], "seeded by your SQL"
+        lines.append(f"## `{record['table']}` `{record['id']}`" + (f" — {record['note']}" if record["note"] else ""))
+        if row is None:
+            lines += ["", f"**Not found** in {piece.name} or in the SQL preview. Check the id.", ""]
+            continue
+        seen = visibility.check(piece, persona, ref, record["table"], row)
+        lines += ["", f"- Source: {origin}", f"- Persona: **{seen['visible']}** — {seen['why']}" + (" _(confirm in the portal chat)_" if seen["confirm"] else "")]
+        for column in ("channel_id", "user_id", "thread_parent_id", "ts", "created_at", "user_email", "from_email", "to_json", "cc_json", "date", "subject",
+                       "title", "name", "owner_email", "modified_time", "number", "state", "author_login", "last_edited_time"):
+            if row.get(column) not in (None, "", "[]"):
+                lines.append(f"- `{column}`: {str(row[column])[:300]}")
+        body = next((row[c] for c in ("text", "body_text", "body", "description", "text_content") if isinstance(row.get(c), str) and row[c].strip()), None)
+        if body:
+            lines += ["", "```text", body[:2500] + ("…" if len(body) > 2500 else ""), "```"]
+        lines.append("")
+    lines += [f"- {p}" for p in problems]
+    lines += ["## What the Oracle Events have to cover", "",
+              "- Required apps: " + ", ".join(ref["apps"][k]["name"] for k in a["required_apps"]),
+              f"- Horizon: {a['horizon']}, {a['horizon_hours'][0]}–{a['horizon_hours'][1]} h; the bucket midpoint has to fall inside it",
+              "- Characteristic: " + ", ".join(a["task_characteristic"])
+              + (" (the retry, fallback or wait-and-resume step is an Oracle Event of its own)" if {"Error Recovery", "Async Tool Calls"} & set(a["task_characteristic"]) else ""),
+              "- Every required write, and every discovery or cross-check a write depends on", ""]
+    return "\n".join(lines)
+
+
+def run(label, ledger_only=False, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCES, learnings_dir=LEARNINGS, now=None):
+    task_dir, context = taskfiles.open_task(label, tasks_dir)
+    ref = reference.load(references_dir)
+    piece = taskfiles.open_slice(context, universe_root)
+    assigned = context["assignment"]
+    persona = visibility.Persona(piece, assigned["persona"]["name"], assigned["persona"]["email"])
+    try:
+        seeded_map = task_inject.seeded_rows(task_dir, piece, ref, persona)      # from the SQL as it is now, not from an older check
+        seeded = {row_id for _, row_id in seeded_map}
+        if ledger_only:
+            write_text_atomic(task_dir / LEDGER, ledger(label, context, piece, persona, ref, task_dir, seeded_map))
+            return {"ledger": rel(task_dir / LEDGER)}
+        path = task_dir / OE_FILE
+        oe_text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+        if not oe_text.strip():
+            raise taskfiles.TaskProblem(f"{rel(path)} is empty. Type the Oracle Events by hand first; /create-oe-writing lists the verified facts to write from.")
+        time_path = task_dir / TIME_FILE
+        time_text = time_path.read_text(encoding="utf-8", errors="replace") if time_path.is_file() else ""
+        findings, summary = check(oe_text, time_text, context, ref, taskfiles.checks_registry(learnings_dir), piece, persona, seeded)
+    finally:
+        piece.close()
+    rules = {r["id"]: r for r in register.load(Path(learnings_dir) / "rule_register.json")["rules"]}
+    result = taskfiles.save_check(task_dir, "oe", [OE_FILE, TIME_FILE], findings, taskfiles.predict(findings, rules), {"summary": summary}, now)
+    lines = [f"# Oracle Events check: {label}", "", f"{summary.get('events', 0)} Oracle Events, {summary.get('writes', 0)} with a write verb, "
+             f"{summary.get('work_blocks', '?')} work blocks.", ""]
+    if "low" in summary:
+        lines += [f"Human time by the /oe review's buckets (A from 0): **{summary['low']:g}–{summary['high']:g} h**, midpoint {summary['midpoint']:g} h; "
+                  f"{summary['horizon']} is {summary['band'][0]}–{summary['band'][1]} h. By guideline 06's table (A from 0.1): "
+                  f"{summary['guideline_06_low']:g}–{summary['guideline_06_high']:g} h.", ""]
+    lines += ["```text", taskfiles.render("ORACLE EVENTS", result, limit=200), "```", "",
+              "Not checked here: whether the path is complete, whether each Expected value is right, and whether a careful agent could follow it. "
+              "Nothing above is a suggested wording.", ""]
+    write_text_atomic(task_dir / REPORT, "\n".join(lines))
+    return result
+
+
+def render_time(result):
+    """The human-time part of a check result: the sums, the horizon band and the time findings only (/create-humantime)."""
+    summary = result.get("summary") or {}
+    chosen = [f for f in result["findings"] if f["check"].startswith("time.")]
+    verdict = taskfiles.verdict_of(chosen)
+    lines = [f"HUMAN TIME: {verdict}"]
+    if "low" in summary:
+        stated = f"{summary['stated'][0]:g}–{summary['stated'][1]:g} h" if summary.get("stated") else "none found"
+        lines += [f"  {summary['work_blocks']} work block(s) over {summary['events']} Oracle Event(s)",
+                  f"  sum of the buckets   {summary['low']:g}–{summary['high']:g} h   (A from 0, as the /oe review sums)",
+                  f"  by guideline 06      {summary['guideline_06_low']:g}–{summary['guideline_06_high']:g} h   (A from 0.1)",
+                  f"  stated total         {stated}",
+                  f"  midpoint             {summary['midpoint']:g} h   {summary['horizon']} is {summary['band'][0]}–{summary['band'][1]} h"]
+    lines += taskfiles.render("", dict(result, findings=chosen, predicts=None)).split("\n")[1:]
+    return "\n".join(lines)
+
+
+def main(argv):
+    labels = [a for a in argv if not a.startswith("--")]
+    if len(labels) != 1:
+        print(__doc__.strip().split("\n\n")[1], file=sys.stderr)
+        return 2
+    try:
+        result = run(labels[0], ledger_only="--ledger" in argv)
+    except (taskfiles.TaskProblem, SliceProblem, reference.ReferenceProblem) as problem:
+        print(f"STOP: {problem}", file=sys.stderr)
+        return 2
+    if "--ledger" in argv:
+        print(f"Fact ledger written: {result['ledger']}")
+        return 0
+    if "--time" in argv:
+        print(render_time(result))
+        return 1 if any(f["level"] == "block" and f["check"].startswith("time.") for f in result["findings"]) else 0
+    print(json.dumps(result, indent=1, ensure_ascii=False) if "--json" in argv else taskfiles.render("ORACLE EVENTS AND HUMAN TIME", result))
+    return 1 if result["verdict"] == "FAIL" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

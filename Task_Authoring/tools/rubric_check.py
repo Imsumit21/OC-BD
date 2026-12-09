@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""/create-rubric-writing <label>: what the rubric has to grade (before), and a check of the exported rubric (after).
+
+    python3 -I Task_Authoring/tools/rubric_check.py <label> --facts     write Working_Files/09_Gradable_Facts.md
+    python3 -I Task_Authoring/tools/rubric_check.py <label> [--json]    check 09_Rubrics.json
+
+The criteria are yours, written by hand in the Criteria Builder; 09_Rubrics.json is the builder's "View
+Rubrics JSON" export, pasted unchanged. This tool never writes a criterion and never proposes wording. The
+facts list shows, per Oracle Event, the writes and expected values a rubric has to cover. The check reads
+the export and says which row breaks which rule.
+
+The export is a list of rows: title, category (Outcome | Process), weight, justification, evidence and an
+optional depends_on (the 1-based position of the row's parent; empty on a top-level row). The builder's
+one-line export is sometimes not valid JSON because quotes inside a title are not escaped; the reader then
+recovers the rows from the field names and says so.
+
+What it checks is structure and wording that a program can see (Option A parents and children, weights,
+the PY-9 positive-only rule, exemplar words, tool names, rows that repeat each other, changed rows between
+two exports). Whether a row is fair, grounded and catches the planted failure mode is the /rubric review's
+judgement, and yours. The tally at the end applies the V3 QC caps to the mechanical findings only.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import oe_check  # noqa: E402
+import reference  # noqa: E402
+import register  # noqa: E402
+import taskfiles  # noqa: E402
+from common import LEARNINGS, REFERENCES, TASKS, norm, rel, sha256_bytes, write_json_atomic, write_text_atomic  # noqa: E402
+
+RUBRIC, FACTS, REPORT, EXPORTS = "09_Rubrics.json", "Working_Files/09_Gradable_Facts.md", "Working_Files/09_Rubric_Check.md", "Working_Files/rubric_exports"
+FIELDS = ("title", "category", "weight", "justification", "evidence")
+CHECKS = {
+    "rubric.unreadable": ("rubric.json_shape", "structural"),
+    "rubric.recovered": ("rubric.json_shape", "rule"),
+    "rubric.fields": ("rubric.rows_have_all_fields", "rule"),
+    "rubric.category": ("rubric.process_limits", "rule"),
+    "rubric.depends": ("rubric.child_depends_on_parent_number", "rule"),
+    "rubric.grandchild": ("rubric.one_layer_only", "rule"),
+    "rubric.parent_weight": ("rubric.parent_weight_zero", "rule"),
+    "rubric.weight": ("rubric.weights_allowed", "rule"),
+    "rubric.parent_bundled": ("rubric.parent_existence_only", "rule"),
+    "rubric.child_prefix": ("rubric.child_starts_with_parent_action", "rule"),
+    "rubric.agent_form": ("rubric.active_present_tense", "rule"),
+    "rubric.negative": ("rubric.positive_only", "rule"),
+    "rubric.vague_exemplar": ("rubric.no_vague_exemplars", "rule"),
+    "rubric.tool_name": ("rubric.no_tool_names", "rule"),
+    "rubric.disjunctive": ("rubric.no_disjunctive", "rule"),
+    "rubric.scope_tail": ("rubric.no_scope_tail", "rule"),
+    "rubric.timestamp": ("universe.agent_write_timestamps", "rule"),
+    "rubric.padding": ("rubric.no_courtesy_padding", "rule"),
+    "rubric.universal": ("rubric.no_universal_actions", "rule"),
+    "rubric.vague_reference": ("rubric.self_contained", "rule"),
+    "rubric.overlap": ("rubric.no_overlap_same_level", "rule"),
+    "rubric.atomic": ("rubric.atomic", "rule"),
+    "rubric.changed_rows": ("rubric.export_matches_intent", "rule"),
+    "rubric.write_coverage": ("rubric.row_per_write_target", "rule"),
+}
+NEGATIVE = re.compile(r"^(?:the )?agent(?:'s [\w ]{1,30})?\s+(?:does not|doesn'?t|do not|must not|will not|won'?t|never|makes no|takes no|sends no|"
+                      r"posts no|creates no|avoids|fails to|refrains from|declines to)\b", re.I)
+NEGATIVE_TAIL = re.compile(r"\band (?:does not|doesn'?t|never|keeps [^.]{1,60}? (?:out of|off)|leaves [^.]{1,60}? (?:out|unchanged|untouched|as (?:is|found))|"
+                           r"omits|excludes|without (?:mentioning|including|sending|changing))\b", re.I)
+DISGUISED = re.compile(r"\bleaves\b[^.]{0,80}\b(?:as found|as is|unchanged|untouched|open|off|alone)\b|\bkeeps\b[^.]{0,60}\b(?:off|out of)\b", re.I)
+VAGUE = re.compile(r"\bsuch\s+as\b|\bfor\s+example\b|\be\.g\.(?=\s|,|$)", re.I)
+VAGUE_REFERENCE = re.compile(r"\b(the reply|the discrepancy|the bug|the issue mentioned|mentioned in the prompt|as requested|as asked|the above|"
+                             r"the correct (?:value|figure|answer|number)|appropriately|properly|relevant (?:details|information)|the right)\b", re.I)
+PADDING = re.compile(r"\b(greeting|sign-?off|polite|courteous|non-?empty|acknowledges? the request|professional tone|friendly tone)\b", re.I)
+UNIVERSAL = re.compile(r"\b(checks? (?:its|the) (?:gmail )?inbox|searches slack(?: messages)?|checks? the current time|reads? the prompt|uses? the tools)\b", re.I)
+TIMESTAMP = re.compile(r"\b(timestamp|sent at|created at|posted at|at \d{1,2}:\d\d|within \d+ (?:seconds|minutes))\b", re.I)
+SCOPE_TAIL = re.compile(r"\b(no other|nothing else|its only|the only|and only)\b", re.I)
+PAST_TENSE = re.compile(r"^the agent (sent|created|posted|updated|wrote|replied|shared|added|filed|commented|moved|closed|assigned|emailed|edited)\b", re.I)
+PARENT_SHAPE = re.compile(r"^The Agent \w+s (?:an?|the|one) [\w -]{2,50}? during the run\.?$")
+STOP = frozenset("the a an and of to in is are that this its it with for on by as at run during agent agent's".split())
+
+
+def load_rows(text):
+    """-> (rows, how). how is 'json', 'recovered' (invalid JSON read by field names) or None when nothing could be read."""
+    try:
+        data = json.loads(text)
+    except ValueError:
+        data = None
+    if isinstance(data, dict):
+        data = data.get("rubrics") or data.get("criteria") or data.get("rows")
+    if isinstance(data, list) and all(isinstance(r, dict) for r in data):
+        return [dict(r) for r in data], "json"
+    # the builder's one-line export with unescaped quotes: split on the field names it always writes
+    marks = list(re.finditer(r'"(title|category|justification|evidence|weight|depends_on)"\s*:\s*', text))
+    if not marks:
+        return [], None
+    rows, current = [], {}
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        raw = text[m.end():end].strip().rstrip(",").strip()
+        raw = re.sub(r"\}\s*,?\s*\{?\s*$|\}\s*\]\s*$", "", raw).strip().rstrip(",").strip()
+        if m.group(1) == "title" and current:
+            rows.append(current)
+            current = {}
+        if m.group(1) in ("weight", "depends_on"):
+            number = re.match(r"-?\d+", raw.strip('"'))
+            current[m.group(1)] = int(number.group(0)) if number else None
+        else:
+            current[m.group(1)] = raw[1:-1] if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"' else raw
+    if current:
+        rows.append(current)
+    return rows, "recovered"
+
+
+def _parent_of(row):
+    for name in ("depends_on", "dependsOn", "depends", "parent"):
+        value = row.get(name)
+        if value not in (None, "", [], 0, "0"):
+            return value
+    return None
+
+
+def _bag(text):
+    return {w for w in re.findall(r"[a-z0-9$@.'%-]+", text.lower()) if w not in STOP and len(w) > 1}
+
+
+def check(text, context, ref, registry, tools, previous=None, oe_events=None):
+    """-> (findings, summary)"""
+    findings = []
+
+    def add(check_id, message, row=None, info=False):
+        rule, kind = CHECKS[check_id]
+        findings.append(taskfiles.finding(check_id, rule, "info" if info else taskfiles.level_of(check_id, kind, registry), message,
+                                          f"row {row}" if row else None))
+
+    rows, how = load_rows(text)
+    if not rows:
+        add("rubric.unreadable", "09_Rubrics.json holds no rubric rows that can be read; paste the builder's View Rubrics JSON export unchanged")
+        return findings, {"rows": 0}
+    if how == "recovered":
+        add("rubric.recovered", "the file is not valid JSON (the builder leaves quotes inside a title unescaped); the rows were recovered from the field names. "
+            "Check the count below against the builder", info=True)
+    count = len(rows)
+    parents, children = {}, {}
+    for i, row in enumerate(rows, 1):
+        target = _parent_of(row)
+        if target is None:
+            continue
+        if not (isinstance(target, int) or str(target).isdigit()) or not 1 <= int(target) <= count or int(target) == i:
+            add("rubric.depends", f"depends_on is {target!r}; it must be the 1-based position of a top-level row (1 to {count}), not the row itself", i)
+            continue
+        children[i] = int(target)
+        parents.setdefault(int(target), []).append(i)
+    titles = {i: norm(str(row.get("title") or "")) for i, row in enumerate(rows, 1)}
+    categories = []
+    for i, row in enumerate(rows, 1):
+        title = titles[i]
+        missing = [f for f in FIELDS if row.get(f) in (None, "")]
+        if missing:
+            add("rubric.fields", f"is missing {', '.join(missing)}", i)
+        category = str(row.get("category") or "").strip()
+        categories.append(category.casefold())
+        if category.casefold() not in ("outcome", "process"):
+            add("rubric.category", f"category is {category!r}; it must be Outcome or Process", i)
+        weight = row.get("weight")
+        is_parent, parent = i in parents, children.get(i)
+        if is_parent and parent:
+            add("rubric.grandchild", f"is a child of row {parent} and the parent of row(s) {', '.join(map(str, parents[i]))}; dependencies are one layer deep", i)
+        if is_parent and weight != 0:
+            add("rubric.parent_weight", f"is a parent (rows {', '.join(map(str, parents[i]))} depend on it) but its weight is {weight!r}; an existence parent is always 0", i)
+        if not is_parent and weight not in (1, 3, 5):
+            add("rubric.weight", f"weight is {weight!r}; a row that is not a parent uses 1, 3 or 5" + (" (0 is for existence parents only)" if weight == 0 else ""), i)
+        if not title:
+            continue
+        if not re.match(r"^The Agent(?:'s)?\b", title):
+            form = "starts 'The agent' in lower case" if re.match(r"^the agent\b", title, re.I) else "does not start with 'The Agent'"
+            add("rubric.agent_form", f"{form}: {title[:60]!r}", i)
+        if PAST_TENSE.match(title):
+            add("rubric.agent_form", f"is in the past tense ('{PAST_TENSE.match(title).group(1)}'); criteria are written in the active present tense", i)
+        if is_parent and not PARENT_SHAPE.match(title):
+            add("rubric.parent_bundled", f"is a parent but does more than state that the artifact exists: {title[:90]!r}. A parent reads like "
+                "'The Agent sends an email during the run.'; the recipient, title or content belongs in a child", i)
+        if parent:
+            stem = titles[parent].rstrip(". ")
+            if not title.startswith(stem + " and "):
+                add("rubric.child_prefix", f"depends on row {parent} but does not begin with that row's words followed by 'and' "
+                    f"({stem[:60]!r} and …); without them a draft that was never sent can pass", i)
+            elif not re.search(r"\bthe (?:sent|created|posted|updated|edited|shared|filed|new|added|written|drafted|uploaded|replied|moved|closed)\b", title[len(stem):], re.I):
+                add("rubric.child_prefix", "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')", i, info=True)
+        tail = title[len(titles[parent].rstrip('. ')):] if parent and title.startswith(titles[parent].rstrip(". ")) else title
+        if NEGATIVE.match(title) or NEGATIVE_TAIL.search(title) or DISGUISED.search(title):
+            add("rubric.negative", f"is a negative row: {title[:90]!r}. The PY-9 /rubric review fails every negative row, guarded or not, although guideline 09 "
+                "allows guarded ones (register conflict 'negative-criteria'). An exclusion is graded as something the agent reports or as a property of a required artifact", i)
+        if VAGUE.search(title):
+            add("rubric.vague_exemplar", f"uses '{VAGUE.search(title).group(0)}'; state the exact accepted set instead", i)
+        for name in sorted(t for t in tools if "_" in t and t.lower() in title.lower()):
+            add("rubric.tool_name", f"names the tool {name}", i)
+        if re.search(r"\beither\b[^.]{1,80}\bor\b", title, re.I):
+            add("rubric.disjunctive", "offers two alternatives with 'either … or'; if both are valid phrase the row broadly, if one is right the data must settle it", i)
+        if SCOPE_TAIL.search(tail) and re.search(r"\b(sends?|posts?|creates?|updates?|files?)\b", title, re.I):
+            add("rubric.scope_tail", f"adds a restriction on other targets ('{SCOPE_TAIL.search(tail).group(0)}') to a row that grades a write", i)
+        if TIMESTAMP.search(title):
+            add("rubric.timestamp", f"grades a time of the agent's own write ('{TIMESTAMP.search(title).group(0)}'); agent writes carry wall-clock time", i)
+        if PADDING.search(title):
+            add("rubric.padding", f"grades courtesy or surface ('{PADDING.search(title).group(0)}')", i)
+        if UNIVERSAL.search(title):
+            add("rubric.universal", f"grades an action nearly every run performs ('{UNIVERSAL.search(title).group(0)}')", i)
+        if VAGUE_REFERENCE.search(title):
+            add("rubric.vague_reference", f"leans on something outside the row ('{VAGUE_REFERENCE.search(title).group(0)}'); the judge reads each row alone", i, info=True)
+        if len(re.findall(r"\band\b", tail)) >= 2 or (", " in tail and re.search(r",[^,]{3,60},? and ", tail)):
+            add("rubric.atomic", f"may grade more than one property: {tail.strip()[:90]!r}", i, info=True)
+    if "outcome" not in categories:
+        add("rubric.category", "there is no Outcome row; zero Outcome rows fail")
+    if categories.count("process") * 2 > count:
+        add("rubric.category", f"{categories.count('process')} of {count} rows are Process; more than half fails")
+    for level, members in (("top-level", [i for i in titles if i not in children]), ("child", list(children))):
+        bags = {i: _bag(titles[i][len(titles[children[i]].rstrip('. ')):] if i in children else titles[i]) for i in members}
+        for a in members:
+            for b in members:
+                if a < b and bags[a] and bags[b] and children.get(a) == children.get(b):      # siblings, or both top-level
+                    shared = len(bags[a] & bags[b]) / len(bags[a] | bags[b])
+                    if shared >= 0.8:
+                        add("rubric.overlap", f"and row {b} grade nearly the same thing at the same level ({shared:.0%} of their words are shared)", a)
+    if previous:
+        before = {norm(str(r.get("title") or "")): r for r in previous}
+        changed = []
+        for i, row in enumerate(rows, 1):
+            old = before.get(titles[i])
+            if old is not None:
+                fields = [f for f in ("category", "weight", "justification", "evidence", "depends_on") if (old.get(f) or None) != (row.get(f) or None)]
+                if fields:
+                    changed.append(f"row {i} ({', '.join(fields)})")
+        gone = len([t for t in before if t not in titles.values()])
+        new = len([t for t in titles.values() if t not in before])
+        if changed or gone or new:
+            add("rubric.changed_rows", f"since the previous export: {new} new or reworded title(s), {gone} gone, and changed fields on "
+                + (", ".join(changed[:12]) or "no kept row") + ". Check each is a change you meant: the builder can alter a row as it is typed", info=True)
+    if oe_events:
+        writes = sum(1 for e in oe_events if e.get("write"))
+        tops = len([i for i in parents])
+        if writes and tops < writes:
+            add("rubric.write_coverage", f"the Oracle Events hold {writes} step(s) with a write and the rubric has {tops} existence parent(s); every required "
+                "write needs a parent with its property children", info=True)
+    summary = {"rows": count, "parents": len(parents), "children": len(children), "standalone": count - len(parents) - len(children),
+               "outcome": categories.count("outcome"), "process": categories.count("process"), "read_as": how,
+               "weights": {str(w): sum(1 for r in rows if r.get("weight") == w) for w in (0, 1, 3, 5)}}
+    return findings, summary
+
+
+def tally(findings, rules, count, parent_rows):
+    """The V3 QC caps applied to the mechanical findings. -> dict with the rating these alone would give."""
+    worst = {}
+    for item in findings:
+        if item["level"] not in ("block", "warn") or not item.get("where"):
+            continue
+        severity = (rules.get(item["rule"]) or {}).get("severity")
+        rank = {"fail": 3, "major": 3, "moderate": 2, "minor": 1}.get(severity, 0)
+        row = item["where"]
+        worst[row] = max(worst.get(row, 0), rank)
+    major = sum(1 for v in worst.values() if v == 3)
+    moderate = sum(1 for v in worst.values() if v == 2)
+    minor = sum(1 for v in worst.values() if v == 1)
+    on_parents = sum(1 for row, v in worst.items() if v and int(row.split()[1]) in parent_rows)
+    cap_moderate, cap_minor = max(1, count // 10), max(2, count // 5)
+    if major or on_parents or moderate > cap_moderate or minor > cap_minor:
+        rating = "FAIL"
+    elif moderate or minor > count // 10:
+        rating = "NON-FAIL"
+    else:
+        rating = "PASS"
+    return {"major_rows": major, "moderate_rows": moderate, "minor_rows": minor, "rows_with_an_issue_on_a_parent": on_parents,
+            "moderate_allowed": cap_moderate, "minor_allowed": cap_minor, "rating_from_these_findings": rating}
+
+
+def facts(label, context, ref, task_dir):
+    path = Path(task_dir) / oe_check.OE_FILE
+    events, _ = oe_check.parse_oes(path.read_text(encoding="utf-8", errors="replace")) if path.is_file() else ([], [])
+    a = context["assignment"]
+    lines = [f"# Gradable facts: {label}", "",
+             "What the rubric has to cover, read from your Oracle Events. It lists facts and counts; it holds no criterion wording. "
+             "Each criterion is written by you in the Criteria Builder.", ""]
+    if not events:
+        lines += [f"_`{oe_check.OE_FILE}` has no Oracle Events yet. Write them first; rubrics are derived from them._", ""]
+    writes = []
+    for event in events:
+        action = re.split(r"\bExpected\b", event["text"], maxsplit=1)[0]
+        expected = " ".join(t for _, t in event["expected"])
+        is_write = bool(oe_check.WRITE_VERBS.search(action))
+        if is_write:
+            writes.append(event["n"])
+        lines += [f"## OE {event['n']}" + (" — a write" if is_write else " — a finding"), "", f"- Step: {action.strip()[:300]}",
+                  f"- {expected[:500] or 'no Expected line'}", ""]
+    lines += ["## What follows from them", "",
+              f"- {len(writes)} step(s) with a write (OE {', '.join(map(str, writes)) or '—'}): each needs one weight-0 existence parent and one child per property that the prompt or a "
+              "critical-path record requires",
+              "- Each finding the prompt asks to be reported needs a row on the final response",
+              "- The planted failure mode (" + "; ".join(m["subtype"] for m in a["failure_modes"]) + ") needs at least one row that can pass only if the agent avoided it",
+              "- Rows are affirmative; a derived fact is graded on at most two outputs; weights are 5 critical, 3 important, 1 minor, and 0 on parents", ""]
+    return "\n".join(lines)
+
+
+def run(label, facts_only=False, tasks_dir=TASKS, references_dir=REFERENCES, learnings_dir=LEARNINGS, now=None):
+    task_dir, context = taskfiles.open_task(label, tasks_dir)
+    ref = reference.load(references_dir)
+    if facts_only:
+        write_text_atomic(task_dir / FACTS, facts(label, context, ref, task_dir))
+        return {"facts": rel(task_dir / FACTS)}
+    path = task_dir / RUBRIC
+    text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
+    if text.strip() in ("", "[]"):
+        raise taskfiles.TaskProblem(f"{rel(path)} is empty. Write the criteria in the Criteria Builder, then paste its View Rubrics JSON export here unchanged.")
+    exports = task_dir / EXPORTS
+    earlier = sorted(exports.glob("*.json"), key=lambda p: p.stat().st_mtime) if exports.is_dir() else []
+    sha = sha256_bytes(text.encode("utf-8"))
+    previous = next((json.loads(p.read_text(encoding="utf-8")) for p in reversed(earlier) if not p.name.startswith(sha[:12])), None)
+    oe_path = task_dir / oe_check.OE_FILE
+    events = oe_check.parse_oes(oe_path.read_text(encoding="utf-8", errors="replace"))[0] if oe_path.is_file() else []
+    for event in events:
+        event["write"] = bool(oe_check.WRITE_VERBS.search(re.split(r"\bExpected\b", event["text"], maxsplit=1)[0]))
+    findings, summary = check(text, context, ref, taskfiles.checks_registry(learnings_dir), reference.tool_names(references_dir), previous, events)
+    rows, _ = load_rows(text)
+    if rows and not (exports / f"{sha[:12]}.json").exists():
+        write_json_atomic(exports / f"{sha[:12]}.json", rows)                      # this export, to compare the next one with
+    rules = {r["id"]: r for r in register.load(Path(learnings_dir) / "rule_register.json")["rules"]}
+    parent_rows = {int(_parent_of(r)) for r in rows if str(_parent_of(r) or "").isdigit()}
+    summary["qc_tally"] = tally(findings, rules, max(1, len(rows)), parent_rows)
+    result = taskfiles.save_check(task_dir, "rubric", [RUBRIC], findings, taskfiles.predict(findings, rules), {"summary": summary}, now)
+    t = summary["qc_tally"]
+    lines = [f"# Rubric check: {label}", "",
+             f"{summary['rows']} rows: {summary.get('parents', 0)} parents, {summary.get('children', 0)} children, {summary.get('standalone', 0)} standalone; "
+             f"{summary.get('outcome', 0)} Outcome, {summary.get('process', 0)} Process; weights {summary.get('weights')}.", "",
+             f"V3 QC caps applied to the findings below only: {t['major_rows']} row(s) with a Major-class finding, {t['moderate_rows']} Moderate "
+             f"(allowed {t['moderate_allowed']}), {t['minor_rows']} Minor (allowed {t['minor_allowed']}), {t['rows_with_an_issue_on_a_parent']} on a parent "
+             f"(zero tolerance) → **{t['rating_from_these_findings']}**. A clean tally is not a pass: fairness, grounding and the failure-mode row are not checked here.", "",
+             "```text", taskfiles.render("RUBRIC", result, limit=300), "```", "", "Nothing above is a suggested wording.", ""]
+    write_text_atomic(task_dir / REPORT, "\n".join(lines))
+    return result
+
+
+def main(argv):
+    labels = [a for a in argv if not a.startswith("--")]
+    if len(labels) != 1:
+        print(__doc__.strip().split("\n\n")[1], file=sys.stderr)
+        return 2
+    try:
+        result = run(labels[0], facts_only="--facts" in argv)
+    except (taskfiles.TaskProblem, reference.ReferenceProblem) as problem:
+        print(f"STOP: {problem}", file=sys.stderr)
+        return 2
+    if "--facts" in argv:
+        print(f"Gradable facts written: {result['facts']}")
+        return 0
+    print(json.dumps(result, indent=1, ensure_ascii=False) if "--json" in argv else taskfiles.render("RUBRIC", result))
+    return 1 if result["verdict"] == "FAIL" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

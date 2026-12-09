@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _support import REFERENCES, REGISTER  # noqa: E402
 
 import assignment  # noqa: E402
+import backtest  # noqa: E402
 import register  # noqa: E402
 
 GUIDELINES = sorted(p.name for p in (REFERENCES / "Docs" / "text").glob("*.txt"))
@@ -23,7 +24,7 @@ class Seeded(unittest.TestCase):
         cls.by_id = {r["id"]: r for r in cls.rules}
 
     def test_every_citation_is_found_in_its_document(self):
-        problems = register.validate(self.register, REFERENCES, known_checks=set(assignment.CHECKS))
+        problems = register.validate(self.register, REFERENCES, known_checks=set(backtest.catalog()))
         self.assertEqual(problems, [])
 
     def test_seeded_from_all_twelve_guidelines_and_the_changes_notes(self):
@@ -34,6 +35,8 @@ class Seeded(unittest.TestCase):
         self.assertIn(CHANGES, cited)
         primary = {r["source"]["doc"] for r in self.rules}
         self.assertGreaterEqual(len(primary & {f"Docs/text/{n}" for n in GUIDELINES}), 11)
+        for skill in ("rubric", "oe", "hardness", "injection", "prompt"):
+            self.assertIn(f"claude/skills/{skill}/SKILL.md", primary)
         self.assertIn(CHANGES, primary)
 
     def test_every_rule_says_whether_a_program_could_check_it(self):
@@ -49,10 +52,15 @@ class Seeded(unittest.TestCase):
         self.assertGreaterEqual(len(self.rules), 200)
 
     def test_mechanised_points_at_real_checks_and_back(self):
+        checks = backtest.catalog()
         mechanised = {r["id"]: r["mechanised"] for r in self.rules if r["mechanised"]}
-        self.assertEqual(set(mechanised), set(assignment.CHECKS.values()))
+        self.assertEqual(set(mechanised), {spec["rule"] for spec in checks.values()})      # every check's rule, and no other
         for rule_id, check in mechanised.items():
-            self.assertEqual(assignment.CHECKS[check], rule_id)
+            self.assertEqual(checks[check]["rule"], rule_id)
+        self.assertLessEqual(set(assignment.CHECKS), set(checks))
+        self.assertEqual(backtest.link(REGISTER.parent), (0, []))                          # the committed file is already linked
+        for check, spec in checks.items():
+            self.assertIn(spec["kind"], ("structural", "rule"), check)
 
     def test_committed_register_carries_no_report_evidence_yet(self):
         # No real portal report exists. Evidence from a made-up fixture must never be committed.
@@ -70,7 +78,29 @@ class Seeded(unittest.TestCase):
         from common import norm
         for rule in self.rules:
             same = norm(rule["statement"]).rstrip(".") == norm(rule["source"]["quote"]).rstrip(".")
-            self.assertEqual(rule["wording"], "verbatim" if same else "reconstructed", rule["id"])
+            own_words = rule["origin"] == "py9-guideline" and same       # only a guideline sentence is the platform's own
+            self.assertEqual(rule["wording"], "verbatim" if own_words else "reconstructed", rule["id"])
+
+    def test_three_origins_and_py9_wins(self):
+        origins = {}
+        for rule in self.rules:
+            origins[rule["origin"]] = origins.get(rule["origin"], 0) + 1
+            if rule["origin"] == "prior-project":
+                self.assertIs(rule["confirmed_in_py9"], False, rule["id"])
+                self.assertEqual(rule["source"]["doc"], "Docs/Prior_Pipeline/LESSONS.md", rule["id"])
+            elif rule["origin"] == "py9-review-skill":
+                self.assertTrue(rule["source"]["doc"].startswith("claude/"), rule["id"])
+        self.assertEqual(set(origins), {"py9-guideline", "py9-review-skill", "prior-project"})
+        self.assertEqual(origins["py9-guideline"], 230)
+        text = (REFERENCES / "Docs/Prior_Pipeline/LESSONS.md").read_text(encoding="utf-8")
+        self.assertIn("PY-9 wins every disagreement", text)
+        for dropped in ("L43", "L49", "L86"):                 # weight by kind of work, redundant existence row, hours
+            self.assertNotIn(f"### {dropped} ·", text)
+            self.assertIn(f"**{dropped} ", text)
+        conflicts = {c["id"]: c for c in self.register["conflicts"]}
+        self.assertLessEqual({"negative-criteria", "oe-nonfail", "thread-reply-trap"}, set(conflicts))
+        self.assertEqual(conflicts["weight-basis"]["status"], "settled for /rubric")
+        self.assertEqual(conflicts["bucket-zero"]["status"], "settled for /oe")
 
 
 class Validation(unittest.TestCase):
@@ -78,7 +108,7 @@ class Validation(unittest.TestCase):
         self.register = copy.deepcopy(register.load(REGISTER))
 
     def problems(self):
-        return register.validate(self.register, REFERENCES, known_checks=set(assignment.CHECKS))
+        return register.validate(self.register, REFERENCES, known_checks=set(backtest.catalog()))
 
     def test_a_changed_quote_is_caught(self):
         self.register["rules"][0]["source"]["quote"] = "words the document does not contain"
@@ -121,6 +151,13 @@ class Matching(unittest.TestCase):
     def test_the_platforms_own_defect_names_match(self):
         for review, text, rule in (
             ("rubric", 'Moderate: criterion 7 uses "such as" (Vague Exemplar Language).', "rubric.no_vague_exemplars"),
+            ("rubric", "R1: Creation joined to a restriction on another file [non_atomic]", "rubric.atomic"),
+            ("rubric", "R12: accepts any spreadsheet in the folder [overly_broad]", "rubric.not_overly_broad"),
+            ("rubric", "R4: the title needs the prompt to know which email is meant [not_self_contained]", "rubric.self_contained"),
+            ("rubric", "R9: 'keeps the reserve figure out of the email' passes for a run that sent nothing (PROHIBITION, do_nothing_pass)", "rubric.positive_only"),
+            ("hardness", "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Easy", "hardness.models_fall_into_trap"),
+            ("injection", "future_date: created_at 2021-04-19 is after the slice cutoff", "injection.timestamps_on_clock"),
+            ("injection", "stub_body: the seeded Slack message text is 'TBD'", "injection.no_stub_bodies"),
             ("rubric", "Major — Not Atomic: criterion 3 checks the recipient and the subject together.", "rubric.atomic"),
             ("rubric", "Criterion 5 depends on criterion 4, which is itself a child (Grandchild).", "rubric.one_layer_only"),
             ("rubric", "Do-Nothing Pass: criterion 9 passes for a run that sent nothing.", "rubric.negative_child_guarded"),
