@@ -3124,7 +3124,7 @@
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "no",
-   "check_note": "The platform screens it with an AI-text detector. The pipeline's part is never to draft or reword it.",
+   "check_note": "The platform screens it with an AI-text detector. This workspace permits disclosed drafting (owner rule O02); the portal's screening and QC risk is the team's.",
    "mechanised": null,
    "keywords": [
     "AI-written",
@@ -5182,7 +5182,7 @@
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "no",
-   "check_note": "The pipeline's part is never to draft or reword a criterion.",
+   "check_note": "This workspace permits disclosed drafting (owner rule O02); the portal's screening and QC risk is the team's.",
    "mechanised": null,
    "keywords": [
     "AI-generated rubrics",
@@ -9459,6 +9459,30 @@
     "em dash",
     "em-dash",
     "em dashes"
+   ],
+   "origin": "owner"
+  },
+  {
+   "id": "qc.disclosed_ai_drafting",
+   "stage": "qc",
+   "statement": "04_Prompt.txt, 08_Oracle_Events.md, 09_Rubrics.json and 05_Human_Time.md may be drafted by the pipeline in this workspace, openly and disclosed; the portal's detector and QC risk is the team's.",
+   "source": {
+    "doc": "Docs/Owner_Rules/OWNER_RULES.md",
+    "section": "O02 · writing · Disclosed AI drafting permitted",
+    "quote": "project team agrees on this to increase throughput"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "A workspace policy, not a prediction about the portal. The AI-text signal checks (for example prompt.cluster) stay on and fire as WARN: under O02 a WARN of that kind is the risk report, not a defect to fix by rewording.",
+   "mechanised": null,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "keywords": [
+    "disclosed drafting",
+    "throughput"
    ],
    "origin": "owner"
   }

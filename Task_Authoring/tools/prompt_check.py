@@ -217,6 +217,23 @@ def check(text, context, ref, registry, tools):
     return findings
 
 
+def decision_lines(text):
+    """The five numbered lines of the decision map, each with whatever is written under it, up to the next heading.
+
+    The template puts the answer on the lines below each numbered line, so the numbered lines alone are only the questions."""
+    kept, inside = [], False
+    for line in text.splitlines():
+        if re.match(r"^\d\. ", line):
+            inside = True
+        elif line.startswith("#"):
+            inside = False
+        if inside:
+            kept.append(line.rstrip())
+    while kept and not kept[-1]:
+        kept.pop()
+    return kept
+
+
 def brief(label, context, ref, rules, task_dir):
     a = context["assignment"]
     clock = parse_time(a["clock_utc"])
@@ -235,7 +252,7 @@ def brief(label, context, ref, rules, task_dir):
     if decision_map.is_file():
         lines += ["## From the decision map", "", "The ask has to settle line 1 and send the agent towards the records in lines 2 and 3, "
                   "without stating line 4 or line 5:", "", "```text"]
-        lines += [ln for ln in decision_map.read_text(encoding="utf-8").splitlines() if re.match(r"^\d\. ", ln)] + ["```", ""]
+        lines += decision_lines(decision_map.read_text(encoding="utf-8")) + ["```", ""]
     else:
         lines += ["## From the decision map", "", f"_No decision map yet ({taskfiles.DECISION_MAP}); /create-scenario creates it._", ""]
     lines += ["## Rules the /prompt review applies", "",

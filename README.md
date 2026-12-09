@@ -9,6 +9,7 @@ data, the authoring pipeline, and the official review skills.
 |---|---|---|
 | `universe_export/` | Downloads a slice's database tables from Universe Explorer, verifies them, makes them searchable, and packs them for sharing. Self-contained: its own README, tools and test | Working. S1 and S2 downloaded and searchable on this machine |
 | `Task_Authoring/` | The authoring pipeline: plan, guideline documents, task template, tools, learnings, tasks | All five phases built: one command per stage under the earlier project's names (`/create-scenario`, `/create-injection`, …), the rule register, the stage gate, and a contributor guide in `Task_Authoring/Guide/`. Not yet run on a real task |
+| `Task_Authoring/plans/` | Design and port plans | `OC_Machinery_Port.md`: OC machinery port, phases 1-3 and 5 (approved 2026-12-09) |
 | `claude/` | The official review skills (`/injection`, `/prompt`, `/hardness`, `/oe`, `/rubric`) | Cannot run: they need the official `Evals/` package beside this folder |
 | `Evals/` | The official evaluation package | Not received yet |
 

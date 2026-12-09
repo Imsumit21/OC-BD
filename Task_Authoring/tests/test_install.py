@@ -93,18 +93,18 @@ class RealSkills(unittest.TestCase):
     # skill -> (the tool it runs, words of its own rule that must stay in the file)
     SKILLS = {
         "create-goal": ("task_new.py", r"Never open or write"),
-        "create-scenario": ("task_explore.py", r"No prompt, Oracle Event or rubric\s+wording"),
+        "create-scenario": ("task_explore.py", r"Prompt, Oracle Event, rubric and\s+bucket wording"),
         "create-injection": ("task_inject.py", r"Never run SQL against Universe Explorer"),
         "create-error-async": ("register.py", r"Friction is never a difficulty lever"),
         "create-reference-files": ("register.py", r"only when the\s+scenario genuinely calls for them"),
-        "create-prompt-writing": ("prompt_check.py", r"Never write prompt text"),
+        "create-prompt-writing": ("prompt_check.py", r"Draft openly or not at all"),
         "create-hardening": ("task_precheck.py", r"A tainted run is not evidence"),
-        "create-oe-writing": ("oe_check.py", r"Never write or reword an Oracle Event"),
-        "create-humantime": ("oe_check.py", r"Never write, reword or re-letter a bucket line"),
-        "create-rubric-writing": ("rubric_check.py", r"Never write or reword a criterion"),
+        "create-oe-writing": ("oe_check.py", r"Draft openly or not at all"),
+        "create-humantime": ("oe_check.py", r"Draft openly or not at all"),
+        "create-rubric-writing": ("rubric_check.py", r"Draft openly or not at all"),
         "create-allfail": ("task_baseline.py", r"do not write the entry"),
         "create-difficulty": ("task_baseline.py", r"Never delete valid rows"),
-        "task-report": ("task_report.py", r"Do not draft or reword"),
+        "task-report": ("task_report.py", r"A report's findings on the prompt"),
         "task-status": ("gate.py", r"it writes nothing"),
         "task-archive": ("task_archive.py", r"Commit only when the user asks"),
     }
@@ -141,12 +141,13 @@ class RealSkills(unittest.TestCase):
     def test_the_earlier_projects_command_names_are_kept(self):
         self.assertLessEqual(set(self.EARLIER_PROJECT), set(install.skills_in(BUNDLE / "skills")))
 
-    def test_the_writing_skills_keep_the_two_forms_and_refuse_a_draft(self):
+    def test_the_writing_skills_keep_the_three_forms(self):
         for name in ("create-prompt-writing", "create-oe-writing", "create-rubric-writing"):
             text = (BUNDLE / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
             self.assertIn(f"`/{name} <label>` |", text)
+            self.assertIn(f"`/{name} <label> draft` |", text)
             self.assertIn(f"`/{name} <label> check` |", text)
-            self.assertRegex(text, rf"`/{name} <label> draft` \| Refused")
+            self.assertIn("owner rule O02", text)
 
     def test_every_rule_a_skill_cites_is_in_the_register(self):
         import register

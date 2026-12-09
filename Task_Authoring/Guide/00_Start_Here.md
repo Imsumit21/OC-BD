@@ -152,8 +152,8 @@ A thin reach is a constraint for the design, never a reason to change the person
 ## 7 · Stages, skills and checks (in order)
 
 Each `/create-*` command is a skill in `Task_Authoring/skills/<name>/SKILL.md`. The three writing
-stages have two forms, as before: the bare command prepares (facts only), and `check` checks what
-you wrote. **There is no `draft` in PY-9** (§10).
+stages have three forms: the bare command prepares facts, `draft` writes the file openly (owner
+rule O02, §10), and `check` checks what was written.
 
 | # | Skill | You | It writes (in `Working_Files/`) | Portal review |
 |---|---|---|---|---|
@@ -162,12 +162,12 @@ you wrote. **There is no `draft` in PY-9** (§10).
 | 2 | `/create-injection` | Run the SQL in Universe Explorer; Save & Next | `01_Inject_Preview.md` | `/injection` |
 | 2a | `/create-error-async` *(skipped by default; only for Error Recovery or Async Tool Calls)* | Select the async tool, if any | | |
 | 2b | `/create-reference-files` *(skipped by default; only when the scenario needs a file)* | Upload the files | | |
-| 3 | `/create-prompt-writing` → **you write** → `/create-prompt-writing check` | **Write `04_Prompt.txt`** | `04_Prompt_Brief.md`, `04_Prompt_Check.md` | `/injection` + `/prompt` |
+| 3 | `/create-prompt-writing` → **write or `draft`** → `/create-prompt-writing check` | **Write `04_Prompt.txt` (or `draft`)** | `04_Prompt_Brief.md`, `04_Prompt_Check.md` | `/injection` + `/prompt` |
 | 4 | *platform*: 2 pre-check runs → `/create-hardening` | Download both run files | `06_PreCheck_Analysis.md` | `/hardness` |
 | 5 | *platform*: trigger the 4 baseline rollouts | Click Next; do not wait | | |
-| 6 | `/create-oe-writing` → **you type** → `/create-oe-writing check` | **Type `08_Oracle_Events.md`** | `08_Fact_Ledger.md`, `08_OE_Check.md` | |
-| 7 | `/create-humantime` | **Type the buckets in `05_Human_Time.md`** | (the same check record) | `/oe` |
-| 8 | `/create-rubric-writing` → **you write** → `/create-rubric-writing check` | **Write the criteria; paste `09_Rubrics.json`** | `09_Gradable_Facts.md`, `09_Rubric_Check.md` | `/rubric` |
+| 6 | `/create-oe-writing` → **type or `draft`** → `/create-oe-writing check` | **Type `08_Oracle_Events.md` (or `draft`)** | `08_Fact_Ledger.md`, `08_OE_Check.md` | |
+| 7 | `/create-humantime` | **Type the buckets in `05_Human_Time.md` (or `draft`)** | (the same check record) | `/oe` |
+| 8 | `/create-rubric-writing` → **write or `draft`** → `/create-rubric-writing check` | **Write the criteria (or type the draft); paste `09_Rubrics.json`** | `09_Gradable_Facts.md`, `09_Rubric_Check.md` | `/rubric` |
 | 9 | *platform*: verifier on the 4 rollouts | Paste the screen into `10_Verifier_Results.md` | | |
 | 10 | `/create-allfail` | Rate each all-fail row in `11_AllFail_Audit.md` | `11_AllFail_Sheet.md` | |
 | 11 | `/create-difficulty` | Confirm the difficulty check | `10_Baseline_Analysis.md` | |
@@ -192,7 +192,7 @@ Two commands belong to no single step:
 Whether a prompt has one answer, an Oracle Event path is complete or a rubric is fair is not
 something a program decides. After each `check`, Claude reads the file against the decision map
 and the slice and reports what it finds, as observations with record ids, never as replacement
-wording.
+wording; a file written by a `draft` form is fixed in that `draft` form.
 
 ## 9 · Search and visibility
 
@@ -223,7 +223,7 @@ The command names and their order are kept. These are the differences that matte
 | Two universes, chosen by the assignment's date | Five slices, S1 to S5, chosen by the assignment's Time Slice line |
 | `task_inputs<Label>` folder passed as `--task-dir` | `tasks/<label>/`; every command takes the label |
 | `/create-goal` printed a session goal and a fit census | `/create-goal <label>` creates the folder, checks the assignment and prints the fit census |
-| `/create-prompt-writing draft`, `/create-oe-writing draft`, `/create-rubric-writing draft` | **Gone.** PY-9 forbids a model writing or polishing the prompt, the Oracle Events or the rubrics, screens prompts for AI text, and blocks pasting into the Oracle Events field. The bare command (facts only) and `check` remain |
+| `/create-prompt-writing draft`, `/create-oe-writing draft`, `/create-rubric-writing draft` | **Returned, openly.** PY-9 still forbids a model writing or polishing the prompt, the Oracle Events or the rubrics on the portal side, screens prompts for AI text, and blocks pasting into the Oracle Events field. This workspace permits disclosed drafting (owner rule O02) and accepts the portal risk. The bare command (facts only) and `check` remain |
 | `check` gave suggested wording | `check` quotes your words, names the rule and says why. You reword |
 | `/create-humantime` built a worksheet of minutes after the prompt | `/create-humantime` checks the bucket arithmetic after the Oracle Events: human time is now the sum of the A to F buckets on the Oracle Events |
 | 1 pre-check run and 6 baseline rollouts, one model | 2 pre-check runs and 4 baseline rollouts: Fable 5.2 and GPT 6.2 Astra |

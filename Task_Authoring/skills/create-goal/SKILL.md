@@ -63,7 +63,8 @@ nothing and names no storyline, trap or answer.
   the label to `tools/assignment.py` with a test in `tests/test_assignment.py`. Do not rearrange
   the user's file to suit the reader.
 - **Never open or write** `04_Prompt.txt`, `05_Human_Time.md`, `08_Oracle_Events.md` or
-  `09_Rubrics.json` here. They are written by the user, by hand.
+  `09_Rubrics.json` here. They are written by the user by hand, or by the matching writing skill's
+  `draft` form (owner rule O02).
 - Allowed values come from `Task_Authoring/references/` through `tools/reference.py`. If the tool
   prints `REFERENCE PROBLEM`, a reference file changed its layout: fix the extractor, do not type
   the values in.

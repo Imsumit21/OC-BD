@@ -1,0 +1,411 @@
+{
+ "schema": 1,
+ "stage": "inject",
+ "at": "2026-12-09T08:18:52Z",
+ "files": {
+  "01_Universe_Inject.sql": "ed12b84364f9750cc35be892aa7d605531464a1a7643cb02e1165176d57ade6d",
+  "01_Changelog.md": "85222fd7da9fc546f59ca5fc58dcee84c25286d28ffdcd5137427608701c0fcf"
+ },
+ "verdict": "WARN",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1695966547044443171' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 68"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696240574556232686' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 106"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696319073052644405' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 144"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696416125052567976' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 182"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696581322958520970' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 220"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696945464043552327' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 258"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696946749597999864' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 286"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696947030616125514' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 314"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1697027230951444240' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 342"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1697030106146435881' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 370"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1697121575528104870' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 398"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1697135266785597427' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 426"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1697207092144360427' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 454"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1697302501025905238' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 482"
+  },
+  {
+   "check": "inject.hours",
+   "rule": "injection.plausible_hours",
+   "level": "info",
+   "message": "gmail.gmail_messages 'corey.combs2@gmail.com/<1618673800902.9ddd8290-ba7c-41d5-8722-f8a1898e7345@notifybf1.hubspot.com>' is dated on a Saturday (UTC); fine if the base shows this person writing at weekends",
+   "where": "line 484"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1696842700449912899' is not readable by the persona: david.a.black@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 511"
+  },
+  {
+   "check": "inject.records",
+   "rule": null,
+   "level": "info",
+   "message": "15 seeded row(s) are not in the decision map's Records list",
+   "where": "Working_Files/01_Decision_Map.md"
+  }
+ ],
+ "statements": 88,
+ "rows": [
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "f8fe40d516046b5f90a40554bc881240",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "907c96d740da2dfc45ae09b436102ae6",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "1f3c7d6a8d850f4ea2f555d383879453",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "1a488550dab31e92dfdcd34018111cf2",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "272f50b0dca0a5fd7ebcf3ba33610364",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "ff63b564c7c1d7ead1609294db9db233",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "c48eabe1fe75f554ebf5f0b08c5e8e71",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "ba520a6c129e54fcdb8b4bd7cf64ba33",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "992ad435b49ece81494c1dbd8cb3e03a",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "9782c1c8b7ace11b4402201a1275f4bf",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "840b1b251d420825d103715c7caa3707",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "9fc68f87bf935203f64c7392bfbcfd44",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "62e5919329cb95e47aeaae46cec78ae7",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "cb80dcef81898b157e81519398f6fef0",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "d72b89725aa35b05ff879ba93ae0c071",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "83ce5a06e8fada213bb27e9b4b3a44c0",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1695966547044443171",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1617399735849.bf4b73f4-b7b9-4f95-b514-933f4852c390@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696240574556232686",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1617661068936.88597982-c233-4440-8cff-a56e5896e732@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696319073052644405",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1617735930857.e3e03d95-511d-4ced-b1a9-ec4d26460f8a@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696416125052567976",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1617828486869.fadc7a8b-bc3d-40ee-b555-1e8674f752c0@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696581322958520970",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1617986031970.85c50720-1967-4c5c-b5c1-d78375f3fff1@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696945464043552327",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618333303839.b5c7feb1-bbc3-4a5c-a226-30a01759fb5a@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696946749597999864",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618334529784.5d1c9093-51a5-4a25-a087-f6b4efe3c2ab@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696947030616125514",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618334797990.5a9739d3-a492-4689-861d-4facc379f325@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1697027230951444240",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618411282858.e2423d53-444d-4416-a453-f8b5485ae65b@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1697030106146435881",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618414024964.f8bb667e-bb5d-4ff7-bf71-9bc802fb5320@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1697121575528104870",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618501256879.1bfc74db-6e0b-4326-b553-5ad4829029d8@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1697135266785597427",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618514313853.52aa37c7-2a59-4eca-8490-64a81b1de6f6@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1697207092144360427",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618582811889.633cb4f5-ebf7-404a-9835-97ec1b978964@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1697302501025905238",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<1618673800902.9ddd8290-ba7c-41d5-8722-f8a1898e7345@notifybf1.hubspot.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1696842700449912899",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<BD91242C-D633-4B9C-B8E3-8D2C9584FEC1@quillfern.com>",
+   "visible": "yes"
+  }
+ ]
+}

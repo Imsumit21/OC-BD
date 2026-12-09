@@ -115,7 +115,8 @@ python3 -I $T/register.py show universe.slack_file_bytes
 python3 -I $T/prompt_check.py <label> --brief    # writes Working_Files/04_Prompt_Brief.md
 ```
 
-Then you write `04_Prompt.txt`, by hand.
+Then you write `04_Prompt.txt`, by hand, or `/create-prompt-writing <label> draft` writes it
+openly from the brief (owner rule O02).
 
 ## 3c · Prompt check · `/create-prompt-writing check`
 
@@ -150,7 +151,8 @@ with steps 6 to 8 while they run.
 python3 -I $T/oe_check.py <label> --ledger       # writes Working_Files/08_Fact_Ledger.md
 ```
 
-Then you type `08_Oracle_Events.md`:
+Then you type `08_Oracle_Events.md`, or `/create-oe-writing <label> draft` writes it openly from
+the ledger (owner rule O02):
 
 ```text
 OE <n> <what the step does and where to look>
@@ -167,7 +169,8 @@ python3 -I $T/oe_check.py <label> --json
 
 ## 7 · Human time · `/create-humantime`
 
-You type the work blocks and totals in `05_Human_Time.md`:
+You type the work blocks and totals in `05_Human_Time.md`, or `/create-humantime <label> draft`
+writes them from the Oracle Events' Time lines (owner rule O02):
 
 ```text
 OE <n> → Bucket <A–F>

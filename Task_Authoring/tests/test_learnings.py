@@ -1,5 +1,6 @@
 """The formats of predictions.jsonl, candidate_rules.jsonl and LEARNINGS.md."""
 
+import hashlib
 import sys
 import unittest
 from pathlib import Path
@@ -18,9 +19,14 @@ class RealFiles(unittest.TestCase):
         self.assertEqual(learnings.check_all(REAL), [])
 
     def test_predictions_and_candidates_exist_and_hold_nothing_made_up(self):
+        """Every line names a report that is stored, unchanged, in some task's portal_reports/ (archived tasks included)."""
+        stored = {hashlib.sha256(path.read_bytes()).hexdigest()
+                  for path in (BUNDLE / "tasks").glob("**/portal_reports/*") if path.is_file()}
         for name in (learnings.PREDICTIONS, learnings.CANDIDATES):
             self.assertTrue((REAL / name).is_file(), name)
-            self.assertEqual(learnings.read_jsonl(REAL / name), [], name)
+            for row in learnings.read_jsonl(REAL / name):
+                sha = (row.get("portal") or row).get("report_sha256")
+                self.assertIn(sha, stored, f"{name}: no stored report has sha256 {sha}")
 
     def test_learnings_md_documents_the_section_format(self):
         text = (REAL / learnings.LEARNINGS_MD).read_text(encoding="utf-8")

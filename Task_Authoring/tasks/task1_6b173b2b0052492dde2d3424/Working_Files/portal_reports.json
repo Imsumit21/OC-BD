@@ -1,0 +1,142 @@
+{
+ "schema": 1,
+ "task": "task1_6b173b2b0052492dde2d3424",
+ "reports": [
+  {
+   "file": "portal_reports/6b173b2b0052492dde2d3424_0_injection.md",
+   "sha256": "276729c4e67ff91d5919976bc7009d7cb5db594889ef1ee2fab624089f9dc1f1",
+   "bytes": 13567,
+   "original_name": "6b173b2b0052492dde2d3424_0_injection.md",
+   "filed_at": "2026-12-09T08:07:35Z",
+   "read_at": "2026-12-09T08:07:35Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 1,
+   "attempt": {
+    "task": "6b173b2b0052492dde2d3424",
+    "report": "6b173b2b0052492dde2d3424",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "ed12b84364f9750cc35be892aa7d605531464a1a7643cb02e1165176d57ade6d",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/ed12b84364f9_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "ed12b84364f9750cc35be892aa7d605531464a1a7643cb02e1165176d57ade6d",
+    "04_Prompt.txt": null,
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5), high",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "next action": "Proceed to /prompt. First run the SQL in Universe Explorer → Database → Query, confirm all 86 row changes in `_changelog`, click Save & Next, and confirm from David's view that the injected Slack messages are visible (advisory 1).",
+     "evidence limits": "Static review only. Not certified: live execution, live DB schema compatibility (snapshot unverified) or the agent's actual Slack visibility for David; 9 of the 10 Slack rows sit in channels where base `channels.json` doesn't list him (advisory 1, owned by /prompt)."
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b173b2b0052492dde2d3424",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "ed12b84364f9750cc35be892aa7d605531464a1a7643cb02e1165176d57ade6d"
+     },
+     {
+      "label": "sha-256",
+      "value": "fd87118d4f3432f4ac0b22f4eb4cfda173a9753c4d61c3a26ab2de3b11975588"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "ed12b84364f9750cc35be892aa7d605531464a1a7643cb02e1165176d57ade6d"
+    },
+    "timestamp": "2026-12-09 07:21",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 60
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 61
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 62
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Persona Slack visibility (highest priority for /prompt). Under acl.md, Slack shows only channels whose members_json includes the persona. In base channels.json, David (UFFHG1MGS6T) is a member only of DMs and group DMs. Of the 10 injected Slack messages, only S9 (the Anthony↔David DM) is clearly inside his scope. S1–S5, S7 and S8 are in archived channels with members: [], S6 is in #general (members: Corey + UP3MMWF4SUT) and S10 is in #strategy-archived (members: Corey only). The KPI rules the task relies on (card on file = qualified, [1605]/[1607] don't count, the supply sign-up definition, \"runs through friday 4/16\", the B2B \"add 2\") may therefore be invisible to the agent. Confirm from David's view before /prompt. If they're hidden, re-home them to a conversation David is in, for example DM DQA2YRQGL (David↔Corey) or group DMs G01KHF5R8G4 (David, Megan, Amanda, Corey) / G01NNAAMJ6B (David, Megan, Amanda, Anthony). Gmail rows are fine: David is on To (G1–G14) or Cc (G15).",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Advisory / CHECK items (not failures — for /prompt and /oe)'",
+     "line": 66
+    },
+    {
+     "text": "KPI window revision (Env 6.3, intentional). Base recap (04-05) says supply KPIs run \"through 4/12/21\"; injected S6 (04-12) says \"this one runs through friday 4/16\". This reads as an in-world revision that the storyline expects. /prompt and /oe must treat the later message as authoritative and say so.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Advisory / CHECK items (not failures — for /prompt and /oe)'",
+     "line": 67
+    },
+    {
+     "text": "Checkout-request count revision. Base 04-07 16:36 \"3 requests in NYC but first one completed all the way!\" vs injected S4 (04-09) \"first one off the checkout page that we can actually count. 1 down\". This is plausible together with S2/S3 (the [1605]/[1607] exclusions), but the task's ground truth must settle which requests count.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Advisory / CHECK items (not failures — for /prompt and /oe)'",
+     "line": 68
+    },
+    {
+     "text": "Planted Analysis-error traps (Env 6.3). Corey's raw \"13 on the plumber form\" (S8) vs the qualified count under his own rule (S5): NYC/Brooklyn entries (Moretti, Wrobel), Amanda's test entry (S7 says ignore), the Mary G. Dixon duplicate (one per plumber), Isaac Voss's unlicensed number (S9) and Okafor after the 4/16 close. These are coherent decoys. /oe should state the intended qualified count explicitly. Minor fork to settle in the OEs: Anthony's \"everybody checks out\" doesn't mention Amanda's \"0000\" test entry; it's excluded via S7, but only if the agent can see #qa (see item 1).",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Advisory / CHECK items (not failures — for /prompt and /oe)'",
+     "line": 69
+    },
+    {
+     "text": "B2B count sources. The B2B tally combines Amanda's email (G15: some \"all the questions\", some no answers) with Corey's in-person \"add 2\" (S10). Whether in-person sit-downs count as \"calls\" against the 10-call KPI is a judgement the prompt or OEs must settle; S10 also has the visibility issue in item 1.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Advisory / CHECK items (not failures — for /prompt and /oe)'",
+     "line": 70
+    },
+    {
+     "text": "Known quirk #6 (merged card-era Slack). All Corey-authored injections are written as Corey himself. No misattribution.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Advisory / CHECK items (not failures — for /prompt and /oe)'",
+     "line": 71
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  }
+ ]
+}

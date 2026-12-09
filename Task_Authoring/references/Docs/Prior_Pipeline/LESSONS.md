@@ -44,7 +44,7 @@ A per-case instruction added to the prompt to settle a fork clears Unique Ground
 After a FAIL, change only what the report marks FAIL or Major, and fix every sibling of the same family (same template, author, thread or kind of write) in the same round.
 
 - Seen: Fixing one finding per family per round produced 10 to 14 rounds on several tasks.
-- PY-9: carries over. In PY-9 the report's fix text is never pasted into the prompt, Oracle Events or rubrics: those are reworded by hand.
+- PY-9: carries over. In PY-9 the report's fix text is never pasted into the prompt, Oracle Events or rubrics: those are reworded by hand, or fixed in the matching writing skill's `draft` form (owner rule O02).
 - Source: `~/Source/Outlier/OC/Task_Authoring/setup/GEN_EXECUTION.md:285`
 
 ### L04 · injection · Search the whole universe before seeding a fact

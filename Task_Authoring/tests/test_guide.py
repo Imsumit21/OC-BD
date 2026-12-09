@@ -72,13 +72,13 @@ class Guide(unittest.TestCase):
             self.assertIn(average, text, page)
             self.assertIn(passes, text, page)
 
-    def test_the_guide_says_who_writes_the_hand_written_files(self):
+    def test_the_guide_says_who_writes_the_drafted_files(self):
         flow = self.pages["How_To_Author_A_Task.md"]
         for name in ("04_Prompt.txt", "08_Oracle_Events.md", "05_Human_Time.md", "09_Rubrics.json"):
             row = next(line for line in flow.splitlines() if line.startswith("|") and name in line and "**You" in line)
-            self.assertNotIn("Claude may draft", row, name)
+            self.assertIn("`draft` form", row, name)
         start = self.pages["00_Start_Here.md"]
-        self.assertIn("There is no `draft` in PY-9", start)
+        self.assertIn("owner rule O02", start)
 
     def test_files_the_guide_points_to_exist(self):
         for page, text in self.pages.items():

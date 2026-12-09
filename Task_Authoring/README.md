@@ -30,10 +30,12 @@ reference for the folder.
 
 ## Who writes what
 
-The prompt, the Oracle Events, the rubrics and the time buckets are written by you, by hand. That
-is the project's rule, and prompts are screened for AI text. For those the pipeline supplies
-verified facts before you write and a check after. No tool here opens them for writing, and the
-tests prove it. It drafts and checks everything else, including the injection SQL.
+The prompt, the Oracle Events, the rubrics and the time buckets are written by you, or drafted
+openly by the writing skills' `draft` forms (owner rule O02: disclosed, undisguised, and the
+portal's detector and QC risk is the team's). For those the pipeline supplies verified facts
+before they are written and a check after. The check tools themselves never open them for writing,
+and the tests prove it. The pipeline drafts and checks everything else, including the injection
+SQL.
 
 ## Set up once
 
@@ -101,8 +103,9 @@ commands are in `Guide/Manual_Commands.md`.
 | any | `/task-status <label>` | `gate.py`, `backtest.py` | Which passes still stand, and the next step | |
 | last | `/task-archive <label>` | `task_archive.py` | Moves the task to `tasks/_completed/` and opens its section in `LEARNINGS.md` | |
 
-Steps 5 and 9 are platform steps (trigger the baseline; run the verifier). There is no `draft`
-form: the prompt, the Oracle Events, the buckets and the criteria are written by you.
+Steps 5 and 9 are platform steps (trigger the baseline; run the verifier). The writing skills'
+`draft` forms write the prompt, the Oracle Events, the buckets and the criteria openly (owner rule
+O02); the portal's detector and QC risk is the team's.
 
 Every tool is also a plain command: `python3 -I Task_Authoring/tools/<tool> <label>`. Each writes
 its result to `tasks/<label>/Working_Files/` and a JSON record to `Working_Files/checks/`.
