@@ -1,0 +1,16 @@
+{"t" : "gdrive._universe_scalars", "rows" : 1, "row_bytes" : 38, "max_row" : 38}
+{"t" : "gdrive._workspace_contract", "rows" : 1, "row_bytes" : 38, "max_row" : 38}
+{"t" : "gdrive.drive_files", "rows" : 12383, "row_bytes" : 100450098, "max_row" : 1247181}
+{"t" : "gdrive.drive_shared_drives", "rows" : 19, "row_bytes" : 1545, "max_row" : 83}
+{"t" : "gdrive.drive_sheets", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "gdrive.drive_users", "rows" : 69, "row_bytes" : 8321, "max_row" : 133}
+{"t" : "gdrive.google_accounts", "rows" : 158, "row_bytes" : 14706, "max_row" : 108}
+{"t" : "github._universe_scalars", "rows" : 2, "row_bytes" : 85, "max_row" : 43}
+{"t" : "github.github_branches", "rows" : 545, "row_bytes" : 133384, "max_row" : 322}
+{"t" : "github.github_check_runs", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_ci", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_commit_map", "rows" : 13694, "row_bytes" : 2147764, "max_row" : 163}
+{"t" : "github.github_commit_statuses", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_commits", "rows" : 17938, "row_bytes" : 9721265, "max_row" : 7670}
+{"t" : "github.github_issue_types", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_issues", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
