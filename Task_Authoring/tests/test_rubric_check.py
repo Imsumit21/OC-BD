@@ -157,6 +157,29 @@ class Checks(TempCase):
         disguised = self.by_row(positive_example() + [row("The Agent leaves the #exec thread untouched.")])
         self.assertIn("rubric.negative", disguised["row 6"])
 
+    def test_an_em_dash_in_any_field_breaks_the_owners_rule_and_leaves_the_qc_tally_alone(self):
+        rows = positive_example()
+        rows[1]["title"] = rows[1]["title"].replace(" is addressed to", " \u2014 is addressed to")
+        rows[2]["justification"] = "made up \u2014 with a dash"
+        rows[3]["evidence"] = "made up &mdash; spelled out"
+        got = {}
+        for f in self.found(rows)[0]:
+            if f["check"] == "rubric.em_dash":
+                got[f["where"]] = (f["level"], f["message"].split(" holds")[0])
+        self.assertEqual(got, {"row 2": ("block", "the title"), "row 3": ("block", "the justification"), "row 4": ("block", "the evidence")})
+        rules = {r["id"]: r for r in register.load(self.learn / "rule_register.json")["rules"]}
+        findings = self.found(rows)[0]
+        self.assertEqual(rubric_check.tally(findings, rules, len(rows), {1})["rating_from_these_findings"], "PASS")
+        self.assertEqual(taskfiles.predict(findings, rules), "PASS")                    # the portal prediction ignores the owner's rule
+        self.assertEqual(taskfiles.verdict_of(findings), "FAIL")                        # the local check does not
+
+    def test_a_literal_escape_in_a_recovered_export_is_caught(self):
+        text = ('[{"title":"The Agent sends an email during the run and names "Q3" \\u2014 the quarter.","category":"Outcome","weight":3,'
+                '"justification":"j","evidence":"e"}]')
+        findings, summary = self.found(text)
+        self.assertEqual(summary["read_as"], "recovered")
+        self.assertIn("rubric.em_dash", {f["check"] for f in findings})
+
     def test_two_rows_that_grade_the_same_thing(self):
         rows = positive_example() + [row(SEND + " and the sent email is addressed to the address vendor@example.com.", 3, 1)]
         self.assertEqual(self.by_row(rows), {"row 2": {"rubric.overlap"}})
@@ -265,6 +288,7 @@ class Run(TempCase):
         self.assertIn("1 step(s) with a write (OE 2)", facts)
         self.assertIn("Analysis error", facts)                                        # the assigned failure mode
         self.assertNotIn("The Agent ", facts)                                         # no criterion wording
+        self.assertIn("`qc.no_em_dash`", facts)                                       # the owner's rule, stated before the writing starts
         self.assertEqual(after[rubric_check.RUBRIC], before[rubric_check.RUBRIC])
 
     def test_the_prediction_uses_the_register_severity(self):

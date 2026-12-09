@@ -17,6 +17,8 @@ For one check, over those lines:
 A rule check starts as a warning. `promote` makes it blocking only when it has been confirmed at least
 twice and has never raised a false alarm. A check can be demoted at any time, with the reason kept.
 Structural checks (the file cannot work as written) block from the start and are not part of this.
+Neither are the owner's own rules (references/Docs/Owner_Rules): they block because the owner asked for them,
+whatever the portal says, and only `demote` turns one off.
 The modes are kept in learnings/check_modes.json.
 """
 
@@ -68,6 +70,8 @@ def measure(learnings_dir=LEARNINGS):
         matched = set(portal.get("rules") or [])
         for check in fired & set(checks):
             tally[check]["fired"] += 1
+            if checks[check]["kind"] == "owner":
+                continue                                  # the owner's own rule: the portal neither confirms nor refutes it
             if checks[check]["rule"] in matched:
                 tally[check]["confirmed"] += 1
             elif portal.get("counts_as_pass") is True:
@@ -90,6 +94,8 @@ def promote(check, learnings_dir=LEARNINGS, now=None):
         return False, f"there is no check '{check}'"
     if checks[check]["kind"] == "structural":
         return False, f"{check} is structural: it blocks already"
+    if checks[check]["kind"] == "owner":
+        return False, f"{check} is the owner's own rule: it blocks already, and the portal does not judge it"
     record = measure(learnings_dir)["checks"][check]
     if record["false_alarm"]:
         return False, (f"{check} has raised {record['false_alarm']} false alarm(s): the portal passed a file it flagged. It stays a warning; "

@@ -119,12 +119,12 @@ Before the first report exists, the register is seeded from the 12 guideline doc
 
 Built 2026-12-08 and 2026-12-09. Tools in `tools/` (about 7,000 lines, standard library only),
 one skill per stage in `skills/` (fifteen), a contributor guide in `Guide/`, tests in `tests/`
-(`python3 -I -B -m unittest discover -s Task_Authoring/tests`: 358 tests).
+(`python3 -I -B -m unittest discover -s Task_Authoring/tests`: 366 tests).
 
 | Part | State | Proven on |
 |---|---|---|
 | `/create-goal`, assignment validation | Works | The task builder's layout as pasted on 2026-12-08, and the same structure generated for all 33 seats across S1–S5 |
-| `rule_register.json` | 310 rules, 13 document conflicts. Three origins: 230 from the guidelines, 28 from the PY-9 review skills in `claude/skills/`, 52 lessons carried over from the earlier project and marked unconfirmed in PY-9. 109 rules are implemented by a check | Every guideline and skill citation is machine-checked against its document |
+| `rule_register.json` | 311 rules, 13 document conflicts. Four origins: 230 from the guidelines, 28 from the PY-9 review skills in `claude/skills/`, 52 lessons carried over from the earlier project and marked unconfirmed in PY-9, and 1 rule the owner set (no em dash in any submitted text; `references/Docs/Owner_Rules/`). 110 rules are implemented by a check | Every guideline and skill citation is machine-checked against its document |
 | Persona visibility | Works | S1 and S2 data. A Gmail message in someone else's mailbox and a domain-shared Drive file are reported as `unsure` or `confirm`, not as visible |
 | `/create-scenario` | Works | S1 and S2 |
 | `/create-injection` | Works: 34 checks, the SQL replayed twice in memory | The data conventions it enforces hold on every sampled row of S1 and S2 (`tests/test_real_slices.py`). No real injection has gone through `/injection` yet |
@@ -135,7 +135,9 @@ one skill per stage in `skills/` (fifteen), a contributor guide in `Guide/`, tes
 | `/task-status`, `tools/backtest.py`, `/task-archive` | Work | Tests only |
 
 How a check earns the right to block: a structural check (the file cannot work as written) blocks
-from the start; there are 35. Every other check, 93 of them, is a warning until the portal has
+from the start; there are 35. A check of one of the owner's own rules also blocks from the start,
+because the owner asked for it and the portal has no say in it; there are 6, all for the em-dash
+rule. Every other check, 93 of them, is a warning until the portal has
 confirmed it twice with no false alarm on the same bytes; `tools/backtest.py promote` is the only way
 to change that, and the modes are kept in `learnings/check_modes.json`.
 

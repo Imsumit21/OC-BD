@@ -52,6 +52,8 @@ unchanged.
 - **Positive-only.** The PY-9 `/rubric` review fails every negative row, guarded or not, although
   guideline 09's own worked example contains two (register conflict `negative-criteria`). The
   check flags them; tell the user about the conflict rather than hiding it.
+- **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`): no `—` in any title, justification or evidence note. The check blocks on
+  one and quotes the words around it; the user rewrites the row in the builder and exports again. The en dash is not an em dash.
 - Weights follow criticality: 5 critical, 3 important, 1 minor, 0 on existence parents only.
 - The tally at the end applies the V3 caps to the mechanical findings only. A clean tally is not
   a pass.

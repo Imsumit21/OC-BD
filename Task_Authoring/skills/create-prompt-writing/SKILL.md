@@ -46,6 +46,8 @@ alternative wording, not even one sentence.
 
 - **Never write prompt text.** If asked to "just fix it", say what is wrong and why, and that
   PY-9 screens prompts for AI text and requires them to be the contributor's own words.
+- **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`): no `—` anywhere in `04_Prompt.txt`. The check blocks on
+  one and quotes the words around it; the user rewords. The en dash is not an em dash.
 - The check's PASS means only that these mechanical checks found nothing. Say so.
 - Every finding is a warning until `tools/backtest.py` has shown that check agrees with stored
   portal reports. A warning is still a reason to look.

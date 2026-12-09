@@ -46,6 +46,7 @@ EXPR = object()                 # a value that is not a plain literal: its resul
 
 # check id -> (register rule, kind). structural = the SQL cannot work; rule = a review rule looks broken
 CHECKS = {
+    "inject.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
     "inject.unreadable": ("injection.reproduces_universe", "structural"),
     "inject.transaction": ("injection.transaction_wrapped", "structural"),
     "inject.table_name": ("injection.two_part_table_names", "structural"),
@@ -525,6 +526,13 @@ def lint(text, piece, ref, persona, registry, seats=()):
         if work.state.get((event["table"], event["id"])) is None and event["op"] != "DELETE":
             continue                               # added and removed again inside the SQL
         work.check_row(event)
+        if event["op"] != "DELETE" and event["row"]:      # the owner's rule: no em dash in text the SQL adds or changes
+            base = piece.row(event["table"], event["id"]) if event["table"] in piece.tables else None
+            for column, value in event["row"].items():
+                if isinstance(value, str) and (base is None or base.get(column) != value) and taskfiles.em_dashes(value):
+                    words = taskfiles.em_dashes(value)[0][1]
+                    work.add("inject.em_dash", f"{event['table']}.{column} of row {event['id']} holds an em dash: \"{words}\". Your own rule: no em dash in "
+                             "any submitted text, and a seeded message is writing too (the portal does not check this)", event["line"])
     before = {k: (dict(v) if v else None) for k, v in work.state.items()}
     for statement in usable:
         work.apply(statement, second_run=True)
@@ -619,7 +627,8 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
     if not events:
         findings.append(taskfiles.finding("inject.empty", None, "info",
                                           "the SQL changes nothing: a no-injection task. /injection still needs that stated in the portal", SQL_FILE))
-    predicts = "FAIL" if any(f["level"] == "block" for f in findings) else None
+    # SQL that cannot work will fail /injection; the owner's own rules block here but are not the portal's
+    predicts = "FAIL" if any(f["level"] == "block" and CHECKS.get(f["check"], ("", ""))[1] != "owner" for f in findings) else None
     result = taskfiles.save_check(task_dir, "inject", [SQL_FILE, CHANGELOG_FILE], findings, predicts,
                                   {"statements": len(statements), "rows": [{"op": e["op"], "table": e["table"], "id": str(e["id"]),
                                                                            "visible": (e.get("visible") or {}).get("visible")} for e in events]}, now)

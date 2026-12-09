@@ -221,7 +221,18 @@ COMMIT;"""
         ids = {r["id"] for r in register.load(_support.REGISTER)["rules"]}
         for check, (rule, kind) in task_inject.CHECKS.items():
             self.assertIn(rule, ids, check)
-            self.assertIn(kind, ("structural", "rule"), check)
+            self.assertIn(kind, ("structural", "rule", "owner"), check)
+
+    def test_an_em_dash_in_seeded_text_breaks_the_owners_rule(self):
+        result = self.lint(reply(text="pulled the signups again \u2014 it is 41 once the test accounts are out"))
+        found = [f for f in result["findings"] if f["check"] == "inject.em_dash"]
+        self.assertEqual([(f["level"], f["rule"]) for f in found], [("block", "qc.no_em_dash")])
+        self.assertIn("slack.slack_messages.text", found[0]["message"])
+        self.assertIn("the portal does not check this", found[0]["message"])
+        self.assertEqual(result["verdict"], "FAIL")                                   # it blocks here
+        self.assertNotEqual(result["predicts"], "FAIL")                               # and says nothing about /injection
+        clean = self.lint(reply(text="pulled the signups again \u2013 it is 41, range 38\u201341"))     # en dashes are not em dashes
+        self.assertEqual([f for f in clean["findings"] if f["check"] == "inject.em_dash"], [])
 
 
 if __name__ == "__main__":

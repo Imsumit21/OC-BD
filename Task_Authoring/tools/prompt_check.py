@@ -48,6 +48,7 @@ CHECKS = {
     "prompt.answer_key": ("prompt.no_answer_key_clause", "rule"),
     "prompt.retired_service": ("universe.retired_services", "rule"),
     "prompt.app_not_at_slice": ("assignment.apps_exist_at_slice", "rule"),
+    "prompt.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
 }
 MONTHS = "January February March April May June July August September October November December".split()
 WEEKDAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
@@ -202,6 +203,7 @@ def check(text, context, ref, registry, tools):
             if key == "calendar" and not re.search(r"\b(?:google )?calendar\b", text, re.I):
                 continue
             add("prompt.app_not_at_slice", f"mentions {app['name']}, which does not exist at {assigned['slice']}", app["name"])
+    findings += taskfiles.em_dash_findings("prompt.em_dash", "owner", registry, text, PROMPT)
     words = len(text.split())
     if words and words < 20:
         findings.append(taskfiles.finding("prompt.length", None, "info", f"{words} words: very short for a task with investigation and action"))
@@ -239,8 +241,13 @@ def brief(label, context, ref, rules, task_dir):
     lines += ["## Rules the /prompt review applies", "",
               "From the rule register. *yes* and *partly* are what `/create-prompt-writing check` checks after you write; *no* needs your own reading.", ""]
     for rule in sorted((r for r in rules.values() if r["stage"] == "prompt"), key=lambda r: ("yes", "partly", "no").index(r["program_checkable"])):
-        origin = "" if rule["origin"] == "py9-guideline" else (" _(PY-9 review skill)_" if rule["origin"] == "py9-review-skill" else " _(earlier project; unconfirmed in PY-9)_")
+        origin = {"py9-guideline": "", "py9-review-skill": " _(PY-9 review skill)_", "owner": " _(your own rule)_"}.get(
+            rule["origin"], " _(earlier project; unconfirmed in PY-9)_")
         lines.append(f"- [{rule['program_checkable']}] `{rule['id']}` — {rule['statement']}{origin}")
+    owner = [r for r in rules.values() if r.get("origin") == "owner"]
+    if owner:
+        lines += ["", "## Your own rules", "", "Set by you, not by a PY-9 document (`references/Docs/Owner_Rules/OWNER_RULES.md`). The check blocks on them.", ""]
+        lines += [f"- `{r['id']}`: {r['statement']}" for r in owner]
     lines += ["", "## Before /prompt", "",
               "Run `/create-prompt-writing check` once the prompt is written. Then, in the Eval Portal chat, ask the four self-check questions of guideline 04 "
               "section 4 (shallow path, single record, decision flip, fork check).", ""]

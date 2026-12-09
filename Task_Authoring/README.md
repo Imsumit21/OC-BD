@@ -110,7 +110,9 @@ its result to `tasks/<label>/Working_Files/` and a JSON record to `Working_Files
 ### What a check result means
 
 - **BLOCK**: the file cannot work as written (SQL naming a column that does not exist, a rubric
-  file with no readable row). 35 checks are of this kind.
+  file with no readable row): 35 checks. Or it breaks one of the owner's own rules
+  (`references/Docs/Owner_Rules/OWNER_RULES.md`; today: no em dash in any submitted text): 6 checks,
+  one per place such text is written. An owner-rule block is not a prediction about the portal.
 - **WARN**: a rule a portal review enforces looks broken. It names the rule in
   `learnings/rule_register.json`, which cites the document and section. 93 checks are of this kind.
   A warning becomes blocking only through `tools/backtest.py promote`, after the portal has

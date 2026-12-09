@@ -54,6 +54,7 @@ CHECKS = {
     "baseline.all_fail_not_audited": ("baseline.all_fail_audited", "rule"),
     "baseline.all_fail_block": ("baseline.no_unreachable_block", "rule"),
     "baseline.always_pass_weight": ("baseline.estimate_on_forced_rubric", "rule"),
+    "baseline.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
 }
 RX_RUN = re.compile(r"^\s*Run\s*#?\s*(\d+)\s*$", re.I)
 RX_ROW = re.compile(r"^(.*?)\t\s*(Pass|Fail)(?:ed)?\s*(?:\t(.*))?$", re.I)
@@ -189,6 +190,7 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
             audit = audit_path.read_text(encoding="utf-8", errors="replace") if audit_path.is_file() else ""
             if audit.strip() == ((TEMPLATE / AUDIT).read_text(encoding="utf-8").strip() if (TEMPLATE / AUDIT).is_file() else ""):
                 audit = ""
+            findings += taskfiles.em_dash_findings("baseline.em_dash", "owner", registry, audit, AUDIT)
             missing = [i for i in stats["all_fail"] if not re.search(rf"(?:#|\bR|\brow |\bcriterion |\brubric )\s*{i}\b", audit, re.I)
                        and clean_title(rows[i - 1].get("title") or "")[:40] not in clean_title(audit)]
             if missing:

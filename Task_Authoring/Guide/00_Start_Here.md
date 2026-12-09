@@ -184,7 +184,7 @@ Two commands belong to no single step:
 
 | Level | Meaning |
 |---|---|
-| `BLOCK` | The file cannot work as written: SQL naming a column that does not exist, a rubric file with no readable row. Fix it |
+| `BLOCK` | The file cannot work as written (SQL naming a column that does not exist, a rubric file with no readable row), or it breaks one of the owner's own rules (an em dash in a submitted text). Fix it |
 | `WARN` | A rule a portal review enforces looks broken. The line names the rule; `python3 -I Task_Authoring/tools/register.py show <rule id>` shows the document, the section and the quoted words. Treat it as a defect to fix |
 | `INFO` | Something to look at that is not a breach on its own |
 | `PASS` | These mechanical checks found nothing. It does not mean the portal will pass the file |
@@ -242,6 +242,10 @@ The command names and their order are kept. These are the differences that matte
 - Never invent an assignment value, an email, a role, a date or a record id.
 - Never ask Claude to write or reword `04_Prompt.txt`, `08_Oracle_Events.md`, `09_Rubrics.json` or
   the bucket lines. Ask what is wrong and why.
+- Never leave an em dash (`—`) in anything you submit: the prompt, the Oracle Events, the bucket
+  lines, a rubric row, an all-fail justification, or seeded text. It is this workspace's own rule
+  (`references/Docs/Owner_Rules/OWNER_RULES.md`) and every check blocks on one. The en dash in
+  `OE 3–6` is fine.
 - Never change a stored portal report or a downloaded run file.
 - Never edit `learnings/check_modes.json` by hand to make a warning go away.
 - Never edit `claude/` or the slice data; keep every task artifact in its own task folder.

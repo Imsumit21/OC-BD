@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "about": "Every rule a PY-9 task is judged by, with where the rule comes from and whether a program could check it. Three origins: the PY-9 guideline documents and Changes notes (py9-guideline), the PY-9 review skills in claude/skills (py9-review-skill), and lessons carried over from the earlier pipeline (prior-project, not confirmed in PY-9 until a report shows them). PY-9 wins every disagreement; the open ones are in `conflicts`. tools/register.py validate proves every citation against its document.",
+ "about": "Every rule a PY-9 task is judged by, with where the rule comes from and whether a program could check it. Four origins: the PY-9 guideline documents and Changes notes (py9-guideline), the PY-9 review skills in claude/skills (py9-review-skill), lessons carried over from the earlier pipeline (prior-project, not confirmed in PY-9 until a report shows them), and rules the task owner set (owner, in references/Docs/Owner_Rules; enforced because the owner asked, not because the portal checks them). PY-9 wins every disagreement; the open ones are in `conflicts`. tools/register.py validate proves every citation against its document.",
  "seeded": {
   "date": "2026-12-08",
   "from": [
@@ -42,12 +42,12 @@
   "severity": "how the platform scores a breach, where a document says so: fail | non-fail | major | moderate | minor | advisory; unstated when no document says",
   "program_checkable": "yes: a program can decide it from the task files and the slice data | partly: a program can find candidates or check a necessary part, a person finishes it | no: it needs a person",
   "check_note": "what the program would look at, or why it cannot",
-  "mechanised": "the local check that implements it today (a key of CHECKS in tools/assignment.py), or null",
+  "mechanised": "the local check that implements it today (written by tools/backtest.py link from the tools' CHECKS tables), or null",
   "keywords": "the platform's own names for the defect; used to match report findings",
   "slices": "present only when the rule applies to some slices",
   "first_seen / last_seen / hits": "dates and count of the stored portal reports that applied it",
   "examples": "one entry per stored report: report path, sha256, date, excerpt",
-  "origin": "py9-guideline | py9-review-skill | prior-project",
+  "origin": "py9-guideline | py9-review-skill | prior-project | owner",
   "confirmed_in_py9": "false on a prior-project rule until a stored PY-9 report applies it"
  },
  "conflicts": [
@@ -9436,6 +9436,31 @@
    "last_seen": null,
    "hits": 0,
    "examples": []
+  },
+  {
+   "id": "qc.no_em_dash",
+   "stage": "qc",
+   "statement": "No em dash appears in any text submitted with a task: the prompt, the Oracle Events, the human-time lines, the rubric rows (title, justification, evidence), the all-fail justifications, or text the injection SQL writes.",
+   "source": {
+    "doc": "Docs/Owner_Rules/OWNER_RULES.md",
+    "section": "O01 · writing · No em dashes",
+    "quote": "there should not be any emdashes in prompt oe rubrics or any other writing fields"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Search each hand-written file, each rubric field and each text value the SQL adds or changes for U+2014 (and U+2015, &mdash; and a literal \\u2014). The en dash U+2013 is not covered: the human-time format uses it in 'OE 3–6'.",
+   "mechanised": "inject.em_dash",
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "keywords": [
+    "em dash",
+    "em-dash",
+    "em dashes"
+   ],
+   "origin": "owner"
   }
  ]
 }

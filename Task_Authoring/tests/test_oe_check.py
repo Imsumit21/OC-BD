@@ -121,6 +121,13 @@ class Checks(TempCase):
         self.assertIn("cannot read", records[1]["message"])                                # #exec is private; David is not a member
         self.assertEqual([f for f in self.found(text, seeded={unknown})[0] if f["check"] == "oe.record" and f["where"].startswith("OE 1")], [])
 
+    def test_an_em_dash_in_either_file_breaks_the_owners_rule(self):
+        text = GOOD + "OE 5 Read the Slack thread \u2014 all of it\nExpected: the reply\nTime: Bucket A\n"
+        findings, _ = self.found(text, GOOD_TIME + "OE 5 \u2192 Bucket A \u2014 quick\n")
+        got = [(f["check"], f["level"], f["where"]) for f in findings if f["rule"] == "qc.no_em_dash"]
+        self.assertEqual(got, [("oe.em_dash", "block", "OE 5, line 16"), ("time.em_dash", "block", "05_Human_Time.md line 6")])
+        self.assertEqual([f for f in self.found(GOOD, GOOD_TIME)[0] if f["rule"] == "qc.no_em_dash"], [])   # 'OE 1\u20132' is an en dash
+
     def test_a_date_after_the_clock_is_a_note(self):
         late = [f for f in self.found(oes(("Read the Slack and Gmail threads", "the reply of 2021-04-20 14:00 gives 38", "Time: Bucket A")))[0]
                 if f["check"] == "oe.date_after_clock"]
@@ -192,7 +199,7 @@ class Checks(TempCase):
             if f["level"] == "info" and f["rule"] is None:
                 continue
             self.assertEqual(oe_check.CHECKS[f["check"]][0], f["rule"])
-            self.assertIn(f["level"], ("warn", "info"))
+            self.assertIn(f["level"], ("warn", "info"))                                # no em dash in this text, so nothing blocks
 
 
 class Run(TempCase):
@@ -244,6 +251,8 @@ class Run(TempCase):
         self.assertIn("Persona: **no**", ledger)
         self.assertIn("**Not found** in S1", ledger)
         self.assertIn("holds no Oracle Event text", ledger)
+        self.assertIn("## Your own rules", ledger)
+        self.assertIn("`qc.no_em_dash`", ledger)
         self.assertFalse((self.task / "Working_Files/checks/oe.json").exists())
 
     def test_a_row_seeded_by_the_sql_is_known_to_the_ledger_and_the_check(self):

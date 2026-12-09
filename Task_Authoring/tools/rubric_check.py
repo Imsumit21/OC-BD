@@ -60,6 +60,7 @@ CHECKS = {
     "rubric.atomic": ("rubric.atomic", "rule"),
     "rubric.changed_rows": ("rubric.export_matches_intent", "rule"),
     "rubric.write_coverage": ("rubric.row_per_write_target", "rule"),
+    "rubric.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
 }
 NEGATIVE = re.compile(r"^(?:the )?agent(?:'s [\w ]{1,30})?\s+(?:does not|doesn'?t|do not|must not|will not|won'?t|never|makes no|takes no|sends no|"
                       r"posts no|creates no|avoids|fails to|refrains from|declines to)\b", re.I)
@@ -156,6 +157,12 @@ def check(text, context, ref, registry, tools, previous=None, oe_events=None):
         missing = [f for f in FIELDS if row.get(f) in (None, "")]
         if missing:
             add("rubric.fields", f"is missing {', '.join(missing)}", i)
+        for field in ("title", "justification", "evidence"):
+            for _, words in taskfiles.em_dashes(row.get(field) or "")[:3]:
+                rule, kind = CHECKS["rubric.em_dash"]
+                findings.append(taskfiles.finding("rubric.em_dash", rule, taskfiles.level_of("rubric.em_dash", kind, registry),
+                                                  f"the {field} holds an em dash: \"{words}\". Your own rule: no em dash in any submitted text "
+                                                  "(the portal does not check this)", f"row {i}"))
         category = str(row.get("category") or "").strip()
         categories.append(category.casefold())
         if category.casefold() not in ("outcome", "process"):
@@ -301,7 +308,7 @@ def run(label, facts_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
     task_dir, context = taskfiles.open_task(label, tasks_dir)
     ref = reference.load(references_dir)
     if facts_only:
-        write_text_atomic(task_dir / FACTS, facts(label, context, ref, task_dir))
+        write_text_atomic(task_dir / FACTS, facts(label, context, ref, task_dir) + "\n".join(taskfiles.owner_rule_lines(learnings_dir)))
         return {"facts": rel(task_dir / FACTS)}
     path = task_dir / RUBRIC
     text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""

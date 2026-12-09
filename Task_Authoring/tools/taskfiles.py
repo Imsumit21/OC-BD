@@ -106,10 +106,49 @@ def checks_registry(learnings_dir=LEARNINGS):
 
 
 def level_of(check, kind, registry):
-    """block or warn for one check, from the registry; `kind` is the tool's own declaration (structural | rule)."""
+    """block or warn for one check, from the registry; `kind` is the tool's own declaration.
+
+    structural  the file cannot work as written: blocks
+    rule        a rule a portal review enforces: a warning until tools/backtest.py promotes it
+    owner       a rule the task owner set (references/Docs/Owner_Rules): blocks, because the owner asked for it,
+                and says nothing about what the portal will do"""
     entry = registry["checks"].get(check) or {}
-    mode = entry.get("mode") or ("block" if kind == "structural" else "warn")
+    mode = entry.get("mode") or ("block" if kind in ("structural", "owner") else "warn")
     return "block" if mode == "block" else "warn"
+
+
+EM_DASH = re.compile("[\u2014\u2015]|&mdash;|\\\\u2014", re.I)       # the em dash, the horizontal bar, and both spelled out
+EM_DASH_RULE = "qc.no_em_dash"
+
+
+def owner_rule_lines(learnings_dir=LEARNINGS):
+    """The owner's own rules, as lines for a page the user reads before writing. Empty when there are none."""
+    path = Path(learnings_dir) / "rule_register.json"
+    rules = [r for r in read_json(path)["rules"] if r.get("origin") == "owner"] if path.is_file() else []
+    if not rules:
+        return []
+    return ["## Your own rules", "", "Set by you, not by a PY-9 document (`references/Docs/Owner_Rules/OWNER_RULES.md`). The checks block on them.", ""] \
+        + [f"- `{r['id']}`: {r['statement']}" for r in rules] + [""]
+
+
+def em_dashes(text):
+    """Where a text holds an em dash. -> [(line number, the words around it)]. The en dash is not one."""
+    found = []
+    for number, line in enumerate(str(text).replace("\r\n", "\n").split("\n"), 1):
+        for hit in EM_DASH.finditer(line):
+            found.append((number, line[max(0, hit.start() - 32):hit.end() + 32].strip()))
+    return found
+
+
+def em_dash_findings(check, kind, registry, text, name, where=None, limit=12):
+    """Findings for every em dash in one submitted text. `where` turns a line number into the place to show."""
+    hits = em_dashes(text)
+    level = level_of(check, kind, registry)
+    out = [finding(check, EM_DASH_RULE, level, f"{name} holds an em dash: \"{words}\". Your own rule: no em dash in any submitted text "
+                   "(the portal does not check this)", where(number) if where else f"{name} line {number}") for number, words in hits[:limit]]
+    if len(hits) > limit:
+        out.append(finding(check, EM_DASH_RULE, level, f"{name} holds {len(hits) - limit} more em dash(es) after these", name))
+    return out
 
 
 def finding(check, rule, level, message, where=None):
@@ -132,6 +171,8 @@ def predict(findings, rules):
     for item in findings:
         if item["level"] not in ("block", "warn"):
             continue
+        if (rules.get(item["rule"]) or {}).get("origin") == "owner":
+            continue                                      # the owner's own rule; the portal does not judge it
         severity = (rules.get(item["rule"]) or {}).get("severity")
         if item["level"] == "block" or severity in ("fail", "major"):
             return "FAIL"

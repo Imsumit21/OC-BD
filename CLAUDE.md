@@ -17,6 +17,11 @@ Pipeline design and build order: `Task_Authoring/PLAN.md`.
   read it (mailbox owner, channel members, file sharing; guideline 10).
 - **Portal reports are evidence.** Store each one unchanged in the task's `portal_reports/` and
   record what it teaches in `Task_Authoring/learnings/`.
+- **No em dashes in anything that is submitted.** The owner's rule
+  (`Task_Authoring/references/Docs/Owner_Rules/OWNER_RULES.md`): no `—` in the prompt, the Oracle
+  Events, the human-time lines, the rubric rows, the all-fail justifications, or text seeded by the
+  injection SQL. The checks block on one. Never put one into SQL you draft; when reviewing what the
+  user wrote, point each one out and let the user reword. The en dash in `OE 3–6` is not one.
 - **Commit only when asked.**
 
 ## The stages

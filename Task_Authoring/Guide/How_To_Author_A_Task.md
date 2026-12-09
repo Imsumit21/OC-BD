@@ -231,6 +231,10 @@ both quotes. Until a QM or a portal report settles them, the checks do this:
   valid rows or add unfair ones.
 - **A tainted run is not evidence.** A server error on a task with no Error Recovery, a fallback
   model or a cut-short export means: run it again.
+- **No em dashes in anything submitted.** This workspace's own rule, not the portal's
+  (`references/Docs/Owner_Rules/OWNER_RULES.md`): an em dash reads as model-written text. The
+  prompt, Oracle Events, human-time, rubric, SQL and all-fail checks each block on one and quote
+  the words around it. Such a block is not a prediction that the portal will fail the file.
 - **A local PASS is not a portal pass.** The checks see structure and wording. One answer, a
   complete path and a fair rubric are read by Claude, by you and by the portal.
 - **Never get round a check.** A warning becomes blocking only through `backtest.py promote`,

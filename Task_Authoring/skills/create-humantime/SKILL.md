@@ -46,6 +46,9 @@ entered on the builder's Human Time (OE Buckets) step. **The bucket lines are ty
   `grouped with OE 3-6` sits in the block `OE 3–6` in `05_Human_Time.md`, with the same letter.
 - Five or more single Bucket A steps in a row read as padding: atomic steps of one work block
   share one bucket. A plain retry after a timeout is folded into its block.
+- **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`). A range is written
+  with a hyphen or the en dash the format shows (`OE 3–6`), never with `—`, although the builder's
+  parser would accept it.
 - An edit to `05_Human_Time.md` after `/oe` passed reopens `/oe`.
 
 ## What it writes

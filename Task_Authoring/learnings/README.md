@@ -27,7 +27,10 @@ The `fields` block at the top of the file describes every field. Three things to
   notes), `py9-review-skill` (the official review skills in `claude/skills/`, which are the reviews
   the portal runs), or `prior-project` (a lesson from the earlier project, with
   `confirmed_in_py9: false` until a PY-9 report shows it). PY-9 wins every disagreement; the
-  disagreements are listed in `conflicts` with the side the checks take.
+  disagreements are listed in `conflicts` with the side the checks take. A fourth origin, `owner`,
+  is a rule the task owner set that no PY-9 document states
+  (`references/Docs/Owner_Rules/OWNER_RULES.md`). Its checks block from the start, are left out of
+  the portal prediction, and are not counted in the backtest.
 - **`severity`** is how a document says a breach is scored. Where no document says, it is
   `unstated`; several `fail` labels are read from "must" and "never" wording and from the list of
   things a review enforces, so treat them as provisional until a report confirms them.

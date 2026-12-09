@@ -54,6 +54,8 @@ typed. The time buckets are `/create-humantime`.
 
 - **Never write or reword an Oracle Event or an Expected line.** Supplying a verified value ("the
   reply's `created_at` is 2021-04-18 00:36:50 UTC") is fine; composing the step is not.
+- **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`): no `—` anywhere in `08_Oracle_Events.md`. The check blocks on
+  one and quotes the words around it; the user retypes the line. The en dash is not an em dash.
 - No non-actions ("does not give up") and no final-response text: those are graded in the rubric.
 - On an Error Recovery or Async Tool Calls task the retry, fallback or wait-and-resume path is an
   Oracle Event of its own.

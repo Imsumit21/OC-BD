@@ -260,6 +260,23 @@ class Backtest(GateCase):
         self.assertEqual(found["checks"]["baseline.all_fail_not_audited"]["fired"], 0)
         self.assertIsNone(taskfiles.check_for_hash(self.task, "04_Prompt.txt", record["reviewed"]["sha256"], "rubric"))
 
+    def test_an_owner_rule_is_not_measured_against_the_portal(self):
+        self.write_files()
+        (self.task / "04_Prompt.txt").write_text("a made-up line \u2014 with an em dash in it\n", encoding="utf-8")
+        local = prompt_check.run("made_up_task", tasks_dir=self.tasks, references_dir=REFERENCES, learnings_dir=self.learn)
+        self.assertEqual((local["verdict"], local["predicts"]), ("FAIL", "PASS"))
+        self.file_report("prompt")                                                     # the portal passes it: it does not check em dashes
+        found = backtest.measure(self.learn)
+        self.assertEqual(found["reviews"]["prompt"], {"paired": 1, "agree": 1, "local_fail_portal_pass": 0, "local_pass_portal_fail": 0})
+        self.assertEqual(found["checks"]["prompt.em_dash"], {"confirmed": 0, "false_alarm": 0, "missed": 0, "fired": 1})
+        done, why = backtest.promote("prompt.em_dash", self.learn)
+        self.assertFalse(done)
+        self.assertIn("owner's own rule", why)
+        done, _ = backtest.demote("prompt.em_dash", "made-up reason for the test", self.learn)     # the owner can switch it off
+        self.assertTrue(done)
+        again = prompt_check.run("made_up_task", tasks_dir=self.tasks, references_dir=REFERENCES, learnings_dir=self.learn)
+        self.assertEqual(again["verdict"], "WARN")
+
     def test_refusals(self):
         self.assertEqual(backtest.promote("no.such_check", self.learn)[0], False)
         self.assertIn("blocks already", backtest.promote("rubric.unreadable", self.learn)[1])

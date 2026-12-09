@@ -45,6 +45,14 @@ class Checks(TempCase):
         one = [f for f in self.found(PLAIN + "pull the staffing and marketplace and plumbing and signup numbers") if f["check"] == "prompt.cluster"]
         self.assertEqual([f["level"] for f in one], ["info"])
 
+    def test_an_em_dash_breaks_the_owners_rule_and_an_en_dash_does_not(self):
+        found = [f for f in self.found(PLAIN + "send it to Corey \u2014 he asked twice\n") if f["check"] == "prompt.em_dash"]
+        self.assertEqual([(f["level"], f["rule"]) for f in found], [("block", "qc.no_em_dash")])
+        self.assertIn("Corey \u2014 he asked", found[0]["message"])
+        self.assertIn("line 2", found[0]["where"])
+        self.assertEqual([f for f in self.found(PLAIN + "the test ran 17 March\u201316 April 2021\n") if f["check"] == "prompt.em_dash"], [])
+        self.assertEqual([f for f in self.found(PLAIN) if f["check"] == "prompt.em_dash"], [])
+
     def test_tool_names_and_server_words(self):
         self.assertIn("prompt.tool_name", self.ids(PLAIN + "use slack_conversations_history for it"))
         self.assertIn("prompt.server_word", self.ids(PLAIN + "the Slack tool has it"))
@@ -83,6 +91,7 @@ class Checks(TempCase):
             if item["level"] == "info":
                 continue
             self.assertEqual(prompt_check.CHECKS[item["check"]][0], item["rule"])
+            self.assertEqual(item["level"], "warn")                                    # a rule check; only the owner's rule blocks from the start
             self.assertTrue(item["where"])
 
     def test_rule_checks_warn_until_the_registry_says_block(self):
@@ -116,6 +125,12 @@ class Run(TempCase):
         self.assertIn("Nothing here is a suggested wording", report)
         self.assertEqual(taskfiles.check_for_hash(self.task, "04_Prompt.txt", result["files"]["04_Prompt.txt"])["verdict"], "WARN")
 
+    def test_an_em_dash_fails_the_local_check_without_predicting_a_portal_fail(self):
+        (self.task / "04_Prompt.txt").write_text(PLAIN + "one more thing \u2014 keep it short\n", encoding="utf-8")
+        result = self.run_it()
+        self.assertEqual((result["verdict"], result["predicts"]), ("FAIL", "PASS"))    # the owner's rule blocks; the portal does not judge it
+        self.assertIn("## Blocking", (self.task / prompt_check.REPORT).read_text(encoding="utf-8"))
+
     def test_a_clean_prompt_passes_the_mechanical_checks_only(self):
         (self.task / "04_Prompt.txt").write_text(PLAIN, encoding="utf-8")
         result = self.run_it()
@@ -130,6 +145,8 @@ class Run(TempCase):
         self.assertIn("David A. Black", brief)
         self.assertIn("Gmail, Slack", brief)
         self.assertIn("`prompt.no_tool_names`", brief)
+        self.assertIn("## Your own rules", brief)
+        self.assertIn("`qc.no_em_dash`: No em dash appears in any text submitted with a task", brief)
         after = _support.TempCase.tree(self, self.task)
         self.assertEqual(set(after) - set(before), {prompt_check.BRIEF})
         self.assertEqual(after["04_Prompt.txt"], before["04_Prompt.txt"])

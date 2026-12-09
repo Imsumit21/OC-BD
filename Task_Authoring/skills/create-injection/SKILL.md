@@ -38,6 +38,10 @@ that may be drafted with Claude; the checks are the same whoever wrote it.
   Linear or Calendar.
 - Injected text must read like the people in the slice wrote it: no stub bodies, no evaluation
   words, no instructions to a reader.
+- **No em dashes in seeded text.** The owner's own rule (`register.py show qc.no_em_dash`): a
+  seeded message or mail is writing too. Never draft one into the SQL. The lint blocks on an em
+  dash in any text value the SQL adds or changes; a base record that already holds one is left
+  alone.
 - A row the persona cannot read is a design decision, not a default. Say so when the preview shows
   one.
 - **A task with nothing to seed** leaves the SQL as the template (`BEGIN;` and `COMMIT;` with

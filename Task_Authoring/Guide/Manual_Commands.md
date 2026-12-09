@@ -258,6 +258,7 @@ python3 -I $T/learnings.py check                                             # f
 
 ```sh
 python3 -I $T/register.py show rubric.positive_only          # one rule: statement, document, section, quote, severity
+python3 -I $T/register.py show qc.no_em_dash                 # the owner's own rule: no em dash in any submitted text
 python3 -I $T/register.py match "criterion 3 is not atomic" --review rubric   # which rule a report's words belong to
 python3 -I $T/register.py stats
 python3 -I $T/register.py validate                           # every citation, against its document

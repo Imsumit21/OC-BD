@@ -67,6 +67,8 @@ CHECKS = {
     "time.disagrees_with_oes": ("human_time.line_format", "rule"),
     "time.ungrouped": ("human_time.ungrouped_steps", "rule"),
     "time.long_mix": ("human_time.long_is_substantive", "rule"),
+    "oe.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
+    "time.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
 }
 SKILL_ENDS = {"A": (0.0, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
 GUIDE_ENDS = {"0": (0.0, 0.0), "A": (0.1, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
@@ -151,6 +153,14 @@ def check(oe_text, time_text, context, ref, registry, piece=None, persona=None, 
         findings.append(taskfiles.finding(check_id, rule, "info" if info else taskfiles.level_of(check_id, kind, registry), message, where))
 
     events, stray = parse_oes(oe_text)
+    starts = sorted((e["line"], e["n"]) for e in events)
+
+    def place(number):
+        owner = next((n for line, n in reversed(starts) if line <= number), None)
+        return f"OE {owner}, line {number}" if owner else f"{OE_FILE} line {number}"
+
+    findings += taskfiles.em_dash_findings("oe.em_dash", "owner", registry, oe_text, OE_FILE, place)
+    findings += taskfiles.em_dash_findings("time.em_dash", "owner", registry, time_text, TIME_FILE)
     if not events:
         add("oe.unreadable", "no line begins with 'OE <n>': the file holds no Oracle Event the task builder's parser would read", OE_FILE)
         return findings, {"events": 0}
@@ -363,7 +373,8 @@ def run(label, ledger_only=False, tasks_dir=TASKS, universe_root=UNIVERSE, refer
         seeded_map = task_inject.seeded_rows(task_dir, piece, ref, persona)      # from the SQL as it is now, not from an older check
         seeded = {row_id for _, row_id in seeded_map}
         if ledger_only:
-            write_text_atomic(task_dir / LEDGER, ledger(label, context, piece, persona, ref, task_dir, seeded_map))
+            page = ledger(label, context, piece, persona, ref, task_dir, seeded_map)
+            write_text_atomic(task_dir / LEDGER, page + "\n".join(taskfiles.owner_rule_lines(learnings_dir)))
             return {"ledger": rel(task_dir / LEDGER)}
         path = task_dir / OE_FILE
         oe_text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""

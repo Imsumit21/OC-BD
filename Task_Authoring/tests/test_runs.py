@@ -316,6 +316,13 @@ class Baseline(TempCase):
         (self.task / task_baseline.AUDIT).write_text("# All-fail rubric audit\n\nRow 4: made-up entry for the test.\n", encoding="utf-8")
         self.assertEqual(self.checks(self.run_it()), [])
 
+    def test_an_em_dash_in_the_all_fail_audit_breaks_the_owners_rule(self):
+        (self.task / task_baseline.VERIFIER).write_text(paste([[1, 1, 1, 0, 1], [1, 1, 0, 0, 1], [0, 1, 1, 0, 0], [1, 1, 1, 0, 1]]), encoding="utf-8")
+        (self.task / task_baseline.AUDIT).write_text("# All-fail rubric audit\n\nRow 4 \u2014 made-up entry for the test.\n", encoding="utf-8")
+        result = self.run_it()
+        self.assertEqual([(f["check"], f["level"], f["where"]) for f in result["findings"] if f["rule"] == "qc.no_em_dash"],
+                         [("baseline.em_dash", "block", "11_AllFail_Audit.md line 3")])
+
     def test_too_easy_is_flagged_on_both_numbers(self):
         (self.task / task_baseline.VERIFIER).write_text(paste([[1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [1, 1, 1, 0, 1], [1, 1, 1, 1, 0]]), encoding="utf-8")
         result = self.run_it()

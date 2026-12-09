@@ -60,7 +60,12 @@ class Seeded(unittest.TestCase):
         self.assertLessEqual(set(assignment.CHECKS), set(checks))
         self.assertEqual(backtest.link(REGISTER.parent), (0, []))                          # the committed file is already linked
         for check, spec in checks.items():
-            self.assertIn(spec["kind"], ("structural", "rule"), check)
+            self.assertIn(spec["kind"], ("structural", "rule", "owner"), check)
+        by_rule = {r["id"]: r for r in self.rules}
+        for check, spec in checks.items():                                             # an owner check enforces an owner rule, and only those do
+            self.assertEqual(spec["kind"] == "owner", by_rule[spec["rule"]]["origin"] == "owner", check)
+        self.assertEqual(sorted(c for c, s in checks.items() if s["kind"] == "owner"),
+                         ["baseline.em_dash", "inject.em_dash", "oe.em_dash", "prompt.em_dash", "rubric.em_dash", "time.em_dash"])
 
     def test_committed_register_carries_no_report_evidence_yet(self):
         # No real portal report exists. Evidence from a made-up fixture must never be committed.
@@ -90,7 +95,11 @@ class Seeded(unittest.TestCase):
                 self.assertEqual(rule["source"]["doc"], "Docs/Prior_Pipeline/LESSONS.md", rule["id"])
             elif rule["origin"] == "py9-review-skill":
                 self.assertTrue(rule["source"]["doc"].startswith("claude/"), rule["id"])
-        self.assertEqual(set(origins), {"py9-guideline", "py9-review-skill", "prior-project"})
+            elif rule["origin"] == "owner":                   # the owner's own rule: their words, and never a claim about the platform
+                self.assertEqual(rule["source"]["doc"], "Docs/Owner_Rules/OWNER_RULES.md", rule["id"])
+                self.assertEqual(rule["severity"], "unstated", rule["id"])
+        self.assertEqual(set(origins), {"py9-guideline", "py9-review-skill", "prior-project", "owner"})
+        self.assertEqual(origins["owner"], 1)
         self.assertEqual(origins["py9-guideline"], 230)
         text = (REFERENCES / "Docs/Prior_Pipeline/LESSONS.md").read_text(encoding="utf-8")
         self.assertIn("PY-9 wins every disagreement", text)
