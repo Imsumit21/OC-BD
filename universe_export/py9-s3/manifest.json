@@ -7,7 +7,7 @@
  "server": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
  "format": "one JSON object per line; keys are the exact SQL column names (row_to_json)",
  "excluded": "tables *._clock_binding and *._files (raw file bytes); generated columns",
- "assembled_utc": "2026-12-09T09:41:01+00:00",
+ "assembled_utc": "2026-12-09T11:51:18+00:00",
  "row_count_check": "PASS",
  "values_after_clock": [
   {
@@ -25,8 +25,8 @@
   "contacts._universe_scalars": {
    "rows": 2,
    "expected_rows": 2,
-   "file_bytes": 113,
-   "sha256": "fad350ae7548f9e49c2fcd9980928a822b617f48fa8f22330e46155b3e7f3bf0",
+   "file_bytes": 111,
+   "sha256": "c13b0cb0b2e8f1492fc4fa63a6fe5208a956c99b071fea6024c7da7b42727f39",
    "primary_key": [
     "name"
    ],
@@ -38,8 +38,8 @@
   "contacts._workspace_contract": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 43,
-   "sha256": "97360159231691f6c1461e3cddac3408c449b5340ddcd105134b863675de3f18",
+   "file_bytes": 42,
+   "sha256": "03d333efcc8cab0fc309303512a6d37f162082112d77b8bfa5a75ac7d5ad4292",
    "primary_key": [
     "name"
    ],
@@ -51,8 +51,8 @@
   "contacts.contact_group_members": {
    "rows": 2029,
    "expected_rows": 2029,
-   "file_bytes": 255654,
-   "sha256": "bf7e6d29b06e9439915c46e8d907dd3361849d707c38cd706e64dbb98d9f6c56",
+   "file_bytes": 253625,
+   "sha256": "63ab96f37f11a02362a4b0523915e836fe36404f4021db3d63ee53f3f978299a",
    "primary_key": [
     "membership_id"
    ],
@@ -81,8 +81,8 @@
   "contacts.contacts": {
    "rows": 2109,
    "expected_rows": 2109,
-   "file_bytes": 877260,
-   "sha256": "03003b0944d0bfdba2d911ac3f6b2c28b5d3b6dea971a20a4534d916d884332a",
+   "file_bytes": 875151,
+   "sha256": "6f151f2ec5fd4aaaabf0f15d0aa01c78bc3259cce3b2958ca894e381324e5bd3",
    "primary_key": [
     "contact_id"
    ],
@@ -111,8 +111,8 @@
   "contacts.google_accounts": {
    "rows": 80,
    "expected_rows": 80,
-   "file_bytes": 8116,
-   "sha256": "510c02400c1a09dcec5943173bab1c60952d9d4a3fbc9e7c29fea8797797a21c",
+   "file_bytes": 8036,
+   "sha256": "e0c0bc94662d3de3494a0f420c3eebf097a0ed3dfda68b7b02bfa837eaeec5a4",
    "primary_key": [
     "component",
     "key"
@@ -126,8 +126,8 @@
   "gcal._universe_scalars": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 43,
-   "sha256": "fcc2341a4ae437570800ef9b913944101d219a0303de02cd1eedef8381fd8c5a",
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
    "primary_key": [
     "name"
    ],
@@ -139,8 +139,8 @@
   "gcal.gcal_acl_rules": {
    "rows": 214,
    "expected_rows": 214,
-   "file_bytes": 38820,
-   "sha256": "be05c29f81d6b5bd5fb543d5c461b593710deb2bd9f5acb6f9d7d2f4cd084137",
+   "file_bytes": 38606,
+   "sha256": "c8ec987a97680e5cb6f23dd82e47955bc7ee43040024638847510c3d58c72f01",
    "primary_key": [
     "calendar_id",
     "rule_id"
@@ -177,8 +177,8 @@
   "gcal.gcal_calendars": {
    "rows": 107,
    "expected_rows": 107,
-   "file_bytes": 34206,
-   "sha256": "e36dbaebb3cb913da291b30ae61ac49ca9cbbadba350fe52d69883f6207c1434",
+   "file_bytes": 34099,
+   "sha256": "55e6df51f2de152ea06e8d59c3051375288c0bca712027c4fbfb0fb85799fb8b",
    "primary_key": [
     "calendar_id"
    ],
@@ -198,8 +198,8 @@
   "gcal.gcal_events": {
    "rows": 7302,
    "expected_rows": 7302,
-   "file_bytes": 13740393,
-   "sha256": "e560b1ef710821ba5e36c9055c3c820851b63691ce091d4ecb17b103d285ef46",
+   "file_bytes": 13733091,
+   "sha256": "15628753659007174a4e9dec7072e304fc2729b69bcc7431fd26ec3d54c94619",
    "primary_key": [
     "event_id"
    ],
@@ -233,8 +233,8 @@
   "gcal.google_accounts": {
    "rows": 84,
    "expected_rows": 84,
-   "file_bytes": 8632,
-   "sha256": "189d0138035f639d9a7c0d371703f7a4675f75b265886468f48650c7ac25e74c",
+   "file_bytes": 8548,
+   "sha256": "42ac9bb1818bce21554090a31f186b9a3abaa58421753f53a9bc8a422d07e447",
    "primary_key": [
     "component",
     "key"
@@ -248,8 +248,8 @@
   "gdocs._universe_scalars": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 43,
-   "sha256": "fcc2341a4ae437570800ef9b913944101d219a0303de02cd1eedef8381fd8c5a",
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
    "primary_key": [
     "name"
    ],
@@ -261,8 +261,8 @@
   "gdocs._workspace_contract": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 42,
-   "sha256": "0b50386909f97592148da88097677ee803ab3bbc4729cfbbbdf2011212e5a180",
+   "file_bytes": 41,
+   "sha256": "7db97a06aa80e94b298e7455b6bdb0500533e9808bee0eff4f88e3df05077433",
    "primary_key": [
     "name"
    ],
@@ -274,8 +274,8 @@
   "gdocs.docs_documents": {
    "rows": 837,
    "expected_rows": 837,
-   "file_bytes": 11385643,
-   "sha256": "8a13c8de49bc566a51c70b75dec90bf196dcaa8ebd6d7e86990f255db9ec7d90",
+   "file_bytes": 11384806,
+   "sha256": "32904e9c8cbc15f451b1a5e5865c009ae278f79ae6731778de850641c584b489",
    "primary_key": [
     "document_id"
    ],
@@ -297,8 +297,8 @@
   "gdocs.google_accounts": {
    "rows": 39,
    "expected_rows": 39,
-   "file_bytes": 3884,
-   "sha256": "9dfc3b0a5ab2b58bc7188e36c84c5fc2a488d654e757cea4a0707647e81a0e71",
+   "file_bytes": 3845,
+   "sha256": "c4b0a609d6892771dedb0962af26d7809bb869646d9a3a5c154123d6602cfa5a",
    "primary_key": [
     "component",
     "key"
@@ -312,8 +312,8 @@
   "gdrive._universe_scalars": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 43,
-   "sha256": "fcc2341a4ae437570800ef9b913944101d219a0303de02cd1eedef8381fd8c5a",
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
    "primary_key": [
     "name"
    ],
@@ -325,8 +325,8 @@
   "gdrive._workspace_contract": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 43,
-   "sha256": "e053d6fbdd2be68da8af1759e1b45c20e4a0b43246b1dfb9f4ff14a8f88cfebc",
+   "file_bytes": 42,
+   "sha256": "a053e400af17ef08dec883ff2e44ec9f1641b229f34756cd30a9e3927f4ae3ed",
    "primary_key": [
     "name"
    ],
@@ -338,8 +338,8 @@
   "gdrive.drive_files": {
    "rows": 11100,
    "expected_rows": 11100,
-   "file_bytes": 153804141,
-   "sha256": "ee5ff23295e0b3a13f745fb7e5f1554557133caea5add5a1b90dbfc9a57537da",
+   "file_bytes": 153793041,
+   "sha256": "73ebb039baee7c6170d895d022e85e8665c852b2b5964fa586df3fb897925220",
    "primary_key": [
     "id"
    ],
@@ -373,8 +373,8 @@
   "gdrive.drive_shared_drives": {
    "rows": 19,
    "expected_rows": 19,
-   "file_bytes": 1678,
-   "sha256": "debeed5adeaebbd51de48c6ac08b8f813918f06f6a5cae3f3efd61b8e5a8ddc5",
+   "file_bytes": 1659,
+   "sha256": "e86914d31ac7f609c8eb02fd6ed84a93b25b074bd6763a713b6f634e1a36b776",
    "primary_key": [
     "id"
    ],
@@ -405,8 +405,8 @@
   "gdrive.drive_users": {
    "rows": 69,
    "expected_rows": 69,
-   "file_bytes": 8942,
-   "sha256": "648bc6e41c0cdb38c0c1a07f4b8debdbdb255794c6701e7053abbd12174fe917",
+   "file_bytes": 8873,
+   "sha256": "0245440215f1b08957ef513b07c9174c86ced548b0345cf3ed68722c8a97a1b9",
    "primary_key": [
     "id"
    ],
@@ -420,8 +420,8 @@
   "gdrive.google_accounts": {
    "rows": 130,
    "expected_rows": 130,
-   "file_bytes": 13092,
-   "sha256": "98f169038a2e1687b4ba458836dc93912c4aaced701d5b125d2c3c08ea47305c",
+   "file_bytes": 12962,
+   "sha256": "70ce5861ea5d5b15cdafc64240a7812326648b207c590c73d5d3e54a1bd158a4",
    "primary_key": [
     "component",
     "key"
@@ -435,8 +435,8 @@
   "github._universe_scalars": {
    "rows": 2,
    "expected_rows": 2,
-   "file_bytes": 95,
-   "sha256": "1ee983f98d7eea328bc6f6f188d11fe95b260f3af8dc2078e43bd6d79da670e5",
+   "file_bytes": 93,
+   "sha256": "2666a415277b66b0fa1b4ccbf7bee454a6d52f80b59a5c28b77c5b39a1e691f5",
    "primary_key": [
     "name"
    ],
@@ -448,8 +448,8 @@
   "github.github_branches": {
    "rows": 545,
    "expected_rows": 545,
-   "file_bytes": 140469,
-   "sha256": "5a807523bc284e383b92b116a6c07e14c203f97b83f95163e64c66f91fec03f4",
+   "file_bytes": 139924,
+   "sha256": "2d90eaca69254e587ccbd0b616f18572def2e4d0e3a9b55e66c5ba65c184ac2c",
    "primary_key": [
     "id"
    ],
@@ -513,8 +513,8 @@
   "github.github_commit_map": {
    "rows": 9834,
    "expected_rows": 9834,
-   "file_bytes": 1625346,
-   "sha256": "bedc901ee1f184aee93ef542920baab3b003418249ab019984a51ef6d1e16aa7",
+   "file_bytes": 1615512,
+   "sha256": "e5c88e03b27027c053098bf0cb797ee26c452fff8b35db4af2ff7c5ae0ea7f02",
    "primary_key": [
     "repo_id",
     "old_sha"
@@ -550,8 +550,8 @@
   "github.github_commits": {
    "rows": 13289,
    "expected_rows": 13289,
-   "file_bytes": 7293551,
-   "sha256": "8aa3e32c26ae387b53f03c870129addcdd2dd8bf533e56694980c459650c0470",
+   "file_bytes": 7280262,
+   "sha256": "212fbc023a004e6a81af53e4365fb78ed55c6018e368d2fb13978c62054365cf",
    "primary_key": [
     "sha"
    ],
@@ -623,8 +623,8 @@
   "github.github_labels": {
    "rows": 7,
    "expected_rows": 7,
-   "file_bytes": 1154,
-   "sha256": "42a74ebc6ad999a837e2341b69105fe303ffc3f382bc0bfb56135c5d11f61134",
+   "file_bytes": 1147,
+   "sha256": "f4a5c813eaf1e5a80d9ed72f4e1397c558bd7f237ed2d11c9f291bb64c6b8eed",
    "primary_key": [
     "id"
    ],
@@ -639,8 +639,8 @@
   "github.github_org_memberships": {
    "rows": 58,
    "expected_rows": 58,
-   "file_bytes": 5349,
-   "sha256": "5f479b2369fa5e8c3fb10128515e14ed5b7d732ab86611f483654da6c6b757a5",
+   "file_bytes": 5291,
+   "sha256": "6579d8971567152cfa95a085336c07a1f7dee68d4ffece382e4d1449e339cbb1",
    "primary_key": [
     "org",
     "login"
@@ -655,8 +655,8 @@
   "github.github_pr_comments": {
    "rows": 621,
    "expected_rows": 621,
-   "file_bytes": 2776167,
-   "sha256": "6077e359f6b5ac3f31f35ee5eb0e592fd0ca1e9a6f582a5c7d87501d99418d37",
+   "file_bytes": 2775546,
+   "sha256": "5900c13f88f22885d5eb3b0b99f06f64f11fedab6fd4d7fa35fde744955511d8",
    "primary_key": [
     "id"
    ],
@@ -672,8 +672,8 @@
   "github.github_pull_request_commits": {
    "rows": 9217,
    "expected_rows": 9217,
-   "file_bytes": 1721542,
-   "sha256": "9b9fb2d437cf4e283c32d87b6aef54796ab1b3be015d43548def5b6b78383cbd",
+   "file_bytes": 1712325,
+   "sha256": "156da5a3a10cd858bad24d81685441ce544cd7daa9e07cd5fddc961c62e4aeab",
    "primary_key": [
     "id"
    ],
@@ -687,8 +687,8 @@
   "github.github_pull_requests": {
    "rows": 2273,
    "expected_rows": 2273,
-   "file_bytes": 2351080,
-   "sha256": "c1d568d8667cf91e652a586efce39b40d8e3b194c0c02e39d159a7cd8b03bce6",
+   "file_bytes": 2348807,
+   "sha256": "347780a55e03aa078d4c5279c1f0cba8f7ad8308bbdf68d598ca2e95a0f79357",
    "primary_key": [
     "id"
    ],
@@ -768,8 +768,8 @@
   "github.github_repositories": {
    "rows": 14,
    "expected_rows": 14,
-   "file_bytes": 8483,
-   "sha256": "1e42a4c8c9b948731c3eb9f1614efbe1169176ea52e21175f8013898c3fcee60",
+   "file_bytes": 8469,
+   "sha256": "aa130c79704ce420fca6a6891678385482d33adb8efc0267bd00beb1bd82b83c",
    "primary_key": [
     "id"
    ],
@@ -803,8 +803,8 @@
   "github.github_review_comments": {
    "rows": 1295,
    "expected_rows": 1295,
-   "file_bytes": 2134541,
-   "sha256": "973e0546c1deb921932f77cebcf505eb907ede107a991cc0e3d43f903fa9ac71",
+   "file_bytes": 2133246,
+   "sha256": "358d2ebd2940cf7a10c30c9aee6149eccecc5b2b67009993437aa12fe7b22cd4",
    "primary_key": [
     "id"
    ],
@@ -831,8 +831,8 @@
   "github.github_reviews": {
    "rows": 1958,
    "expected_rows": 1958,
-   "file_bytes": 526050,
-   "sha256": "e1dd71a72014cb21a1aff8078f7e3128c1312df5b888dedd81456eb8854b720d",
+   "file_bytes": 524092,
+   "sha256": "a0ed41e4dec614e879bd678637259739e9f853b49f05bf43d5070e8366549712",
    "primary_key": [
     "id"
    ],
@@ -888,8 +888,8 @@
   "github.github_timeline_events": {
    "rows": 11748,
    "expected_rows": 11748,
-   "file_bytes": 3565620,
-   "sha256": "df9b974e87ead1b698a3e0de0ddcc4c7285e2e53bb962f47464a309fc85842a9",
+   "file_bytes": 3553872,
+   "sha256": "7606802b18490fb271f00c2ab652bd84e61be665a06d4a9625f92df1579c6fbb",
    "primary_key": [
     "id"
    ],
@@ -905,8 +905,8 @@
   "github.github_user_emails": {
    "rows": 72,
    "expected_rows": 72,
-   "file_bytes": 8943,
-   "sha256": "8606230c4e1d352fa3a3029d49184212bd3463a33567c5eddf345da2f3dbd43f",
+   "file_bytes": 8871,
+   "sha256": "7b0da8f10e3d86400c1a54e4816b047f42457960c3b0fd76054e81a7faaf3070",
    "primary_key": [
     "login",
     "email"
@@ -922,8 +922,8 @@
   "github.github_users": {
    "rows": 88,
    "expected_rows": 88,
-   "file_bytes": 31156,
-   "sha256": "52c210c9a060a484bf3fa9d24c5a4af7c097f14be6f4ad0e1d2d37537cd601c2",
+   "file_bytes": 31068,
+   "sha256": "c3725f036a00c0d4a3a46649fa63af6849711ab89de6ad8f17e8ea3398131a5d",
    "primary_key": [
     "login"
    ],
@@ -948,8 +948,8 @@
   "gmail._universe_scalars": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 49,
-   "sha256": "b5cbc16b2f35c934060453ca6115c4b6640c78e5f7dda0bf252a97e9d143d7f2",
+   "file_bytes": 48,
+   "sha256": "6a04567be73dd3f7149427a1253ca4e1f5450ac109d1b705ba178bed2a16fe91",
    "primary_key": [
     "name"
    ],
@@ -961,8 +961,8 @@
   "gmail._workspace_contract": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 42,
-   "sha256": "2564e4106015b8627014cd7f15cbd4af1f015d6e6402bcde165d20e8f0f29cdc",
+   "file_bytes": 41,
+   "sha256": "3144b5ae21d309ecfe746f38cfd01e335b9fd8acc886eac9694e03dd681e1f13",
    "primary_key": [
     "name"
    ],
@@ -974,8 +974,8 @@
   "gmail.gmail_attachments": {
    "rows": 35361,
    "expected_rows": 35361,
-   "file_bytes": 10146555,
-   "sha256": "9efc944237f6615f0c7bb4daede233ef836c6ac67467b251cb85996a060b746e",
+   "file_bytes": 10111194,
+   "sha256": "b36c82596f844e3e92c089706bb26681db8c62f6bfd1b8aa2ce96a2ff69a9921",
    "primary_key": [
     "id"
    ],
@@ -1010,8 +1010,8 @@
   "gmail.gmail_label_user_counters": {
    "rows": 99,
    "expected_rows": 99,
-   "file_bytes": 16115,
-   "sha256": "ae830add3af65f19317395d3d44b02ff20cdbbd6276e8a6df7d2de8d3c4ba5af",
+   "file_bytes": 16016,
+   "sha256": "3da9dba65a3558c15298fc6698909586c5b2596a6bbf6e37e20ccccd3a8858c8",
    "primary_key": [
     "label_id",
     "user_email"
@@ -1028,8 +1028,8 @@
   "gmail.gmail_labels": {
    "rows": 100,
    "expected_rows": 100,
-   "file_bytes": 27339,
-   "sha256": "7781cb9cc1c10beeaabc253c1e6f2c96c745d84caf7f5c14b1da42cea6d30008",
+   "file_bytes": 27239,
+   "sha256": "6b3213a746fd4663891c17f31cc68e47ad3eafef61bf9b7e2fba9b0e8a2d00d4",
    "primary_key": [
     "id"
    ],
@@ -1050,8 +1050,8 @@
   "gmail.gmail_messages": {
    "rows": 69351,
    "expected_rows": 69351,
-   "file_bytes": 794324829,
-   "sha256": "de4efbd7a12c3a4e38cd4d7d08c4281003833a583b036e2f61bcc3ff4cd70752",
+   "file_bytes": 794255478,
+   "sha256": "0f3b9e6586589995f82117b7a764cb2a7b6f16c6f3225b4697e474c8e726d5e0",
    "primary_key": [
     "id"
    ],
@@ -1113,8 +1113,8 @@
   "gmail.gmail_threads": {
    "rows": 34857,
    "expected_rows": 34857,
-   "file_bytes": 8232700,
-   "sha256": "a7ed29274ceacc63748daa41befd3432178e180b25d3836b878b48e34511180e",
+   "file_bytes": 8197843,
+   "sha256": "50db584acfc884e5b329158700571dd75c42f3f1b5618d4648c6fbede3fc5b54",
    "primary_key": [
     "id"
    ],
@@ -1128,8 +1128,8 @@
   "gmail.gmail_users": {
    "rows": 69,
    "expected_rows": 69,
-   "file_bytes": 10085,
-   "sha256": "a575c22135fd2814b80ba9fdd9cc76641e7d8998409f4cb82d0da65533c9f517",
+   "file_bytes": 10016,
+   "sha256": "75cbf27cb42b5614547ad60acfbee8c8541c639278b5ce19e606b66bbe7d5cf5",
    "primary_key": [
     "email_address"
    ],
@@ -1145,8 +1145,8 @@
   "gmail.google_accounts": {
    "rows": 69,
    "expected_rows": 69,
-   "file_bytes": 6868,
-   "sha256": "f39254cb7c2fa8aa10540c437c519fd168aa4bf9520b0864c5a08623d269b243",
+   "file_bytes": 6799,
+   "sha256": "45b18870ec3deb635d10e6e1d60dcc00804a18a5518a3828317b7ac108dba11d",
    "primary_key": [
     "component",
     "key"
@@ -1160,8 +1160,8 @@
   "gsheets._universe_scalars": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 43,
-   "sha256": "fcc2341a4ae437570800ef9b913944101d219a0303de02cd1eedef8381fd8c5a",
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
    "primary_key": [
     "name"
    ],
@@ -1173,8 +1173,8 @@
   "gsheets._workspace_contract": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 44,
-   "sha256": "01088d29645390f800338bd0851b52485873491bc07716e18ad13bd167354334",
+   "file_bytes": 43,
+   "sha256": "e73f704a7e4c773e892f96ffcaa5c4ef7a21683f55e362aea9884aa9126d1f64",
    "primary_key": [
     "name"
    ],
@@ -1186,8 +1186,8 @@
   "gsheets.google_accounts": {
    "rows": 51,
    "expected_rows": 51,
-   "file_bytes": 5082,
-   "sha256": "9f5adc00c2db390d66b3989be5089610114746e08c521f4016077adcfe3b8d0c",
+   "file_bytes": 5031,
+   "sha256": "2b17a2cfa928e6838ea051bef8a04f5f75661a3fc2bf0506abb72a823d76efa9",
    "primary_key": [
     "component",
     "key"
@@ -1201,8 +1201,8 @@
   "gsheets.sheets_sheets": {
    "rows": 6406,
    "expected_rows": 6406,
-   "file_bytes": 858488734,
-   "sha256": "ad03c3827d9ba99f5d4aca4e5f364da9426e2b26741b74fe605987e6f8c01d79",
+   "file_bytes": 858482328,
+   "sha256": "5e3f728b9b6c17c6d5e38f7b295fe57a8fa5d65909366848c2c29e4e159d60a3",
    "primary_key": [
     "spreadsheet_id",
     "sheet_id"
@@ -1220,8 +1220,8 @@
   "gsheets.sheets_spreadsheets": {
    "rows": 1188,
    "expected_rows": 1188,
-   "file_bytes": 479942,
-   "sha256": "9ddb0fef1b2cc31f20e4b0af5426a4ef3db12c692330be538321e5c840c823f0",
+   "file_bytes": 478754,
+   "sha256": "70c5705ea2de8987504345038bf96ede5bedfd228b1426d3d0fb8af7916859ad",
    "primary_key": [
     "spreadsheet_id"
    ],
@@ -1239,8 +1239,8 @@
   "gslides._universe_scalars": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 43,
-   "sha256": "fcc2341a4ae437570800ef9b913944101d219a0303de02cd1eedef8381fd8c5a",
+   "file_bytes": 42,
+   "sha256": "f336d6e8770a6e25a223ade06f357b73d235b67e5ed50013478326ae4f573c6d",
    "primary_key": [
     "name"
    ],
@@ -1252,8 +1252,8 @@
   "gslides._workspace_contract": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 44,
-   "sha256": "326223f7f94cf6e18a7a909e5a5259071c41b73b27759cf04e0a5727e62c1927",
+   "file_bytes": 43,
+   "sha256": "439d5db18f132bf46d84303bec3e10edffd4cd2324fb7a4dd2bb2354968bfb49",
    "primary_key": [
     "name"
    ],
@@ -1346,8 +1346,8 @@
   "linear._universe_scalars": {
    "rows": 3,
    "expected_rows": 3,
-   "file_bytes": 138,
-   "sha256": "e04772b9b6c12c233879f0747cd40a2a180ed901acf9cb4c9e45308c5c5dcec9",
+   "file_bytes": 135,
+   "sha256": "8ccab1629000c23cdd30f4cbba1213df05fb239ccd0f94515b29a6c51e95261d",
    "primary_key": [
     "name"
    ],
@@ -1445,8 +1445,8 @@
   "linear.linear_issue_labels": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 206,
-   "sha256": "ca29e5b5f54083c78c03ceec2d1feb2ca3ebc8b535529f095d50217975fbd8bd",
+   "file_bytes": 205,
+   "sha256": "7e773fc65b40bc1be35d964b8dd58665a8ebf46b8ffaa4b8de7f48891be368cd",
    "primary_key": [
     "id"
    ],
@@ -1481,8 +1481,8 @@
   "linear.linear_issues": {
    "rows": 1338,
    "expected_rows": 1338,
-   "file_bytes": 1401128,
-   "sha256": "ba35c85c4c7e0353e5591ff8fe4b45b7d329984be95a1d0adfb767967812523c",
+   "file_bytes": 1399790,
+   "sha256": "27e772563436ab906aac40910cbc33aaaab56fd48d8510dcad19e403fb3c30ee",
    "primary_key": [
     "id"
    ],
@@ -1555,8 +1555,8 @@
   "linear.linear_project_statuses": {
    "rows": 6,
    "expected_rows": 6,
-   "file_bytes": 542,
-   "sha256": "a264815d0187c0ff636d17c4dd4de5d0d8aafada0627044f80efd5e1b93d8eee",
+   "file_bytes": 536,
+   "sha256": "793241297c82bc092c51927e20da7c3211feb86538f99f72e862af178a7096a2",
    "primary_key": [
     "id"
    ],
@@ -1619,8 +1619,8 @@
   "linear.linear_team_memberships": {
    "rows": 13,
    "expected_rows": 13,
-   "file_bytes": 1770,
-   "sha256": "691ea2d91e005c5e64f1a5591fc94eb78d7220f6ac1ca1087633b131e5a2985a",
+   "file_bytes": 1757,
+   "sha256": "f36adec395abff37c09af76449893ca55c87c95b7c77de87f6fef5cfe10e1b72",
    "primary_key": [
     "id"
    ],
@@ -1634,8 +1634,8 @@
   "linear.linear_teams": {
    "rows": 4,
    "expected_rows": 4,
-   "file_bytes": 787,
-   "sha256": "08f1cea9aaafd55ea8c67c76d7f0c8a27c68eac6624653bf2aa59a8cec43c37c",
+   "file_bytes": 783,
+   "sha256": "cb331bfcfd39ff339397859acd86ee0f6479881041afbb1ab6f5bdfc495c2887",
    "primary_key": [
     "id"
    ],
@@ -1653,8 +1653,8 @@
   "linear.linear_users": {
    "rows": 31,
    "expected_rows": 31,
-   "file_bytes": 8884,
-   "sha256": "95a740e83c489aae660f39cd8809a9ac3fff30b05ebc07f658828a5f6ef9a11d",
+   "file_bytes": 8853,
+   "sha256": "b7f09251a861551f4a6f2b65adb405e275957731c95f6d7ae897868093314e57",
    "primary_key": [
     "id"
    ],
@@ -1674,8 +1674,8 @@
   "linear.linear_workflow_states": {
    "rows": 28,
    "expected_rows": 28,
-   "file_bytes": 3160,
-   "sha256": "20d2f208fd926fca14fa0503e1e9c9e1c46ad8fed7cc24133a826323721b70f2",
+   "file_bytes": 3132,
+   "sha256": "583fd12f3bf20c6fc725bb47c4d6c5ddc773c40f0f7020ac056ef5396a6f56c2",
    "primary_key": [
     "id"
    ],
@@ -1705,8 +1705,8 @@
   "notion._universe_scalars": {
    "rows": 3,
    "expected_rows": 3,
-   "file_bytes": 142,
-   "sha256": "05e1161b64f008520cb1d4af3d6b622089919b7a64fd6787025c360149615462",
+   "file_bytes": 139,
+   "sha256": "bec0d0cebdc45bf13c87e0b727f4f974c79c08a0751acb5927385885b041860f",
    "primary_key": [
     "name"
    ],
@@ -1718,8 +1718,8 @@
   "notion.notion_blocks": {
    "rows": 48416,
    "expected_rows": 48416,
-   "file_bytes": 49013385,
-   "sha256": "92b8d0d6d5a15f1ccf0976b98212e9884b3f2f546d6842402235ca831908d31e",
+   "file_bytes": 48964969,
+   "sha256": "444cf4aa681eb8c0ae9fd192b86ed7aaf83430379ff6a4e17c1304432c3eb11e",
    "primary_key": [
     "id"
    ],
@@ -1762,8 +1762,8 @@
   "notion.notion_databases": {
    "rows": 330,
    "expected_rows": 330,
-   "file_bytes": 281170,
-   "sha256": "98e7af98768a05b7c44be4cf4c634d942892d38f2e27612debfa63a7175f3b9a",
+   "file_bytes": 280840,
+   "sha256": "be4e2a586fec5276e76e9c7f2f230a6967fe15f5291e42fa4f136da6439003e9",
    "primary_key": [
     "id"
    ],
@@ -1790,8 +1790,8 @@
   "notion.notion_pages": {
    "rows": 4794,
    "expected_rows": 4794,
-   "file_bytes": 2415666,
-   "sha256": "6d0fb70699508cd90203660c669d7dea9cbfaca33a42bc6355a97e08d75bf33e",
+   "file_bytes": 2410872,
+   "sha256": "16b45e2b2534ab1c8b8f56385cc8119850b29a64e0d9dc25a9e97607f133004c",
    "primary_key": [
     "id"
    ],
@@ -1815,8 +1815,8 @@
   "notion.notion_properties": {
    "rows": 1954,
    "expected_rows": 1954,
-   "file_bytes": 324220,
-   "sha256": "4d7767c21762a57bbc6132183f2bb12f9b366f4be6c376ecd4d871dcea09ff44",
+   "file_bytes": 322266,
+   "sha256": "452faa25a0bcc9b19155e2f7d87a35720c969c595ad332bfd925ac379d59e455",
    "primary_key": [
     "id"
    ],
@@ -1831,8 +1831,8 @@
   "notion.notion_property_values": {
    "rows": 29158,
    "expected_rows": 29158,
-   "file_bytes": 14693636,
-   "sha256": "0285789b1976dd524772ced7bfea36cb753d439d53693ce0c03e747171df4fce",
+   "file_bytes": 14664478,
+   "sha256": "781e1bf8287d723b8f81be64ae71c6d921a6e4020a2839c5d3e6fa93d05fd8c4",
    "primary_key": [
     "id"
    ],
@@ -1848,8 +1848,8 @@
   "notion.notion_users": {
    "rows": 49,
    "expected_rows": 49,
-   "file_bytes": 11672,
-   "sha256": "8aecee3869b22bb483a7d1f3f22ecead8db7125176379ee7cc365c11c7c04eb0",
+   "file_bytes": 11623,
+   "sha256": "2aa03e760fda19cedca5b22ecd9b1c33ecfa35e17ea81b5501b78ff5dd94065a",
    "primary_key": [
     "id"
    ],
@@ -1886,8 +1886,8 @@
   "slack._universe_scalars": {
    "rows": 1,
    "expected_rows": 1,
-   "file_bytes": 46,
-   "sha256": "ba5d646c40b04d39a0e8bf5b5d6f07643252678a3611a218c46bf83aad14d842",
+   "file_bytes": 45,
+   "sha256": "0f0ac125f9a918fb4c15b0b05daff4b828e79a26e1b7c815dd770531b795c912",
    "primary_key": [
     "name"
    ],
@@ -1899,8 +1899,8 @@
   "slack.slack_channels": {
    "rows": 657,
    "expected_rows": 657,
-   "file_bytes": 235273,
-   "sha256": "2c4eed89eb0b487e40c3951d4b148bcc9bb8b4f7af55e2ffe5604dfabb913d10",
+   "file_bytes": 234616,
+   "sha256": "dc25f2abbb97939e11385d8e57462d53cd14a47d2c86846b43cdb7e4e5e5bc7c",
    "primary_key": [
     "id"
    ],
@@ -1958,8 +1958,8 @@
   "slack.slack_file_shares": {
    "rows": 12057,
    "expected_rows": 12057,
-   "file_bytes": 1412234,
-   "sha256": "22245b0e21ada05f05660c1bb3e0e4e3c6a915d744859765a56f0dea175f3c5f",
+   "file_bytes": 1400177,
+   "sha256": "ca6e2fb20d469ec2f425a3c25499d90efcdd35b234e56aa33a9312516171dffc",
    "primary_key": [
     "file_id",
     "channel_id"
@@ -1974,8 +1974,8 @@
   "slack.slack_files": {
    "rows": 11976,
    "expected_rows": 11976,
-   "file_bytes": 29676441,
-   "sha256": "fb8a3b4abdc9cddc674c39c2bead98e52e98ad37268620e104add64ffced0f87",
+   "file_bytes": 29664465,
+   "sha256": "4d8ee4ace874690b5621c36dce1849ff2a7c9bc1e6acf3fb0645a4c8d3a8911d",
    "primary_key": [
     "id"
    ],
@@ -2014,8 +2014,8 @@
   "slack.slack_messages": {
    "rows": 325731,
    "expected_rows": 325731,
-   "file_bytes": 517267578,
-   "sha256": "9836ca5e4736c7e3577964056245d059c0cf7441760c914c88000791e2f497a4",
+   "file_bytes": 516941847,
+   "sha256": "044fd0eb1a3e89647bd2e0878ffca4bc5b1ab80c01b8a4d7dc012662cb81bcfe",
    "primary_key": [
     "id"
    ],
@@ -2081,8 +2081,8 @@
   "slack.slack_users": {
    "rows": 655,
    "expected_rows": 655,
-   "file_bytes": 201455,
-   "sha256": "d6d7d24fb13c008953d76f4846321dc743e8062caa81f6b195150fd06d5b8cbf",
+   "file_bytes": 200800,
+   "sha256": "0ac334a0c0abf656d50f6f97087aedce3a3dc9402370e8f31c9eb370b72f2075",
    "primary_key": [
     "id"
    ],

@@ -68,9 +68,19 @@ def read_json(path, default=None):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
 
+def open_w(path):
+    """A text file for writing, with LF endings on every operating system.
+
+    Manifest hashes are computed over these bytes, so an assemble must write the same bytes on
+    Windows and Unix. Without newline='\n' Python translates to CRLF on Windows. (Chunk md5s are
+    different: Postgres computes them over the rows joined by '\n', without the final newline.)"""
+    return open(path, "w", encoding="utf-8", newline="\n")
+
+
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+    with open_w(path) as handle:
+        handle.write(json.dumps(data, indent=1, ensure_ascii=False))
 
 
 def parse_ts(value):
@@ -251,7 +261,8 @@ def write_query(job, item_id, sql):
     if len(sql) > MAX_SQL:
         raise SystemExit(f"{item_id}: query is {len(sql)} characters, over the {MAX_SQL} limit of the CSV button.")
     job.queries.mkdir(parents=True, exist_ok=True)
-    (job.queries / f"{item_id}.sql").write_text(sql, encoding="utf-8")
+    with open_w(job.queries / f"{item_id}.sql") as handle:
+        handle.write(sql)
 
 
 def plan_sizing(job):
@@ -481,7 +492,8 @@ def ingest(source, candidates):
                      f"(fingerprint {check.get('env')}, expected {info.get('env')}). Check the Explorer shows "
                      f"Base universe {info['universe']} and Snapshot: None")
     job.chunks.mkdir(parents=True, exist_ok=True)
-    (job.chunks / f"{cid}.jsonl").write_text("".join(l + "\n" for l in data), encoding="utf-8")
+    with open_w(job.chunks / f"{cid}.jsonl") as handle:
+        handle.write("".join(l + "\n" for l in data))
     size = sum(len(l.encode("utf-8")) for l in data)
     write_json(job.chunks / f"{cid}.meta.json", {"rows": check["rows"], "md5": check["md5"], "bytes": size,
                                                   "env": check.get("env"), "source": source, "saved_utc": now()})
@@ -517,7 +529,8 @@ def save(args):
         if path is not None and path.exists():
             remember(path, result)
     if job:
-        ACTIVE.write_text(job.tag, encoding="utf-8")
+        with open_w(ACTIVE) as handle:
+            handle.write(job.tag)
         next_item(job)
     elif failed:
         raise SystemExit(1)
@@ -610,7 +623,7 @@ def assemble(job):
                 if name not in handles:
                     schema, table = name.split(".", 1)
                     (raw_dir / schema).mkdir(parents=True, exist_ok=True)
-                    handles[name] = open(raw_dir / schema / f"{table}.jsonl", "w", encoding="utf-8")
+                    handles[name] = open_w(raw_dir / schema / f"{table}.jsonl")
                 handles[name].write(json.dumps(row, ensure_ascii=False) + "\n")
                 counts[name] += 1
                 for col, seen in dates[name].items():
@@ -627,7 +640,8 @@ def assemble(job):
         path = raw_dir / schema / f"{table}.jsonl"
         if name not in handles:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("", encoding="utf-8")
+            with open_w(path) as handle:
+                handle.write("")
         digest = hashlib.sha256()
         with open(path, "rb") as fh:
             for block in iter(lambda: fh.read(1 << 20), b""):
@@ -810,7 +824,8 @@ def start(args):
         write_json(job.plan_path, [{"id": "a-schema", "kind": "schema", "tables": []}])
     elif job.info()["slice"] != key:
         raise SystemExit(f"The folder '{tag}' already holds an {job.info()['slice'].upper()} download.")
-    ACTIVE.write_text(tag, encoding="utf-8")
+    with open_w(ACTIVE) as handle:
+        handle.write(tag)
     print(f"Slice {key.upper()} -> folder {job.dir}\n"
           f"Before you start, check the Universe Explorer header shows Base universe '{universe}' and "
           "'Snapshot: None'.\n")
