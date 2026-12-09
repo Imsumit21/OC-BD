@@ -240,7 +240,7 @@ The command names and their order are kept. These are the differences that matte
 | `/create-humantime` built a worksheet of minutes after the prompt | `/create-humantime` checks the bucket arithmetic after the Oracle Events: human time is now the sum of the A to F buckets on the Oracle Events |
 | 1 pre-check run and 6 baseline rollouts, one model | 2 pre-check runs and 4 baseline rollouts: Fable 5.2 and GPT 6.2 Astra |
 | Average below 90 / 85 / 70% by mode, fewer than 5 full passes | Average weighted reward 80% or less; pass@1 26% or less (at most 1 of 4) |
-| `stage_gate.py <stage> --paste` after every stage, then a release gate | `/task-status <label>`: it reads file hashes, so there is no PASS block to paste and none to go stale |
+| `stage_gate.py <stage> --paste` after every stage, then a release gate | `/task-status <label>` plus `stage_gate.py <label> <stage> --paste`: the hash gate stays the source of truth (Rule H), and the pasted LOCAL block is a second channel that only ever adds WARN lines. A block is labelled LOCAL, never pasted into the portal, and pasting it never changes a file hash |
 | `report_intake.py intake` | `/task-report <file>` |
 | Flat rubric rows | Option A dependent rubrics: weight-0 existence parents and one layer of children |
 | `/create-error-async` configured rates and modes | Error Recovery is automatic (no picker); only an Async task selects a tool |

@@ -127,6 +127,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | 3 | Prompt writing (prep) | `/create-prompt-writing <label>` | You have read the brief | Step 1 or 2 if the brief shows a gap |
 | 3w | **Prompt** | You write `04_Prompt.txt`, every word, or `draft` writes it openly | | |
 | 3c | Prompt check | `/create-prompt-writing <label> check` | No finding left that you have not fixed or deliberately kept; Claude's reading finds one defensible answer | Step 3w; step 2 if the defect is in the data |
+| 3g | Certify and attest | `stage_gate.py <label> prompt --paste`; `stage_evidence.py <label> prompt make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/prompt.md` and the attestation is current | Step 3w |
 | 3e | Evals | `/injection`, then `/prompt`; ask the four self-check questions of guideline 04 section 4 in the portal chat first | PASS, or NON-FAIL with a complete run; pass screens saved | `/prompt` FAIL → fix the root, usually in the data (step 2), not by adding rules to the prompt |
 | 4 | Pre-check | Platform: 1 Fable 5.2 and 1 GPT 6.2 Astra run at max effort; save both files in `06_PreCheck_Trajectories/`; `/create-hardening <label>` | Both runs finished and clean; at least one model fell for the trap on substantive work | Step 1 and 2: deepen the trap in the universe, then `/injection` → `/prompt` → pre-check again |
 | 4e | Hardness | `/hardness` with the run files attached | PASS or NON-FAIL; pass screen saved | Step 1 |
@@ -134,11 +135,13 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | 6 | Oracle Event writing (prep) | `/create-oe-writing <label>` (while the baseline runs) | Every record in the ledger found and readable by the persona | Step 1 or 2 for a record that is missing or unreadable |
 | 6w | **Oracle Events** | You type `08_Oracle_Events.md`, or `draft` writes it openly (pasting is still blocked in the builder, so a draft is retyped) | | |
 | 6c | OE check | `/create-oe-writing <label> check` | No finding left; Claude's reading finds the path complete and every `Expected:` value in the ledger | Step 6w |
+| 6g | Certify and attest | `stage_gate.py <label> oe --paste`; `stage_evidence.py <label> oe make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/oe.md` and the attestation is current | Step 6w |
 | 7 | Human time | You type the buckets, or `draft` writes them; `/create-humantime <label>` | Every OE in exactly one block; the stated total is the sum; the midpoint is inside the horizon | Regroup honestly, or change the scenario; never tune a bucket |
 | 7e | Eval | `/oe` | PASS; pass screen saved | Step 6w or 7 |
 | 8 | Rubric writing (prep) | `/create-rubric-writing <label>` | You have read the gradable facts | |
 | 8w | **Criteria** | You write them in the Criteria Builder (or type the `draft` rows); copy View Rubrics JSON into `09_Rubrics.json` | | |
 | 8c | Rubric check | `/create-rubric-writing <label> check` | No finding on a parent; no negative row; the tally inside the V3 caps; a row that passes only if the agent avoided the planted failure mode | Step 8w |
+| 8g | Certify and attest | `stage_gate.py <label> rubric --paste`; `stage_evidence.py <label> rubric make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/rubric.md` and the attestation is current | Step 8w |
 | 8e | Eval | `/rubric` | PASS or NON-FAIL; pass screen saved | Step 8w |
 | 9 | Verifier | Platform: confirm all 4 rollouts finished with no errors, run Run Verifiers — Baseline once; save the run files in `07_Baseline_Trajectories/`, paste the results into `10_Verifier_Results.md` | All 4 completed | Re-run an errored rollout |
 | 10 | All-fails | `/create-allfail <label>`; rate each row on Rate All-Fail Rubrics — BASELINE and in `11_AllFail_Audit.md` | Every all-fail row audited; fewer than 2 invalid (aim for none) | Step 8w for a broken row, then `/rubric` and the verifier again |
