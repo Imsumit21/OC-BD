@@ -1,0 +1,16 @@
+{"t" : "contacts._universe_scalars", "rows" : 2, "row_bytes" : 103, "max_row" : 65}
+{"t" : "contacts._workspace_contract", "rows" : 1, "row_bytes" : 38, "max_row" : 38}
+{"t" : "contacts.contact_group_members", "rows" : 2029, "row_bytes" : 241451, "max_row" : 119}
+{"t" : "contacts.contact_groups", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "contacts.contacts", "rows" : 2109, "row_bytes" : 795009, "max_row" : 411}
+{"t" : "contacts.google_accounts", "rows" : 80, "row_bytes" : 7556, "max_row" : 110}
+{"t" : "gcal._universe_scalars", "rows" : 1, "row_bytes" : 38, "max_row" : 38}
+{"t" : "gcal.gcal_acl_rules", "rows" : 214, "row_bytes" : 36466, "max_row" : 231}
+{"t" : "gcal.gcal_calendar_list", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "gcal.gcal_calendars", "rows" : 107, "row_bytes" : 31959, "max_row" : 368}
+{"t" : "gcal.gcal_events", "rows" : 9308, "row_bytes" : 16781674, "max_row" : 24176}
+{"t" : "gcal.google_accounts", "rows" : 84, "row_bytes" : 8044, "max_row" : 106}
+{"t" : "gdocs._universe_scalars", "rows" : 1, "row_bytes" : 38, "max_row" : 38}
+{"t" : "gdocs._workspace_contract", "rows" : 1, "row_bytes" : 37, "max_row" : 37}
+{"t" : "gdocs.docs_documents", "rows" : 1003, "row_bytes" : 13721948, "max_row" : 337558}
+{"t" : "gdocs.google_accounts", "rows" : 57, "row_bytes" : 5229, "max_row" : 101}

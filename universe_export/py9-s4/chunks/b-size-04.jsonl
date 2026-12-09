@@ -1,0 +1,14 @@
+{"t" : "gmail._universe_scalars", "rows" : 1, "row_bytes" : 44, "max_row" : 44}
+{"t" : "gmail._workspace_contract", "rows" : 1, "row_bytes" : 37, "max_row" : 37}
+{"t" : "gmail.gmail_attachments", "rows" : 40270, "row_bytes" : 11066349, "max_row" : 557}
+{"t" : "gmail.gmail_label_mailbox_views", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "gmail.gmail_label_user_counters", "rows" : 121, "row_bytes" : 18024, "max_row" : 166}
+{"t" : "gmail.gmail_labels", "rows" : 100, "row_bytes" : 25058, "max_row" : 275}
+{"t" : "gmail.gmail_messages", "rows" : 106042, "row_bytes" : 1074997000, "max_row" : 156628}
+{"t" : "gmail.gmail_sent_log", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "gmail.gmail_threads", "rows" : 59721, "row_bytes" : 13572078, "max_row" : 334}
+{"t" : "gmail.gmail_users", "rows" : 69, "row_bytes" : 9188, "max_row" : 141}
+{"t" : "gmail.google_accounts", "rows" : 69, "row_bytes" : 6385, "max_row" : 107}
+{"t" : "gsheets._universe_scalars", "rows" : 1, "row_bytes" : 38, "max_row" : 38}
+{"t" : "gsheets._workspace_contract", "rows" : 1, "row_bytes" : 39, "max_row" : 39}
+{"t" : "gsheets.google_accounts", "rows" : 72, "row_bytes" : 6622, "max_row" : 103}
