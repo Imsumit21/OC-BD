@@ -1,0 +1,15 @@
+{"t" : "linear.linear_issues", "rows" : 1338, "row_bytes" : 1324862, "max_row" : 4573}
+{"t" : "linear.linear_pending_uploads", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_project_members", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_project_statuses", "rows" : 6, "row_bytes" : 488, "max_row" : 84}
+{"t" : "linear.linear_project_teams", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_projects", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_team_memberships", "rows" : 13, "row_bytes" : 1653, "max_row" : 131}
+{"t" : "linear.linear_teams", "rows" : 4, "row_bytes" : 719, "max_row" : 184}
+{"t" : "linear.linear_users", "rows" : 31, "row_bytes" : 8233, "max_row" : 277}
+{"t" : "linear.linear_workflow_states", "rows" : 28, "row_bytes" : 2852, "max_row" : 110}
+{"t" : "linear.linear_workspace", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "notion._universe_scalars", "rows" : 3, "row_bytes" : 127, "max_row" : 44}
+{"t" : "notion.notion_blocks", "rows" : 48416, "row_bytes" : 47609321, "max_row" : 40637}
+{"t" : "notion.notion_comments", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "notion.notion_databases", "rows" : 330, "row_bytes" : 269620, "max_row" : 913}

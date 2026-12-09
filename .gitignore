@@ -1,5 +1,5 @@
 # Whitelist: only tooling, plans and reference text are tracked. Universe data stays on this computer,
-# except S2's download chunks (see README.md, "What is in git").
+# except S2's and S3's download chunks (see README.md, "What is in git").
 /*
 !/.gitignore
 !/README.md
@@ -26,9 +26,11 @@
 !/universe_export/py9-*/slice.json
 !/universe_export/py9-*/manifest.json
 !/universe_export/py9-*/_schema/
-# S2 only: the verified download chunks and their queries, from which 'grab.py assemble' rebuilds raw/
+# S2 and S3: the verified download chunks and their queries, from which 'grab.py assemble' rebuilds raw/
 !/universe_export/py9-s2/chunks/
 !/universe_export/py9-s2/queries/
+!/universe_export/py9-s3/chunks/
+!/universe_export/py9-s3/queries/
 /universe_export/py9-*/_schema/first_run/
 
 # Task_Authoring: screenshots and large run files stay local

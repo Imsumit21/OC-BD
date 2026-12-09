@@ -1,0 +1,39 @@
+WITH c AS (
+  SELECT p, 0::bigint AS n, json_build_object('t', tn, 'rows', r, 'row_bytes', coalesce(b, 0), 'max_row', coalesce(m, 0))::text AS j FROM (
+    SELECT 77 AS p, 'linear.linear_issues'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_issues" t) s
+    UNION ALL
+    SELECT 78 AS p, 'linear.linear_pending_uploads'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_pending_uploads" t) s
+    UNION ALL
+    SELECT 79 AS p, 'linear.linear_project_members'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_project_members" t) s
+    UNION ALL
+    SELECT 80 AS p, 'linear.linear_project_statuses'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_project_statuses" t) s
+    UNION ALL
+    SELECT 81 AS p, 'linear.linear_project_teams'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_project_teams" t) s
+    UNION ALL
+    SELECT 82 AS p, 'linear.linear_projects'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_projects" t) s
+    UNION ALL
+    SELECT 83 AS p, 'linear.linear_team_memberships'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_team_memberships" t) s
+    UNION ALL
+    SELECT 84 AS p, 'linear.linear_teams'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_teams" t) s
+    UNION ALL
+    SELECT 85 AS p, 'linear.linear_users'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_users" t) s
+    UNION ALL
+    SELECT 86 AS p, 'linear.linear_workflow_states'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_workflow_states" t) s
+    UNION ALL
+    SELECT 87 AS p, 'linear.linear_workspace'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "linear"."linear_workspace" t) s
+    UNION ALL
+    SELECT 88 AS p, 'notion._universe_scalars'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "notion"."_universe_scalars" t) s
+    UNION ALL
+    SELECT 89 AS p, 'notion.notion_blocks'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "notion"."notion_blocks" t) s
+    UNION ALL
+    SELECT 90 AS p, 'notion.notion_comments'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "notion"."notion_comments" t) s
+    UNION ALL
+    SELECT 91 AS p, 'notion.notion_databases'::text AS tn, count(*) AS r, sum(l) AS b, max(l) AS m FROM (SELECT octet_length(row_to_json(t)::text) AS l FROM "notion"."notion_databases" t) s
+  ) z
+)
+SELECT j FROM (
+  SELECT p, n, j FROM c
+  UNION ALL
+  SELECT 2147483647, 0, json_build_object('slice', 'py9-s3', 'chunk', 'b-size-06', 'rows', count(*), 'md5', md5(coalesce(string_agg(j, E'\n' ORDER BY p, n), '')), 'env', (SELECT count(*)::text FROM "gmail"."gmail_threads") || ':' || (SELECT count(*)::text FROM "public"."_changelog"))::text FROM c
+) x
+ORDER BY p, n;
