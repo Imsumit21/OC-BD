@@ -137,6 +137,24 @@ class Run(TempCase):
         self.assertEqual((result["verdict"], result["predicts"]), ("PASS", "PASS"))
         self.assertIn("cannot see whether the ask has one answer", (self.task / prompt_check.REPORT).read_text(encoding="utf-8"))
 
+    def test_the_trap_overlap_check_fires_only_when_the_prompt_repeats_trap_wording(self):
+        map_file = self.task / taskfiles.DECISION_MAP
+        map_file.parent.mkdir(parents=True, exist_ok=True)
+        map_file.write_text("1. The ask\nsettled by one answer\n\n2. Where the records are\n3. What they hold\n"
+                            "4. The trap\nstaffing scoreboard test numbers quietly doubled\n"
+                            "5. What must not appear\nscoreboard recount\n", encoding="utf-8")
+        (self.task / "04_Prompt.txt").write_text("the staffing scoreboard test numbers quietly doubled last week\n", encoding="utf-8")
+        result = self.run_it()
+        self.assertIn("prompt.trap_overlap", {f["check"] for f in result["findings"]})
+        (self.task / "04_Prompt.txt").write_text(PLAIN, encoding="utf-8")
+        result = self.run_it()
+        self.assertNotIn("prompt.trap_overlap", {f["check"] for f in result["findings"]})
+
+    def test_trap_overlap_is_silent_without_a_decision_map(self):
+        (self.task / "04_Prompt.txt").write_text("the staffing scoreboard test numbers quietly doubled\n", encoding="utf-8")
+        result = self.run_it()
+        self.assertNotIn("prompt.trap_overlap", {f["check"] for f in result["findings"]})
+
     def test_the_brief_states_the_assignment_and_holds_no_prompt(self):
         before = _support.TempCase.tree(self, self.task)
         self.run_it(brief_only=True)

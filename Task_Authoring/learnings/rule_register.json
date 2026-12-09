@@ -9485,6 +9485,108 @@
     "throughput"
    ],
    "origin": "owner"
+  },
+  {
+   "id": "qc.stage_gate_local_block",
+   "stage": "qc",
+   "statement": "A stage certificate carries a LOCAL pass block pasted under a Self-review heading in a Working_Files file, never in a submitted file or the portal.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L91 · design · A stage certificate carries a LOCAL pass block",
+    "quote": "no block is ever pasted into a submitted file or the portal"
+   },
+   "wording": "reconstructed",
+   "severity": "advisory",
+   "program_checkable": "yes",
+   "check_note": "The stage gate checks that a pasted LOCAL block exists in Working_Files/self_review/<stage>.md and that no submitted file holds one.",
+   "mechanised": "gate.local_block",
+   "keywords": [
+    "stage gate",
+    "LOCAL pass block",
+    "handoff"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "prior-project",
+   "confirmed_in_py9": false
+  },
+  {
+   "id": "qc.stage_gate_chain_current",
+   "stage": "qc",
+   "statement": "A stage's gate refuses when an upstream stage has no pasted PASS block, or its block's file hashes are stale.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L92 · design · The stage chain must be current",
+    "quote": "its block's file hashes are stale"
+   },
+   "wording": "reconstructed",
+   "severity": "advisory",
+   "program_checkable": "yes",
+   "check_note": "The stage gate walks the review chain (injection, prompt, hardness, oe, rubric) and fails a stage whose upstream block is missing or whose recorded sha256 values differ from the bytes on disk.",
+   "mechanised": "gate.chain_current",
+   "keywords": [
+    "stage chain",
+    "stale block"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "prior-project",
+   "confirmed_in_py9": false
+  },
+  {
+   "id": "qc.stage_gate_self_review",
+   "stage": "qc",
+   "statement": "Every stage artifact carries a Self-review: the strongest case each PASS judgement fails and each FAIL judgement is wrong, resolved with record pointers.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L93 · design · Every stage writes a Self-review",
+    "quote": "the strongest case each PASS judgement fails and each FAIL judgement is wrong"
+   },
+   "wording": "reconstructed",
+   "severity": "advisory",
+   "program_checkable": "yes",
+   "check_note": "The stage gate checks Working_Files/self_review/<stage>.md for a counter-reading entry per decision-map record, per Oracle Event Expected value and per rubric parent row. Ships as a WARN and is backtested before it may block.",
+   "mechanised": "gate.self_review",
+   "keywords": [
+    "Self-review",
+    "counter-reading"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "prior-project",
+   "confirmed_in_py9": false
+  },
+  {
+   "id": "qc.prompt_trap_overlap",
+   "stage": "qc",
+   "statement": "A prompt that shares a run of words with the trap lines of the decision map leaks the answer; the trap lines stay in the map, never in the prompt.",
+   "source": {
+    "doc": "Docs/Prior_Pipeline/LESSONS.md",
+    "section": "L94 · prompt · The prompt never repeats the trap's wording",
+    "quote": "the trap lines stay in the map, never in the prompt"
+   },
+   "wording": "reconstructed",
+   "severity": "advisory",
+   "program_checkable": "yes",
+   "check_note": "prompt_check compares 04_Prompt.txt against the trap lines of Working_Files/01_Decision_Map.md for shared runs of three or more content words and flags them as a WARN.",
+   "mechanised": "prompt.trap_overlap",
+   "keywords": [
+    "trap hint",
+    "leakage",
+    "prompt"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "prior-project",
+   "confirmed_in_py9": false
   }
  ]
 }

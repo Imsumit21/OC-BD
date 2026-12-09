@@ -48,6 +48,9 @@ the builder; `09_Rubrics.json` is always the builder's View Rubrics JSON export,
    anything required by the prompt left ungraded. Report by row number; a drafted file is
    corrected in the `draft` form.
 6. Then `/rubric` in the portal, and `/task-report` for its report.
+7. **Certify and attest** once the check passes and before the portal round:
+   `python3 -I Task_Authoring/tools/stage_gate.py <label> rubric --paste`, then
+   `stage_evidence.py <label> rubric make` and `stage_evidence.py <label> rubric role-review --reviewer "<who reviewed it>"`.
 
 ## Rules
 

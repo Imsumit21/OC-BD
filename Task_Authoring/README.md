@@ -101,6 +101,11 @@ commands are in `Guide/Manual_Commands.md`.
 | 11 | `/create-difficulty <label>` | `task_baseline.py` | Reward per run, the average, pass@1 | |
 | any | `/task-report <file>` | `task_report.py` | Files a portal report; run after every round | |
 | any | `/task-status <label>` | `gate.py`, `backtest.py` | Which passes still stand, and the next step | |
+| any | `stage_evidence.py <label> <stage> make` | `stage_evidence.py` | Content-addressed attestation of a stage's check (Rule H: WARN only) | |
+| any | `stage_gate.py <label> <stage> --paste` | `stage_gate.py` | The chain and the Self-review; pastes the LOCAL block on a pass | |
+| any | `first_pass_controls.py <stage> <label>` | `first_pass_controls.py` | First-pass checks at their register mode | |
+| any | `visibility.py check-sql --task <label>` | `visibility.py` | Final-state visibility of every decision-map record | |
+| any | `entity.py <label> resolve "<query>"` | `entity.py` | The person join ladder over the slice's Slack users | |
 | last | `/task-archive <label>` | `task_archive.py` | Moves the task to `tasks/_completed/` and opens its section in `LEARNINGS.md` | |
 
 Steps 5 and 9 are platform steps (trigger the baseline; run the verifier). The writing skills'

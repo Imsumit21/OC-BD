@@ -194,6 +194,18 @@ something a program decides. After each `check`, Claude reads the file against t
 and the slice and reports what it finds, as observations with record ids, never as replacement
 wording; a file written by a `draft` form is fixed in that `draft` form.
 
+A check result can be attested with `stage_evidence.py <label> <stage> make`: a content-addressed
+record of the check verdict and the sha256 of the files it read, addressed by the sha256 of its
+own body. `/task-status` reads the attestations as a second channel and only ever adds a WARN
+line from them (Rule H): the hash gate stays the source of truth, and a stale or missing
+attestation never blocks.
+
+`stage_gate.py <label> <stage> --paste` certifies the stage locally: the chain of upstream LOCAL
+blocks, the Self-review in `Working_Files/self_review/<stage>.md`, and the stage's own check on
+the current bytes. `visibility.py check-sql --task <label>` judges every decision-map record in
+its final state after the injection SQL, and `entity.py <label> resolve "<query>"` resolves a
+person by the join ladder. See `Guide/Manual_Commands.md` for the exact command lines.
+
 ## 9 · Search and visibility
 
 ```sh

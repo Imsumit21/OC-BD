@@ -3,6 +3,7 @@
 
     python3 -I Task_Authoring/tools/visibility.py reach --task <label>
     python3 -I Task_Authoring/tools/visibility.py check --task <label> <service.table> <row id> [more ids]
+    python3 -I Task_Authoring/tools/visibility.py check-sql --task <label> [--load-bearing ids.txt]
 
 The local search and Universe Explorer show everything. The agent and the verifier see only what
 the persona can read, so every record a task relies on is checked here first.
@@ -19,19 +20,31 @@ Answers are yes, no or unsure, each with its basis:
              proven on real data, because only S1 is downloaded)
   GitHub, Linear, Notion, Contacts   unscoped: every persona reads them
 A table of a service that does not exist at the slice is `no`, even when the download holds rows.
+
+check-sql replays 01_Universe_Inject.sql once (tools/task_inject.py) and judges every id the decision
+map lists under `## Records` as the SQL leaves it: a seeded row, or a base row the SQL changes. It
+prints YES, NO or UNSURE and writes nothing. It refuses unless Working_Files/checks/inject.json read
+exactly the same bytes of the SQL, and it never turns a guarded yes into a plain one: a recipient in
+another mailbox, a table whose rule reads base rows only, a statement the replay could not apply, a
+computed value, or a disagreement with the injection check all make the record UNSURE with a reason.
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reference  # noqa: E402
-from common import REFERENCES, TASKS, UNIVERSE, read_json  # noqa: E402
+import taskfiles  # noqa: E402
+from common import LEARNINGS, REFERENCES, TASKS, UNIVERSE, read_json, rel, sha256_file  # noqa: E402
 from slicedb import Slice, SliceProblem, emails_in, loads  # noqa: E402
 
 ORDER = {"yes": 2, "unsure": 1, "no": 0}
+BASE_ONLY = ("gmail.gmail_threads", "gcal.gcal_acl_rules")      # these rules read base rows with piece.rows
+RX_CHANGELOG_ROW = re.compile(r"^\s*-\s*[A-Z]+\s+·\s*([a-z]+\.[a-z_]+)\s+·\s*row\s+`?([^`\s]+)`?\s*$")
+RX_LOAD_BEARING = re.compile(r"^\s*([a-z]+\.[a-z_]+)\s+(\S+)\s*$")
 
 
 def answer(visible, basis, why, confirm=False):
@@ -241,6 +254,179 @@ def from_task(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REF
     return piece, Persona(piece, assigned["persona"]["name"], assigned["persona"]["email"]), reference.load(references_dir), context
 
 
+def check_sql(label, load_bearing=None, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCES,
+              learnings_dir=LEARNINGS):
+    """Judge the decision map's records as 01_Universe_Inject.sql leaves them. -> (entries, problems)
+
+    One replay, the same answers as the injection check, never a guessed yes. `problems` refuses the run:
+    the task or its slice cannot be opened, the SQL is missing, the injection check did not read these
+    bytes, the decision map's Records list cannot be read, or an id in `load_bearing` is not on it.
+    It writes nothing on disk: it only prints.
+    """
+    import task_inject              # task_inject imports this module; importing it here keeps the pair acyclic
+
+    try:
+        task_dir, context = taskfiles.open_task(label, tasks_dir)
+        piece = taskfiles.open_slice(context, universe_root)
+    except (taskfiles.TaskProblem, SliceProblem) as problem:
+        return [], [str(problem)]
+    try:
+        try:
+            ref = reference.load(references_dir)
+            assigned = context["assignment"]
+            persona = Persona(piece, assigned["persona"]["name"], assigned["persona"]["email"])
+        except reference.ReferenceProblem as problem:
+            return [], [str(problem)]
+        path = task_dir / task_inject.SQL_FILE
+        if not path.is_file():
+            return [], [f"{rel(path)} is missing; there is no injected row to judge"]
+        saved = taskfiles.load_check(task_dir, "inject")
+        if not saved or (saved.get("files") or {}).get(task_inject.SQL_FILE) != sha256_file(path):
+            return [], [f"{rel(task_dir / taskfiles.CHECKS / 'inject.json')} has not read these bytes of "
+                        f"{task_inject.SQL_FILE}. Run /create-injection {label} again: an answer about one SQL file "
+                        "never carries over to another"]
+        listed, problems = taskfiles.records(task_dir)
+        if problems:
+            return [], problems
+        if not listed:
+            return [], [f"no records are listed under '## Records' in {taskfiles.DECISION_MAP}; the ids to judge "
+                        "come from there"]
+        records, seen = [], set()
+        for record in listed:
+            if (record["table"], record["id"]) not in seen:
+                seen.add((record["table"], record["id"]))
+                records.append(record)
+        if load_bearing:
+            wanted, problems = _load_bearing(load_bearing, records)
+            if problems:
+                return [], problems
+            records = [r for r in records if (r["table"], r["id"]) in wanted]
+        text = path.read_text(encoding="utf-8", errors="replace")
+        registry = taskfiles.checks_registry(learnings_dir)
+        try:
+            findings, events, _ = task_inject.lint(text, piece, ref, persona, registry,
+                                                   [seat["name"] for seat in ref["slices"][piece.name]["seats"]])
+            failure = None
+        except Exception as problem:                   # without the replay no answer is safe
+            findings, events, failure = [], [], f"{type(problem).__name__}: {problem}"
+        overlay, removed = {}, set()
+        for event in events:
+            key = (event["table"], str(event["id"]))
+            if event["op"] == "DELETE":
+                removed.add(key)
+            elif event.get("row"):
+                overlay[key] = event["row"]
+        lookup = lambda table, key: overlay.get((table, str(key))) or piece.row(table, key)  # noqa: E731
+        judged = {(row["table"], str(row["id"])): row.get("visible") for row in (saved.get("rows") or [])}
+        unapplied = any(finding["check"] == "inject.unreadable" for finding in findings)
+        entries = []
+        for record in records:
+            table, key = record["table"], record["id"]
+            entry = {"table": table, "id": key, "note": record["note"], **answer("unsure", "not judged", ""),
+                     "downgraded": None}
+            if failure:
+                entry.update(answer("unsure", "replay failed", f"the SQL could not be played forward ({failure})"))
+                entry["downgraded"] = "replay failed"
+            else:
+                row, deleted = _final_row(table, key, overlay, removed, piece)
+                if deleted:
+                    entry.update(answer("no", "removed by the SQL", "the SQL deletes this row, so the persona cannot read it"))
+                elif row is None:
+                    entry.update(answer("unsure", "row not found",
+                                        f"{table} {key} is neither a row of the slice nor a row the SQL adds"))
+                else:
+                    found = check(piece, persona, ref, table, row, lookup)
+                    entry.update(found)
+                    recorded = judged.get((table, key))
+                    if recorded is not None and recorded != found["visible"]:
+                        entry["why"] += f"; the injection check judged it {recorded}"
+                        _downgrade(entry, "replay_disagreement", "replay_disagreement")
+                    if found["visible"] == "yes" and found["confirm"]:
+                        _downgrade(entry, "confirm-needed", "confirm needed")
+                    if table in BASE_ONLY:
+                        _downgrade(entry, "base-only acl path")
+                    if unapplied:
+                        _downgrade(entry, "unapplied statement")
+                    if any(value is task_inject.EXPR for value in row.values()):
+                        entry["why"] += "; a computed value is not one the task can rely on (injection.reproduces_universe)"
+                        _downgrade(entry, "expression value")
+            entries.append(entry)
+            print(render_sql_entry(entry))
+        if not failure:                               # a replay that did not run says nothing about _changelog
+            for line in changelog_residue(task_dir / task_inject.CHANGELOG_FILE, events):
+                print(line)
+        return entries, []
+    finally:
+        piece.close()
+
+
+def _final_row(table, key, overlay, removed, piece):
+    """The row as the SQL leaves it -> (row or None, whether the SQL deletes it)."""
+    if (table, key) in overlay:
+        return overlay[(table, key)], False
+    if (table, key) in removed:
+        return None, True
+    return piece.row(table, key), False
+
+
+def _downgrade(entry, reason, basis=None):
+    """An answer the tool will not stand behind becomes unsure, keeping the first reason why."""
+    entry["visible"] = "unsure"
+    if basis:
+        entry["basis"] = basis
+    entry["downgraded"] = entry["downgraded"] or reason
+
+
+def _load_bearing(path, records):
+    """The ids a --load-bearing file narrows the check to. -> (set of (table, id), problems)"""
+    path = Path(path)
+    if not path.is_file():
+        return None, [f"{rel(path)} does not exist"]
+    known = {(r["table"], r["id"]) for r in records}
+    wanted, problems = set(), []
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        m = RX_LOAD_BEARING.match(line)
+        if not m:
+            problems.append(f"{rel(path)} line {number} is not 'service.table  <row id>': {line.strip()[:80]}")
+            continue
+        if (m.group(1), m.group(2)) not in known:
+            problems.append(f"{rel(path)} line {number}: {m.group(1)} {m.group(2)} is not in the decision map's "
+                            f"Records list ({taskfiles.DECISION_MAP}); a load-bearing file narrows that list and "
+                            "never adds to it")
+            continue
+        wanted.add((m.group(1), m.group(2)))
+    if not problems and not wanted:
+        problems.append(f"{rel(path)} lists no ids; each line reads 'service.table  <row id>'")
+    return wanted, problems
+
+
+def changelog_residue(path, events):
+    """Changelog lines for rows the current SQL does not produce: an earlier version's row may still sit there."""
+    path = Path(path)
+    if not path.is_file():
+        return []
+    produced, seen, out = {(e["table"], str(e["id"])) for e in events}, set(), []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        m = RX_CHANGELOG_ROW.match(line)
+        if m and (m.group(1), m.group(2)) not in produced and (m.group(1), m.group(2)) not in seen:
+            seen.add((m.group(1), m.group(2)))
+            out.append(f"RESIDUE  {m.group(1)} {m.group(2)}: in _changelog but the current SQL does not produce it "
+                       "(an earlier SQL version's row may still sit in the Explorer)")
+    return out
+
+
+def render_sql_entry(entry):
+    """One record's line, as the check-sql run prints it."""
+    line = f"{entry['visible'].upper()}  {entry['table']} {entry['id']}: {entry['why']}"
+    if entry["confirm"]:
+        line += "  [confirm in the portal chat]"
+    if entry["downgraded"]:
+        line += f"  [downgraded: {entry['downgraded']}]"
+    return line
+
+
 def render_reach(found):
     lines = [f"WHAT {found['persona']['name'] or found['persona']['email']} CAN READ AT {found['slice']}"]
     for app, numbers in found["apps"].items():
@@ -254,9 +440,23 @@ def render_reach(found):
 
 
 def main(argv):
-    if len(argv) < 3 or argv[0] not in ("reach", "check") or argv[1] != "--task":
+    if len(argv) < 3 or argv[0] not in ("reach", "check", "check-sql") or argv[1] != "--task":
         print(__doc__.strip().split("\n\n")[1], file=sys.stderr)
         return 2
+    if argv[0] == "check-sql":
+        rest = argv[3:]
+        load_bearing = None
+        if rest[:1] == ["--load-bearing"] and len(rest) == 2:
+            load_bearing = rest[1]
+        elif rest:
+            print("check-sql takes --task <label> [--load-bearing ids.txt]", file=sys.stderr)
+            return 2
+        entries, problems = check_sql(argv[2], load_bearing)
+        if problems:
+            for problem in problems:
+                print(f"STOP: {problem}", file=sys.stderr)
+            return 2
+        return 0 if all(entry["visible"] == "yes" for entry in entries) else 1
     try:
         piece, persona, ref, _ = from_task(argv[2])
     except (SliceProblem, reference.ReferenceProblem) as problem:

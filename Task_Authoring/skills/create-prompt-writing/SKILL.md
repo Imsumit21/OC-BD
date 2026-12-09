@@ -31,6 +31,9 @@ screens prompts for AI text and guideline 07 section 4 still stands; that risk i
    dates, the persona's seat and voice, every ask settled by one record-backed answer, no tool
    names, no trap hints, no em dashes. Say that it is drafted. Then run `check` on it and go
    through the findings.
+   The draft reads only `Working_Files/04_Prompt_Brief.md`, `01_Decision_Map.md` and the slice;
+   it never reads the Self-review, the stage evidence or check-sql output (those are the review's
+   own, and the prompt must not repeat the trap's wording).
 3. **After the prompt is written** (`check`), check it:
 
    ```sh
@@ -47,6 +50,11 @@ screens prompts for AI text and guideline 07 section 4 still stands; that risk i
    `draft` form.
 6. Remind the user of the four self-check questions of guideline 04 section 4 for the Eval Portal
    chat, then `/injection` and `/prompt` in the portal and `/task-report` for each report.
+7. **Certify and attest** once the check passes and before the portal round:
+   `python3 -I Task_Authoring/tools/stage_gate.py <label> prompt --paste` (the chain, the
+   Self-review and the LOCAL block in `Working_Files/self_review/prompt.md`), then
+   `python3 -I Task_Authoring/tools/stage_evidence.py <label> prompt make` and
+   `stage_evidence.py <label> prompt role-review --reviewer "<who reviewed it>"`.
 
 ## Rules
 

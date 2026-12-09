@@ -16,8 +16,13 @@ TASKS = BUNDLE / "tasks"
 LEARNINGS = BUNDLE / "learnings"
 UNIVERSE = WORKSPACE / "universe_export"
 
-# Files the user writes by hand. No tool in this folder may create, change or draft their content.
+# Files the user writes by hand. The check tools in this folder never create or change them; the
+# writing skills' draft forms (owner rule O02) write them, openly and disclosed.
 HUMAN_WRITTEN = ("04_Prompt.txt", "05_Human_Time.md", "08_Oracle_Events.md", "09_Rubrics.json")
+
+# The PY-9 baseline bars (Changes_PY9_V3): 4 rollouts, average weighted reward at most 80%,
+# pass@1 at most 26%. One source of truth; task_baseline and gate.py both import these.
+AVERAGE_CAP, PASS_CAP = 0.80, 0.26
 
 _QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', " ": " "})
 
@@ -74,6 +79,15 @@ def write_text_atomic(path, text):
 
 def write_json_atomic(path, value, indent=1):
     write_text_atomic(path, json.dumps(value, indent=indent, ensure_ascii=False) + "\n")
+
+
+def manifest_digest(hashes):
+    """sha256 over a sorted manifest of name -> sha256 with length prefixes (Rule H, port plan).
+
+    Deterministic across machines and locales: names sorted byte-wise, one line per entry,
+    lengths explicit, hex lowercase. An empty mapping still hashes to something fixed."""
+    payload = "".join(f"{name}\x00{len(name)}\x00{h or ''}\n" for name, h in sorted(hashes.items()))
+    return sha256_bytes(payload.encode("utf-8"))
 
 
 def rel(path, base=WORKSPACE):

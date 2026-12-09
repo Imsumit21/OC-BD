@@ -623,6 +623,38 @@ Difficulty forecasts were wrong in both directions; aim several points under the
 - PY-9: adapted. For PY-9's 80% cap, aim near 72%.
 - Source: `~/Source/Outlier/OC/learnings:994-1002`
 
+### L91 · design · A stage certificate carries a LOCAL pass block
+
+The pipeline's stage gate certifies each stage with a LOCAL pass block pasted under a Self-review heading in a Working_Files file; the block says LOCAL, not a portal verdict, and no block is ever pasted into a submitted file or the portal.
+
+- Seen: The earlier project's stage_gate --paste ran after every stage; the pasted block was the handoff contract between stages.
+- PY-9: adapted. The additive model (Rule H): the hash gate stays the source of truth, and pasted blocks live in Working_Files/self_review/<stage>.md.
+- Source: `~/Source/Outlier/OC/Task_Authoring/tools/stage_gate.py (paste_block, render)`
+
+### L92 · design · The stage chain must be current
+
+A stage's gate refuses when an upstream stage has no pasted PASS block, or its block's file hashes are stale.
+
+- Seen: The earlier project's chain check blocked handoff on a stale upstream block in every release-gate run.
+- PY-9: adapted. The stages are the five reviews (injection, prompt, hardness, oe, rubric) and the hashes are raw sha256 of the reviewed files.
+- Source: `~/Source/Outlier/OC/Task_Authoring/tools/stage_gate.py (chain, own_paste)`
+
+### L93 · design · Every stage writes a Self-review
+
+Every stage artifact carries a Self-review: the strongest case each PASS judgement fails and each FAIL judgement is wrong, resolved with record pointers.
+
+- Seen: The earlier project's review checks enforced a per-stage counter-reading minimum.
+- PY-9: adapted. The Self-review lives in Working_Files/self_review/<stage>.md, never in a submitted file; the minimum is object-derived (one entry per decision-map record, per Oracle Event Expected value and per rubric parent) and ships as a WARN until backtested.
+- Source: `~/Source/Outlier/OC/Task_Authoring/playbooks/04_Prompt_Writing.md (Self-review)`
+
+### L94 · prompt · The prompt never repeats the trap's wording
+
+A prompt that shares a run of words with the trap lines of the decision map leaks the answer; the trap lines stay in the map, never in the prompt.
+
+- Seen: The earlier project's prompt QC case set carried trap_hint_or_riddle; prompts that paraphrased the planted failure mode were capped.
+- PY-9: adapted. A word-sequence overlap check between 04_Prompt.txt and the trap lines of Working_Files/01_Decision_Map.md ships as a WARN.
+- Source: `~/Source/Outlier/OC/Evals/references/rules/prompt_qc_cases.json (trap_hint_or_riddle)`
+
 ## Not carried over
 
 - **L19 Spread between runs (a standard-deviation band).** PY-9's difficulty check has no spread gate: guideline 12 section 6 lists four completed runs, average at most 80%, pass@1 at most 26%, one dependency layer and the failure mode failing in the baseline.

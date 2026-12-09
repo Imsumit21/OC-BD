@@ -255,3 +255,33 @@ Goal: close the capability gaps PY-9 has relative to OC, on PY-9's own data and 
   on noise. The evidence store logs SQL revisions and pre-check rounds per task so that
   selection pressure stays auditable, and the repo stays private (trap designs in Working_Files
   are tracked in git).
+
+## Implementation log
+
+Built 2026-12-09, in one sitting after this plan was approved. Suite: 416 tests OK (3 pre-existing
+skips), `register.py validate` clean (316 rules, 13 conflicts), `backtest.py link` clean.
+
+- Phase 1: `tools/stage_evidence.py` (make/validate/show/role-review), guard helpers in
+  `common.py`/`taskfiles.py`, the Rule H evidence channel in `gate.py` (bars imported from
+  `common.py`), `tests/test_stage_evidence.py`. The role-review action writes
+  `Working_Files/00_Authoring_Evidence.json` with the Self-review hash, the artifact hash and the
+  decision-map source ids.
+- Phase 2: `tools/stage_gate.py` (chain, LOCAL blocks, `--paste` into
+  `Working_Files/self_review/<stage>.md`, object-derived counter-reading minimum),
+  `tools/first_pass_controls.py` (register-mode checks, a broken check never takes the gate
+  down), `references/first_pass_policy.json` (constants only, no `modes` key). Register rules
+  `qc.stage_gate_local_block` / `qc.stage_gate_chain_current` / `qc.stage_gate_self_review`,
+  sourced from new lessons L91-L93 in `Prior_Pipeline/LESSONS.md`; `backtest.catalog()` covers
+  stage_gate. Guide section 10 renegotiated to the additive model; the writing skills gained the
+  certify-and-attest step.
+- Phase 3: `visibility.py check-sql` (five-point contract: one replay, same bytes, never a
+  guessed yes, decision-map ids only, no shared check records, plus the changelog residue scan);
+  `tools/entity.py` (exact email, exact name, name plus localpart; never numeric tokens; agrees
+  with `visibility.Persona` on every seat, tested); Self-review contract in
+  `Guide/How_To_Author_A_Task.md`; the draft input allowlist in the prompt skill; the trap-overlap
+  leak check `prompt.trap_overlap` (lesson L94, register `qc.prompt_trap_overlap`).
+- Phase 5: the repair protocol section in `Guide/How_To_Author_A_Task.md` (Fix List into
+  `Working_Files/repairs/`, invalid all-fail rows exempt). The blind-review harness slot stays
+  reserved.
+- Review M2 write boundary: `tests/test_write_boundary.py` (marker scan over every submitted
+  file in the template and all tasks; stage tools write only inside `Working_Files/`).

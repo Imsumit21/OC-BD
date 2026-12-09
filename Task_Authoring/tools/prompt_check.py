@@ -48,6 +48,7 @@ CHECKS = {
     "prompt.answer_key": ("prompt.no_answer_key_clause", "rule"),
     "prompt.retired_service": ("universe.retired_services", "rule"),
     "prompt.app_not_at_slice": ("assignment.apps_exist_at_slice", "rule"),
+    "prompt.trap_overlap": ("qc.prompt_trap_overlap", "rule"),
     "prompt.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
 }
 MONTHS = "January February March April May June July August September October November December".split()
@@ -234,6 +235,47 @@ def decision_lines(text):
     return kept
 
 
+def _decision_groups(lines):
+    """decision_lines() split into (number, [lines]) groups."""
+    groups, current = [], None
+    for line in lines:
+        m = re.match(r"^(\d)\.\s*(.*)$", line)
+        if m:
+            current = (int(m.group(1)), [m.group(2)])
+            groups.append(current)
+        elif current is not None:
+            current[1].append(line)
+    return groups
+
+
+def _content_words(text):
+    return re.findall(r"[a-z0-9]{4,}", text.lower())
+
+
+def trap_overlap_findings(text, task_dir, registry):
+    """The prompt must not repeat the trap's wording (L94): shared runs of three or more content
+    words between the prompt and decision-map lines 4 or 5 leak the answer."""
+    path = Path(task_dir) / taskfiles.DECISION_MAP
+    if not path.is_file():
+        return []
+    groups = {n: _content_words(" ".join(lines)) for n, lines in _decision_groups(decision_lines(path.read_text(encoding="utf-8")))}
+    prompt = _content_words(text)
+    findings = []
+    for number in (4, 5):
+        trap = groups.get(number) or []
+        if len(trap) < 3:
+            continue
+        for start in range(len(prompt) - 2):
+            if prompt[start:start + 3] == trap[:3] or prompt[start:start + 3] in (trap[i:i + 3] for i in range(len(trap) - 2)):
+                run = " ".join(prompt[start:start + 3])
+                findings.append(taskfiles.finding("prompt.trap_overlap", CHECKS["prompt.trap_overlap"][0],
+                                                  taskfiles.level_of("prompt.trap_overlap", "rule", registry),
+                                                  f"repeats the decision-map trap wording '{run}'; line {number} of {taskfiles.DECISION_MAP} "
+                                                  "must stay in the map, never in the prompt", PROMPT))
+                break
+    return findings
+
+
 def brief(label, context, ref, rules, task_dir):
     a = context["assignment"]
     clock = parse_time(a["clock_utc"])
@@ -298,6 +340,7 @@ def run(label, brief_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
     if not text.strip() or (template.is_file() and text == template.read_text(encoding="utf-8")):
         raise taskfiles.TaskProblem(f"{rel(path)} is empty. Write the prompt by hand first; /create-prompt-writing lists what it has to carry.")
     findings = check(text, context, ref, taskfiles.checks_registry(learnings_dir), reference.tool_names(references_dir))
+    findings += trap_overlap_findings(text, task_dir, taskfiles.checks_registry(learnings_dir))
     result = taskfiles.save_check(task_dir, "prompt", [PROMPT], findings, taskfiles.predict(findings, rules), {"words": len(text.split())}, now)
     write_text_atomic(task_dir / REPORT, render_report(label, text, result))
     return result

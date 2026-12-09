@@ -108,6 +108,11 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | After the verifier | `task_baseline.py <label>` | Reward per run with the parent cascade, the average, pass@1, the all-fail sheet |
 | After every portal round | `task_report.py <file> --task <label>` | The report stored unchanged; its findings matched to rules; the local check paired with the verdict |
 | After any edit | `gate.py <label>` | Which passes still stand, and the next step |
+| Attesting a stage | `stage_evidence.py <label> <stage> make` · `validate` | Content-addressed attestation of a stage's check (Rule H: WARN only, the hash gate stays the source of truth) |
+| Certifying a stage | `stage_gate.py <label> <stage> --paste` | The chain and the Self-review; on a LOCAL PASS pastes the block under `## Self-review` in `Working_Files/self_review/<stage>.md` |
+| First-pass checks | `first_pass_controls.py <stage> <label>` · `modes` | The stage's first-pass checks at their register mode; a broken check never takes the gate down |
+| Final-state visibility | `visibility.py check-sql --task <label> [--load-bearing ids.txt]` | Every decision-map record judged in its final state; never a guessed yes |
+| Resolving a person | `entity.py <label> resolve "<query>"` · `collisions` | The join ladder: exact email, exact name, name plus localpart; never numeric tokens |
 | After a task | `backtest.py report` · `learnings.py check` | How often each local check agreed with the portal; lessons still to write |
 
 ## Stage by stage
@@ -164,6 +169,46 @@ you can. Reviews are deterministic; do not re-run one unchanged.
 | NON-FAIL with a complete run | `/injection`, `/prompt`, `/hardness`, `/rubric` |
 | NON-FAIL on `/oe` | Unsettled. Guideline 11 says `/oe` returns only PASS or FAIL; the `/oe` review skill can score a middle value. `/task-report` records it as stated and marks it unknown; ask a QM |
 | FAIL | nothing: a hard block with no override |
+
+## Self-review, stage gates and attestations
+
+Every stage ends with a Self-review, a certification, and an attestation, all of them local. They
+live in `Working_Files/` only: none of this text is ever pasted into the task builder, the Eval
+Portal chat, or a submitted file, and a gate block is labelled `LOCAL, not a portal verdict` for
+exactly that reason.
+
+- **Self-review** (`Working_Files/self_review/<stage>.md`, one file per stage): the strongest case
+  that each PASS judgement is wrong and each FAIL judgement is a false positive, each resolved
+  with a record pointer. The minimum is object-derived, not word-counted: one counter-reading per
+  decision-map record, per Oracle Event `Expected:` value, and per rubric parent row, each naming
+  an id that resolves in the slice or the replay. For a drafted file, only counter-readings by a
+  reviewer other than the drafter count. Re-verified values are compared with the fact ledger
+  mechanically.
+- **Stage gate** (`python3 -I Task_Authoring/tools/stage_gate.py <label> <stage> [--paste]`):
+  certifies the stage's own local check against the current bytes, checks the chain (an upstream
+  stage's pasted block must exist and still match the bytes on disk) and the Self-review. On a
+  LOCAL PASS, `--paste` writes the block under `## Self-review` in
+  `Working_Files/self_review/<stage>.md`. The block never appears in a submitted file, and pasting
+  it never changes any artifact's hash.
+- **Attestation** (`python3 -I Task_Authoring/tools/stage_evidence.py <label> <stage> make`):
+  a content-addressed record of the check verdict and the sha256 of the files it read, addressed
+  by the sha256 of its own body. `/task-status` reads attestations as a second channel and only
+  ever adds a WARN line from them (Rule H): the hash gate stays the source of truth, and a stale
+  or missing attestation never blocks.
+
+## Repair protocol after a report
+
+File the report with `/task-report` first, before any edit. Then fix like this:
+
+1. Paste the report's Fix List text unchanged into `Working_Files/repairs/<review>_r<round>.md`;
+   do not paraphrase it.
+2. Never rewrite a row the reviewer passed. The one exemption: a row the all-fail audit finds
+   invalid is fixed, not justified (`/create-difficulty` states it the same way).
+3. Re-check only the rows you touched.
+4. Sweep every sibling of a defect in the same round: a wording defect found in one prompt line
+   is looked for in the Oracle Events and the rubric before you run anything again.
+5. Re-run the review only on the edited files; a review is deterministic, so never re-run one
+   unchanged.
 
 ## The re-run cascade
 
