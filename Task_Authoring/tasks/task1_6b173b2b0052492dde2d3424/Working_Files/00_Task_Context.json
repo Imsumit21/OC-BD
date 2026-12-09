@@ -1,0 +1,213 @@
+{
+ "schema": 1,
+ "written_by": "Task_Authoring/tools/task_new.py",
+ "written_at": "2026-12-09T06:21:12Z",
+ "label": "task1_6b173b2b0052492dde2d3424",
+ "task_dir": "Task_Authoring/tasks/task1_6b173b2b0052492dde2d3424",
+ "status": "ready",
+ "assignment_file": {
+  "path": "00_Assignment.md",
+  "sha256": "407ff4852a546aa15a3d761c26e964f4f2afc414ea6d6c09a77bd004ad23003e"
+ },
+ "assignment": {
+  "slice": "S1",
+  "clock_utc": "2021-04-18T01:55:00Z",
+  "universe_id": "py9-s1",
+  "storyline": {
+   "id": "S1-38",
+   "title": "Four-KPI test scoreboard for staffing and marketplace, Mar 17-Apr 16 2021: targets, revisions and 5/5 vs 2/5"
+  },
+  "persona": {
+   "name": "David A. Black",
+   "role": "Director, community & marketplace ops",
+   "email": "david.a.black@quillfern.com",
+   "seat": {
+    "name": "David A. Black",
+    "role": "Director, community & marketplace ops",
+    "email": "david.a.black@quillfern.com",
+    "accounts": [
+     "slack",
+     "gmail",
+     "contacts",
+     "linear"
+    ]
+   }
+  },
+  "competency": [
+   "Leadership"
+  ],
+  "task_type": [
+   "Analysis and synthesis"
+  ],
+  "horizon": "medium",
+  "horizon_hours": [
+   4,
+   15
+  ],
+  "task_characteristic": [
+   "Ambiguity"
+  ],
+  "failure_modes": [
+   {
+    "category": "Analysis",
+    "subtype": "Analysis error"
+   }
+  ],
+  "required_apps": [
+   "gmail",
+   "slack"
+  ],
+  "attempt_id": "6b173b2b0052492dde2d3424"
+ },
+ "reference": {
+  "slice": "S1",
+  "universe_id": "py9-s1",
+  "clock_utc": "2021-04-18T01:55:00Z",
+  "weekday": "Sunday",
+  "apps": [
+   {
+    "key": "contacts",
+    "name": "Contacts",
+    "acl": "unscoped",
+    "server": "contacts"
+   },
+   {
+    "key": "docs",
+    "name": "Google Docs",
+    "acl": "scoped",
+    "server": "gdocs"
+   },
+   {
+    "key": "drive",
+    "name": "Google Drive",
+    "acl": "scoped",
+    "server": "gdrive"
+   },
+   {
+    "key": "github",
+    "name": "GitHub",
+    "acl": "unscoped",
+    "server": "github"
+   },
+   {
+    "key": "gmail",
+    "name": "Gmail",
+    "acl": "scoped",
+    "server": "gmail"
+   },
+   {
+    "key": "notion",
+    "name": "Notion",
+    "acl": "unscoped",
+    "server": "notion"
+   },
+   {
+    "key": "sheets",
+    "name": "Google Sheets",
+    "acl": "scoped",
+    "server": "gsheets"
+   },
+   {
+    "key": "slack",
+    "name": "Slack",
+    "acl": "scoped",
+    "server": "slack"
+   }
+  ],
+  "seats": [
+   "Corey I. Combs",
+   "Betty R. Hamilton",
+   "David A. Black",
+   "Amanda N. Frazier",
+   "Megan A. Martin",
+   "Anthony U. Stephens"
+  ],
+  "sources": [
+   "Docs/text/03_universe_overview.txt:25",
+   "universe/quillfern_universe_overview.html:1055"
+  ]
+ },
+ "slice_data": {
+  "folder": "universe_export/py9-s1",
+  "downloaded": true,
+  "search_db": "universe_export/py9-s1/search.sqlite",
+  "cutoff": "2021-04-18 01:55:00+00",
+  "universe": "py9-s1"
+ },
+ "findings": [
+  {
+   "level": "info",
+   "check": "assignment.storyline",
+   "rule": null,
+   "field": "storyline",
+   "message": "the storyline is recorded but not checked: the references hold no storyline catalogue to check it against."
+  }
+ ],
+ "raw": {
+  "slice": [
+   "S1"
+  ],
+  "clock": [
+   "2021-04-18 01:55 UTC"
+  ],
+  "universe_id": [
+   "py9-s1"
+  ],
+  "slice_line": [
+   "S1 · 2021-04-18 01:55 UTC (py9-s1)"
+  ],
+  "storyline_id": [
+   "S1-38"
+  ],
+  "storyline_title": [
+   "Four-KPI test scoreboard for staffing and marketplace, Mar 17-Apr 16 2021: targets, revisions and 5/5 vs 2/5"
+  ],
+  "storyline": [
+   "S1-38 — Four-KPI test scoreboard for staffing and marketplace, Mar 17-Apr 16 2021: targets, revisions and 5/5 vs 2/5"
+  ],
+  "persona_name": [
+   "David A. Black"
+  ],
+  "persona_role": [
+   "Director, community & marketplace ops"
+  ],
+  "persona_email": [
+   "david.a.black@quillfern.com"
+  ],
+  "competency_task": [
+   "Leadership · Analysis and synthesis"
+  ],
+  "horizon": [
+   "medium"
+  ],
+  "failure_mode": [
+   "Analysis — Analysis error"
+  ],
+  "task_characteristic": [
+   "Ambiguity"
+  ],
+  "required_apps": [
+   "Gmail, Slack"
+  ],
+  "attempt_id": [
+   "6b173b2b0052492dde2d3424"
+  ],
+  "competency": [
+   "Leadership"
+  ],
+  "task_type": [
+   "Analysis and synthesis"
+  ]
+ },
+ "unparsed": [],
+ "context_lines": {
+  "slice_description": "The company exits W-2 staffing and starts testing emergency trades",
+  "horizon_legend": "normal 2–4 h · medium 4–15 h · long 20–50 h of manual human effort (no AI)"
+ },
+ "human_written": [
+  "04_Prompt.txt",
+  "05_Human_Time.md",
+  "08_Oracle_Events.md",
+  "09_Rubrics.json"
+ ]
+}

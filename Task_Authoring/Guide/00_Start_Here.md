@@ -35,13 +35,13 @@ python3 -I Task_Authoring/skills/install.py
 (cd universe_export && python3 -I tools/grab.py status)
 
 # 3. Start the task: creates Task_Authoring/tasks/<label>/ from the template
-python3 -I Task_Authoring/tools/task_new.py david_kpi_scoreboard
+python3 -I Task_Authoring/tools/task_new.py task1_6b173b2b0052492dde2d3424
 
 # 4. Paste the assignment into tasks/<label>/00_Assignment.md (§5), then run it again
-python3 -I Task_Authoring/tools/task_new.py david_kpi_scoreboard
+python3 -I Task_Authoring/tools/task_new.py task1_6b173b2b0052492dde2d3424
 
 # 5. See what the persona can read at the slice
-python3 -I Task_Authoring/tools/visibility.py reach --task david_kpi_scoreboard
+python3 -I Task_Authoring/tools/visibility.py reach --task task1_6b173b2b0052492dde2d3424
 ```
 
 Steps 3 to 5 are what `/create-goal <label>` does. Then start `/create-scenario <label>` and
@@ -92,7 +92,9 @@ War Room. Never switch personas.
 ## 5 · The task folder and the assignment file
 
 Every task has its own folder, `Task_Authoring/tasks/<label>/`, and every command takes the label.
-A label is lower case, `<persona>_<short-topic>`, for example `david_kpi_scoreboard`.
+A label is `task<n>_<attempt id>`, lower case: a running number and the task's platform attempt ID,
+for example `task1_6b173b2b0052492dde2d3424`. You will build several tasks for the same persona, so
+the attempt ID, not the persona's name, is what tells them apart.
 
 Paste the "task assigned inputs" block from the task builder into `00_Assignment.md` exactly as it
 is shown, and add the attempt id from the task page on its own line:
@@ -109,7 +111,7 @@ normal 2–4 h · medium 4–15 h · long 20–50 h of manual human effort (no A
 🪤 Planted Failure Mode: Analysis — Analysis error
 Task Characteristic: Ambiguity
 🧩 Required Apps: Gmail, Slack
-Platform attempt ID: <the attempt id from the task page>
+Platform attempt ID: <the attempt id from the task page, the same one as in the label>
 ```
 
 Do not reword, reorder or tidy it. Lines the reader cannot place are printed as `NOT READ`, never

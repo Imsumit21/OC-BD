@@ -11,8 +11,11 @@ nothing and names no storyline, trap or answer.
 
 ## Steps
 
-1. **Label.** `<persona>_<short-topic>`, lower case, for example `david_kpi_scoreboard`. If the user
-   gave none, ask for one. Do not invent it from the assignment.
+1. **Label.** `task<n>_<attempt id>`, lower case, for example `task1_6b173b2b0052492dde2d3424`: a
+   running number and the task's platform attempt ID. Several tasks are built for the same
+   persona, so the persona's name does not tell them apart; the attempt ID does. If the user gave
+   no label, ask for the attempt ID and the number. Do not invent either. The same attempt ID goes
+   on the `Platform attempt ID:` line of `00_Assignment.md`.
 2. **Run the tool** from the workspace root:
 
    ```sh

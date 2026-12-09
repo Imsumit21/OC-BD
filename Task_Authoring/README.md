@@ -47,7 +47,7 @@ adding a skill. `--uninstall` removes only the links it made.
 ## Start a task
 
 ```
-/create-goal <label>            for example  /create-goal david_kpi_scoreboard
+/create-goal <label>            for example  /create-goal task1_6b173b2b0052492dde2d3424
 ```
 
 or `python3 -I Task_Authoring/tools/task_new.py <label>`.

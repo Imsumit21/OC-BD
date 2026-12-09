@@ -47,7 +47,7 @@ class Refused(Exception):
 def task_dir_for(label, tasks_dir=TASKS):
     if not LABEL.fullmatch(label or ""):
         raise Refused(f"'{label}' is not a usable label. Use lower-case letters, digits, '_' and '-', starting with a "
-                      "letter or digit, 2 to 64 characters: for example corey_workers_comp.")
+                      "letter or digit, 2 to 64 characters: for example task1_6b173b2b0052492dde2d3424.")
     return Path(tasks_dir) / label
 
 
