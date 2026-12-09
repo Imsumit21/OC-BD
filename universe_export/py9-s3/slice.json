@@ -1,0 +1,14 @@
+{
+ "slice": "s3",
+ "folder": "py9-s3",
+ "universe": "py9-s3",
+ "cutoff": "2023-04-12 15:00:00+00",
+ "started_utc": "2026-12-09T07:27:50+00:00",
+ "env": "34857:0",
+ "gmail_latest": "2023-04-12T14:31:20+00:00",
+ "server": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+ "params": {
+  "target_mb": 20,
+  "max_rows": 50000
+ }
+}

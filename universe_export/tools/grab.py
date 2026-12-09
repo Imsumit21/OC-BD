@@ -393,7 +393,7 @@ def rows_from_file(path):
         if isinstance(doc, dict):
             doc = doc.get("rows", [])
         return [next(iter(r.values())) if isinstance(r, dict) else r[0] for r in doc]
-    csv.field_size_limit(sys.maxsize)
+    csv.field_size_limit(min(sys.maxsize, 2**31 - 1))   # Windows: a C long is 32-bit
     with open(path, newline="", encoding="utf-8-sig") as fh:
         rows = [r[0] for r in csv.reader(fh) if r]
     return rows[1:] if rows and rows[0] == "j" else rows
