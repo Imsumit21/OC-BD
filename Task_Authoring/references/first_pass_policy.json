@@ -1,0 +1,6 @@
+{
+  "schema": "first-pass-policy-v1",
+  "constants": {
+    "promote_min_confirmations": 2
+  }
+}

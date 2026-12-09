@@ -52,8 +52,8 @@ The tool retrieves; it proposes no scenario.
 - **The local search ignores persona access.** A hit is evidence only once `visibility.py` says the
   persona can read it.
 - **Never run SQL against Universe Explorer.** The user runs queries there.
-- The decision map and analysis may be drafted with the user. **No prompt, Oracle Event or rubric
-  wording** is written here, including "example phrasings".
+- The decision map and analysis may be drafted with the user. Prompt, Oracle Event, rubric and
+  bucket wording belongs to the writing skills' `draft` forms, never here.
 - Prefer base data. Inject only what the storyline lacks (guideline 05).
 - The complexity and the planted failure mode live in the records, never in the prompt
   (guideline 02 section 1.3).

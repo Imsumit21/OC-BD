@@ -39,12 +39,11 @@ import register  # noqa: E402
 import rubric_check  # noqa: E402
 import task_precheck  # noqa: E402
 import taskfiles  # noqa: E402
-from common import LEARNINGS, REFERENCES, TASKS, TEMPLATE, UNIVERSE, norm, rel, write_text_atomic  # noqa: E402
+from common import AVERAGE_CAP, PASS_CAP, LEARNINGS, REFERENCES, TASKS, TEMPLATE, UNIVERSE, norm, rel, write_text_atomic  # noqa: E402
 from slicedb import SliceProblem  # noqa: E402
 
 FOLDER, VERIFIER, AUDIT = "07_Baseline_Trajectories", "10_Verifier_Results.md", "11_AllFail_Audit.md"
 ANALYSIS, SHEET = "Working_Files/10_Baseline_Analysis.md", "Working_Files/11_AllFail_Sheet.md"
-AVERAGE_CAP, PASS_CAP = 0.80, 0.26
 CHECKS = {
     "baseline.verifier_unreadable": ("baseline.average_reward", "structural"),
     "baseline.rows_unmatched": ("baseline.match_runs_by_content", "rule"),

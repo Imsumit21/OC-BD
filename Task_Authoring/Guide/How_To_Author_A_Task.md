@@ -34,7 +34,7 @@ flowchart TD
   I -.->|only when assigned or needed| F["/create-error-async · /create-reference-files<br/>(skipped by default)"]
   F --> PB
   I --> PB["/create-prompt-writing → 04 brief (facts only)"]
-  PB --> HP(["You write 04_Prompt.txt by hand"])
+  PB --> HP(["You write 04_Prompt.txt, or /draft it"])
   HP --> PC["/create-prompt-writing check"]
   PC -->|findings| HP
   PC --> EP{{"/injection + /prompt"}}
@@ -48,7 +48,7 @@ flowchart TD
   EH -->|FAIL| S
   EH --> BASE["PLATFORM · trigger 4 baseline rollouts<br/>2 Fable 5.2 + 2 GPT 6.2 Astra · do not wait"]
   BASE --> L["/create-oe-writing → 08 fact ledger (facts only)"]
-  L --> HO(["You type 08_Oracle_Events.md and the buckets"])
+  L --> HO(["You write or draft the OEs and buckets"])
   HO --> OC["/create-oe-writing check · /create-humantime"]
   OC -->|findings| HO
   OC --> EO{{"/oe"}}
@@ -79,16 +79,18 @@ run by you in the portal. After every hexagon, pass or fail, file its report wit
 PY-9 states the rule three times (guideline 02 section 2.1, guideline 11 section 2, guideline 04
 section 5): the prompt, the Oracle Events and the rubrics are written by you, with no model
 drafting or polishing. Prompts are screened for AI text, and the Oracle Events field blocks
-pasting. The earlier project's `draft` step does not exist here.
+pasting. Those portal rules still stand. This workspace, by team decision, permits disclosed
+drafting instead (owner rule O02, 2026-12-09): the writing skills' `draft` forms write the files
+openly, no disguise, and the portal's detector and QC risk is accepted.
 
 | Artifact | Written by | The pipeline's part |
 |---|---|---|
 | Decision map, evidence dossier, record list | **You and Claude together** | `/create-scenario` retrieves and checks visibility; you choose the scenario and the trap |
 | Injection SQL (`01_Universe_Inject.sql`), changelog | **Claude may draft; you run it** | `/create-injection` lints it against the slice and previews what the agent will find |
-| **Prompt** (`04_Prompt.txt`) | **You, by hand** | `/create-prompt-writing` gives the brief; `check` reports defects with the rule behind each. No wording is suggested |
-| **Oracle Events** (`08_Oracle_Events.md`) | **You, typed** | `/create-oe-writing` gives a verified fact ledger; `check` reports defects |
-| **Time buckets** (`05_Human_Time.md` and the `Time:` lines) | **You, typed** | `/create-humantime` does the arithmetic and reports it; it never tunes a bucket |
-| **Rubric criteria** (`09_Rubrics.json`) | **You, in the Criteria Builder** | `/create-rubric-writing` lists the gradable facts; `check` reports defects row by row |
+| **Prompt** (`04_Prompt.txt`) | **You, by hand, or the `draft` form (O02)** | `/create-prompt-writing` gives the brief, `draft` writes the file openly, `check` reports defects with the rule behind each |
+| **Oracle Events** (`08_Oracle_Events.md`) | **You, typed, or the `draft` form (O02)** | `/create-oe-writing` gives a verified fact ledger, `draft` writes the file openly, `check` reports defects |
+| **Time buckets** (`05_Human_Time.md` and the `Time:` lines) | **You, typed, or the `draft` form (O02)** | `/create-humantime` writes them on `draft`, does the arithmetic and reports it; it never tunes a bucket |
+| **Rubric criteria** (`09_Rubrics.json`) | **You, in the Criteria Builder, or typed from the `draft` form (O02)** | `/create-rubric-writing` lists the gradable facts, `draft` writes the rows, `check` reports defects row by row |
 | All-fail ratings (`11_AllFail_Audit.md`) | **You** | `/create-allfail` lays out the evidence for each row |
 | Run analysis, difficulty numbers, the status of every review | **The pipeline** | `/create-hardening`, `/create-difficulty`, `/task-status` |
 
@@ -106,6 +108,11 @@ pasting. The earlier project's `draft` step does not exist here.
 | After the verifier | `task_baseline.py <label>` | Reward per run with the parent cascade, the average, pass@1, the all-fail sheet |
 | After every portal round | `task_report.py <file> --task <label>` | The report stored unchanged; its findings matched to rules; the local check paired with the verdict |
 | After any edit | `gate.py <label>` | Which passes still stand, and the next step |
+| Attesting a stage | `stage_evidence.py <label> <stage> make` · `validate` | Content-addressed attestation of a stage's check (Rule H: WARN only, the hash gate stays the source of truth) |
+| Certifying a stage | `stage_gate.py <label> <stage> --paste` | The chain and the Self-review; on a LOCAL PASS pastes the block under `## Self-review` in `Working_Files/self_review/<stage>.md` |
+| First-pass checks | `first_pass_controls.py <stage> <label>` · `modes` | The stage's first-pass checks at their register mode; a broken check never takes the gate down |
+| Final-state visibility | `visibility.py check-sql --task <label> [--load-bearing ids.txt]` | Every decision-map record judged in its final state; never a guessed yes |
+| Resolving a person | `entity.py <label> resolve "<query>"` · `collisions` | The join ladder: exact email, exact name, name plus localpart; never numeric tokens |
 | After a task | `backtest.py report` · `learnings.py check` | How often each local check agreed with the portal; lessons still to write |
 
 ## Stage by stage
@@ -118,20 +125,23 @@ pasting. The earlier project's `draft` step does not exist here.
 | 2a | Friction *(only for Error Recovery or Async Tool Calls)* | `/create-error-async <label>`; select the async tool on Async Wait Configuration if the task is Async | The fallback or wait path exists in the data; no forced error on a tool whose access denial matters | Step 1 |
 | 2b | Files *(only when the scenario needs one)* | `/create-reference-files <label>`; upload in the builder | Every fact in the file holds at the slice clock; the file does not give the answer | Drop the file |
 | 3 | Prompt writing (prep) | `/create-prompt-writing <label>` | You have read the brief | Step 1 or 2 if the brief shows a gap |
-| 3w | **Prompt** | You write `04_Prompt.txt`, every word | | |
+| 3w | **Prompt** | You write `04_Prompt.txt`, every word, or `draft` writes it openly | | |
 | 3c | Prompt check | `/create-prompt-writing <label> check` | No finding left that you have not fixed or deliberately kept; Claude's reading finds one defensible answer | Step 3w; step 2 if the defect is in the data |
+| 3g | Certify and attest | `stage_gate.py <label> prompt --paste`; `stage_evidence.py <label> prompt make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/prompt.md` and the attestation is current | Step 3w |
 | 3e | Evals | `/injection`, then `/prompt`; ask the four self-check questions of guideline 04 section 4 in the portal chat first | PASS, or NON-FAIL with a complete run; pass screens saved | `/prompt` FAIL → fix the root, usually in the data (step 2), not by adding rules to the prompt |
 | 4 | Pre-check | Platform: 1 Fable 5.2 and 1 GPT 6.2 Astra run at max effort; save both files in `06_PreCheck_Trajectories/`; `/create-hardening <label>` | Both runs finished and clean; at least one model fell for the trap on substantive work | Step 1 and 2: deepen the trap in the universe, then `/injection` → `/prompt` → pre-check again |
 | 4e | Hardness | `/hardness` with the run files attached | PASS or NON-FAIL; pass screen saved | Step 1 |
 | 5 | Baseline | Platform: trigger 2 Fable 5.2 and 2 GPT 6.2 Astra rollouts; **click Next, do not wait** | Triggered | |
 | 6 | Oracle Event writing (prep) | `/create-oe-writing <label>` (while the baseline runs) | Every record in the ledger found and readable by the persona | Step 1 or 2 for a record that is missing or unreadable |
-| 6w | **Oracle Events** | You type `08_Oracle_Events.md` (pasting is blocked in the builder) | | |
+| 6w | **Oracle Events** | You type `08_Oracle_Events.md`, or `draft` writes it openly (pasting is still blocked in the builder, so a draft is retyped) | | |
 | 6c | OE check | `/create-oe-writing <label> check` | No finding left; Claude's reading finds the path complete and every `Expected:` value in the ledger | Step 6w |
-| 7 | Human time | You type the buckets; `/create-humantime <label>` | Every OE in exactly one block; the stated total is the sum; the midpoint is inside the horizon | Regroup honestly, or change the scenario; never tune a bucket |
+| 6g | Certify and attest | `stage_gate.py <label> oe --paste`; `stage_evidence.py <label> oe make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/oe.md` and the attestation is current | Step 6w |
+| 7 | Human time | You type the buckets, or `draft` writes them; `/create-humantime <label>` | Every OE in exactly one block; the stated total is the sum; the midpoint is inside the horizon | Regroup honestly, or change the scenario; never tune a bucket |
 | 7e | Eval | `/oe` | PASS; pass screen saved | Step 6w or 7 |
 | 8 | Rubric writing (prep) | `/create-rubric-writing <label>` | You have read the gradable facts | |
-| 8w | **Criteria** | You write them in the Criteria Builder; copy View Rubrics JSON into `09_Rubrics.json` | | |
+| 8w | **Criteria** | You write them in the Criteria Builder (or type the `draft` rows); copy View Rubrics JSON into `09_Rubrics.json` | | |
 | 8c | Rubric check | `/create-rubric-writing <label> check` | No finding on a parent; no negative row; the tally inside the V3 caps; a row that passes only if the agent avoided the planted failure mode | Step 8w |
+| 8g | Certify and attest | `stage_gate.py <label> rubric --paste`; `stage_evidence.py <label> rubric make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/rubric.md` and the attestation is current | Step 8w |
 | 8e | Eval | `/rubric` | PASS or NON-FAIL; pass screen saved | Step 8w |
 | 9 | Verifier | Platform: confirm all 4 rollouts finished with no errors, run Run Verifiers — Baseline once; save the run files in `07_Baseline_Trajectories/`, paste the results into `10_Verifier_Results.md` | All 4 completed | Re-run an errored rollout |
 | 10 | All-fails | `/create-allfail <label>`; rate each row on Rate All-Fail Rubrics — BASELINE and in `11_AllFail_Audit.md` | Every all-fail row audited; fewer than 2 invalid (aim for none) | Step 8w for a broken row, then `/rubric` and the verifier again |
@@ -162,6 +172,46 @@ you can. Reviews are deterministic; do not re-run one unchanged.
 | NON-FAIL with a complete run | `/injection`, `/prompt`, `/hardness`, `/rubric` |
 | NON-FAIL on `/oe` | Unsettled. Guideline 11 says `/oe` returns only PASS or FAIL; the `/oe` review skill can score a middle value. `/task-report` records it as stated and marks it unknown; ask a QM |
 | FAIL | nothing: a hard block with no override |
+
+## Self-review, stage gates and attestations
+
+Every stage ends with a Self-review, a certification, and an attestation, all of them local. They
+live in `Working_Files/` only: none of this text is ever pasted into the task builder, the Eval
+Portal chat, or a submitted file, and a gate block is labelled `LOCAL, not a portal verdict` for
+exactly that reason.
+
+- **Self-review** (`Working_Files/self_review/<stage>.md`, one file per stage): the strongest case
+  that each PASS judgement is wrong and each FAIL judgement is a false positive, each resolved
+  with a record pointer. The minimum is object-derived, not word-counted: one counter-reading per
+  decision-map record, per Oracle Event `Expected:` value, and per rubric parent row, each naming
+  an id that resolves in the slice or the replay. For a drafted file, only counter-readings by a
+  reviewer other than the drafter count. Re-verified values are compared with the fact ledger
+  mechanically.
+- **Stage gate** (`python3 -I Task_Authoring/tools/stage_gate.py <label> <stage> [--paste]`):
+  certifies the stage's own local check against the current bytes, checks the chain (an upstream
+  stage's pasted block must exist and still match the bytes on disk) and the Self-review. On a
+  LOCAL PASS, `--paste` writes the block under `## Self-review` in
+  `Working_Files/self_review/<stage>.md`. The block never appears in a submitted file, and pasting
+  it never changes any artifact's hash.
+- **Attestation** (`python3 -I Task_Authoring/tools/stage_evidence.py <label> <stage> make`):
+  a content-addressed record of the check verdict and the sha256 of the files it read, addressed
+  by the sha256 of its own body. `/task-status` reads attestations as a second channel and only
+  ever adds a WARN line from them (Rule H): the hash gate stays the source of truth, and a stale
+  or missing attestation never blocks.
+
+## Repair protocol after a report
+
+File the report with `/task-report` first, before any edit. Then fix like this:
+
+1. Paste the report's Fix List text unchanged into `Working_Files/repairs/<review>_r<round>.md`;
+   do not paraphrase it.
+2. Never rewrite a row the reviewer passed. The one exemption: a row the all-fail audit finds
+   invalid is fixed, not justified (`/create-difficulty` states it the same way).
+3. Re-check only the rows you touched.
+4. Sweep every sibling of a defect in the same round: a wording defect found in one prompt line
+   is looked for in the Oracle Events and the rubric before you run anything again.
+5. Re-run the review only on the edited files; a review is deterministic, so never re-run one
+   unchanged.
 
 ## The re-run cascade
 

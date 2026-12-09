@@ -44,7 +44,7 @@ A per-case instruction added to the prompt to settle a fork clears Unique Ground
 After a FAIL, change only what the report marks FAIL or Major, and fix every sibling of the same family (same template, author, thread or kind of write) in the same round.
 
 - Seen: Fixing one finding per family per round produced 10 to 14 rounds on several tasks.
-- PY-9: carries over. In PY-9 the report's fix text is never pasted into the prompt, Oracle Events or rubrics: those are reworded by hand.
+- PY-9: carries over. In PY-9 the report's fix text is never pasted into the prompt, Oracle Events or rubrics: those are reworded by hand, or fixed in the matching writing skill's `draft` form (owner rule O02).
 - Source: `~/Source/Outlier/OC/Task_Authoring/setup/GEN_EXECUTION.md:285`
 
 ### L04 · injection · Search the whole universe before seeding a fact
@@ -622,6 +622,38 @@ Difficulty forecasts were wrong in both directions; aim several points under the
 - Seen: Predicted 78 to 93% and observed 40.5% on one task; predicted 72% and observed about 90% on another.
 - PY-9: adapted. For PY-9's 80% cap, aim near 72%.
 - Source: `~/Source/Outlier/OC/learnings:994-1002`
+
+### L91 · design · A stage certificate carries a LOCAL pass block
+
+The pipeline's stage gate certifies each stage with a LOCAL pass block pasted under a Self-review heading in a Working_Files file; the block says LOCAL, not a portal verdict, and no block is ever pasted into a submitted file or the portal.
+
+- Seen: The earlier project's stage_gate --paste ran after every stage; the pasted block was the handoff contract between stages.
+- PY-9: adapted. The additive model (Rule H): the hash gate stays the source of truth, and pasted blocks live in Working_Files/self_review/<stage>.md.
+- Source: `~/Source/Outlier/OC/Task_Authoring/tools/stage_gate.py (paste_block, render)`
+
+### L92 · design · The stage chain must be current
+
+A stage's gate refuses when an upstream stage has no pasted PASS block, or its block's file hashes are stale.
+
+- Seen: The earlier project's chain check blocked handoff on a stale upstream block in every release-gate run.
+- PY-9: adapted. The stages are the five reviews (injection, prompt, hardness, oe, rubric) and the hashes are raw sha256 of the reviewed files.
+- Source: `~/Source/Outlier/OC/Task_Authoring/tools/stage_gate.py (chain, own_paste)`
+
+### L93 · design · Every stage writes a Self-review
+
+Every stage artifact carries a Self-review: the strongest case each PASS judgement fails and each FAIL judgement is wrong, resolved with record pointers.
+
+- Seen: The earlier project's review checks enforced a per-stage counter-reading minimum.
+- PY-9: adapted. The Self-review lives in Working_Files/self_review/<stage>.md, never in a submitted file; the minimum is object-derived (one entry per decision-map record, per Oracle Event Expected value and per rubric parent) and ships as a WARN until backtested.
+- Source: `~/Source/Outlier/OC/Task_Authoring/playbooks/04_Prompt_Writing.md (Self-review)`
+
+### L94 · prompt · The prompt never repeats the trap's wording
+
+A prompt that shares a run of words with the trap lines of the decision map leaks the answer; the trap lines stay in the map, never in the prompt.
+
+- Seen: The earlier project's prompt QC case set carried trap_hint_or_riddle; prompts that paraphrased the planted failure mode were capped.
+- PY-9: adapted. A word-sequence overlap check between 04_Prompt.txt and the trap lines of Working_Files/01_Decision_Map.md ships as a WARN.
+- Source: `~/Source/Outlier/OC/Evals/references/rules/prompt_qc_cases.json (trap_hint_or_riddle)`
 
 ## Not carried over
 

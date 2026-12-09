@@ -99,7 +99,7 @@ class Seeded(unittest.TestCase):
                 self.assertEqual(rule["source"]["doc"], "Docs/Owner_Rules/OWNER_RULES.md", rule["id"])
                 self.assertEqual(rule["severity"], "unstated", rule["id"])
         self.assertEqual(set(origins), {"py9-guideline", "py9-review-skill", "prior-project", "owner"})
-        self.assertEqual(origins["owner"], 1)
+        self.assertEqual(origins["owner"], 2)
         self.assertEqual(origins["py9-guideline"], 230)
         text = (REFERENCES / "Docs/Prior_Pipeline/LESSONS.md").read_text(encoding="utf-8")
         self.assertIn("PY-9 wins every disagreement", text)

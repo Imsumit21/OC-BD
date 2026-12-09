@@ -137,6 +137,24 @@ class Run(TempCase):
         self.assertEqual((result["verdict"], result["predicts"]), ("PASS", "PASS"))
         self.assertIn("cannot see whether the ask has one answer", (self.task / prompt_check.REPORT).read_text(encoding="utf-8"))
 
+    def test_the_trap_overlap_check_fires_only_when_the_prompt_repeats_trap_wording(self):
+        map_file = self.task / taskfiles.DECISION_MAP
+        map_file.parent.mkdir(parents=True, exist_ok=True)
+        map_file.write_text("1. The ask\nsettled by one answer\n\n2. Where the records are\n3. What they hold\n"
+                            "4. The trap\nstaffing scoreboard test numbers quietly doubled\n"
+                            "5. What must not appear\nscoreboard recount\n", encoding="utf-8")
+        (self.task / "04_Prompt.txt").write_text("the staffing scoreboard test numbers quietly doubled last week\n", encoding="utf-8")
+        result = self.run_it()
+        self.assertIn("prompt.trap_overlap", {f["check"] for f in result["findings"]})
+        (self.task / "04_Prompt.txt").write_text(PLAIN, encoding="utf-8")
+        result = self.run_it()
+        self.assertNotIn("prompt.trap_overlap", {f["check"] for f in result["findings"]})
+
+    def test_trap_overlap_is_silent_without_a_decision_map(self):
+        (self.task / "04_Prompt.txt").write_text("the staffing scoreboard test numbers quietly doubled\n", encoding="utf-8")
+        result = self.run_it()
+        self.assertNotIn("prompt.trap_overlap", {f["check"] for f in result["findings"]})
+
     def test_the_brief_states_the_assignment_and_holds_no_prompt(self):
         before = _support.TempCase.tree(self, self.task)
         self.run_it(brief_only=True)
@@ -150,6 +168,23 @@ class Run(TempCase):
         after = _support.TempCase.tree(self, self.task)
         self.assertEqual(set(after) - set(before), {prompt_check.BRIEF})
         self.assertEqual(after["04_Prompt.txt"], before["04_Prompt.txt"])
+
+    def test_the_brief_carries_what_is_written_under_each_decision_map_line(self):
+        path = self.task / taskfiles.DECISION_MAP
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# Decision map\n\nFive lines.\n\n"
+                        "1. **Question and action** (what gets written where):\n\n   One post in #general.\n\n"
+                        "2. **Deciding facts**: on the same line\n   - 8 of 10, missed\n\n"
+                        "## Still to confirm\n\n- nothing\n\n"
+                        "## Records\n\nslack.slack_messages  abc  # a record\n", encoding="utf-8")
+        self.run_it(brief_only=True)
+        brief = (self.task / prompt_check.BRIEF).read_text(encoding="utf-8")
+        self.assertIn("1. **Question and action** (what gets written where):", brief)
+        self.assertIn("   One post in #general.", brief)                     # the answer sits under the numbered line
+        self.assertIn("   - 8 of 10, missed", brief)
+        self.assertNotIn("Five lines.", brief)                              # nothing from before the first numbered line
+        self.assertNotIn("nothing", brief.split("## Rules the /prompt review applies")[0].split("```text")[1])
+        self.assertNotIn("slack.slack_messages  abc", brief)                # and nothing from the sections after them
 
     def test_a_task_whose_assignment_is_not_ready_is_refused(self):
         context = self.task / taskfiles.CONTEXT

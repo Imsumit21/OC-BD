@@ -30,10 +30,12 @@ reference for the folder.
 
 ## Who writes what
 
-The prompt, the Oracle Events, the rubrics and the time buckets are written by you, by hand. That
-is the project's rule, and prompts are screened for AI text. For those the pipeline supplies
-verified facts before you write and a check after. No tool here opens them for writing, and the
-tests prove it. It drafts and checks everything else, including the injection SQL.
+The prompt, the Oracle Events, the rubrics and the time buckets are written by you, or drafted
+openly by the writing skills' `draft` forms (owner rule O02: disclosed, undisguised, and the
+portal's detector and QC risk is the team's). For those the pipeline supplies verified facts
+before they are written and a check after. The check tools themselves never open them for writing,
+and the tests prove it. The pipeline drafts and checks everything else, including the injection
+SQL.
 
 ## Set up once
 
@@ -99,10 +101,16 @@ commands are in `Guide/Manual_Commands.md`.
 | 11 | `/create-difficulty <label>` | `task_baseline.py` | Reward per run, the average, pass@1 | |
 | any | `/task-report <file>` | `task_report.py` | Files a portal report; run after every round | |
 | any | `/task-status <label>` | `gate.py`, `backtest.py` | Which passes still stand, and the next step | |
+| any | `stage_evidence.py <label> <stage> make` | `stage_evidence.py` | Content-addressed attestation of a stage's check (Rule H: WARN only) | |
+| any | `stage_gate.py <label> <stage> --paste` | `stage_gate.py` | The chain and the Self-review; pastes the LOCAL block on a pass | |
+| any | `first_pass_controls.py <stage> <label>` | `first_pass_controls.py` | First-pass checks at their register mode | |
+| any | `visibility.py check-sql --task <label>` | `visibility.py` | Final-state visibility of every decision-map record | |
+| any | `entity.py <label> resolve "<query>"` | `entity.py` | The person join ladder over the slice's Slack users | |
 | last | `/task-archive <label>` | `task_archive.py` | Moves the task to `tasks/_completed/` and opens its section in `LEARNINGS.md` | |
 
-Steps 5 and 9 are platform steps (trigger the baseline; run the verifier). There is no `draft`
-form: the prompt, the Oracle Events, the buckets and the criteria are written by you.
+Steps 5 and 9 are platform steps (trigger the baseline; run the verifier). The writing skills'
+`draft` forms write the prompt, the Oracle Events, the buckets and the criteria openly (owner rule
+O02); the portal's detector and QC risk is the team's.
 
 Every tool is also a plain command: `python3 -I Task_Authoring/tools/<tool> <label>`. Each writes
 its result to `tasks/<label>/Working_Files/` and a JSON record to `Working_Files/checks/`.

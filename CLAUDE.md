@@ -7,10 +7,13 @@ Pipeline design and build order: `Task_Authoring/PLAN.md`.
 
 - **Slice first.** Every task is on one slice (S1–S5). Read it from the task's `00_Assignment.md`;
   if it is missing, ask. Never infer it. Use only that slice's data.
-- **Human-written files.** Never draft, rewrite or polish `04_Prompt.txt`, `08_Oracle_Events.md`,
-  `09_Rubrics.json` or the typed human-time buckets. For these, supply verified facts and review
-  what the user wrote; say what is wrong and why, and let the user reword it. Injection SQL, the
-  decision map and analysis may be drafted.
+- **Disclosed AI drafting.** `04_Prompt.txt`, `08_Oracle_Events.md`, `09_Rubrics.json` and the
+  time buckets may be drafted by Claude in this pipeline, openly and without disguise (owner rule
+  O02 in `Task_Authoring/references/Docs/Owner_Rules/OWNER_RULES.md`). A draft still follows every
+  other rule: no em dashes, absolute dates, the task builder's line formats, the required apps. The
+  Eval Portal's detector and QC (guidelines 07 and 12) still screen the submitted text; that risk
+  is the team's, accepted. Never disguise a draft or reword it to game the detector. Injection
+  SQL, the decision map and analysis may be drafted as before.
 - **Never run SQL against Universe Explorer.** The user runs queries there. Local lookups use the
   slice's `search.sqlite`, which is read-only.
 - **The local search ignores persona access.** Before relying on a record, check the persona can
@@ -33,10 +36,10 @@ earlier project. In order: `/create-goal`, `/create-scenario`, `/create-injectio
 `/create-allfail`, `/create-difficulty`; then `/task-report` (after every portal round),
 `/task-status` (after any edit) and `/task-archive`. Keep these names: do not rename a skill.
 
-The three writing skills have two forms: the bare command prepares facts, `check` checks what the
-user wrote. There is no `draft` in PY-9; a request for one is answered with the facts and the
-reason. A local check's PASS means its mechanical checks found nothing, never that the portal will
-pass the file. The contributor guide is `Task_Authoring/Guide/` (`00_Start_Here.md` first).
+The three writing skills have three forms: the bare command prepares facts, `draft` writes the
+file openly (owner rule O02), and `check` checks what was written. A local check's PASS means its
+mechanical checks found nothing, never that the portal will pass the file. The contributor guide
+is `Task_Authoring/Guide/` (`00_Start_Here.md` first).
 
 ## Looking things up
 

@@ -17,13 +17,15 @@ without the official `Evals/` package, learning the platform's rules from its re
 
 ## What is different from the OC pipeline
 
-1. **You write the prompt, the Oracle Events and the rubrics.** The OC bundle kept a "local
-   exception" that let a model draft them. PY-9 states the rule three times (workflow 2.1, portal
-   guide §2, failure-mode guide §5), screens every prompt with an AI-text detector, and blocks
-   pasting into the OE field. So for those three files the pipeline prepares (verified facts,
-   coverage lists, structure rules) and checks (lints and reviews of what you wrote). It does not
-   draft or reword them. Everything else is assisted: research, the decision map, trap design,
-   injection SQL, time-bucket arithmetic, trajectory analysis, the all-fail audit.
+1. **The prompt, the Oracle Events, the rubrics and the time buckets are drafted openly.** PY-9
+   states the authorship rule three times (workflow 2.1, portal guide §2, failure-mode guide §5),
+   screens every prompt with an AI-text detector, and blocks pasting into the OE field. Those
+   portal rules stand. By team decision (owner rule O02, 2026-12-09) this workspace drafts the
+   four files anyway, disclosed and undisguised, and accepts the detector and QC risk. The writing
+   skills' `draft` forms write them; the lints and reviews still check them, and the AI-text signal
+   findings act as the risk report. Everything else is assisted as before: research, the decision
+   map, trap design, injection SQL, time-bucket arithmetic, trajectory analysis, the all-fail
+   audit.
 2. **The universe is a local database, not unpacked bundles.** `universe_export/` downloads a slice
    and builds `search.sqlite`. Every lookup, ID check and visibility check runs against that file.
 3. **Five slices instead of two dates.** The slice is read from the assignment and never guessed;
@@ -42,11 +44,11 @@ They follow the four official stages (guideline 02). Each command writes into th
 | 1 | `/create-scenario` | Researches the storyline in the slice database: storyline hits with record ids, which of them the persona can see, base contradictions nearby, and the guideline's playbook for the assigned failure mode. Writes `01_Evidence_Dossier.md` and the 5-line `01_Decision_Map.md` | Choose the scenario and trap | |
 | 2 | `/create-injection` | Lints `01_Universe_Inject.sql` (Claude may draft it): real tables and columns, id conventions, every time on or before the slice clock, parents before replies, persona reachability, no Linear or Calendar in S1–S2, no stub bodies. Replays it in memory on top of the slice's rows, twice, to show what the agent will find and that a second run changes nothing | Run it in the Explorer, check `_changelog`, Save & Next | `/injection` |
 | 2a, 2b | `/create-error-async`, `/create-reference-files` | Skipped by default. The rules an Error Recovery or Async task, or an attachment, brings | Select the async tool; upload the file | |
-| 3 | `/create-prompt-writing`, then `check` | Brief: what the ask must settle, absolute dates, what must not appear. Check: lints `04_Prompt.txt` (relative dates, tool names, meta terms, Markdown, ids, answer-key clauses, the AI-syntax cluster signals); Claude reads it for a single ground truth | **Write `04_Prompt.txt`** | `/injection` + `/prompt` |
+| 3 | `/create-prompt-writing`, then `check` | Brief: what the ask must settle, absolute dates, what must not appear. Draft: writes `04_Prompt.txt` openly from the brief (O02). Check: lints `04_Prompt.txt` (relative dates, tool names, meta terms, Markdown, ids, answer-key clauses, the AI-syntax cluster signals, which act as the risk report); Claude reads it for a single ground truth | **Write `04_Prompt.txt` or `draft`** | `/injection` + `/prompt` |
 | 4 | `/create-hardening` | Reads the two pre-check trajectories: which records each model opened and at which call, what it wrote, what taints the run | Run both pre-checks, download the JSON | `/hardness` |
-| 6 | `/create-oe-writing`, then `check` | Fact ledger: every decision-map record's location, author, date, visibility and exact text, from the database plus your SQL. Check: format, `Expected:` lines, every required app covered, no non-actions, cited ids | **Write `08_Oracle_Events.md`** | |
-| 7 | `/create-humantime` | The bucket arithmetic: every OE in one block, the sums, the stated total, the midpoint inside the horizon | **Write `05_Human_Time.md`** | `/oe` |
-| 8 | `/create-rubric-writing`, then `check` | List of gradable facts from your OEs. Check: Option A structure (weight-0 parents, one-layer children that start with the parent action and name the container), weights 1/3/5, positive-only rows, no vague exemplars, the V3 QC bar tally | **Write the rubrics; paste `09_Rubrics.json`** | `/rubric` |
+| 6 | `/create-oe-writing`, then `check` | Fact ledger: every decision-map record's location, author, date, visibility and exact text, from the database plus your SQL. Draft: writes `08_Oracle_Events.md` openly from the ledger (O02). Check: format, `Expected:` lines, every required app covered, no non-actions, cited ids | **Write `08_Oracle_Events.md` or `draft`** | |
+| 7 | `/create-humantime` | The bucket arithmetic: every OE in one block, the sums, the stated total, the midpoint inside the horizon. Draft: writes `05_Human_Time.md` openly from the OE Time lines (O02) | **Write `05_Human_Time.md` or `draft`** | `/oe` |
+| 8 | `/create-rubric-writing`, then `check` | List of gradable facts from your OEs. Draft: writes the criteria rows for the builder (O02). Check: Option A structure (weight-0 parents, one-layer children that start with the parent action and name the container), weights 1/3/5, positive-only rows, no vague exemplars, the V3 QC bar tally | **Write the rubrics (or type the draft); paste `09_Rubrics.json`** | `/rubric` |
 | 10 | `/create-allfail` | Binds the verifier's rows to the rubric and writes an audit sheet for every all-fail row | Run the verifier, rate the all-fails | |
 | 11 | `/create-difficulty` | Completed runs, average weighted reward with the parent cascade, pass@1 | Confirm the difficulty check | |
 | any | `/task-report <file>` | Files a portal report into the task, reads its verdict and findings, matches them to the rule register, and lists anything new | Save each report | |

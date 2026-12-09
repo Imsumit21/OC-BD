@@ -115,7 +115,8 @@ python3 -I $T/register.py show universe.slack_file_bytes
 python3 -I $T/prompt_check.py <label> --brief    # writes Working_Files/04_Prompt_Brief.md
 ```
 
-Then you write `04_Prompt.txt`, by hand.
+Then you write `04_Prompt.txt`, by hand, or `/create-prompt-writing <label> draft` writes it
+openly from the brief (owner rule O02).
 
 ## 3c · Prompt check · `/create-prompt-writing check`
 
@@ -150,7 +151,8 @@ with steps 6 to 8 while they run.
 python3 -I $T/oe_check.py <label> --ledger       # writes Working_Files/08_Fact_Ledger.md
 ```
 
-Then you type `08_Oracle_Events.md`:
+Then you type `08_Oracle_Events.md`, or `/create-oe-writing <label> draft` writes it openly from
+the ledger (owner rule O02):
 
 ```text
 OE <n> <what the step does and where to look>
@@ -167,7 +169,8 @@ python3 -I $T/oe_check.py <label> --json
 
 ## 7 · Human time · `/create-humantime`
 
-You type the work blocks and totals in `05_Human_Time.md`:
+You type the work blocks and totals in `05_Human_Time.md`, or `/create-humantime <label> draft`
+writes them from the Oracle Events' Time lines (owner rule O02):
 
 ```text
 OE <n> → Bucket <A–F>
@@ -267,6 +270,69 @@ python3 -I $T/backtest.py report                             # how often each lo
 python3 -I $T/backtest.py promote <check id>                 # make a warning blocking, if the record supports it
 python3 -I $T/backtest.py demote <check id> --because "<reason>"
 ```
+
+## Attesting a stage · `stage_evidence.py`
+
+A content-addressed, immutable attestation of a stage's local check (port plan, Phase 1). `make`
+snapshots the stage's check record plus the sha256 of exactly the files its portal review covers;
+the record's file name is the sha256 of its own body, so any later edit shows as a mismatch.
+Identity is the label, never a path; staleness is hash-only. `/task-status` reads the records as
+plain JSON and only ever adds a WARN line from them (Rule H): the hash gate stays the source of
+truth, and a stale or missing attestation never blocks.
+
+```sh
+python3 -I $T/stage_evidence.py <label> injection make        # stages: injection, prompt, hardness, oe, rubric
+python3 -I $T/stage_evidence.py <label> injection validate
+python3 -I $T/stage_evidence.py <label> injection show
+```
+
+## Stage gates · `stage_gate.py`
+
+The local certification of one stage: the stage's own check against the current bytes, the chain
+(every upstream stage's pasted LOCAL block must still match the bytes on disk), and the
+Self-review in `Working_Files/self_review/<stage>.md`. On a LOCAL PASS, `--paste` writes the block
+under `## Self-review` there. A block is labelled `LOCAL, not a portal verdict` and is never
+pasted into a submitted file or the portal chat.
+
+```sh
+python3 -I $T/stage_gate.py <label> prompt --paste
+python3 -I $T/stage_gate.py <label> prompt --list
+```
+
+## First-pass controls · `first_pass_controls.py`
+
+Runs the stage's first-pass checks (for now, the gate's own three checks) at the mode the register
+gives them: a WARN until `backtest.py promote` has earned them `block`. A broken first-pass tool
+never takes the gate down.
+
+```sh
+python3 -I $T/first_pass_controls.py prompt <label>
+python3 -I $T/first_pass_controls.py modes
+```
+
+## Final-state visibility · `visibility.py check-sql`
+
+Replays `01_Universe_Inject.sql` once in memory and judges every decision-map record in its final
+state, against the persona's access: the seeded row when the SQL touches the record, the base row
+otherwise. Never a guessed yes: recipient-only mail, base-only ACL paths and unapplied statements
+answer UNSURE with a reason. Refuses unless `checks/inject.json` read exactly the current SQL
+bytes, and flags `_changelog` ids the current SQL does not produce (residue from an earlier run).
+
+```sh
+python3 -I $T/visibility.py check-sql --task <label> --load-bearing Working_Files/load_bearing.txt
+```
+
+## Entities · `entity.py`
+
+Resolves a person across the slice's Slack users by the join ladder: exact email, then exact name,
+then name-plus-email-localpart; never joins on numeric tokens.
+
+```sh
+python3 -I $T/entity.py <label> resolve "David A. Black"
+python3 -I $T/entity.py <label> collisions
+```
+
+
 
 ## Tests
 

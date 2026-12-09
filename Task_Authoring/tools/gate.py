@@ -38,7 +38,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import injectsql  # noqa: E402
 import taskfiles  # noqa: E402
-from common import TASKS, WORKSPACE, read_json, sha256_file  # noqa: E402
+from common import AVERAGE_CAP, PASS_CAP, TASKS, WORKSPACE, read_json, sha256_bytes, sha256_file  # noqa: E402
 
 SQL, PROMPT, TIME, OE, RUBRIC = taskfiles.ARTIFACTS
 REVIEWS = (
@@ -49,6 +49,48 @@ REVIEWS = (
     ("rubric", "rubric", [SQL, PROMPT, RUBRIC], RUBRIC),
 )
 INDEX = "Working_Files/portal_reports.json"
+EVIDENCE = "Working_Files/stage_evidence"
+
+
+def _evidence_states(task_dir, on_disk):
+    """The attestation state per review, read as plain JSON (Rule H: a second channel, WARN only).
+
+    None when the folder is absent, so the status output stays byte-identical to the no-evidence
+    world. A record is current only when its per-file sha256 values equal the bytes on disk for
+    exactly the files this review's cascade lists. Lookup is by content, never by newest record;
+    the record's id is recomputed from its body, so a forged body cannot pass."""
+    folder = Path(task_dir) / EVIDENCE
+    index_path = folder / "index.json"
+    if not index_path.is_file():
+        return None
+    try:
+        index = read_json(index_path)
+    except (OSError, ValueError):
+        return {review: {"state": "corrupt", "records": 0, "evidence_id": None} for review, *_ in REVIEWS}
+    out = {}
+    for review, _stage, depends, _own in REVIEWS:
+        entries = [e for e in index.get("entries", []) if e.get("stage") == review]
+        disk = {name: on_disk.get(name) for name in depends}
+        mine, corrupt = [], False
+        for entry in entries:
+            record = folder / f"{entry.get('evidence_id')}.json"
+            if not record.is_file():
+                corrupt = True
+                continue
+            try:
+                body = read_json(record)
+                eid = sha256_bytes(json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+            except (OSError, ValueError):
+                corrupt = True
+                continue
+            if eid != record.name[:64]:
+                corrupt = True
+            else:
+                mine.append((eid, body))
+        current = next((eid for eid, body in mine if body.get("files") == disk), None)
+        state = "corrupt" if corrupt else "current" if current else "stale" if mine else "none"
+        out[review] = {"state": state, "records": len(mine), "evidence_id": current}
+    return out
 
 
 def has_injection(task_dir):
@@ -101,8 +143,13 @@ def status(label, tasks_dir=TASKS):
             next_step = what
     baseline = taskfiles.load_check(task_dir, "baseline")
     numbers = (baseline or {}).get("statistics")
-    baseline_ok = bool(numbers) and numbers["average"] <= 0.80 + 1e-9 and numbers["pass_at_1"] <= 0.26 + 1e-9 \
+    baseline_ok = bool(numbers) and numbers["average"] <= AVERAGE_CAP + 1e-9 and numbers["pass_at_1"] <= PASS_CAP + 1e-9 \
         and all(baseline["files"].get(name) == on_disk.get(name) for name in (SQL, PROMPT, RUBRIC))
+    # Rule H: evidence is read after every field above is final; it may only add fields and WARN lines.
+    evidence = _evidence_states(task_dir, on_disk)
+    if evidence is not None:
+        for entry in stages:
+            entry["evidence"] = evidence[entry["review"]]
     all_passed = all(s["state"] in ("passed", "no injection") for s in stages)
     listed = taskfiles.records(task_dir)[0]
     if not index["reports"] and not listed and not has_injection(task_dir) and now.get(PROMPT) is None:
@@ -132,6 +179,8 @@ def render(found):
         state = "no injection: the SQL holds no statement; say so in the portal, /injection is skipped" if s["state"] == "no injection" else s["state"]
         lines.append(f"  /{s['review']:<10} {'—' if s['written'] is None else 'yes' if s['written'] else 'empty':<8} {local:<26} {portal:<34} {state}"
                      + ("" if s["pass_screen"] or s["state"] != "passed" else "  (no pass screen saved)"))
+        if s.get("evidence") and s["evidence"]["state"] != "current":
+            lines.append(f"      WARN evidence (Working_Files/stage_evidence): {s['evidence']['state']}, {s['evidence']['records']} record(s)")
     if found["baseline"]:
         b = found["baseline"]
         lines.append(f"  baseline: average {b['average']:.1%} (bar 80%), pass@1 {b['pass_at_1']:.0%} (bar 26%), {b['all_fail']} all-fail row(s): "
