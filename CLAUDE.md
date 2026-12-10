@@ -68,6 +68,12 @@ injection SQL: `universe_export/py9-s1/_schema/schema.json`.
   read. At S2 the export lists Betty in no public channel, only DMs and group DMs, though
   `visibility.py` says she is in 89 channels. Put graded Slack evidence in a DM or group DM the persona
   is party to.
+- One person carries several names in the base data (sender name, sign-off, file name, payroll notice), and
+  one name can sit on many unrelated threads. Tie a person together by email address or Slack user id, and
+  let every rubric row that names a person accept all of the names.
+- A Slack message with no replies has no thread fields. Seeding the first reply under a base parent needs an
+  UPDATE of the parent (`thread_ts_legacy` = its own ts, `reply_count`, `reply_users_count`, `latest_reply`,
+  the thread keys in `metadata_json`), copied from a base thread in the same conversation.
 - The S1 and S2 databases are already cut at their slice clocks, despite the overview page saying
   otherwise.
 - At S1 and S2 only Corey I. Combs and Betty R. Hamilton own a Gmail mailbox. Every other persona

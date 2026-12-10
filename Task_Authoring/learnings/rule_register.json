@@ -9717,6 +9717,110 @@
    "hits": 0,
    "examples": [],
    "origin": "py9-guideline"
+  },
+  {
+   "id": "injection.drive_file_matches_parent_drive",
+   "stage": "injection",
+   "statement": "A seeded Drive file sits in a folder of its own drive: a My Drive file (shared_drive_id NULL) never has a shared-drive folder as its parent.",
+   "source": {
+    "doc": "claude/skills/injection/SKILL.md",
+    "section": "Review procedure",
+    "quote": "Drive VFS path/file readability"
+   },
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "Compare each seeded gdrive.drive_files row's shared_drive_id with the row of the folder in its parents_json (a shared-drive folder has owner_email 'Resource: ...'). First seen in /injection round 1 of task2_6b173b2bf5fb21347a0be66d: tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_0_injection.md, finding 2, '0/9,114 base precedent'. The finding stays a candidate in candidate_rules.jsonl: the report tool does not re-file a report of an archived task, so it is not counted in hits.",
+   "mechanised": null,
+   "keywords": [
+    "shared-drive folder",
+    "My Drive-owned",
+    "shared_drive_id NULL",
+    "base precedent"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-review-skill"
+  },
+  {
+   "id": "oe.lines_agree",
+   "stage": "oe",
+   "statement": "An Oracle Event's action line, its parameters and its Expected line state the same target, range, count and names; a range or count that one line gives and the others do not carry is an accuracy defect.",
+   "source": {
+    "doc": "claude/skills/oe/SKILL.md",
+    "section": "2. Three Scored Dimensions (oracle-events-v3)",
+    "quote": "Verify every tool/service"
+   },
+   "wording": "reconstructed",
+   "severity": "minor",
+   "program_checkable": "partly",
+   "check_note": "Cell ranges, numbers and counted nouns ('three names', 'columns D to G') in the action line can be compared with the parameters and the Expected line of the same step; whether two wordings mean the same needs a reading. First seen in /oe round 1 of task2_6b173b2bf5fb21347a0be66d: tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_2_oe.md, findings 1 and 2 (NON-FAIL, Accuracy 3). The finding stays a candidate in candidate_rules.jsonl: the report tool does not re-file a report of an archived task, so it is not counted in hits.",
+   "mechanised": null,
+   "keywords": [
+    "given two ways",
+    "Expected names only",
+    "is never named"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-review-skill"
+  },
+  {
+   "id": "rubric.title_carries_accepted_answers",
+   "stage": "rubric",
+   "statement": "A criterion's title lists every answer its justification accepts: the verifier grades the title, so a variant accepted only in the justification, or a justification wider than the title's value list, makes the row not self-contained.",
+   "source": {
+    "doc": "Docs/text/09_rubric_writing.txt",
+    "section": "3 · Phrasing & Self-Containment Rules",
+    "quote": "The verifier grades each row independently"
+   },
+   "wording": "reconstructed",
+   "severity": "major",
+   "program_checkable": "partly",
+   "check_note": "Quoted values and 'also accepts' lists in a justification can be compared with the values in its title; whether a wider justification changes the grade needs a reading. First seen in /rubric rounds 1 and 2 of task2_6b173b2bf5fb21347a0be66d: tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md, findings 3, 6, 7, 9 and 11, and '6b173b2bf5fb21347a0be66d_3_rubric (1).md', findings 1 and 3 (Major not_self_contained on a zero-tolerance row). The finding stays a candidate in candidate_rules.jsonl: the report tool does not re-file a report of an archived task, so it is not counted in hits.",
+   "mechanised": null,
+   "keywords": [
+    "the justification passes",
+    "only the justification accepts",
+    "the justification also accepts",
+    "justification accepts more than the title",
+    "not_self_contained"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "rubric.accepts_every_alias",
+   "stage": "rubric",
+   "statement": "A row that names a person accepts every name the records give that person: the base data shows one person under several names.",
+   "source": {
+    "doc": "Docs/text/09_rubric_writing.txt",
+    "section": "6 · Atomicity vs. Overlap vs. Dependency (Do Not Confuse These Three)",
+    "quote": "If two careful readings are fair, accept both"
+   },
+   "wording": "reconstructed",
+   "severity": "moderate",
+   "program_checkable": "partly",
+   "check_note": "List each person named in a title, find their other names in the slice by email address or Slack user id, and check the title carries them; which names belong to one person needs a look. First seen in /rubric round 1 of task2_6b173b2bf5fb21347a0be66d: tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md, findings 1 and 10; /injection round 7 said the same as advisory C-1: 'Rubric rows that grade a name must accept every alias.' The finding stays a candidate in candidate_rules.jsonl: the report tool does not re-file a report of an archived task, so it is not counted in hits.",
+   "mechanised": null,
+   "keywords": [
+    "alias",
+    "also named",
+    "names the same hire",
+    "pseudonymised"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
   }
  ]
 }
