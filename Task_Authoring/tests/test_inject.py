@@ -121,6 +121,19 @@ class Lint(TempCase):
         self.assertFinds(reply(extra="INSERT INTO public._changelog (summary) VALUES ('x');"), "inject.changelog_write", "block")
         self.assertFinds(reply(extra="INSERT INTO gslides.slides_presentations (presentation_id) VALUES ('p');"), "inject.retired_table", "block")
 
+    def test_a_table_with_a_composite_key(self):
+        """gsheets.sheets_sheets is keyed by (spreadsheet_id, sheet_id): literal values for both are a key."""
+        tab = ("INSERT INTO gsheets.sheets_sheets (spreadsheet_id, sheet_id, title, \"index\", row_count, column_count, grid_json) "
+               "VALUES ('f_aaaaaaaaaaaaaaaaaaaaaa', 7, 'People', 7, 2, 26, '[[\"Role\", \"Name\"], [\"Intern\", \"\"]]');")
+        result = self.lint(reply(extra="DELETE FROM gsheets.sheets_sheets WHERE spreadsheet_id = 'f_aaaaaaaaaaaaaaaaaaaaaa' "
+                                       "AND sheet_id = 7;\n" + tab))
+        self.assertNotIn("inject.row_shape", self.checks(result))
+        self.assertNotIn("inject.not_idempotent", self.checks(result))
+        self.assertIn(("INSERT", "gsheets.sheets_sheets", '["f_aaaaaaaaaaaaaaaaaaaaaa", 7]'),
+                      [(r["op"], r["table"], r["id"]) for r in result["rows"]])     # the id as search.py prints it
+        self.assertFinds(reply(extra=tab), "inject.not_idempotent", "warn", "a second time")
+        self.assertFinds(reply(extra=tab + "\n" + tab), "inject.duplicate_key", "block", "earlier in this SQL")
+
     def test_linear_and_calendar_do_not_exist_at_s1(self):
         self.assertFinds(reply(extra="DELETE FROM linear.linear_issues WHERE id = 'ENG-1';"), "inject.app_not_at_slice", "block", "Linear does not exist at S1")
         self.assertFinds(reply(extra="DELETE FROM gcal.gcal_events WHERE event_id = 'evt_1';"), "inject.app_not_at_slice", "block", "Google Calendar")
@@ -210,6 +223,40 @@ COMMIT;"""
         self.assertFinds(reply(), "inject.changelog_paste", "warn", f"UPDATE slack.slack_messages {PARENT}")
         (self.task / task_inject.CHANGELOG_FILE).write_text(f"INSERT {NEW}\nUPDATE {PARENT}\n", encoding="utf-8")
         self.assertNotIn("inject.changelog_paste", self.checks(self.lint(reply())))
+
+    def test_an_unquoted_reserved_word_as_a_column_is_blocked(self):
+        # gmail_messages has a column named "references"; unquoted, Postgres stops at it
+        bad = ("DELETE FROM gmail.gmail_messages WHERE id = 'x/<a@b>';\n"
+               "INSERT INTO gmail.gmail_messages (id, thread_id, user_email, references) VALUES ('x/<a@b>', 'x/1', 'b@q.com', '<c@d>');")
+        self.assertFinds(reply(extra=bad), "inject.reserved_word", "block", '"references"')
+        good = bad.replace("user_email, references)", 'user_email, "references")')
+        self.assertNotIn("inject.reserved_word", self.checks(self.lint(reply(extra=good))))
+        self.assertFinds(reply(extra=f"UPDATE slack.slack_messages SET user = 'x' WHERE id = '{PARENT}';"),
+                         "inject.reserved_word", "block", '"user"')
+
+    def test_an_empty_json_column_is_accepted_only_where_base_rows_hold_it(self):
+        # gmail_messages.payload_json is '' on every base row of the slice; a seeded row may match that
+        sql = reply(extra="DELETE FROM gmail.gmail_messages WHERE id = 'x/<a@b>';\n"
+                          "INSERT INTO gmail.gmail_messages (id, thread_id, user_email, payload_json) "
+                          "VALUES ('x/<a@b>', 'x/1', 'betty.hamilton@quillfern.com', '');")
+        rows = {"gmail.gmail_messages": [dict(r, payload_json="") for r in _support.made_up_rows()["gmail.gmail_messages"]]}
+        self.root = _support.build_slice(self.tmp / "universe_blank", rows=dict(_support.made_up_rows(), **rows))
+        self.assertNotIn("inject.json_value", self.checks(self.lint(sql)))
+        self.root = _support.build_slice(self.tmp / "universe_json")
+        self.assertFinds(sql, "inject.json_value", "block", "payload_json")
+
+    def test_the_changelog_paste_accepts_the_explorers_form_of_a_composite_key(self):
+        tab = ("INSERT INTO gsheets.sheets_sheets (spreadsheet_id, sheet_id, title, \"index\", row_count, column_count, grid_json) "
+               "VALUES ('f_aaaaaaaaaaaaaaaaaaaaaa', 7, 'People', 7, 1, 26, '[[\"Role\"]]');")
+        sql = reply(extra="DELETE FROM gsheets.sheets_sheets WHERE spreadsheet_id = 'f_aaaaaaaaaaaaaaaaaaaaaa' AND sheet_id = 7;\n" + tab)
+        self.lint(sql)
+        # copied from the Explorer's Run Query grid: the row_id of a composite key is an escaped JSON object
+        pasted = (f'{{"id": 1, "row_id": "{NEW}"}}\n{{"id": 2, "row_id": "{PARENT}"}}\n'
+                  '{"id": 3, "row_id": "{\\"sheet_id\\": 7, \\"spreadsheet_id\\": \\"f_aaaaaaaaaaaaaaaaaaaaaa\\"}"}\n')
+        (self.task / task_inject.CHANGELOG_FILE).write_text(pasted, encoding="utf-8")
+        self.assertNotIn("inject.changelog_paste", self.checks(self.lint(sql)))
+        (self.task / task_inject.CHANGELOG_FILE).write_text(pasted.replace('\\"sheet_id\\": 7', '\\"sheet_id\\": 8'), encoding="utf-8")
+        self.assertFinds(sql, "inject.changelog_paste", "warn", '["f_aaaaaaaaaaaaaaaaaaaaaa", 7]')
 
     def test_a_blocking_check_can_be_demoted_and_a_rule_check_promoted_only_through_the_registry(self):
         import json

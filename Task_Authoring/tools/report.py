@@ -86,6 +86,9 @@ NEUTRAL = re.compile(r"(?i)^(?:\d+\.\s*)?(?:phase \d|structural validation|per-r
 ISSUES = re.compile(r"(?i)\bissues? found\b|\ball findings\b|^(?:\d+\.\s*)?findings\b|\bfix list\b|\bproblems?\b|\bdefects?\b|"
                     r"\bwhat failed\b|\bviolations?\b|\bmissing outcomes\b")
 ADVISORY = re.compile(r"(?i)\badvisor(?:y|ies)\b|not scored|no score impact|advice only|not failing|do not affect the verdict")
+# PY-9 /injection (injection-static-v2) puts an advisory inside a Check section as a bold "A-1 ADVISORY (...)" lead
+RX_ID_ADVISORY = re.compile(r"^\**\s*[A-Z]{1,2}-?\d+\s+ADVISORY\b")
+RX_BASE_NOTE = re.compile(r"(?i)^\**\s*known base issues\b")
 SKIP = re.compile(r"(?i)deep recheck|rejected findings|recommended (?:improvements|fixes)|worth a look|readability|notes for qm|"
                   r"requirement (?:ledger|map)|checklist|^(?:\d+\.\s*)?scope\b|\blimits\b|next action|stage dependencies|"
                   r"operation ledger|changes since|issue tally|unique ground truth comparison|score rationale|run provenance|"
@@ -453,6 +456,8 @@ def _findings(text, review):
             elif bullet and not bullet.group(1):
                 flush()
                 current = [body, number, None, "finding"]
+            elif RX_BASE_NOTE.match(body):                     # "**Known base issues:** none ...": a note, not an item
+                flush()
             elif starts_item or re.match(r"^\*\*[^*]+\*\*", body):
                 flush()
                 current = [body, number, None, "finding"]
@@ -460,6 +465,10 @@ def _findings(text, review):
                 current[0] += " " + body
             continue
         if mode == "skip":
+            continue
+        if RX_ID_ADVISORY.match(body):                          # "**A-1 ADVISORY (...):**" inside a neutral Check section
+            flush()
+            add(body, "advisory", f"advisory paragraph under '{top(2, '')}'", number, advisory=True)
             continue
         tagged = RX_TAGGED.match(body)
         if tagged:

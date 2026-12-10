@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "stage": "design",
+ "at": "2026-12-09T18:03:21Z",
+ "files": {
+  "Working_Files/01_Decision_Map.md": "c8d5f219ffad8ca507116aa92052bb3c5574ce4bad01d993c81ab60b91710e92"
+ },
+ "verdict": "PASS",
+ "predicts": null,
+ "findings": [],
+ "blocks": 7,
+ "low": 3.75,
+ "high": 7.5,
+ "midpoint": 5.625,
+ "guideline_06_low": 3.75,
+ "guideline_06_high": 7.5,
+ "horizon": "medium",
+ "band": [
+  4,
+  15
+ ],
+ "buckets": "BCDDCBB",
+ "window_sweep": 11,
+ "precheck": {
+  "shallow path": [
+   "chat_r7_q1_shallow_path.md"
+  ],
+  "single record": [
+   "chat_r7_q2_single_record.md"
+  ],
+  "decision flip": [
+   "chat_r7_q3_decision_flip.md"
+  ],
+  "fork check": [
+   "chat_r7_q4_fork_check.md"
+  ],
+  "horizon": [
+   "chat_r7_q5_horizon.md"
+  ]
+ }
+}

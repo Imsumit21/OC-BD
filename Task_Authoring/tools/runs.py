@@ -8,7 +8,10 @@ The format it knows is the one the earlier project's 258 real exports use: a JSO
 PY-9 runs Fable 5.2 and GPT 6.2 Astra; no PY-9 export had been seen when this was written. A Fable export
 should have this shape. An Astra export may not, so two common other shapes are also read (a list of chat
 messages with tool_calls, and function_call / function_call_output items) and marked as unverified;
-anything else is returned as state "unknown_format" with what the file does hold.
+anything else is returned as state "unknown_format" with what the file does hold. A third shape is read
+because a real PY-9 pre-check file came in it (task2, 2026-12-09): thread/turn/item events with
+mcp_tool_call, command_execution and agent_message items. It names no model, so the run is left
+unattributed and flagged for the user to confirm.
 
 What it returns
   state     completed | errored | empty | invalid_json | unknown_format    (an empty file is an errored run;
@@ -42,7 +45,8 @@ WRITE = re.compile(r"(?:^|_)(send|post|create|update|edit|delete|add|reply|share
                    r"import|respond|fork|push|request_reviewers|retire)(?:_|$)")
 READS_FIRST = ("get", "list", "search", "read", "query", "retrieve", "submit", "compare")
 SERVER_ERROR = re.compile(r"\b(50[0234]|429)\b|internal server error|bad gateway|gateway timeout|service unavailable|traceback \(most recent|"
-                          r"no_attachment_root_configured|connection (?:reset|refused)|timed? ?out", re.I)
+                          r"no_attachment_root_configured|connection (?:reset|refused)|timed? ?out|"
+                          r"^\s*error executing tool [\w.-]+:\s*$", re.I)   # an empty failure: seen on PY-9 Drive outages (task2)
 DENIAL = re.compile(r"\b(40[13]|permission[_ ]denied|forbidden|not_in_channel|access denied|not authorized)\b", re.I)
 TOO_LARGE = re.compile(r"exceeds maximum allowed tokens|output has been saved to", re.I)
 
@@ -253,6 +257,75 @@ def _chat(items, run):
     return _finish(run, calls, texts)
 
 
+ITEM_EVENTS = ("thread.started", "turn.started", "item.started", "item.completed", "turn.completed", "turn.failed")
+
+
+def _items(events, run):
+    """The thread/turn/item event export: thread.started, turn.started, item.started and item.completed (items of
+    type mcp_tool_call, command_execution, agent_message), turn.completed, agentenv.usage. Seen first on a PY-9
+    pre-check run on 2026-12-09 (task2). It names no model; the run is left unattributed for the user to confirm.
+    -> run"""
+    run["format"] = "thread/turn/item events"
+    calls, by_id, texts = [], {}, []
+    turns_done = turns_failed = 0
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        kind, stamp = event.get("type"), event.get("timestamp")
+        if stamp:
+            run["started"] = run["started"] or stamp
+            run["ended"] = stamp
+        if kind == "turn.completed":
+            turns_done += 1
+        elif kind in ("turn.failed", "error"):
+            turns_failed += 1
+        elif kind == "agentenv.usage" and isinstance(event.get("model_requests"), int):
+            run["turns"] = event["model_requests"]
+        for key in ("model", "model_name"):
+            if isinstance(event.get(key), str) and not run["model"]:
+                run["model"] = event[key]
+        item = event.get("item")
+        if kind not in ("item.started", "item.completed") or not isinstance(item, dict):
+            continue
+        what = item.get("type")
+        if what == "agent_message":
+            if kind == "item.completed" and str(item.get("text", "")).strip():
+                texts.append(item["text"])
+            continue
+        if what not in ("mcp_tool_call", "command_execution"):
+            continue
+        call = by_id.get(item.get("id"))
+        if call is None:
+            name = str(item.get("tool")) if what == "mcp_tool_call" else "command_execution"
+            arguments = item.get("arguments") if what == "mcp_tool_call" else {"command": item.get("command")}
+            call = {"name": name, "input": arguments, "result_text": None, "error": False, "main": True, "at": stamp}
+            by_id[item.get("id")] = call
+            calls.append(call)
+        if kind != "item.completed":
+            continue
+        if what == "mcp_tool_call":
+            error = item.get("error")
+            if error:
+                call["result_text"] = error.get("message", json.dumps(error)) if isinstance(error, dict) else str(error)
+                call["error"] = True
+            elif item.get("result") is not None:
+                call["result_text"] = unpack(item["result"])
+            call["error"] = call["error"] or item.get("status") == "failed"
+        else:
+            call["result_text"] = str(item.get("aggregated_output") or "")
+            call["error"] = item.get("exit_code") not in (0, None)
+    run["model"] = re.sub(r"\[[^\]]*\]$", "", run["model"]) if run["model"] else None
+    run["family"] = family(run["model"])
+    run["models_seen"] = [run["model"]] if run["model"] else []
+    if not run["model"]:
+        run["flags"].append("the file names no model; confirm which pre-check run this is")
+    if turns_failed or not turns_done:
+        run.update(state="errored", reason="the file has no turn.completed event, or a turn failed: the run did not finish")
+    else:
+        run["state"] = "completed"
+    return _finish(run, calls, texts)
+
+
 def load(path):
     """-> run dict (see the module text). Never raises on content."""
     path = Path(path)
@@ -269,6 +342,8 @@ def load(path):
     try:
         if isinstance(data, list) and any(isinstance(e, dict) and e.get("type") in ("system", "assistant", "result") for e in data[:5]):
             return _stream(data, run)
+        if isinstance(data, list) and any(isinstance(e, dict) and e.get("type") in ITEM_EVENTS for e in data[:5]):
+            return _items(data, run)
         items = data if isinstance(data, list) else next((data[k] for k in ("events", "messages", "trajectory", "steps", "items", "output")
                                                            if isinstance(data, dict) and isinstance(data.get(k), list)), None)
         if isinstance(data, dict):

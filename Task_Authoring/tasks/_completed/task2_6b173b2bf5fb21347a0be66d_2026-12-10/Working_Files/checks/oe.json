@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "stage": "oe",
+ "at": "2026-12-10T01:29:03Z",
+ "files": {
+  "08_Oracle_Events.md": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+  "05_Human_Time.md": "1170b26be8e4c6a1f0855ef78fb730ebfa959671f3808e2ac941167c4dfbd5d4"
+ },
+ "verdict": "PASS",
+ "predicts": "PASS",
+ "findings": [
+  {
+   "check": "oe.two_writes",
+   "rule": "oe.one_step_per_write",
+   "level": "info",
+   "message": "looks like more than one write in one step (replie, reply, update); each required write needs its own step",
+   "where": "OE 9, line 41"
+  }
+ ],
+ "summary": {
+  "events": 16,
+  "writes": 7,
+  "work_blocks": 7,
+  "low": 3.75,
+  "high": 7.5,
+  "midpoint": 5.625,
+  "guideline_06_low": 3.75,
+  "guideline_06_high": 7.5,
+  "stated": [
+   3.75,
+   7.5
+  ],
+  "horizon": "medium",
+  "band": [
+   4,
+   15
+  ]
+ }
+}

@@ -38,9 +38,9 @@ CONFIRMED_NEEDED = 2
 
 def catalog():
     """Every local check of every tool. -> {check id: {"rule", "kind", "tool"}}"""
-    import assignment, oe_check, prompt_check, rubric_check, stage_gate, task_baseline, task_inject, task_precheck
+    import assignment, design_gate, oe_check, prompt_check, rubric_check, stage_gate, task_baseline, task_inject, task_precheck
     found = {check: {"rule": rule, "kind": "structural", "tool": "assignment.py"} for check, rule in assignment.CHECKS.items()}
-    for module in (task_inject, prompt_check, oe_check, rubric_check, task_precheck, task_baseline, stage_gate):
+    for module in (task_inject, prompt_check, oe_check, rubric_check, task_precheck, task_baseline, stage_gate, design_gate):
         for check, (rule, kind) in module.CHECKS.items():
             found[check] = {"rule": rule, "kind": kind, "tool": module.__name__ + ".py"}
     return found

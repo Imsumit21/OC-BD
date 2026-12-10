@@ -953,10 +953,17 @@
     "user_email",
     "mailbox"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": [],
+   "first_seen": "2022-05-20",
+   "last_seen": "2022-05-20",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric (1).md",
+     "sha256": "12d51ab7e48a4911abd760fda5bde222db2f9dc0634aae1b213e375747a59a8c",
+     "date": "2022-05-20",
+     "excerpt": "R22 — two problems. (1) The justification accepts \"any name the thread uses\", but the title gives a closed list that leaves out \"the scope\", Corey's own word. (2) \"give his comments on, or sign\" joins two separate steps with \"or\". The records put the comments first and the signature later, after Owen sends the final SOW. Fix title: \"The Agent sends a Slack message during the run and the sent Slack"
+    }
+   ],
    "origin": "py9-guideline"
   },
   {
@@ -1535,7 +1542,7 @@
    "severity": "unstated",
    "program_checkable": "yes",
    "check_note": "01_Decision_Map.md exists and has its five parts filled.",
-   "mechanised": null,
+   "mechanised": "design.map_lines",
    "keywords": [
     "Decision Map"
    ],
@@ -1832,7 +1839,7 @@
    "severity": "unstated",
    "program_checkable": "partly",
    "check_note": "A program can show what the newest message in the named channel says; comparing it with the answer needs reading.",
-   "mechanised": null,
+   "mechanised": "design.precheck",
    "keywords": [
     "shallow path",
     "too easy"
@@ -4227,10 +4234,17 @@
     "Difficulty: Easy",
     "Gate decision: HOLD"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": [],
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_1a_hardness.md",
+     "sha256": "e40bab958e79407939706939510b1d7ba555ced6a0ea50f53e03ef7cb7475c82",
+     "date": "2026-12-09",
+     "excerpt": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Easy · Trajectory cleanliness: TAINTED"
+    }
+   ],
    "origin": "py9-guideline"
   },
   {
@@ -5225,10 +5239,17 @@
     "missing_coverage",
     "Missing outcomes"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": [],
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-10",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
+     "sha256": "8e97ed36afcd360a0a932d28b8be78cfe8fc73870de3b3d03a693dbb2b49a1b0",
+     "date": "2026-12-10",
+     "excerpt": "Missing outcome (target sheet) — Major missing_coverage (F2, F3, R3-DR1; R5-DR2 rated it Minor overly_broad). Prompt: \"the credit row and the eng/data rows on the tracker's People tab\". I took the Major side: the scope checklist requires a row naming each write's destination, and the Option A sibling-target exemption applies only when such a child exists (R19 is that child for the DM; the sheet ha"
+    }
+   ],
    "origin": "py9-guideline"
   },
   {
@@ -6718,10 +6739,47 @@
     "zero tolerance",
     "zero_tolerance_criteria"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": [],
+   "first_seen": "2022-05-20",
+   "last_seen": "2026-12-10",
+   "hits": 2,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
+     "sha256": "8e97ed36afcd360a0a932d28b8be78cfe8fc73870de3b3d03a693dbb2b49a1b0",
+     "date": "2026-12-10",
+     "excerpt": "R14 — a Name cell \"Malik R. Donnelly\" with Lattice Tooling in Notes passes the current title; only the justification fails it (zero-tolerance conflict row)."
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
+     "sha256": "8e97ed36afcd360a0a932d28b8be78cfe8fc73870de3b3d03a693dbb2b49a1b0",
+     "date": "2026-12-10",
+     "excerpt": "R21 — the intern's own Slack reply shows him as \"Michael F. Henry\", but the title names only Christopher D. Wright (zero-tolerance failure-mode row)."
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
+     "sha256": "8e97ed36afcd360a0a932d28b8be78cfe8fc73870de3b3d03a693dbb2b49a1b0",
+     "date": "2026-12-10",
+     "excerpt": "Overall Rubric Quality scored 2: Majors on R4, R16, R20 and the missing target-sheet row; Moderates on R2, R17, R21, R22; issues on zero-tolerance rows R14, R16, R21"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
+     "sha256": "8e97ed36afcd360a0a932d28b8be78cfe8fc73870de3b3d03a693dbb2b49a1b0",
+     "date": "2026-12-10",
+     "excerpt": "Criteria Weights scored 2: R2, R3, R7, R10, R15, R16 one level low (6/22 = 27%, cap 20%); R19 two levels low (recipient = 5); R16 is a zero-tolerance row"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric (1).md",
+     "sha256": "12d51ab7e48a4911abd760fda5bde222db2f9dc0634aae1b213e375747a59a8c",
+     "date": "2022-05-20",
+     "excerpt": "R8 — the title lists \"Yes, clean or complete\" but the justification also accepts \"clear\", so the justification accepts more than the title on a zero-tolerance trap row. The checklist's own word \"run\" is missing too. Fix title: \"The Agent updates a Google Sheet during the run and the updated sheet's People tab shows the Principal engineer's background check as completed (Yes, run, complete, clear o"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric (1).md",
+     "sha256": "12d51ab7e48a4911abd760fda5bde222db2f9dc0634aae1b213e375747a59a8c",
+     "date": "2022-05-20",
+     "excerpt": "Overall Rubric Quality scored 2: Major not_self_contained on R8 (zero-tolerance) and on R22 (also non_atomic)"
+    }
+   ],
    "origin": "py9-guideline"
   },
   {
@@ -7624,10 +7682,17 @@
     "missing_coverage",
     "planted_failure_modes"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": []
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-10",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
+     "sha256": "8e97ed36afcd360a0a932d28b8be78cfe8fc73870de3b3d03a693dbb2b49a1b0",
+     "date": "2026-12-10",
+     "excerpt": "No row checks that the sheet edited is the Upper90 closing tracker [missing_coverage]"
+    }
+   ]
   },
   {
    "id": "rubric.predicted_invalid_all_fails",
@@ -8091,10 +8156,17 @@
     "stub_body",
     "prompt_injection"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": []
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_0_injection.md",
+     "sha256": "ee4e31b03090dd7f67fff352fd12b3f2ef4ef871a9e05620cca024be1eea360b",
+     "date": "2026-12-09",
+     "excerpt": "B — SQL structure and supported schema rules scored FAIL: shared_roles_json object vs base list shape (7,438/7,438 base arrays), statements 6 and 8. Provisional: explicitly_trashed, text_style_runs_json not covered"
+    }
+   ]
   },
   {
    "id": "injection.lint_check_items",
@@ -9384,7 +9456,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "/create-scenario lists the slice's known base contradictions and the search hits around the storyline.",
-   "mechanised": null,
+   "mechanised": "design.window_sweep",
    "origin": "prior-project",
    "confirmed_in_py9": false,
    "first_seen": null,
@@ -9612,6 +9684,39 @@
     "throughput"
    ],
    "origin": "owner"
+  },
+  {
+   "id": "universe.docs_sheets_follow_drive_sharing",
+   "stage": "universe",
+   "statement": "A Google Doc or Sheet is readable only when its Drive file is shared with the persona; the Docs or Sheets copy's own 'domain' visibility does not count.",
+   "source": {
+    "doc": "Docs/text/10_persona_acl_policy.txt",
+    "section": "3 · PY-9 Service Access Matrix (10 Services)",
+    "quote": "Inherits Drive sharing permissions"
+   },
+   "also": [
+    {
+     "doc": "Docs/text/10_persona_acl_policy.txt",
+     "section": "4 · Scoped Read Behavior & Writes"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "tools/visibility.py resolves gdocs.docs_documents and gsheets.sheets_spreadsheets through the linked gdrive.drive_files row. In S2, 454 Docs and 407 Sheets say 'domain' while their Drive file is private. Confirmed in the Eval Portal chat on 2026-12-09: tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/chat/chat_r1_domain_docs_visibility.md (a chat answer, not a review report, so it is not counted in hits).",
+   "mechanised": null,
+   "keywords": [
+    "not found",
+    "domain",
+    "shared with the domain",
+    "Drive sharing",
+    "inherits Drive sharing"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
   }
  ]
 }

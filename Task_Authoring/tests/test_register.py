@@ -67,11 +67,18 @@ class Seeded(unittest.TestCase):
         self.assertEqual(sorted(c for c, s in checks.items() if s["kind"] == "owner"),
                          ["baseline.em_dash", "inject.em_dash", "oe.em_dash", "prompt.em_dash", "rubric.em_dash", "time.em_dash"])
 
-    def test_committed_register_carries_no_report_evidence_yet(self):
-        # No real portal report exists. Evidence from a made-up fixture must never be committed.
+    def test_committed_register_carries_only_stored_report_evidence(self):
+        # Evidence from a made-up fixture must never be committed: every example is a stored report, unchanged,
+        # and hits counts each report once.
+        from _support import stored_report_problem
         for rule in self.rules:
-            self.assertEqual((rule["hits"], rule["examples"], rule["first_seen"], rule["last_seen"]),
-                             (0, [], None, None), rule["id"])
+            if not rule["hits"]:
+                self.assertEqual((rule["examples"], rule["first_seen"], rule["last_seen"]), ([], None, None), rule["id"])
+                continue
+            self.assertEqual(rule["hits"], len({e["sha256"] for e in rule["examples"]}), rule["id"])
+            self.assertTrue(rule["first_seen"] and rule["last_seen"], rule["id"])
+            for example in rule["examples"]:
+                self.assertIsNone(stored_report_problem(example["report"], example["sha256"]), rule["id"])
 
     def test_document_conflicts_are_recorded(self):
         ids = {c["id"] for c in self.register["conflicts"]}
@@ -100,7 +107,7 @@ class Seeded(unittest.TestCase):
                 self.assertEqual(rule["severity"], "unstated", rule["id"])
         self.assertEqual(set(origins), {"py9-guideline", "py9-review-skill", "prior-project", "owner"})
         self.assertEqual(origins["owner"], 3)
-        self.assertEqual(origins["py9-guideline"], 230)
+        self.assertEqual(origins["py9-guideline"], 231)   # 230 seeded + universe.docs_sheets_follow_drive_sharing (2026-12-09)
         text = (REFERENCES / "Docs/Prior_Pipeline/LESSONS.md").read_text(encoding="utf-8")
         self.assertIn("PY-9 wins every disagreement", text)
         for dropped in ("L43", "L49", "L86"):                 # weight by kind of work, redundant existence row, hours

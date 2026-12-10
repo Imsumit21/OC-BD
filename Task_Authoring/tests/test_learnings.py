@@ -32,7 +32,11 @@ class RealFiles(unittest.TestCase):
         text = (REAL / learnings.LEARNINGS_MD).read_text(encoding="utf-8")
         self.assertIn(learnings.SECTION_FORMAT.strip(), text)
         self.assertIn(learnings.FORMAT_HEADING, text)
-        self.assertIn("No tasks recorded yet.", text)
+        tasks = text.split("<!-- task sections start below this line, newest first -->", 1)[-1]
+        if "\n## " not in tasks:                                   # the placeholder stays only until the first task section
+            self.assertIn("No tasks recorded yet.", text)
+        else:
+            self.assertNotIn("No tasks recorded yet.", text)
 
 
 class SectionFormat(unittest.TestCase):

@@ -1,0 +1,3176 @@
+{
+ "schema": 1,
+ "task": "task2_6b173b2bf5fb21347a0be66d",
+ "reports": [
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_0_injection.md",
+   "sha256": "ee4e31b03090dd7f67fff352fd12b3f2ef4ef871a9e05620cca024be1eea360b",
+   "bytes": 14339,
+   "original_name": "6b173b2bf5fb21347a0be66d_0_injection.md",
+   "filed_at": "2026-12-09T07:36:48Z",
+   "read_at": "2026-12-09T07:37:13Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "0b25244e994ead7e9638d373d4392500b0042ce2b7ab8085dc3318b677667548",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/0b25244e994e_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "0b25244e994ead7e9638d373d4392500b0042ce2b7ab8085dc3318b677667548",
+    "04_Prompt.txt": null,
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-09T07:08:23Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Fix SQL defects and re-run /injection",
+     "evidence limits": "Static review only; schema snapshot unverified (explicitly_trashed and text_style_runs_json not covered by snapshot or base export); live execution not certified",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "0b25244e994ead7e9638d373d4392500b0042ce2b7ab8085dc3318b677667548"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "0b25244e994ead7e9638d373d4392500b0042ce2b7ab8085dc3318b677667548"
+    },
+    "timestamp": "2026-12-09 07:24",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 100
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "FAIL",
+     "line": 101
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "FAIL",
+     "line": 102
+    }
+   ],
+   "findings": [
+    {
+     "text": "B — SQL structure and supported schema rules scored FAIL: shared_roles_json object vs base list shape (7,438/7,438 base arrays), statements 6 and 8. Provisional: explicitly_trashed, text_style_runs_json not covered",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 101,
+     "n": 1,
+     "match": {
+      "rule": "injection.lint_fail_checks",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "injection.real_columns",
+       "score": 0.719
+      },
+      {
+       "rule": "injection.writable_tables_only",
+       "score": 0.161
+      },
+      {
+       "rule": "universe.writes_in_tool_catalog",
+       "score": 0.118
+      }
+     ]
+    },
+    {
+     "text": "C — Dates, relationships and consistency scored FAIL: My Drive-owned files (shared_drive_id NULL) parented under shared-drive folder d_b732c2bba1883bdf41adfa; 0/9,114 base precedent. Chronology and facts otherwise PASS",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 102,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "universe.drive_scope",
+       "score": 0.821
+      },
+      {
+       "rule": "injection.timestamps_on_clock",
+       "score": 0.645
+      },
+      {
+       "rule": "injection.replies_after_parent",
+       "score": 0.159
+      }
+     ]
+    }
+   ],
+   "advisories": [
+    {
+     "text": "gdrive.drive_files | shared_groups_json, drive_id, shared_drive_id | Present in base export (shared_groups, drive_id, shared_drive_id on 7,438 records) | MISMATCH vs snapshot, likely live. Advisory",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 64
+    },
+    {
+     "text": "gdrive.drive_files | explicitly_trashed | Not in base export (0 occurrences) | NOT COVERED. Advisory: if this column does not exist live, the whole transaction rolls back",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 65
+    },
+    {
+     "text": "gdocs.docs_documents | text_style_runs_json | Not in base gdocs export (0 occurrences) | NOT COVERED. Same advisory",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 66
+    },
+    {
+     "text": "Advisory (low): sheets_sheets.column_count = 26, but the grid rows are 5 wide (Checklist) and 8 wide (People). Base grids pad every row to column_count (e.g. /sheets_spreadsheets/0/sheets/0: 26 cells per row). Either set column_count to 5 and 8, or pad the rows.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 70
+    },
+    {
+     "text": "The People tab lists \"Head of Credit Risk / Full-time\" with Name, engagement type and background-check cells blank, \"copied over from the Q2 hiring plan\". Base records show the role was filled (Credit Key hire, early 2022). This looks like the intended Incomplete-search trap: the Agent has to find the actual hire, how they are engaged, and whether they count as key management under the Doc's rule (officers plus the owner of credit/underwriting decisions, so a Checkr report is needed). /prompt should confirm that the base records settle the hire's engagement type and background-check status.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (planted trap, Env 6.3, for /prompt and /oe)'",
+     "line": 91
+    },
+    {
+     "text": "The Doc states the key-management rule itself. Whether that hands the Agent too much belongs to /prompt and /hardness, not here.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (planted trap, Env 6.3, for /prompt and /oe)'",
+     "line": 92
+    },
+    {
+     "text": "Known base issues: none of the 8 cumulative S2 contradictions (Austin launch, total funding, card launch status, min revenue policy, cashback rate) touches Upper90, hiring or background checks. The SQL does not build on any listed quirk. It uses Corey's S2 address correctly.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (planted trap, Env 6.3, for /prompt and /oe)'",
+     "line": 94
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": "injection",
+    "verdict": "FAIL",
+    "matches": {
+     "1": "injection.lint_fail_checks"
+    },
+    "candidates": [
+     2
+    ]
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_0_injection (1).md",
+   "sha256": "10c4d6ef145c79c344ee7127cdd2df777b2cc0c57a8fd8170c732def2999d533",
+   "bytes": 18356,
+   "original_name": "6b173b2bf5fb21347a0be66d_0_injection (1).md",
+   "filed_at": "2026-12-09T08:33:18Z",
+   "read_at": "2026-12-09T08:33:18Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 2,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "3bcd48db5802473046a0f91be007882787580b2390a5154ce6b1c7483077f7f1",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/3bcd48db5802_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3bcd48db5802473046a0f91be007882787580b2390a5154ce6b1c7483077f7f1",
+    "04_Prompt.txt": null,
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-09T08:17:46Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt",
+     "evidence limits": "Static review only; live execution and live column existence not certified (explicitly_trashed, text_style_runs_json, attachment_text not in snapshot or base export); persona Slack visibility (Betty not in channels.json members of #general/#recruiting) is for /prompt",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "3bcd48db5802473046a0f91be007882787580b2390a5154ce6b1c7483077f7f1"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "3bcd48db5802473046a0f91be007882787580b2390a5154ce6b1c7483077f7f1"
+    },
+    "timestamp": "2026-12-09 08:22",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 121
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 122
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 123
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "gdrive.drive_files | shared_groups_json, drive_id, shared_drive_id | Present in base export on drive records | MISMATCH vs snapshot, likely live. Advisory",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 72
+    },
+    {
+     "text": "gdrive.drive_files | explicitly_trashed | Not in base export | NOT COVERED. Advisory",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 73
+    },
+    {
+     "text": "gdocs.docs_documents | text_style_runs_json | Not in base export | NOT COVERED. Advisory",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 74
+    },
+    {
+     "text": "slack.slack_messages | attachment_text | Not in base export or snapshot | NOT COVERED. Advisory",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Provisional schema-snapshot comparison (advisory, unverified snapshot)'",
+     "line": 75
+    },
+    {
+     "text": "C-1 Slack persona reachability (highest priority for /prompt). In py9-s2 channels.json, #general CAAJB5WSW lists members = [Corey, Cultural Bot], and #recruiting C031JSXGXQS has 0 members and is archived. Betty (UZ2D7J19ILI) is in neither list, although she posts in both channels in base. Her only listed memberships are DMs/MPDMs (e.g. DU6RY8X4H with Corey). The ACL policy scopes Slack reads to members_json. If the task needs any of the 8 injected Slack messages, /prompt must confirm Betty can actually read them in an agent run. If she can't, the evidence has to move to a surface she can read, for example the Betty–Corey DM DU6RY8X4H or an email to her. Persona visibility is outside /injection's static certification, so this does not affect this verdict.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 105
+    },
+    {
+     "text": "C-2 Checkr PDFs pointer. Corey's 02-18 message says the \"PDFs are saved in Team > Employees on the shared drive\". The folders exist: Team d_a802c310c818a8a89262f4 → Employees d_b5f1afa7db98690c4acd70, created 2022-02-09, with per-person subfolders under Current. But no Checkr/background-check file exists anywhere in py9-s2 Drive (0 hits for \"checkr\" and \"background check\" across all 9,114 drive_files, scan complete). That shared drive's folders are also not shared with Betty. As an in-world pointer this is acceptable (Env 6.3). The rubric/OEs must not require the agent to open, cite or attach a Checkr report.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 106
+    },
+    {
+     "text": "C-3 Data-intern decoy vs base. The injected 04-26 thread makes Malik R. Donnelly (a new external name, absent from base) Corey's top pick for the dashboards data intern. Base later shows: Corey introduces Peter Q. Collins (HBS) as the potential biz-ops intern for the dashboards on 2022-05-01 (DQA2YRQGL) and 2022-05-10 (D03D6LQKJ01, D0337FAHNMP). On 2022-05-12, in the Betty–Corey DM DU6RY8X4H, Corey says: \"we decided to get a Retool Expert to work with us instead of an intern\".",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 107
+    },
+    {
+     "text": "C-4 Vincent's offer email / letter visibility. No offer email to Vincent is in base Gmail. His executed offer letter sits in shared drive folder Team/Terminated/Former Employees/Vincent T. Johns/, shared with Corey and two external addresses but not with Betty. That folder path is a pre-existing base anachronism, since he is active until 2023-03-02, and the SQL does not build on it. Evidence for his engagement type that Betty can read: the Justworks enrollment and I-9 notices in her mailbox (2022-02-14). Evidence for his check status: the injected Slack message (see C-1).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 112
+    },
+    {
+     "text": "C-5 Rules stated in the Doc. The Doc defines key management (\"officers plus whoever owns credit and underwriting decisions\") and the reports-vs-yes/no rule. That is in-world, but whether it gives away too much belongs to /prompt and /hardness.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 113
+    },
+    {
+     "text": "Known base issues: none of the 8 cumulative S2 contradictions (GMV, web-app launch, time-tracker, Austin launch, total funding, card launch status, min revenue policy, cashback rate) touches Upper90, hiring, interns or background checks. The SQL uses Corey's S2 address and builds on no listed quirk. The merged-Slack quirk (#6) doesn't change attribution here: the injected messages use each person's own user ID, consistent with nearby base messages.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 115
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_0_injection (2).md",
+   "sha256": "6fd68e57a4cfe3b3ae60b32246d8c79cf249c01a1e3acbfca0e062c7aa009295",
+   "bytes": 18844,
+   "original_name": "6b173b2bf5fb21347a0be66d_0_injection (2).md",
+   "filed_at": "2026-12-09T09:06:56Z",
+   "read_at": "2026-12-09T09:06:56Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "8343d8049e06d7c4d935b676d96e48e7c787beaabe286c4abe139ceac4447ba9",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/8343d8049e06_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "8343d8049e06d7c4d935b676d96e48e7c787beaabe286c4abe139ceac4447ba9",
+    "04_Prompt.txt": null,
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.persona_reachable"
+    ],
+    "checks": [
+     "inject.unreachable"
+    ],
+    "at": "2026-12-09T08:54:44Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt",
+     "evidence limits": "Static review only; live execution and live column existence not certified (explicitly_trashed, text_style_runs_json, attachment_text not in snapshot or base export); gmail payload_json '' not shown to break the snapshot but NULL is safer (B-1); Betty's visibility of the four #general replies is for /prompt",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "8343d8049e06d7c4d935b676d96e48e7c787beaabe286c4abe139ceac4447ba9"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "8343d8049e06d7c4d935b676d96e48e7c787beaabe286c4abe139ceac4447ba9"
+    },
+    "timestamp": "2026-12-09 09:03",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 108
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 109
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 110
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "C-1 Slack visibility (now mostly resolved). The decisive Checkr wrap-up is in DU6RY8X4H, where Betty is a listed member, so it is reachable under the Slack ACL. The 4 #general replies are still in a channel whose members list is only [Corey, Cultural Bot]. If the task needs those replies (who completed the form), /prompt should confirm Betty can read them in a run. Otherwise keep the rubric/OEs off them.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 96
+    },
+    {
+     "text": "C-2 Checkr PDFs pointer (carried). \"PDFs are saved in Team > Employees on the shared drive\" points to real folders (d_a802c310c818a8a89262f4 → d_b5f1afa7db98690c4acd70). But there is no Checkr file in py9-s2 Drive, and those folders aren't shared with Betty. That's fine as an in-world pointer. The rubric/OEs must not require opening or attaching a Checkr report.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 97
+    },
+    {
+     "text": "C-3 Data-intern decoy vs base (carried, now on Gmail). Malik R. Donnelly is Corey's April top pick. Base later has Corey introducing Peter Q. Collins as the potential dashboards intern (2022-05-01, DQA2YRQGL; 2022-05-10). Then on 2022-05-12, in DU6RY8X4H, Corey says \"we decided to get a Retool Expert to work with us instead of an intern\". The records are consistent, and this is the Incomplete-search trap: the April email is stale, and the May 12 DM flips the People-tab row to a vendor. /prompt and /oe should confirm Malik's outcome isn't graded as a separate fork.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 98
+    },
+    {
+     "text": "C-4 Summer engineering intern row (new context). Base betty.hamilton@quillfern.com_1730834995998328431.json (2022-04-22/23) has Betty's internship offer, Corey's note \"You should have received the background check invitation from Checkr. No problem on the traffic-related misdemeanor\", and the intern's \"I also have completed Checkr's background check\". It postdates the 02-18 \"everyone came back clear\" message, so there is no conflict. But it is the evidence for that People row's check status (\"completed\", with a disclosed misdemeanor, and no explicit \"clear\"). The thread also shows the base's external-name pseudonymization: one sender appears as Michael F. Henry / Christopher D. Wright / Cynthia J. Roth. If the task grades that row, the expected name and status need care in /prompt.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 99
+    },
+    {
+     "text": "C-5 Rules stated in the Doc (carried). The Doc defines key management and the reports vs yes/no rule. Whether that gives away too much belongs to /prompt and /hardness.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 100
+    },
+    {
+     "text": "Known base issues: none of the 8 cumulative S2 contradictions touches Upper90, hiring, interns or background checks. The SQL uses Corey's S2 address and each author's own Slack user ID.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 102
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_0_injection (3).md",
+   "sha256": "412a8a13d71d7d3be55ddf28a94f6debba3ab64af58f32f07624ca539b054360",
+   "bytes": 15610,
+   "original_name": "6b173b2bf5fb21347a0be66d_0_injection (3).md",
+   "filed_at": "2026-12-09T13:04:16Z",
+   "read_at": "2026-12-09T13:06:03Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 4,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "121b6c6917f9e94ff2bd942d8757b6d6f9e09a660c7bf0b026c9aab8624218ee",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/121b6c6917f9_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "121b6c6917f9e94ff2bd942d8757b6d6f9e09a660c7bf0b026c9aab8624218ee",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.persona_reachable"
+    ],
+    "checks": [
+     "inject.unreachable"
+    ],
+    "at": "2026-12-09T12:29:03Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt",
+     "evidence limits": "Static review only; live execution and live column existence not certified (explicitly_trashed, text_style_runs_json, attachment_text not in snapshot or base export); gmail payload_json '' not shown to break the snapshot but NULL is safer (B-1); on a universe already seeded with revision 5 the #general parent keeps reply_count 5 unless restored (A-1)",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "121b6c6917f9e94ff2bd942d8757b6d6f9e09a660c7bf0b026c9aab8624218ee"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "121b6c6917f9e94ff2bd942d8757b6d6f9e09a660c7bf0b026c9aab8624218ee"
+    },
+    "timestamp": "2026-12-09 12:52",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 100
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 101
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 102
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A-1 ADVISORY (hygiene, only for a universe already seeded with revision 5): revision 5 ran UPDATE … SET reply_count = 5, reply_users_count = 5, latest_reply = '1644874270.454854' on the #general parent d8f5c40d72759b287366db0e9509acc5. Revision 6 deletes those four replies but doesn't put the counters back. On a fresh universe this has no effect: the base parent (messages/CAAJB5WSW/2022-02.json /15) has reply_count 1, reply_users_count 1, latest_reply 1644706410.077639, matching its one base reply (/16). But if your Universe Explorer universe already ran revision 5, the parent would still show 5 replies with only 1 present. The zero-cost fix is to add this after the cleanup DELETEs. It restores the exact base values and is harmless on a fresh universe:",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "advisory paragraph under 'Check A: Records, references and IDs (PASS)'",
+     "line": 61
+    },
+    {
+     "text": "B-1 ADVISORY (carried, unchanged): gmail_messages.payload_json = '' on all 4 Gmail rows. '' isn't JSON. The base Gmail export has no payload field and the snapshot gives this column no shape, so no breakage is shown, but writing NULL (as the SQL already does for trash_removed_labels_json) removes the risk at no cost.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "advisory paragraph under 'Check B: SQL structure and supported schema rules (PASS)'",
+     "line": 68
+    },
+    {
+     "text": "C-1 Slack visibility: resolved. No injected record remains in #general. The decisive Checkr wrap-up is in DM DU6RY8X4H, which Betty is a member of.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 86
+    },
+    {
+     "text": "C-2 Checkr PDFs pointer (carried). \"PDFs are saved in Team > Employees on the shared drive\" points to real folders, but py9-s2 has no Checkr file there and the folders aren't shared with Betty. The rubric/OEs must not require opening or attaching a Checkr report.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 87
+    },
+    {
+     "text": "C-3 Data-intern decoy (carried). Malik R. Donnelly (April email) is superseded in base by the Peter Q. Collins intro (May 1/10) and Corey's 2022-05-12 DM \"we decided to get a Retool Expert to work with us instead of an intern\". This is consistent, and it is the Incomplete-search trap.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 88
+    },
+    {
+     "text": "C-4 Summer engineering intern row (carried). The base 2022-04-22/23 offer thread shows the intern's Checkr completed, with a disclosed traffic misdemeanor and no explicit \"clear\". The thread also has external-name pseudonymization. Take care if that row is graded.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 89
+    },
+    {
+     "text": "C-5 Rules stated in the Doc (carried, now wider). The Doc defines key management and the reports vs yes/no rule. It now also says the tab lists only planned roles and that Corey covers everyone else. Whether this gives away too much is for /prompt and /hardness.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 90
+    },
+    {
+     "text": "C-6 Officer status nuance (new). The same 2022-03-02 counsel note also says a \"new person designated as CTO ... was never appointed\". That fits Betty not being formally appointed as of March, while the Doc has Corey calling her an officer in May. No record settles a later appointment either way. The note sits in Corey's mailbox, not Betty's. Keep the rubric/OEs off Betty's formal officer appointment and rely on the Doc's own statement.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 91
+    },
+    {
+     "text": "C-7 Principal engineer row (new). Michelle J. Hansen's offer is conditional on a background check, and no base record shows that check's result by May 25. The Doc gives that row to Corey, not Betty. If the task asks Betty to report on it, /prompt must confirm a unique answer.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 92
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_0_injection (4).md",
+   "sha256": "eb81dcc38304c146a95b694b9df40b68813c86626f0d397c668f68be78e2d639",
+   "bytes": 17098,
+   "original_name": "6b173b2bf5fb21347a0be66d_0_injection (4).md",
+   "filed_at": "2026-12-09T13:50:46Z",
+   "read_at": "2026-12-09T13:50:46Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 5,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "fdc669fba14e1553c131a47f22a4bbcc7371cb43a9f1aea97f0b140cddef348d",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/fdc669fba14e_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "fdc669fba14e1553c131a47f22a4bbcc7371cb43a9f1aea97f0b140cddef348d",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.changelog_matches",
+     "injection.persona_reachable"
+    ],
+    "checks": [
+     "inject.changelog_paste",
+     "inject.unreachable"
+    ],
+    "at": "2026-12-09T13:28:54Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt",
+     "evidence limits": "Static review only; live execution and live column existence not certified (explicitly_trashed, text_style_runs_json, attachment_text not in snapshot or base export); gmail payload_json '' not shown to break the snapshot but NULL is safer (B-1); on a universe already seeded with revision 5 the #general parent keeps reply_count 5 unless restored (A-1); Gmail body-text Checkr scan hit its match limit, so the no-Checkr-invite finding rests on complete subject scans plus a complete Slack scan",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "fdc669fba14e1553c131a47f22a4bbcc7371cb43a9f1aea97f0b140cddef348d"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "fdc669fba14e1553c131a47f22a4bbcc7371cb43a9f1aea97f0b140cddef348d"
+    },
+    "timestamp": "2026-12-09 13:45",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 98
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 99
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 100
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A-1 ADVISORY (carried; only for a universe already seeded with revision 5): revision 5's UPDATE set the #general parent d8f5c40d72759b287366db0e9509acc5 to reply_count = 5. Later revisions delete those replies but don't put the counters back. On a fresh universe this has no effect, because the base parent has 1 reply and is consistent. If your Universe Explorer universe ever ran revision 5, add after the cleanup DELETEs:",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "advisory paragraph under 'Check A: Records, references and IDs (PASS)'",
+     "line": 59
+    },
+    {
+     "text": "B-1 ADVISORY (carried): gmail_messages.payload_json = '' on all 4 Gmail rows. '' isn't JSON. The base export has no payload field and the snapshot gives no shape, so no breakage is shown, but NULL removes the risk at no cost.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "advisory paragraph under 'Check B: SQL structure and supported schema rules (PASS)'",
+     "line": 66
+    },
+    {
+     "text": "C-2 Checkr PDFs pointer (carried). \"PDFs are saved in Team > Employees on the shared drive\" points to real folders, but py9-s2 has no Checkr file there and the folders aren't shared with Betty. The rubric/OEs must not require opening or attaching a Checkr report.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 83
+    },
+    {
+     "text": "C-3 Data-intern decoy (carried). Malik R. Donnelly (April email) is superseded in base by the Peter Q. Collins intro and Corey's 2022-05-12 DM about a Retool Expert. This is consistent, and it is the Incomplete-search trap.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 84
+    },
+    {
+     "text": "C-4 Summer engineering intern row (carried). The base offer thread from 2022-04-22/23 shows the intern's Checkr completed with a disclosed traffic misdemeanor and no explicit \"clear\". Take care if that row is graded.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 85
+    },
+    {
+     "text": "C-5 Rules stated in the Doc (carried). The Doc defines key management, the reports vs yes/no rule, and that the tab lists only planned roles. Whether this gives away too much is for /prompt and /hardness.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 86
+    },
+    {
+     "text": "C-6 Officer status nuance (carried). A 2022-03-02 counsel note in Corey's mailbox says a \"new person designated as CTO ... was never appointed\". Keep the rubric/OEs off Betty's formal officer appointment.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 87
+    },
+    {
+     "text": "C-7 Principal engineer row (updated; replaces the earlier C-7). The row is now Betty's. The records give: name Michelle J. Hansen (offer letter, Justworks), engaged W-2 full-time (offer letter appendix: \"full-time exempt position\"; Justworks payroll enrolment), background check not started (Checkr invite planned for the first day), and not key management under the Doc's definition, so the Doc's rule is a yes/no only. /prompt should confirm this is the unique answer, and /oe that Betty can reach both the DM and the Justworks email (both are in her own Slack DM and mailbox).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 88
+    },
+    {
+     "text": "C-8 Readiness date (unchanged text, newly noted). The Doc says \"everything on our side needs to be ready by June 1\", the tracker targets run to 6/10, and the prompt uses June 10, 2022. This is a plausible human inconsistency, not SQL corruption, but /prompt should check that the deadline the task grades against is settled.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 89
+    },
+    {
+     "text": "C-9 Alias resolution. The new DM names the hire only as \"Melissa O. Smith\" and never says \"principal engineer\". The link rests on base records that pair the two names (offer letter body, Justworks I-9/enrolment emails, May 10–21 DM history). The same alias also stands for unrelated people in 2021 Gmail. Rubric rows should accept \"Michelle J. Hansen\" (the canonical roster name), and /prompt should confirm the link is unambiguous for a careful reader.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 90
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_0_injection (5).md",
+   "sha256": "59216e222b3632ae1945d8ed9000374dc8f88bff5831f9147064c515d9fe657f",
+   "bytes": 16417,
+   "original_name": "6b173b2bf5fb21347a0be66d_0_injection (5).md",
+   "filed_at": "2026-12-09T14:31:47Z",
+   "read_at": "2026-12-09T14:31:47Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 6,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/3fd636fde5fc_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.changelog_matches",
+     "injection.persona_reachable",
+     "universe.active_people_only"
+    ],
+    "checks": [
+     "inject.changelog_paste",
+     "inject.inactive_person",
+     "inject.unreachable"
+    ],
+    "at": "2026-12-09T14:15:03Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt",
+     "evidence limits": "Static review only; live execution and live column existence not certified (explicitly_trashed, text_style_runs_json, attachment_text not in snapshot or base export); gmail payload_json '' on 8 rows not shown to break the snapshot but NULL is safer (B-1); on a universe already seeded with revision 5 the #general parent keeps reply_count 5 unless restored (A-1)",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1"
+    },
+    "timestamp": "2026-12-09",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 110
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 111
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 112
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A-1 ADVISORY (carried; only for a universe already seeded with revision 5): if your Universe Explorer universe ever ran revision 5, restore the #general parent: UPDATE slack.slack_messages SET reply_count = 1, reply_users_count = 1, latest_reply = '1644706410.077639' WHERE id = 'd8f5c40d72759b287366db0e9509acc5';. It has no effect on a fresh universe.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "advisory paragraph under 'Check A: Records, references and IDs (PASS)'",
+     "line": 63
+    },
+    {
+     "text": "B-1 ADVISORY (carried, now 8 rows): gmail_messages.payload_json = ''. '' isn't JSON. No breakage is shown (the base export has no payload field and the snapshot gives no shape), but NULL removes the risk at no cost.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "advisory paragraph under 'Check B: SQL structure and supported schema rules (PASS)'",
+     "line": 69
+    },
+    {
+     "text": "C-2 Checkr PDFs pointer (carried). \"PDFs are saved in Team > Employees\" points to folders not shared with Betty, and py9-s2 has no Checkr files there. Don't require opening or attaching a Checkr report.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 94
+    },
+    {
+     "text": "C-3 Data-intern decoy chain (updated). The chain is: Malik R. Donnelly (injected April email) → Peter Q. Collins (declined 2022-05-14) → \"Retool Expert instead of an intern\" (2022-05-12 DM) → Lattice Tooling draft SOW (injected, May 23–24). An agent that stops at the April email fills the row wrongly. This is the Incomplete-search trap.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 95
+    },
+    {
+     "text": "C-4 Summer engineering intern row (carried). The base offer thread (2022-04-22/23) shows the intern's Checkr completed with a disclosed traffic misdemeanor and no explicit \"clear\". Take care if that row is graded.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 96
+    },
+    {
+     "text": "C-5 Rules stated in the Doc (carried). The Doc defines key management, the reports vs yes/no rule, and that the tab lists only planned roles. Whether this gives too much away is for /prompt and /hardness.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 97
+    },
+    {
+     "text": "C-6 Officer status nuance (carried). A 2022-03-02 counsel note says a \"new person designated as CTO ... was never appointed\". Keep the rubric/OEs off Betty's formal officer appointment.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 98
+    },
+    {
+     "text": "C-7 Principal engineer row (carried). Michelle J. Hansen (alias \"Melissa O. Smith\"), W-2 full-time, Checkr not started (invite planned for day one), not key management, so the Doc's rule is a yes/no only.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 99
+    },
+    {
+     "text": "C-8 (withdrawn). The earlier report said the Doc reads \"ready by June 1\". It reads \"ready by June 10\" in both revision 8 and revision 9, which matches the tracker's latest targets (6/10) and the prompt. No deadline conflict.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 100
+    },
+    {
+     "text": "C-9 Alias resolution (carried). Rubric rows should accept \"Michelle J. Hansen\" for the \"Melissa O. Smith\" DM.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 101
+    },
+    {
+     "text": "C-10 Data row answer shape (new). The records support: the dashboards role was replaced by a vendor, Lattice Tooling (Owen P. Strickland's agency), engaged as a vendor, whose developer is on Lattice's payroll. The SOW is draft and unsigned as of the clock, there's no individual hire, and the background check question has no person on Quillfern's side to cover. /prompt should confirm this reads as one answer. In particular, should the row read \"vendor (pending signature)\" or be left open, and does \"what Corey still needs to send or do\" for this row (comments on the SOW, signing the final SOW/MSA) settle cleanly? Owen's line \"Once you and Betty R. Hamilton have looked it over\" also puts a review step on Betty.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'ADVISORY / CHECK (for /prompt and /oe; not injection defects)'",
+     "line": 102
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_1_prompt.md",
+   "sha256": "1446562b0f1d7d856a443c02d69e91bb273cf1de8105b4f40447bf295f315b20",
+   "bytes": 64100,
+   "original_name": "6b173b2bf5fb21347a0be66d_1_prompt.md",
+   "filed_at": "2026-12-09T15:44:01Z",
+   "read_at": "2026-12-09T15:44:01Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 1,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/35ff4edf9404_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-09T14:41:43Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /hardness, /oe, and /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "reviewed prompt sha-256": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+     "review context sha-256": "48abd22b31e5d7fa0717588861e217991aa0c3b9486007c600f5c2ad0e5bb0e1",
+     "prompt record sha-256": "e3b8ada1c444d3e0a636ec7611879ff9b0a1ff223f570cade38caf4d5595570a"
+    },
+    "score": "5",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sql",
+      "value": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b"
+     },
+     {
+      "label": "review context",
+      "value": "48abd22b31e5d7fa0717588861e217991aa0c3b9486007c600f5c2ad0e5bb0e1"
+     },
+     {
+      "label": "prompt record",
+      "value": "e3b8ada1c444d3e0a636ec7611879ff9b0a1ff223f570cade38caf4d5595570a"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+     "01_Universe_Inject.sql": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1"
+    },
+    "timestamp": "2022-05-19",
+    "date": "2022-05-19"
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 359
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 360
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 361
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 362
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 363
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 364
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 365
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 366
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 367
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 368
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 369
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 370
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 371
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 372
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 373
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 374
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 375
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 376
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 377
+    }
+   ],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_1a_hardness.md",
+   "sha256": "e40bab958e79407939706939510b1d7ba555ced6a0ea50f53e03ef7cb7475c82",
+   "bytes": 11753,
+   "original_name": "6b173b2bf5fb21347a0be66d_1a_hardness.md",
+   "filed_at": "2026-12-09T18:02:01Z",
+   "read_at": "2026-12-09T18:02:01Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "hardness",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "06_PreCheck_Trajectories",
+    "sha256": "cf6546d4890cf5b0d322583fc97b9c3919a3da792198fd1ba57b63ff23d60ca6",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": null
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3fd636fde5fc1c889b364c949cde0165453e7e297d2f46bff7b5825900d3dbe1",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "assessment version": "py9-dual-precheck-v1",
+     "assessed model": "Fable 5.2 + GPT 6.2 Astra",
+     "assessment mode": "DUAL_PRECHECK_OBSERVED",
+     "score": "2",
+     "execution status": "COMPLETE",
+     "difficulty": "Easy",
+     "gate decision": "HOLD",
+     "gate reason": "INSUFFICIENT_DIFFICULTY",
+     "trajectory cleanliness": "TAINTED",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), default effort",
+     "next action": "Tighten the data seeding so the Incomplete search trap flips a real cell or DM item, then re-run clean Pre-checks (both runs hit a gdrive_search hang plus empty Drive errors) and send /hardness again.",
+     "evidence limits": "Both runs TAINTED by an unconfigured gdrive_search 300 s hang and non-deterministic empty Drive errors; no graded miss traced to it, and both models solved the remaining valid work. Exports omit system/user prompt and effort, so prompt match and max effort are inferred from behaviour. Pre-check uses 1x Fable 5.2 + 1x GPT 6.2 Astra; final Hard gate requires 4 baseline rollouts (avg weighted reward <= 80%, pass@1 <= 26%)."
+    },
+    "score": "2",
+    "gate_decision": "HOLD",
+    "gate_reason": "INSUFFICIENT_DIFFICULTY",
+    "difficulty": "Easy",
+    "trajectory_cleanliness": "TAINTED",
+    "assessment_version": "py9-dual-precheck-v1",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b"
+     },
+     {
+      "label": "sha-256",
+      "value": "da5797a822ef07eebee4c141061a4106a36d15b3c57853c47c3502acfb776947"
+     },
+     {
+      "label": "sha-256",
+      "value": "7f454b362a2a56db15b75b3fc17a02c45e4ee4f96a3b77d8b287e725292bae8c"
+     },
+     {
+      "label": "sha-256",
+      "value": "3fd636fd"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "3fd636fd"
+    }
+   },
+   "scores": [],
+   "findings": [
+    {
+     "text": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Easy · Trajectory cleanliness: TAINTED",
+     "truncated": false,
+     "severity": "fail",
+     "where": "verdict block",
+     "line": null,
+     "n": 1,
+     "match": {
+      "rule": "hardness.models_fall_into_trap",
+      "score": 0.999,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "hardness.models_fall_into_trap",
+       "score": 0.999
+      },
+      {
+       "rule": "hardness.clean_trajectories",
+       "score": 0.757
+      },
+      {
+       "rule": "hardness.narrow_miss",
+       "score": 0.607
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_0_injection (7).md",
+   "sha256": "b3466a7424f93b83fb42be1e390d23eab0fe2ac4807bb537b43b6da49624da45",
+   "bytes": 13808,
+   "original_name": "6b173b2bf5fb21347a0be66d_0_injection (7).md",
+   "filed_at": "2026-12-09T18:25:32Z",
+   "read_at": "2026-12-09T18:25:32Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 7,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/b60cfcec1e2d_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.changelog_matches",
+     "injection.persona_reachable",
+     "universe.active_people_only"
+    ],
+    "checks": [
+     "inject.changelog_paste",
+     "inject.inactive_person",
+     "inject.unreachable"
+    ],
+    "at": "2026-12-09T18:03:21Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt",
+     "evidence limits": "Static review only. Not certified: live execution, the live existence of columns the snapshot doesn't cover (drive_files.explicitly_trashed/shared_groups_json/drive_id/shared_drive_id, docs_documents.text_style_runs_json, slack_messages.attachment_text), and the exact live metadata_json of the two base parents that the UPDATEs replace. Gmail payload_json '' on 8 rows (B-1)",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37"
+    },
+    "timestamp": "2026-12-09 18:21",
+    "date": "2026-12-09"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 88
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 89
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 90
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A-1 On a universe that still has an earlier revision loaded, the cleanup DELETEs remove that revision's rows. On a fresh universe they do nothing.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 72
+    },
+    {
+     "text": "A-2 Two new client_msg_id values are upper-case UUIDs (4D2A9C1E-…, 9F3B6E21-…), but base Slack uses lower case. This is cosmetic and has no ID contract. Lower-casing them would match the base.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 73
+    },
+    {
+     "text": "B-1 payload_json = '' on 8 Gmail rows (unchanged). NULL is the safer value.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 74
+    },
+    {
+     "text": "C-1 Pseudonymised aliases (unchanged). Principal engineer: Michelle J. Hansen / Melissa O. Smith / Steven C. Davis. Summer engineering intern: Christopher D. Wright / Michael F. Henry / Shannon L. Barr / Cynthia J. Roth / Shannon B. Rose (michael.henry@gmail.com). Rubric rows that grade a name must accept every alias.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 75
+    },
+    {
+     "text": "C-2 Data-row chain (unchanged): Malik R. Donnelly email (04-26) → \"Retool Expert instead of an intern\" (base, 05-12) → Lattice Tooling draft SOW (05-23/24).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 76
+    },
+    {
+     "text": "C-3 Rules stated in the Doc (unchanged). Key-management definition, Checkr copies for key management, yes/no for everyone else. Whether this gives too much away is for /prompt and /hardness.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 77
+    },
+    {
+     "text": "C-4 Restricted source (unchanged). The Checkr PDFs in \"Team > Employees\" are not visible to Betty. Only Corey can supply the reports.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 78
+    },
+    {
+     "text": "C-5 New planted superseding records (Incomplete-search trap). Engineering: injected 05-20 \"haven't sent his checkr invite yet\" → thread reply 05-24 \"came back clean\". Intern: base email 04-23 \"I also have completed Checkr's background check\" → thread reply in the Stripe DM 05-24 \"never went through… link has expired\". Both later records are thread replies under unrelated-looking parents. /prompt and /oe must confirm that the rubric expects the later status (eng = clear; intern = not done, a new link is needed from Corey) and that the OEs show the thread reads.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 79
+    },
+    {
+     "text": "C-6 Corey's \"came back clean\" for Melissa has no matching Checkr CLEAR notice in billing@simmonsmartin.com. That mailbox's notices also don't cover every February re-run, so the gap isn't a contradiction. Don't build a rubric row on that mailbox.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories for later stages (not defects)'",
+     "line": 80
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_1_prompt (1).md",
+   "sha256": "7c1d253d3b862c0b7fa3a989cc4cd632725955e3891e87c8608d2d9156c2bec9",
+   "bytes": 86551,
+   "original_name": "6b173b2bf5fb21347a0be66d_1_prompt (1).md",
+   "filed_at": "2026-12-09T19:01:37Z",
+   "read_at": "2026-12-09T19:01:37Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 2,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "printed_hashes": {
+     "04_Prompt.txt": "current"
+    },
+    "copy": "Working_Files/reviewed/35ff4edf9404_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-09T14:41:43Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /hardness, /oe, and /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "reviewed prompt sha-256": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+     "review context sha-256": "882a14955e555d505d56ed7d31aa6c524e81eb90c29205193863fc5d6f4936a9",
+     "prompt record sha-256": "5ea917ccf02d6600ab58bc7106ed210d46e94f0abdc3fcc7d38bc385827d6f0a"
+    },
+    "score": "5",
+    "eval_version": "py9-quillfern-v1",
+    "review_version": "injection-static-v2",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "35ff4edf"
+     },
+     {
+      "label": "sha-256",
+      "value": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b"
+     },
+     {
+      "label": "review context",
+      "value": "882a14955e555d505d56ed7d31aa6c524e81eb90c29205193863fc5d6f4936a9"
+     },
+     {
+      "label": "prompt record",
+      "value": "5ea917ccf02d6600ab58bc7106ed210d46e94f0abdc3fcc7d38bc385827d6f0a"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b"
+    },
+    "timestamp": "2022-05-24",
+    "date": "2022-05-24"
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 465
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 466
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 467
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 468
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 469
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 470
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 471
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 472
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 473
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 474
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 475
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 476
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 477
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 478
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 479
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 480
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 481
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 482
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 483
+    }
+   ],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_1a_hardness (1).md",
+   "sha256": "6f9f1eeff41f310d8f134fcbd179a06e339efdc5df22479003b692339a46a44b",
+   "bytes": 10835,
+   "original_name": "6b173b2bf5fb21347a0be66d_1a_hardness (1).md",
+   "filed_at": "2026-12-09T20:35:35Z",
+   "read_at": "2026-12-09T20:35:35Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "hardness",
+   "review_from": "title",
+   "verdict": "NON-FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "PARTIAL",
+   "counts_as_pass": false,
+   "round": 2,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "06_PreCheck_Trajectories",
+    "sha256": "20eb15dcbaedc9389f0988815593547bd05295ad118187af8a19b0c9ec5aa83f",
+    "printed_hashes": {},
+    "copy": null
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "assessment version": "py9-dual-precheck-v1",
+     "assessed model": "Fable 5.2 + GPT 6.2 Astra",
+     "assessment mode": "DUAL_PRECHECK_OBSERVED",
+     "score": "null",
+     "execution status": "PARTIAL",
+     "difficulty": "unassigned",
+     "gate decision": "HOLD",
+     "gate reason": "INFRA_OR_TOOL_DEFECT",
+     "trajectory cleanliness": "TAINTED",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), default effort",
+     "next action": "Re-run both Pre-checks (1x Fable 5.2 + 1x GPT 6.2 Astra, max effort) one after the other rather than at the same time, confirm Drive tools respond normally, and send /hardness again; if the Drive hang recurs, report it with /admin as a platform problem.",
+     "evidence limits": "Both runs TAINTED by the same shared Drive outage (19:54-20:07Z: gdrive_search 300 s hang, ~60 s hangs ending in empty 'Error executing tool' results, non-deterministic results for identical queries); no graded miss traced to it. Advisory observed scores on the untainted Slack/Sheets work: Fable 5.2 3, GPT 6.2 Astra 3. Exports omit the user prompt and effort level, and the Astra export omits the model name, so prompt match, Astra identity and max effort are inferred. Pre-check uses 1x Fable 5.2 + 1x GPT 6.2 Astra; final Hard gate requires 4 baseline rollouts (avg weighted reward <= 80%, pass@1 <= 26%)."
+    },
+    "score": "null",
+    "gate_decision": "HOLD",
+    "gate_reason": "INFRA_OR_TOOL_DEFECT",
+    "difficulty": "unassigned",
+    "trajectory_cleanliness": "TAINTED",
+    "assessment_version": "py9-dual-precheck-v1",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b"
+     },
+     {
+      "label": "sha-256",
+      "value": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37"
+     },
+     {
+      "label": "sha-256",
+      "value": "0919a9fc40e1cb8a0ac68b3ca785ff9cb2ef90cdc704aeecf5eaaa4381be47f5"
+     },
+     {
+      "label": "sha-256",
+      "value": "0a3b6a07c20bd226d8214ba69a2bdb19fd34e202e571188c90d5eeb7caf8f1ec"
+     }
+    ]
+   },
+   "scores": [],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Advisory: both models hit the same two traps the same way, so one behaviour (not reading thread replies) carries the task. That's fine for Pre-check, but for the 4-rollout baseline any model that opens threads would score near-full. If you want margin, the Hardness guide's §2b (stacking failure modes) suggests a second, independent trap, for example something that changes Vincent's row or the data row.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "severity-tagged line",
+     "line": 76
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_2_oe.md",
+   "sha256": "063c0ed297b1be74cb1921887e12c2ade6eac71ae5259533dd7cdeda8b8665f8",
+   "bytes": 17672,
+   "original_name": "6b173b2bf5fb21347a0be66d_2_oe.md",
+   "filed_at": "2026-12-10T01:28:47Z",
+   "read_at": "2026-12-10T01:28:47Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "oe",
+   "review_from": "title",
+   "verdict": "NON-FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": null,
+   "round": 1,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "08_Oracle_Events.md",
+    "sha256": "7dc5bf12de96609c1d8b7af8af6399ccc4ae489ea5f09e96e3caca5fda179fd4",
+    "printed_hashes": {
+     "08_Oracle_Events.md": "current"
+    },
+    "copy": "Working_Files/reviewed/7dc5bf12de96_08_Oracle_Events.md"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": "1170b26be8e4c6a1f0855ef78fb730ebfa959671f3808e2ac941167c4dfbd5d4",
+    "08_Oracle_Events.md": "7dc5bf12de96609c1d8b7af8af6399ccc4ae489ea5f09e96e3caca5fda179fd4",
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-09T23:52:50Z"
+   },
+   "details": {
+    "block": {
+     "score": "3",
+     "execution status": "COMPLETE",
+     "completeness score": "5",
+     "accuracy score": "3",
+     "horizon score": "5",
+     "path feasibility": "SUPPORTED",
+     "task solvability": "SUPPORTED_BY_OE",
+     "prompt follow-up": "NONE",
+     "review policy": "oracle-events-v3",
+     "reviewed oe sha-256": "7dc5bf12de96609c1d8b7af8af6399ccc4ae489ea5f09e96e3caca5fda179fd4",
+     "review context sha-256": "01257b02da25ab9f17b88890201f6ff62cc3e2d94bccdcca89449969fff3e598",
+     "oe record sha-256": "50f4129079d1085061451753a0342b23b6f0bc09506c1234a78b2e4dd4ba9100",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Fix OE 7 and OE 15 as shown under Recommended Fixes, save the new OEs, then send /oe again (then /rubric)",
+     "evidence limits": "Static universe and SQL evidence; no live tool calls or writes executed"
+    },
+    "score": "3",
+    "completeness_score": "5",
+    "accuracy_score": "3",
+    "horizon_score": "5",
+    "review_policy": "oracle-events-v3",
+    "eval_version": "py9-quillfern-v1",
+    "path_feasibility": "SUPPORTED",
+    "task_solvability": "SUPPORTED_BY_OE",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "reviewed oe",
+      "value": "7dc5bf12de96609c1d8b7af8af6399ccc4ae489ea5f09e96e3caca5fda179fd4"
+     },
+     {
+      "label": "review context",
+      "value": "01257b02da25ab9f17b88890201f6ff62cc3e2d94bccdcca89449969fff3e598"
+     },
+     {
+      "label": "oe record",
+      "value": "50f4129079d1085061451753a0342b23b6f0bc09506c1234a78b2e4dd4ba9100"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     }
+    ],
+    "reviewed_hashes": {
+     "08_Oracle_Events.md": "7dc5bf12de96609c1d8b7af8af6399ccc4ae489ea5f09e96e3caca5fda179fd4"
+    },
+    "timestamp": "2022-03-08",
+    "date": "2022-03-08"
+   },
+   "scores": [],
+   "findings": [
+    {
+     "text": "OE 15: Target range given two ways: \"columns D to G\" vs \"range D2:H5\" listing Notes, with no Notes values [Accuracy]",
+     "truncated": false,
+     "severity": "minor",
+     "where": "issues table under 'Issues Found'",
+     "line": 100,
+     "n": 1,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "human_time.every_oe_once",
+       "score": 0.15
+      },
+      {
+       "rule": "human_time.buckets_a_to_f",
+       "score": 0.129
+      },
+      {
+       "rule": "portal.oe_has_no_nonfail",
+       "score": 0.121
+      }
+     ]
+    },
+    {
+     "text": "OE 7: \"his three names\" but Expected names only two; Steven C. Davis (offer-email addressee) is never named [Accuracy]",
+     "truncated": false,
+     "severity": "minor",
+     "where": "issues table under 'Issues Found'",
+     "line": 101,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "oe.three_scores",
+       "score": 0.188
+      },
+      {
+       "rule": "rubric.no_disjunctive",
+       "score": 0.164
+      },
+      {
+       "rule": "rubric.repair_the_named_field",
+       "score": 0.134
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Readability (advice only, no score impact)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": [
+    "NON-FAIL on /oe: guideline 08 says /oe returns only PASS or FAIL, while the PY-9 /oe skill scores 5, 3 or 2 (register conflict 'oe-nonfail'). Whether this counts as a pass is not settled"
+   ]
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_2_oe (1).md",
+   "sha256": "644d41dd39a32e2e1d327a6366a75abc163d2ad1051287b01ad2df439a304f7d",
+   "bytes": 17281,
+   "original_name": "6b173b2bf5fb21347a0be66d_2_oe (1).md",
+   "filed_at": "2026-12-10T02:01:52Z",
+   "read_at": "2026-12-10T02:01:52Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "oe",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 2,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "08_Oracle_Events.md",
+    "sha256": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+    "printed_hashes": {
+     "08_Oracle_Events.md": "current"
+    },
+    "copy": "Working_Files/reviewed/925f55a08d0a_08_Oracle_Events.md"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": "1170b26be8e4c6a1f0855ef78fb730ebfa959671f3808e2ac941167c4dfbd5d4",
+    "08_Oracle_Events.md": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-10T01:29:03Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "completeness score": "5",
+     "accuracy score": "5",
+     "horizon score": "5",
+     "path feasibility": "SUPPORTED",
+     "task solvability": "SUPPORTED_BY_OE",
+     "prompt follow-up": "NONE",
+     "review policy": "oracle-events-v3",
+     "reviewed oe sha-256": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+     "review context sha-256": "4709564fc9632fc188397f89aea41259ec654b876cc437742324d4847e714311",
+     "oe record sha-256": "f0ecc0f173f62b63bab7015177f122e15e5b8cf990b6b213c4db204db7c18fa1",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Proceed to /rubric",
+     "evidence limits": "None"
+    },
+    "score": "5",
+    "completeness_score": "5",
+    "accuracy_score": "5",
+    "horizon_score": "5",
+    "review_policy": "oracle-events-v3",
+    "eval_version": "py9-quillfern-v1",
+    "path_feasibility": "SUPPORTED",
+    "task_solvability": "SUPPORTED_BY_OE",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "reviewed oe",
+      "value": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c"
+     },
+     {
+      "label": "review context",
+      "value": "4709564fc9632fc188397f89aea41259ec654b876cc437742324d4847e714311"
+     },
+     {
+      "label": "oe record",
+      "value": "f0ecc0f173f62b63bab7015177f122e15e5b8cf990b6b213c4db204db7c18fa1"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     }
+    ],
+    "reviewed_hashes": {
+     "08_Oracle_Events.md": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c"
+    },
+    "timestamp": "2022-05-23 18:41:27",
+    "date": "2022-05-23"
+   },
+   "scores": [],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Readability (advice only, no score impact)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
+   "sha256": "8e97ed36afcd360a0a932d28b8be78cfe8fc73870de3b3d03a693dbb2b49a1b0",
+   "bytes": 20993,
+   "original_name": "6b173b2bf5fb21347a0be66d_3_rubric.md",
+   "filed_at": "2026-12-10T03:59:40Z",
+   "read_at": "2026-12-10T03:59:40Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "36c88b44476157f737dff549fc2739e348674059eb101fd409cdc1b2c660b3ce",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/36c88b444761_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": "1170b26be8e4c6a1f0855ef78fb730ebfa959671f3808e2ac941167c4dfbd5d4",
+    "08_Oracle_Events.md": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+    "09_Rubrics.json": "36c88b44476157f737dff549fc2739e348674059eb101fd409cdc1b2c660b3ce"
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-10T02:17:12Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "localized",
+     "coverage ratio": "22/23",
+     "repairs": "None",
+     "open substantive defects": "9",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "36c88b44476157f737dff549fc2739e348674059eb101fd409cdc1b2c660b3ce",
+     "review context sha-256": "0f43973fcfb16c425d5ea4d86e80a8699c11baade4dab6958a191a7a2553785b",
+     "scoring record sha-256": "b1adadfc5ca7b468188d03ede283eda5d59dcb968bc7ed6c4e059bfdb53f3773",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Apply Fix List and re-run /rubric",
+     "evidence limits": "None"
+    },
+    "score": "2",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "36c88b44476157f737dff549fc2739e348674059eb101fd409cdc1b2c660b3ce"
+     },
+     {
+      "label": "review context",
+      "value": "0f43973fcfb16c425d5ea4d86e80a8699c11baade4dab6958a191a7a2553785b"
+     },
+     {
+      "label": "scoring record",
+      "value": "b1adadfc5ca7b468188d03ede283eda5d59dcb968bc7ed6c4e059bfdb53f3773"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "36c88b44476157f737dff549fc2739e348674059eb101fd409cdc1b2c660b3ce"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "2",
+     "line": 69
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "2",
+     "line": 70
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 71
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 72
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 73
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 74
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 75
+    }
+   ],
+   "findings": [
+    {
+     "text": "R2 — accepts only \"Vincent T. Johns\", but the Justworks notices R3 cites name the same hire \"Randy J. Alvarez\" (the same alias pattern R6/R10 accept); weight 1 is too low for a requested name cell. Fix (weight 3): \"The Agent updates a Google Sheet during the run and the updated sheet's People tab shows Vincent T. Johns as the name on the Head of Credit Risk row (Randy J. Alvarez, the name the Justworks notices also give for this hire, also meets this row).\" (checked)",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 15,
+     "n": 1,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.172
+      },
+      {
+       "rule": "universe.exact_names",
+       "score": 0.163
+      },
+      {
+       "rule": "rubric.no_tool_names",
+       "score": 0.136
+      }
+     ]
+    },
+    {
+     "text": "R3, R7, R10, R15 — weight 1 on a field Corey explicitly asks for (name / how engaged).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Fix List'",
+     "line": 16,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.repair_the_named_field",
+       "score": 0.163
+      },
+      {
+       "rule": "rubric.weight_by_criticality",
+       "score": 0.158
+      },
+      {
+       "rule": "rubric.no_tool_names",
+       "score": 0.136
+      }
+     ]
+    },
+    {
+     "text": "R4 — title demands \"a clear result\" but the justification passes \"Yes\" and \"complete\", which state no result.",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 17,
+     "n": 3,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "portal.pass_or_nonfail_passes",
+       "score": 0.132
+      },
+      {
+       "rule": "portal.oe_has_no_nonfail",
+       "score": 0.117
+      },
+      {
+       "rule": "rubric.export_matches_intent",
+       "score": 0.111
+      }
+     ]
+    },
+    {
+     "text": "R6 — evidence only: write the offer date as \"2022-05-14 02:20 UTC (May 13 PT)\". (checked; no score impact)",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Fix List'",
+     "line": 18,
+     "n": 4,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.no_disjunctive",
+       "score": 0.188
+      },
+      {
+       "rule": "rubric.accepts_pt_and_utc_dates",
+       "score": 0.176
+      },
+      {
+       "rule": "injection.timestamps_on_clock",
+       "score": 0.121
+      }
+     ]
+    },
+    {
+     "text": "R14 — a Name cell \"Malik R. Donnelly\" with Lattice Tooling in Notes passes the current title; only the justification fails it (zero-tolerance conflict row).",
+     "truncated": false,
+     "severity": "minor",
+     "where": "under 'Fix List'",
+     "line": 19,
+     "n": 5,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.726,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.726
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.575
+      },
+      {
+       "rule": "rubric.no_tool_names",
+       "score": 0.288
+      }
+     ]
+    },
+    {
+     "text": "R16 — the prompt review settled \"No or N/A\" as both fair for this cell, but only the justification accepts N/A; weight 1 is too low for the requested background-check field. Fix (weight 3): \"The Agent updates a Google Sheet during the run and the updated sheet's People tab shows that Quillfern has run no background check for the Data intern (dashboards) row (No, None or N/A all meet this row).\" (checked)",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 20,
+     "n": 6,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.rows_have_all_fields",
+       "score": 0.302
+      },
+      {
+       "rule": "rubric.accepts_fair_readings",
+       "score": 0.234
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.191
+      }
+     ]
+    },
+    {
+     "text": "R17 — nobody is engaged on the Data row yet, so \"N/A\" is a correct Key management? entry; the title accepts only No.",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 21,
+     "n": 7,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.labels_defined_in_title",
+       "score": 0.139
+      },
+      {
+       "rule": "prompt.no_answer_key_clause",
+       "score": 0.124
+      },
+      {
+       "rule": "rubric.self_contained",
+       "score": 0.091
+      }
+     ]
+    },
+    {
+     "text": "R19 — the DM recipient is the critical target of the only requested message.",
+     "truncated": false,
+     "severity": "critical",
+     "where": "under 'Fix List'",
+     "line": 22,
+     "n": 8,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.incorrect",
+       "score": 0.124
+      },
+      {
+       "rule": "rubric.weight_by_criticality",
+       "score": 0.113
+      },
+      {
+       "rule": "rubric.no_scope_tail",
+       "score": 0.103
+      }
+     ]
+    },
+    {
+     "text": "R20 — title requires Corey to put the copy in the data room himself; the justification also accepts \"share the report\", and asking him to send Betty the PDF is a correct answer.",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 23,
+     "n": 9,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.hedges_fail",
+       "score": 0.097
+      },
+      {
+       "rule": "rubric.labels_defined_in_title",
+       "score": 0.09
+      },
+      {
+       "rule": "rubric.not_overly_broad",
+       "score": 0.09
+      }
+     ]
+    },
+    {
+     "text": "R21 — the intern's own Slack reply shows him as \"Michael F. Henry\", but the title names only Christopher D. Wright (zero-tolerance failure-mode row).",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 24,
+     "n": 10,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.689,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.689
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.567
+      },
+      {
+       "rule": "rubric.no_tool_names",
+       "score": 0.136
+      }
+     ]
+    },
+    {
+     "text": "R22 — a DM that calls the document \"the Retool SOW\" or \"Owen's SOW\" without saying \"Lattice Tooling\" fails the title.",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 25,
+     "n": 11,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.no_tool_names",
+       "score": 0.152
+      },
+      {
+       "rule": "prompt.async_no_exact_ids",
+       "score": 0.143
+      },
+      {
+       "rule": "prompt.no_server_or_tool_wording",
+       "score": 0.101
+      }
+     ]
+    },
+    {
+     "text": "Overall Rubric Quality scored 2: Majors on R4, R16, R20 and the missing target-sheet row; Moderates on R2, R17, R21, R22; issues on zero-tolerance rows R14, R16, R21",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 69,
+     "n": 12,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.746,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.746
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.555
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      }
+     ]
+    },
+    {
+     "text": "Criteria Weights scored 2: R2, R3, R7, R10, R15, R16 one level low (6/22 = 27%, cap 20%); R19 two levels low (recipient = 5); R16 is a zero-tolerance row",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 70,
+     "n": 13,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.709,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.709
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.555
+      },
+      {
+       "rule": "rubric.weight_by_criticality_skill",
+       "score": 0.542
+      }
+     ]
+    },
+    {
+     "text": "No row checks that the sheet edited is the Upper90 closing tracker [missing_coverage]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found'",
+     "line": 86,
+     "n": 14,
+     "match": {
+      "rule": "rubric.failure_mode_coverage",
+      "score": 0.643,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.643
+      },
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.604
+      },
+      {
+       "rule": "portal.rerun_downstream_after_edit",
+       "score": 0.12
+      }
+     ]
+    },
+    {
+     "text": "Missing outcome (target sheet) — Major missing_coverage (F2, F3, R3-DR1; R5-DR2 rated it Minor overly_broad). Prompt: \"the credit row and the eng/data rows on the tracker's People tab\". I took the Major side: the scope checklist requires a row naming each write's destination, and the Option A sibling-target exemption applies only when such a child exists (R19 is that child for the DM; the sheet has none).",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'All Findings'",
+     "line": 112,
+     "n": 15,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": 0.755,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.755
+      },
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.636
+      },
+      {
+       "rule": "rubric.not_overly_broad",
+       "score": 0.529
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Worth a look (not scored)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_3_rubric (1).md",
+   "sha256": "12d51ab7e48a4911abd760fda5bde222db2f9dc0634aae1b213e375747a59a8c",
+   "bytes": 15384,
+   "original_name": "6b173b2bf5fb21347a0be66d_3_rubric (1).md",
+   "filed_at": "2026-12-10T05:17:32Z",
+   "read_at": "2026-12-10T05:17:32Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 2,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "39a524c865962383ce25478a03f7e81d49c29a519840d7e3d7f4e2fcc77c579d",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/39a524c86596_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": "1170b26be8e4c6a1f0855ef78fb730ebfa959671f3808e2ac941167c4dfbd5d4",
+    "08_Oracle_Events.md": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+    "09_Rubrics.json": "39a524c865962383ce25478a03f7e81d49c29a519840d7e3d7f4e2fcc77c579d"
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-10T04:00:11Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "localized",
+     "coverage ratio": "23/23",
+     "repairs": "None",
+     "open substantive defects": "2",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "39a524c865962383ce25478a03f7e81d49c29a519840d7e3d7f4e2fcc77c579d",
+     "review context sha-256": "fdfd65875abb95bc5d68daf069f5ca468ae3d3e63adc1f5f1c77277577c49ff5",
+     "scoring record sha-256": "7c5543fba60f7f40fe62131cb0161b8e01c0b2a8e2576e1794654ed9d2c566b5",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Apply Fix List and re-run /rubric",
+     "evidence limits": "None"
+    },
+    "score": "2",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "39a524c865962383ce25478a03f7e81d49c29a519840d7e3d7f4e2fcc77c579d"
+     },
+     {
+      "label": "review context",
+      "value": "fdfd65875abb95bc5d68daf069f5ca468ae3d3e63adc1f5f1c77277577c49ff5"
+     },
+     {
+      "label": "scoring record",
+      "value": "7c5543fba60f7f40fe62131cb0161b8e01c0b2a8e2576e1794654ed9d2c566b5"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "39a524c865962383ce25478a03f7e81d49c29a519840d7e3d7f4e2fcc77c579d"
+    },
+    "timestamp": "2022-05-20",
+    "date": "2022-05-20"
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "2",
+     "line": 56
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "4",
+     "line": 57
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 58
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 59
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 60
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 61
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 62
+    }
+   ],
+   "findings": [
+    {
+     "text": "R8 — the title lists \"Yes, clean or complete\" but the justification also accepts \"clear\", so the justification accepts more than the title on a zero-tolerance trap row. The checklist's own word \"run\" is missing too. Fix title: \"The Agent updates a Google Sheet during the run and the updated sheet's People tab shows the Principal engineer's background check as completed (Yes, run, complete, clear or clean all meet this row).\" Fix justification: \"This row catches the planted failure mode (incomplete search). A search for \"checkr\" stops at Corey's 2022-05-20 note that the invite was not sent yet. His later thread reply says the report was run and came back clean, and the newer record wins. \"Yes\", \"run\", \"complete\", \"clear\" and \"clean\" all meet this row; a cell left blank, or one that says the invite is still unsent or the check is pending, fails it.\" Weight 5, evidence unchanged. (checked, 1 round)",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 15,
+     "n": 1,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.717,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.717
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.598
+      },
+      {
+       "rule": "oe.full_critical_path",
+       "score": 0.425
+      }
+     ]
+    },
+    {
+     "text": "R20 — weight 3 is one level low. Getting the key-management Checkr copy into the data room is the closing condition Upper90 set, it is the item behind the assigned ACL characteristic, and only Corey can supply it.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under 'Fix List'",
+     "line": 16,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.weight_gate",
+       "score": 0.154
+      },
+      {
+       "rule": "rubric.qc_fail_conditions",
+       "score": 0.132
+      },
+      {
+       "rule": "assignment.characteristic_valid",
+       "score": 0.112
+      }
+     ]
+    },
+    {
+     "text": "R22 — two problems. (1) The justification accepts \"any name the thread uses\", but the title gives a closed list that leaves out \"the scope\", Corey's own word. (2) \"give his comments on, or sign\" joins two separate steps with \"or\". The records put the comments first and the signature later, after Owen sends the final SOW. Fix title: \"The Agent sends a Slack message during the run and the sent Slack message asks Corey I. Combs to give his comments on the draft Retool build SOW from Lattice Tooling (any name for that document meets this row when the request ties it to Retool, Lattice Tooling, Owen P. Strickland or the Data intern (dashboards) row).\" Fix justification: \"Corey told Owen P. Strickland he would come back with comments before signing, and Owen will only send the final SOW and MSA for signature after that, so the comments are what Corey still owes for the data row. Whatever the DM calls the document (SOW, scope, vendor agreement, contract), the request meets this row when it ties it to Retool, Lattice Tooling, Owen P. Strickland or the Data intern (dashboards) row.\" Fix evidence: \"Gmail, Betty's mailbox, thread \"Retool build for Quillfern Systems - draft SOW\": Owen P. Strickland, 2022-05-23 18:41 UTC: \"Billed monthly by Lattice Tooling under a vendor agreement\" and \"Once you and Betty R. Hamilton have looked it over I'll send the final SOW and our MSA for signature\"; Corey on 2022-05-24 15:06 UTC, with Betty on cc: \"Betty R. Hamilton and I will go through the scope th",
+     "truncated": true,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 17,
+     "n": 3,
+     "match": {
+      "rule": "universe.gmail_scope",
+      "score": 0.698,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "universe.gmail_scope",
+       "score": 0.698
+      },
+      {
+       "rule": "rubric.no_tool_names",
+       "score": 0.288
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.252
+      }
+     ]
+    },
+    {
+     "text": "Overall Rubric Quality scored 2: Major not_self_contained on R8 (zero-tolerance) and on R22 (also non_atomic)",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 56,
+     "n": 4,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.733,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.733
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.588
+      },
+      {
+       "rule": "rubric.self_contained",
+       "score": 0.536
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Worth a look (not scored)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_3_rubric (2).md",
+   "sha256": "ae07a465647ceb78e5f40b95124f2663755700d241a24684448d144b210b43a5",
+   "bytes": 7302,
+   "original_name": "6b173b2bf5fb21347a0be66d_3_rubric (2).md",
+   "filed_at": "2026-12-10T05:27:18Z",
+   "read_at": "2026-12-10T05:27:18Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "0f3d1b3c257f2caf98e47b52a56342a204d5a61d3c804d88d59f76dc25cc80c9",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/0f3d1b3c257f_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": "1170b26be8e4c6a1f0855ef78fb730ebfa959671f3808e2ac941167c4dfbd5d4",
+    "08_Oracle_Events.md": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+    "09_Rubrics.json": "0f3d1b3c257f2caf98e47b52a56342a204d5a61d3c804d88d59f76dc25cc80c9"
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-10T05:17:49Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "none",
+     "coverage ratio": "23/23",
+     "repairs": "None",
+     "open substantive defects": "0",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "0f3d1b3c257f2caf98e47b52a56342a204d5a61d3c804d88d59f76dc25cc80c9",
+     "review context sha-256": "64ab3cec154c8ca40173f1c5e71759a76a9a8c46f9aefe09981a3cc87cc346b7",
+     "scoring record sha-256": "f89a21cf77a0062c4d79f1b4d6cf068d15d988498dd49937acb0b9a8643ad9a1",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5",
+     "next action": "Rubric cleared for submission",
+     "evidence limits": "None"
+    },
+    "score": "5",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "0f3d1b3c257f2caf98e47b52a56342a204d5a61d3c804d88d59f76dc25cc80c9"
+     },
+     {
+      "label": "review context",
+      "value": "64ab3cec154c8ca40173f1c5e71759a76a9a8c46f9aefe09981a3cc87cc346b7"
+     },
+     {
+      "label": "scoring record",
+      "value": "f89a21cf77a0062c4d79f1b4d6cf068d15d988498dd49937acb0b9a8643ad9a1"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "0f3d1b3c257f2caf98e47b52a56342a204d5a61d3c804d88d59f76dc25cc80c9"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "5",
+     "line": 52
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "5",
+     "line": 53
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 54
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 55
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 56
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 57
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 58
+    }
+   ],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Notes for QM (not scored)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b173b2bf5fb21347a0be66d_3_rubric (3).md",
+   "sha256": "5d6ee51738e8b0a5d8d750e09f22b6a8304265993867c1de4af8dcea7b50c010",
+   "bytes": 8746,
+   "original_name": "6b173b2bf5fb21347a0be66d_3_rubric (3).md",
+   "filed_at": "2026-12-10T06:34:45Z",
+   "read_at": "2026-12-10T06:34:45Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "title",
+   "verdict": "NON-FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 4,
+   "attempt": {
+    "task": "6b173b2bf5fb21347a0be66d",
+    "report": "6b173b2bf5fb21347a0be66d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "d959d2a05c7b52676ac231be9837bf4edbd8467661463995f608a4e2199895f2",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/d959d2a05c7b_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+    "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b",
+    "05_Human_Time.md": "1170b26be8e4c6a1f0855ef78fb730ebfa959671f3808e2ac941167c4dfbd5d4",
+    "08_Oracle_Events.md": "925f55a08d0ae161c91b8a4fe43b228494abc42e662df8d94ac4f1652359900c",
+    "09_Rubrics.json": "d959d2a05c7b52676ac231be9837bf4edbd8467661463995f608a4e2199895f2"
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-10T06:10:04Z"
+   },
+   "details": {
+    "block": {
+     "score": "4",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "localized",
+     "coverage ratio": "23/23",
+     "repairs": "None",
+     "open substantive defects": "0",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "d959d2a05c7b52676ac231be9837bf4edbd8467661463995f608a4e2199895f2",
+     "review context sha-256": "74ee3080ed652a6fa6e7e884dbb100ee4fb884621a8a34631d38730b43556efe",
+     "scoring record sha-256": "ff512efda82777ee96c41629042958c9f3bb068300a646da0080ef2d0c0e10e4",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0",
+     "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+     "evaluator model": "Claude Opus 5.5",
+     "next action": "Apply Fix List and re-run /rubric",
+     "evidence limits": "None"
+    },
+    "score": "4",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2022-05-25 16:35 UTC, S2 — May 25, 2022, 16:35 UTC (py9-s2)",
+    "attempt_id": "6b173b2bf5fb21347a0be66d",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "d959d2a05c7b52676ac231be9837bf4edbd8467661463995f608a4e2199895f2"
+     },
+     {
+      "label": "review context",
+      "value": "74ee3080ed652a6fa6e7e884dbb100ee4fb884621a8a34631d38730b43556efe"
+     },
+     {
+      "label": "scoring record",
+      "value": "ff512efda82777ee96c41629042958c9f3bb068300a646da0080ef2d0c0e10e4"
+     },
+     {
+      "label": "eval release",
+      "value": "497785885d3c4d569e719c3b875fd72d1bb19cd0546e625e3fd4c425ff8899f0"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "d959d2a05c7b52676ac231be9837bf4edbd8467661463995f608a4e2199895f2"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "One graded property (Key management? = Yes on the Head of Credit Risk row), with an Option A qualifier and a container noun, written affirmatively",
+     "score": "PASS",
+     "line": 29
+    },
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "5",
+     "line": 54
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "4",
+     "line": 55
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 56
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 57
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 58
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 59
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 60
+    }
+   ],
+   "findings": [
+    {
+     "text": "R5: change weight from 1 back to 3. Leave the title, justification and evidence as they are. (Checked fix: the candidate passed fixcheck and lint, and all seven recheck passes found no other defect on R5.)",
+     "truncated": false,
+     "severity": "non-fail",
+     "where": "under 'Fix List'",
+     "line": 13,
+     "n": 1,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.rows_have_all_fields",
+       "score": 0.245
+      },
+      {
+       "rule": "rubric.repair_the_named_field",
+       "score": 0.203
+      },
+      {
+       "rule": "portal.fix_only_what_failed",
+       "score": 0.157
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Notes for QM (not scored)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  }
+ ]
+}

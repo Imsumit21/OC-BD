@@ -1,0 +1,194 @@
+{
+ "schema": 1,
+ "stage": "inject",
+ "at": "2026-12-09T18:25:32Z",
+ "files": {
+  "01_Universe_Inject.sql": "b60cfcec1e2de7002c6332aa8f63f7c97ff08bd2066a78631a26facd3e2b7d37",
+  "01_Changelog.md": "d666933b9fd251d3a06d781c88260f3f88a8d684e9cf749aea106a645e54c884"
+ },
+ "verdict": "WARN",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1731188122190767497' is not readable by the persona: betty.hamilton@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 336"
+  },
+  {
+   "check": "inject.unreachable",
+   "rule": "injection.persona_reachable",
+   "level": "warn",
+   "message": "gmail.gmail_threads 'corey.combs2@gmail.com/1733643507598189219' is not readable by the persona: betty.hamilton@quillfern.com is on no message of the thread. If the task needs this record, the agent will not find it",
+   "where": "line 343"
+  },
+  {
+   "check": "inject.inactive_person",
+   "rule": "universe.active_people_only",
+   "level": "warn",
+   "message": "gmail.gmail_messages 'betty.hamilton@quillfern.com/<CAH7dK2pQ0bLt8wXn3sVmR5yZ1fJ9eG4uTq6cBo1aW@mail.gmail.com>': owen.strickland@gmail.com has written nothing in the slice before; check this person is active at S2",
+   "where": "line 444"
+  },
+  {
+   "check": "inject.inactive_person",
+   "rule": "universe.active_people_only",
+   "level": "warn",
+   "message": "gmail.gmail_messages 'corey.combs2@gmail.com/<CAH7dK2pQ0bLt8wXn3sVmR5yZ1fJ9eG4uTq6cBo1aW@mail.gmail.com>': owen.strickland@gmail.com has written nothing in the slice before; check this person is active at S2",
+   "where": "line 634"
+  }
+ ],
+ "statements": 35,
+ "rows": [
+  {
+   "op": "INSERT",
+   "table": "gdrive.drive_files",
+   "id": "f_20af86c7fa1816e750fa13",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gdocs.docs_documents",
+   "id": "f_20af86c7fa1816e750fa13",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gdrive.drive_files",
+   "id": "f_2f400c2a36d236154f47fc",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_spreadsheets",
+   "id": "f_2f400c2a36d236154f47fc",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_sheets",
+   "id": "[\"f_2f400c2a36d236154f47fc\", 0]",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_sheets",
+   "id": "[\"f_2f400c2a36d236154f47fc\", 1]",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "9157660757f958e84e54119b36919646",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "2f81e8ce5c288f6f0733cfee044052c7",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "400f01e3a5362cd6b7052becc868cf55",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "6c1b39bbe48576e6c53e843c4d3368ed",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "1aa6a5f4792e8208f9083cdf41670a78",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "07b29a468c8b18e12a3e8acbb8a144db",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "e45806fbe01411325f4244cb25ad5889",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "betty.hamilton@quillfern.com/1731188122189936160",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "betty.hamilton@quillfern.com/1733643507597583843",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1731188122190767497",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1733643507598189219",
+   "visible": "no"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "betty.hamilton@quillfern.com/<7a7d4b8e-d36e-4c60-8834-171a93825dc8@Spark>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "betty.hamilton@quillfern.com/<CAGg4P01VC=T0mf54nVf5yPnT3FD-=HkOjOsJX+RMMjIY=DCsGm@mail.gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "betty.hamilton@quillfern.com/<CAH7dK2pQ0bLt8wXn3sVmR5yZ1fJ9eG4uTq6cBo1aW@mail.gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "betty.hamilton@quillfern.com/<3f9c2b71-8e4d-4a6f-b1c5-9d2e7a0f6c43@Spark>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<7a7d4b8e-d36e-4c60-8834-171a93825dc8@Spark>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<CAGg4P01VC=T0mf54nVf5yPnT3FD-=HkOjOsJX+RMMjIY=DCsGm@mail.gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<CAH7dK2pQ0bLt8wXn3sVmR5yZ1fJ9eG4uTq6cBo1aW@mail.gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<3f9c2b71-8e4d-4a6f-b1c5-9d2e7a0f6c43@Spark>",
+   "visible": "yes"
+  }
+ ]
+}

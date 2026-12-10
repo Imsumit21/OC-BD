@@ -58,6 +58,7 @@ CHECKS = {
 RX_RUN = re.compile(r"^\s*Run\s*#?\s*(\d+)\s*$", re.I)
 RX_ROW = re.compile(r"^(.*?)\t\s*(Pass|Fail)(?:ed)?\s*(?:\t(.*))?$", re.I)
 RX_RAW_ROW = re.compile(r"^\s*(\d+)\t\s*(Pass|Fail)(?:ed)?\s*(?:\t(.*))?$", re.I)
+RX_HEADER = re.compile(r"^\s*Rubric\tWeight\tDecision\tJustification\s*$", re.I)
 RX_UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$|^[0-9a-f]{32}$")
 
 
@@ -77,8 +78,8 @@ def parse_verifier(text):
             runs_.append(current)
             last_text = None
             continue
-        if line.strip().lower() == "rubrics grading results":
-            if current is None or current:
+        if line.strip().lower() == "rubrics grading results" or RX_HEADER.match(line):
+            if current is None or current:                     # the PY-9 paste: each run opens with the table header, with or without the heading above it
                 current = []
                 runs_.append(current)
             last_text = None

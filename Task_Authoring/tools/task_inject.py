@@ -39,6 +39,11 @@ import reference  # noqa: E402
 import taskfiles  # noqa: E402
 import visibility  # noqa: E402
 from common import LEARNINGS, REFERENCES, TASKS, TEMPLATE, UNIVERSE, rel, write_text_atomic  # noqa: E402
+
+
+def show_id(key):
+    """A row id as the other tools print it: a composite key as a JSON list, like search.py's ["f_…", 1]."""
+    return json.dumps(list(key), ensure_ascii=False) if isinstance(key, tuple) else str(key)
 from slicedb import SliceProblem, emails_in, loads, parse_time  # noqa: E402
 
 SQL_FILE, CHANGELOG_FILE, PREVIEW = "01_Universe_Inject.sql", "01_Changelog.md", "Working_Files/01_Inject_Preview.md"
@@ -48,6 +53,7 @@ EXPR = object()                 # a value that is not a plain literal: its resul
 CHECKS = {
     "inject.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
     "inject.unreadable": ("injection.reproduces_universe", "structural"),
+    "inject.reserved_word": ("injection.reproduces_universe", "structural"),
     "inject.transaction": ("injection.transaction_wrapped", "structural"),
     "inject.table_name": ("injection.two_part_table_names", "structural"),
     "inject.unknown_table": ("injection.real_columns", "structural"),
@@ -126,10 +132,18 @@ class Lint:
 
     # ----------------------------------------------------------------- rows: the base with the SQL on top
     def get(self, table, key_value):
-        """A row by its single primary key: the SQL's version if it touched it, else the base row."""
+        """A row by its primary key (a tuple for a composite key): the SQL's version if it touched it, else the base row."""
         if (table, key_value) in self.state:
             return self.state[(table, key_value)]
-        return self.piece.row(table, key_value)
+        return self.base_row(table, key_value)
+
+    def base_row(self, table, key_value):
+        """The slice's own row for a primary key, single or composite (a tuple in key-column order)."""
+        if not isinstance(key_value, tuple):
+            return self.piece.row(table, key_value)
+        columns = self.piece.table(table)["pk"]
+        found = self.piece.rows(table, " AND ".join(f'"{c}" = ?' for c in columns), key_value, limit=1)
+        return found[0] if found else None
 
     def matching(self, table, equals):
         """Rows a simple WHERE selects, base and seeded. -> [(key value, row)]"""
@@ -141,7 +155,13 @@ class Lint:
             clauses = [f'"{c}" IN ({",".join("?" * len(v))})' for c, v in equals.items()]
             params = [x for v in equals.values() for x in v]
             base = self.piece.rows(table, " AND ".join(clauses), params, limit=500) if clauses else []
-            candidates = {r[pk]: self.get(table, r[pk]) for r in base} if pk else {}
+            if pk:
+                candidates = {r[pk]: self.get(table, r[pk]) for r in base}
+            elif info["pk"]:                    # a composite key: base rows are keyed by the tuple of their key columns
+                keys = [tuple(r.get(c) for c in info["pk"]) for r in base]
+                candidates = {k: self.get(table, k) for k in keys}
+            else:
+                candidates = {}
             candidates.update({k: r for (t, k), r in self.state.items() if t == table and r is not None})
         return [(k, r) for k, r in candidates.items() if r is not None
                 and all(r.get(c) in v or str(r.get(c)) in [str(x) for x in v] for c, v in equals.items())]
@@ -212,7 +232,8 @@ class Lint:
             if kind in ("number", "bool") and not typ.startswith("json"):
                 self.add("inject.value_type", f"{table}.{column} is text but the SQL gives {value['raw'][:30]} without quotes", line)
         if column.endswith("_json") or typ in ("json", "jsonb"):
-            if kind != "string" or loads(data, EXPR) is EXPR:
+            base_blank = kind == "string" and data == "" and self.piece.exists(table, column, "")
+            if not base_blank and (kind != "string" or loads(data, EXPR) is EXPR):     # '' only where base rows hold ''
                 self.add("inject.json_value", f"{table}.{column} takes a quoted JSON string such as '[]'; got {value['raw'][:50]}", line)
         return data
 
@@ -246,14 +267,15 @@ class Lint:
                         if value["kind"] == "expr":
                             row[column] = EXPR
                 key = row.get(pk) if pk else tuple(row.get(c) for c in info["pk"])
-                if pk and key not in (None, EXPR):
+                literal = key not in (None, EXPR) if pk else bool(info["pk"]) and all(k not in (None, EXPR) for k in key)
+                if literal:
                     existing = self.get(table, key)
                     if existing is not None and not statement["on_conflict"]:
                         if second_run:
                             self.add("inject.not_idempotent", f"running the SQL a second time fails: {table} {key!r} already exists. "
                                      "Put a DELETE for that id before the INSERT", line)
                         else:
-                            where = "in the slice" if self.piece.row(table, key) is not None else "earlier in this SQL"
+                            where = "in the slice" if self.base_row(table, key) is not None else "earlier in this SQL"
                             self.add("inject.duplicate_key", f"INSERT into {table}: {pk} {key!r} already exists {where}", line)
                         continue
                     self.state[(table, key)] = row
@@ -512,6 +534,9 @@ def lint(text, piece, ref, persona, registry, seats=()):
                 continue
             work.add("inject.unreadable", f"not read: {statement['reason']} — {statement['raw'][:70]}", statement["line"])
             continue
+        for word in statement.get("reserved") or []:
+            work.add("inject.reserved_word", f"'{word}' is a reserved word in PostgreSQL, so the statement fails with "
+                     f"'syntax error at or near \"{word}\"'; write the column in double quotes: \"{word}\"", statement["line"])
         if work.table_ok(statement):
             usable.append(statement)
     for statement in usable:
@@ -552,19 +577,33 @@ def seeded_rows(task_dir, piece, ref, persona=None):
         _, events, _ = lint(path.read_text(encoding="utf-8", errors="replace"), piece, ref, someone, {"schema": 1, "checks": {}})
     except Exception:                                     # a later stage must not stop on the SQL; /create-injection reports it
         return {}
-    return {(e["table"], str(e["id"])): e["row"] for e in events if e["op"] != "DELETE" and e["row"]}
+    return {(e["table"], show_id(e["id"])): e["row"] for e in events if e["op"] != "DELETE" and e["row"]}
 
 
-def changelog_check(work_findings, events, task_dir, registry):
+def changelog_forms(table, key, piece):
+    """The ways a row id can appear in a pasted _changelog. Universe Explorer writes a composite key as a JSON
+    object of the key columns, keys sorted ({"sheet_id": 0, "spreadsheet_id": "f_…"}); search.py writes a list."""
+    forms = {show_id(key)}
+    if isinstance(key, tuple) and piece is not None:
+        columns = piece.table(table)["pk"]
+        if len(columns) == len(key):
+            pairs = dict(zip(columns, key))
+            forms |= {json.dumps(dict(sorted(pairs.items())), ensure_ascii=False), json.dumps(pairs, ensure_ascii=False)}
+    return forms
+
+
+def changelog_check(work_findings, events, task_dir, registry, piece=None):
     path = Path(task_dir) / CHANGELOG_FILE
     template = TEMPLATE / CHANGELOG_FILE
     if not events or not path.is_file() or (template.is_file() and path.read_bytes() == template.read_bytes()):
         return
     pasted = path.read_text(encoding="utf-8", errors="replace")
-    missing = [e for e in events if str(e["id"]) not in pasted]
+    plain = pasted.replace('\\"', '"')            # a summary copied from the grid keeps its JSON escapes
+    missing = [e for e in events if not any(form in pasted or form in plain
+                                            for form in changelog_forms(e["table"], e["id"], piece))]
     if missing:
         rule, kind = CHECKS["inject.changelog_paste"]
-        listed = "; ".join(f"{e['op']} {e['table']} {e['id']}" for e in missing[:6])
+        listed = "; ".join(f"{e['op']} {e['table']} {show_id(e['id'])}" for e in missing[:6])
         work_findings.append(taskfiles.finding("inject.changelog_paste", rule, taskfiles.level_of("inject.changelog_paste", kind, registry),
                                                f"{len(missing)} change(s) in the SQL are not in the pasted changelog: {listed}. "
                                                "A change missing from _changelog did not apply", CHANGELOG_FILE))
@@ -579,7 +618,7 @@ def preview(label, context, events, findings, piece):
     for event in events:
         row = event["row"] or {}
         seen = event.get("visible")
-        lines.append(f"### {event['op']} `{event['table']}` `{event['id']}` (SQL line {event['line']})")
+        lines.append(f"### {event['op']} `{event['table']}` `{show_id(event['id'])}` (SQL line {event['line']})")
         if seen:
             lines.append(f"- Persona: **{seen['visible']}** — {seen['why']}" + (" _(confirm in the portal chat)_" if seen["confirm"] else ""))
         if event["table"] == "slack.slack_messages":
@@ -598,7 +637,7 @@ def preview(label, context, events, findings, piece):
         lines.append("")
     lines += ["## What _changelog should show after you run it", "",
               "One row per line below. If the Explorer's `_changelog` lacks one, that change did not apply.", ""]
-    lines += [f"- {e['op']} · {e['table']} · row `{e['id']}`" for e in events] or ["_nothing: the SQL changes no row_"]
+    lines += [f"- {e['op']} · {e['table']} · row `{show_id(e['id'])}`" for e in events] or ["_nothing: the SQL changes no row_"]
     lines += ["", "## After this passes", "",
               "1. Run /injection in the Eval Portal. 2. Run the SQL in Universe Explorer (Database → Query). "
               "3. Check `_changelog` against the list above and paste its summary into `01_Changelog.md`. "
@@ -618,9 +657,9 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
     registry = taskfiles.checks_registry(learnings_dir)
     findings, events, statements = lint(path.read_text(encoding="utf-8", errors="replace"), piece, ref, persona, registry,
                                         [s["name"] for s in ref["slices"][piece.name]["seats"]])
-    changelog_check(findings, events, task_dir, registry)
+    changelog_check(findings, events, task_dir, registry, piece)
     listed = {(r["table"], r["id"]) for r in taskfiles.records(task_dir)[0]}
-    unlisted = [e for e in events if e["op"] == "INSERT" and (e["table"], str(e["id"])) not in listed]
+    unlisted = [e for e in events if e["op"] == "INSERT" and (e["table"], show_id(e["id"])) not in listed]
     if unlisted and listed:
         findings.append(taskfiles.finding("inject.records", None, "info",
                                           f"{len(unlisted)} seeded row(s) are not in the decision map's Records list", taskfiles.DECISION_MAP))
@@ -630,7 +669,7 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
     # SQL that cannot work will fail /injection; the owner's own rules block here but are not the portal's
     predicts = "FAIL" if any(f["level"] == "block" and CHECKS.get(f["check"], ("", ""))[1] != "owner" for f in findings) else None
     result = taskfiles.save_check(task_dir, "inject", [SQL_FILE, CHANGELOG_FILE], findings, predicts,
-                                  {"statements": len(statements), "rows": [{"op": e["op"], "table": e["table"], "id": str(e["id"]),
+                                  {"statements": len(statements), "rows": [{"op": e["op"], "table": e["table"], "id": show_id(e["id"]),
                                                                            "visible": (e.get("visible") or {}).get("visible")} for e in events]}, now)
     write_text_atomic(task_dir / PREVIEW, preview(label, context, events, findings, piece))
     piece.close()

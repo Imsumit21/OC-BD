@@ -59,6 +59,15 @@ injection SQL: `universe_export/py9-s1/_schema/schema.json`.
 - Guideline 05's Gmail INSERT example writes a timestamp into `internal_date`. That column is a
   `bigint` of milliseconds; the timestamp belongs in `date`.
 - Linear and Notion store dates as text. Copy the existing string format exactly.
+- `/injection` checks `*_json` shapes against the service export, not the Explorer rows. Drive
+  `shared_roles_json` downloads as an object (`{"email": "role"}`), but seeded rows must use the
+  export's list (`[{"email": ..., "role": ...}]`); confirmed in the portal chat on 2026-12-09.
+- A seeded Drive file must agree with its parent folder's drive: a My Drive file (`shared_drive_id`
+  NULL) never goes in a shared-drive folder (`owner_email` "Resource: …").
+- Slack channel membership differs between the downloaded `members_json` and the export the reviews
+  read. At S2 the export lists Betty in no public channel, only DMs and group DMs, though
+  `visibility.py` says she is in 89 channels. Put graded Slack evidence in a DM or group DM the persona
+  is party to.
 - The S1 and S2 databases are already cut at their slice clocks, despite the overview page saying
   otherwise.
 - At S1 and S2 only Corey I. Combs and Betty R. Hamilton own a Gmail mailbox. Every other persona

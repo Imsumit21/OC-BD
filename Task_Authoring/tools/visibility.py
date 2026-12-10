@@ -15,7 +15,9 @@ Answers are yes, no or unsure, each with its basis:
              marked `confirm`: check one such record in the Eval Portal chat before a task depends on it
   Drive      owner or on shared_with_emails_json. A file open to "anyone" or to the domain, or one that only
              its parent folder shares, is `unsure`: the guideline does not say how those are listed
-  Docs, Sheets   the Drive file's answer (they inherit Drive sharing), or their own sharing columns
+  Docs, Sheets   the Drive file's answer only (they inherit Drive sharing). Their own visibility column does not
+             count: a Docs or Sheets copy marked "domain" over a private Drive file is not readable (Eval Portal
+             chat, 2026-12-09). Their own columns are used only when the slice has no Drive file for them
   Calendar   the persona's own calendar, or an event they organise or are invited to (S3 to S5; not yet
              proven on real data, because only S1 is downloaded)
   GitHub, Linear, Notion, Contacts   unscoped: every persona reads them
@@ -128,12 +130,11 @@ def check(piece, persona, ref, pg_table, row, lookup=None):
     if name == "drive_files":
         return _drive(piece, persona, row, lookup, depth=0)
     if name in ("docs_documents", "sheets_spreadsheets"):
-        own = _shared(persona, row)
-        file_row = lookup("gdrive.drive_files", row.get("drive_file_id")) if row.get("drive_file_id") else None
-        if file_row is not None:
-            through = _drive(piece, persona, file_row, lookup, depth=0)
-            return through if ORDER[through["visible"]] >= ORDER[own["visible"]] else own
-        return own
+        file_id = row.get("drive_file_id") or row.get("document_id") or row.get("spreadsheet_id")
+        file_row = lookup("gdrive.drive_files", file_id) if file_id else None
+        if file_row is not None:          # the Drive file's sharing decides; the copy's own "domain" value does not count
+            return _drive(piece, persona, file_row, lookup, depth=0)
+        return _shared(persona, row)
     if name == "sheets_sheets":
         book = lookup("gsheets.sheets_spreadsheets", row.get("spreadsheet_id"))
         if book is None:
@@ -223,9 +224,15 @@ def reach(piece, persona, ref):
                 warnings.append(f"no Slack user found for {persona.name or persona.email} at {piece.name}")
         elif app_key in ("drive", "docs", "sheets"):
             stored = {"drive": "drive_files", "docs": "docs_documents", "sheets": "sheets_spreadsheets"}[app_key]
-            owned = count(f"SELECT count(*) FROM {stored} WHERE lower(owner_email) = ?", (persona.email,)) or 0
-            shared = count(f"SELECT count(*) FROM {stored} WHERE shared_with_emails_json LIKE ?", (like,)) or 0
-            loose = count(f"SELECT count(*) FROM {stored} WHERE visibility IN ('anyone', 'domain')") or 0
+            if app_key == "drive":
+                rows, col = stored, (lambda c: c)
+            else:                         # Docs and Sheets are counted by their Drive file's sharing, as check() decides
+                key = {"docs": "document_id", "sheets": "spreadsheet_id"}[app_key]
+                rows = (f"{stored} s LEFT JOIN drive_files f ON f.id = coalesce(nullif(s.drive_file_id, ''), s.{key})")
+                col = lambda c: f"coalesce(f.{c}, s.{c})"
+            owned = count(f"SELECT count(*) FROM {rows} WHERE lower({col('owner_email')}) = ?", (persona.email,)) or 0
+            shared = count(f"SELECT count(*) FROM {rows} WHERE {col('shared_with_emails_json')} LIKE ?", (like,)) or 0
+            loose = count(f"SELECT count(*) FROM {rows} WHERE {col('visibility')} IN ('anyone', 'domain')") or 0
             out[app_key] = {"owned": owned, "shared_with_persona": shared, "open_to_anyone_or_domain": loose,
                             "all": count(f"SELECT count(*) FROM {stored}") or 0}
             if owned + shared == 0:

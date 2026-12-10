@@ -118,6 +118,7 @@ def check_records(piece, persona, ref, task_dir):
 def decision_map_text(label, context):
     a = context["assignment"]
     modes = "; ".join(f"{m['category']} — {m['subtype']}" for m in a["failure_modes"])
+    band = f"{a['horizon_hours'][0]}-{a['horizon_hours'][1]} h" if a.get("horizon_hours") else "see the assignment"
     return f"""# Decision map: {label}
 
 Five lines, drafted before any SQL or prompt (guideline 04 section 1). Claude may help draft this file;
@@ -133,6 +134,28 @@ it is not one of the hand-written files. Keep each line to what the records sett
    write changes if it does:
 
 5. **Why only one answer** (what in the records settles every borderline item and every fork):
+
+## Horizon sketch
+
+One line per work block a person does by hand, with its bucket (guideline 06): `- C  what the block is`.
+A 5-15 min, B 15-30 min, C 30 min-1 h, D 1-2 h, E 2-4 h, F 4-6 h. The midpoint has to land inside the assigned
+horizon, {a['horizon']} ({band}); `design_gate.py` adds it up. Short? Add real work to the design, not more steps.
+
+## Window sweep
+
+What you searched in {a['persona']['name']}'s own area for the task window, and what it turned up (hires, offers,
+decisions, reversals: anything there that the design does not settle is a fork): `- <search>: <what it found>`.
+
+## Design pre-check
+
+Guideline 04 section 4's four self-checks and the horizon, asked in the Eval Portal chat on this design before any
+SQL (`design_gate.py <label> --questions` prints them). Store each answer in `portal_reports/chat/` and name the file.
+
+- shallow path:
+- single record:
+- decision flip:
+- fork check:
+- horizon:
 
 ## Records
 

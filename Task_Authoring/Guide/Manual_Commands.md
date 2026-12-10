@@ -46,6 +46,8 @@ python3 -I $T/task_explore.py <label> --query "recount" --query '"week 3" OR tar
 python3 -I $T/task_explore.py <label> --query KPI --after 2021-03-17 --before 2021-04-17 --limit 20
 python3 -I $T/task_explore.py <label> --query KPI --all                       # also list hits the persona cannot read
 python3 -I $T/visibility.py check --task <label> slack.slack_messages <id> [<id> …]
+python3 -I $T/design_gate.py <label> --questions                              # the design + 5 questions for the portal chat
+python3 -I $T/design_gate.py <label>                                          # the design gate: no SQL until PASS
 ```
 
 Lookups outside the dossier (they ignore persona access; add `--slice s2` when the task's slice is

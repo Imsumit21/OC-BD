@@ -1,0 +1,221 @@
+{
+ "schema": 1,
+ "written_by": "Task_Authoring/tools/task_new.py",
+ "written_at": "2026-12-09T06:29:35Z",
+ "label": "task2_6b173b2bf5fb21347a0be66d",
+ "task_dir": "Task_Authoring/tasks/task2_6b173b2bf5fb21347a0be66d",
+ "status": "ready",
+ "assignment_file": {
+  "path": "00_Assignment.md",
+  "sha256": "fd78df0fa618243e706be60a6887d8b7eb32abc3c5f99f5d53414e1649e4e9db"
+ },
+ "assignment": {
+  "slice": "S2",
+  "clock_utc": "2022-05-25T16:35:00Z",
+  "universe_id": "py9-s2",
+  "storyline": {
+   "id": "S2-08",
+   "title": "Head of Credit Risk search: Dec 2021 posting to Credit Key hire, plus intern and vendor threads"
+  },
+  "persona": {
+   "name": "Betty R. Hamilton",
+   "role": "CTO and board director",
+   "email": "betty.hamilton@quillfern.com",
+   "seat": {
+    "name": "Betty R. Hamilton",
+    "role": "CTO and board director",
+    "email": "betty.hamilton@quillfern.com",
+    "accounts": [
+     "slack",
+     "gmail",
+     "contacts",
+     "github",
+     "calendar",
+     "drive"
+    ]
+   }
+  },
+  "competency": [
+   "Leadership"
+  ],
+  "task_type": [
+   "Retrieval"
+  ],
+  "horizon": "medium",
+  "horizon_hours": [
+   4,
+   15
+  ],
+  "task_characteristic": [
+   "ACL"
+  ],
+  "failure_modes": [
+   {
+    "category": "Retrieval",
+    "subtype": "Incomplete search"
+   }
+  ],
+  "required_apps": [
+   "gmail",
+   "slack",
+   "drive",
+   "docs",
+   "sheets"
+  ],
+  "attempt_id": "6b173b2bf5fb21347a0be66d"
+ },
+ "reference": {
+  "slice": "S2",
+  "universe_id": "py9-s2",
+  "clock_utc": "2022-05-25T16:35:00Z",
+  "weekday": "Wednesday",
+  "apps": [
+   {
+    "key": "contacts",
+    "name": "Contacts",
+    "acl": "unscoped",
+    "server": "contacts"
+   },
+   {
+    "key": "docs",
+    "name": "Google Docs",
+    "acl": "scoped",
+    "server": "gdocs"
+   },
+   {
+    "key": "drive",
+    "name": "Google Drive",
+    "acl": "scoped",
+    "server": "gdrive"
+   },
+   {
+    "key": "github",
+    "name": "GitHub",
+    "acl": "unscoped",
+    "server": "github"
+   },
+   {
+    "key": "gmail",
+    "name": "Gmail",
+    "acl": "scoped",
+    "server": "gmail"
+   },
+   {
+    "key": "notion",
+    "name": "Notion",
+    "acl": "unscoped",
+    "server": "notion"
+   },
+   {
+    "key": "sheets",
+    "name": "Google Sheets",
+    "acl": "scoped",
+    "server": "gsheets"
+   },
+   {
+    "key": "slack",
+    "name": "Slack",
+    "acl": "scoped",
+    "server": "slack"
+   }
+  ],
+  "seats": [
+   "Corey I. Combs",
+   "Betty R. Hamilton",
+   "David A. Black",
+   "Vincent T. Johns",
+   "Megan A. Martin",
+   "Anne L. Collier",
+   "Anthony U. Stephens",
+   "Brandon G. Black",
+   "Cynthia J. Roth"
+  ],
+  "sources": [
+   "Docs/text/03_universe_overview.txt:29",
+   "universe/quillfern_universe_overview.html:1080"
+  ]
+ },
+ "slice_data": {
+  "folder": "universe_export/py9-s2",
+  "downloaded": true,
+  "search_db": "universe_export/py9-s2/search.sqlite",
+  "cutoff": "2022-05-25 16:35:00+00",
+  "universe": "py9-s2"
+ },
+ "findings": [
+  {
+   "level": "info",
+   "check": "assignment.storyline",
+   "rule": null,
+   "field": "storyline",
+   "message": "the storyline is recorded but not checked: the references hold no storyline catalogue to check it against."
+  }
+ ],
+ "raw": {
+  "slice": [
+   "S2"
+  ],
+  "clock": [
+   "2022-05-25 16:35 UTC"
+  ],
+  "universe_id": [
+   "py9-s2"
+  ],
+  "slice_line": [
+   "S2 · 2022-05-25 16:35 UTC (py9-s2)"
+  ],
+  "storyline_id": [
+   "S2-08"
+  ],
+  "storyline_title": [
+   "Head of Credit Risk search: Dec 2021 posting to Credit Key hire, plus intern and vendor threads"
+  ],
+  "storyline": [
+   "S2-08 — Head of Credit Risk search: Dec 2021 posting to Credit Key hire, plus intern and vendor threads"
+  ],
+  "persona_name": [
+   "Betty R. Hamilton"
+  ],
+  "persona_role": [
+   "CTO and board director"
+  ],
+  "persona_email": [
+   "betty.hamilton@quillfern.com"
+  ],
+  "competency_task": [
+   "Leadership · Retrieval"
+  ],
+  "horizon": [
+   "medium"
+  ],
+  "failure_mode": [
+   "Retrieval — Incomplete search"
+  ],
+  "task_characteristic": [
+   "ACL"
+  ],
+  "required_apps": [
+   "Gmail, Slack, Drive/Docs/Sheets"
+  ],
+  "attempt_id": [
+   "6b173b2bf5fb21347a0be66d"
+  ],
+  "competency": [
+   "Leadership"
+  ],
+  "task_type": [
+   "Retrieval"
+  ]
+ },
+ "unparsed": [],
+ "context_lines": {
+  "slice_description": "The board says \"go for it\" on the Upper90 credit facility",
+  "horizon_legend": "normal 2–4 h · medium 4–15 h · long 20–50 h of manual human effort (no AI)"
+ },
+ "human_written": [
+  "04_Prompt.txt",
+  "05_Human_Time.md",
+  "08_Oracle_Events.md",
+  "09_Rubrics.json"
+ ]
+}

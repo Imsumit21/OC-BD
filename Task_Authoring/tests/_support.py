@@ -128,11 +128,16 @@ def made_up_rows():
                  "between us, the marketplace scoreboard worries me", "2021-04-11T15:00:00+00:00", ["INBOX"])],
         "gdrive.drive_files": [drive("f_aaaaaaaaaaaaaaaaaaaaaa", "Scoreboard sheet", ["corey.combs2@gmail.com"]),
                                drive("f_bbbbbbbbbbbbbbbbbbbbbb", "Scoreboard memo", [], "domain"),
-                               drive("f_cccccccccccccccccccccc", "David notes", ["david.a.black@quillfern.com"])],
+                               drive("f_cccccccccccccccccccccc", "David notes", ["david.a.black@quillfern.com"]),
+                               drive("f_dddddddddddddddddddddd", "Offer letter", ["corey.combs2@gmail.com"])],
         "gdocs.docs_documents": [{"document_id": "f_bbbbbbbbbbbbbbbbbbbbbb", "title": "Scoreboard memo", "owner_email": "Resource: 1",
                                   "shared_with_emails_json": "[]", "visibility": "domain", "body_text": "scoreboard memo body",
                                   "drive_file_id": "f_bbbbbbbbbbbbbbbbbbbbbb", "created_time": "2021-03-01T10:00:00+00:00",
-                                  "modified_time": "2021-03-02T10:00:00+00:00"}],
+                                  "modified_time": "2021-03-02T10:00:00+00:00"},
+                                 {"document_id": "f_dddddddddddddddddddddd", "title": "Offer letter", "owner_email": "Resource: 1",
+                                  "shared_with_emails_json": "[\"corey.combs2@gmail.com\"]", "visibility": "domain",
+                                  "body_text": "offer letter body", "drive_file_id": "f_dddddddddddddddddddddd",
+                                  "created_time": "2021-03-01T10:00:00+00:00", "modified_time": "2021-03-02T10:00:00+00:00"}],
         "github.github_repositories": [{"id": REPO, "full_name": REPO, "name": "repo-01", "owner_login": "quillfern"}],
         "github.github_pull_requests": [{"id": f"{REPO}#744", "repo_id": REPO, "number": 744, "title": "Scoreboard export", "state": "closed",
                                          "merged": 1, "author_login": "betty", "body": "adds the scoreboard export",
@@ -141,6 +146,20 @@ def made_up_rows():
         "gcal.gcal_events": [{"event_id": "evt_1", "calendar_id": "cal_david", "summary": "Scoreboard review",
                               "start_ts": "2021-04-12T17:00:00+00:00", "attendees_json": "[]"}],
     }
+
+
+def stored_report_problem(report, sha256):
+    """None when `report` (a path from the repo root) is a stored portal report under tasks/ whose bytes still
+    hash to `sha256`; otherwise what is wrong. Keeps fixture evidence out of the committed learnings files."""
+    import hashlib
+    path = BUNDLE.parent / report
+    if not str(report).startswith("Task_Authoring/tasks/") or "/portal_reports/" not in str(report):
+        return f"{report} is not a stored portal report under Task_Authoring/tasks/*/portal_reports/"
+    if not path.is_file():
+        return f"{report} does not exist"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != sha256:
+        return f"{report} no longer hashes to {sha256[:12]}"
+    return None
 
 
 def build_slice(root, name="S1", rows=None, cutoff=None):

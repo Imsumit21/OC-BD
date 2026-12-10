@@ -120,6 +120,42 @@ class Reader(TempCase):
         self.assertIn("unverified", run["format"])
         self.assertTrue(any("not in the export shape" in flag for flag in run["flags"]))
 
+    def test_a_thread_turn_item_event_file_is_read(self):
+        # The shape of the second task2 pre-check file (2026-12-09): no model named, a timed-out call, a shell command.
+        def done(item):
+            return {"type": "item.completed", "item": item, "timestamp": "2026-12-09T16:48:09.000+00:00"}
+        search = {"id": "i1", "type": "mcp_tool_call", "server": "env1", "tool": "gmail_search_messages", "arguments": {"query": "Retool"},
+                  "result": {"content": [{"type": "text", "text": "{\"messages\": [\"draft SOW\"]}"}]}, "error": None, "status": "completed"}
+        timeout = {"id": "i2", "type": "mcp_tool_call", "server": "env1", "tool": "gdrive_search", "arguments": {"query": "Team"}, "result": None,
+                   "error": {"message": "tool call error: tool call failed for `env1/gdrive_search`\n\nCaused by:\n    timed out awaiting tools/call after 300s"},
+                   "status": "failed"}
+        empty = {"id": "i6", "type": "mcp_tool_call", "server": "env1", "tool": "gdrive_search", "arguments": {"query": "Team"}, "result": None,
+                 "error": {"message": "Error executing tool gdrive_search: "}, "status": "failed"}
+        shell = {"id": "i3", "type": "command_execution", "command": "ls /nowhere", "aggregated_output": "No such file", "exit_code": 2, "status": "failed"}
+        post = {"id": "i4", "type": "mcp_tool_call", "server": "env1", "tool": "slack_conversations_add_message", "arguments": {"channel_id": "D1"},
+                "result": {"content": [{"type": "text", "text": "{\"ok\": true}"}]}, "error": None, "status": "completed"}
+        events = [{"type": "thread.started", "thread_id": "t", "timestamp": "2026-12-09T16:47:56.387+00:00"},
+                  {"type": "turn.started", "timestamp": "2026-12-09T16:47:56.455+00:00"},
+                  {"type": "item.started", "item": dict(search, result=None, status="in_progress")}, done(search), done(timeout), done(empty), done(shell),
+                  done(post), done({"id": "i5", "type": "agent_message", "text": "Filled the rows."}),
+                  {"type": "turn.completed", "usage": {}, "timestamp": "2026-12-09T17:06:33.292+00:00"},
+                  {"type": "agentenv.usage", "usage": {}, "model_requests": 7, "timestamp": "2026-12-09T17:06:33.457+00:00"}]
+        path = self.tmp / "items.json"
+        path.write_text(json.dumps(events), encoding="utf-8")
+        run = runs.load(path)
+        self.assertEqual((run["state"], run["model"], run["family"], run["turns"], run["final"]), ("completed", None, "other", 7, "Filled the rows."))
+        self.assertEqual([(c["tool"], c["service"], c["failed"], bool(c.get("server_error"))) for c in run["calls"]],
+                         [("gmail_search_messages", "gmail", False, False), ("gdrive_search", "gdrive", True, True),
+                          ("gdrive_search", "gdrive", True, True),        # an empty "Error executing tool" is the server failing, not a denial
+                          ("command_execution", None, True, False), ("slack_conversations_add_message", "slack", False, False)])
+        self.assertIsNone(runs.SERVER_ERROR.search("Error executing tool gdrive_search: invalid argument 'q'"))
+        self.assertEqual([c["tool"] for c in run["writes"]], ["slack_conversations_add_message"])
+        self.assertEqual(runs.first_seen(run, {"sow": ["draft SOW"]}), {"sow": 1})
+        self.assertTrue(any("names no model" in flag for flag in run["flags"]))
+        cut = self.tmp / "cut.json"
+        cut.write_text(json.dumps(events[:4]), encoding="utf-8")
+        self.assertEqual(runs.load(cut)["state"], "errored")
+
     def test_model_families(self):
         self.assertEqual([runs.family(m) for m in (FABLE, "claude-fable-5-2[1m]", ASTRA, "gpt-6.2-astra-max", "claude-opus-5-5", None)],
                          ["fable", "fable", "astra", "astra", "other", "other"])
@@ -255,6 +291,20 @@ class Verifier(unittest.TestCase):
         self.assertEqual([[r["passed"] for r in run] for run in raw], [[bool(m) for m in run] for run in marks])
         self.assertEqual(table[1][1]["why"], "why 2")
         self.assertEqual(task_baseline.parse_verifier("nothing that looks like a verifier screen\n"), [])
+
+    def test_py9_paste_with_only_table_headers_between_runs(self):
+        """The PY-9 verifier screen pasted run by run: no 'Run #n' line, each run opens with the table header,
+        and the 'Rubrics grading results' heading may sit above only some of them (task2, 2026-12-10)."""
+        head = "Rubric\tWeight\tDecision\tJustification"
+        def block(marks):
+            lines = [head]
+            for n, ok in enumerate(marks, 1):
+                lines += [f"The Agent does thing {n}.", "0123abcd-0000-4000-8000-00000000000" + str(n), f"1\t{'Pass' if ok else 'Fail'}\twhy {n}"]
+            return "\n".join(lines)
+        text = block([1, 0]) + "\n" + block([0, 0]) + "\nRubrics grading results\n3/4\n\n" + block([1, 1]) + "\n"
+        parsed = task_baseline.parse_verifier(text)
+        self.assertEqual([[r["passed"] for r in run] for run in parsed], [[True, False], [False, False], [True, True]])
+        self.assertEqual(parsed[1][0]["title"], "The Agent does thing 1.")
 
     def test_reward_cascade_and_bars(self):
         stats = task_baseline.statistics(rubric(), task_baseline.parse_verifier(paste([[1, 1, 1, 0, 1], [1, 1, 0, 0, 1], [0, 1, 1, 0, 0], [1, 1, 1, 1, 1]])))

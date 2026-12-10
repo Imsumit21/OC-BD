@@ -1,6 +1,6 @@
 ---
 name: create-scenario
-description: "Design a PY-9 task's scenario from its own slice, through its persona's eyes, before any SQL. Use /create-scenario <label> after /create-goal says the assignment is ready, and again with --query for each new lead. Writes Working_Files/01_Evidence_Dossier.md (what the assignment demands, what the persona can read, search hits marked by visibility, known base contradictions) and creates the five-line 01_Decision_Map.md once; the user chooses the scenario and the trap."
+description: "Design a PY-9 task's scenario from its own slice, through its persona's eyes, before any SQL. Use /create-scenario <label> after /create-goal says the assignment is ready, and again with --query for each new lead. Writes Working_Files/01_Evidence_Dossier.md (what the assignment demands, what the persona can read, search hits marked by visibility, known base contradictions) and creates the five-line 01_Decision_Map.md once; the user chooses the scenario and the trap. Ends with the design gate (design_gate.py: horizon sketch against the assigned band, window sweep, portal pre-check answers on file): no SQL until it passes."
 ---
 
 # /create-scenario <label>
@@ -43,7 +43,37 @@ The tool retrieves; it proposes no scenario.
    section 1 and, under `## Records`, one line per record the task relies on
    (`service.table  <row id>  # what it is`). Later stages read that list. Run the tool again: the
    dossier's last section checks each listed record.
-6. **Tell the user** what was found, what is base data and what would have to be injected, and
+6. **Pass the design gate before any SQL.** Every SQL edit reopens `/injection`, so a design problem
+   found after the SQL costs a full portal round each time (task2 needed five rounds; three were
+   design problems the design text alone would have shown). Fill the three sections under line 5:
+   - **`## Horizon sketch`**: one line per work block a person does by hand, with its bucket
+     (`- C  Credit row: ...`). Sketch the blocks honestly, then check the midpoint against the
+     assigned horizon. If it is short, add real work to the design (a planned item that needs
+     evidence from several apps, a second required write); never split steps to pad.
+   - **`## Window sweep`**: search the persona's own area for everything in the task window (hires,
+     offers, vendor deals, decisions, reversals), one line per search with what it found. Anything
+     there that the design does not settle is a fork: settle it in the design (in or out, said in a
+     record) before the SQL.
+   - **`## Design pre-check`**: print the design and the five questions, ready to paste into the
+     Eval Portal chat:
+
+     ```sh
+     python3 -I Task_Authoring/tools/design_gate.py <label> --questions
+     ```
+
+     Store each answer unchanged in `portal_reports/chat/` and name the file on its line. Read
+     every answer: one that finds a fork, a short horizon or an optional write is fixed in the
+     design, and the question is asked again.
+
+   Then run the gate:
+
+   ```sh
+   python3 -I Task_Authoring/tools/design_gate.py <label>
+   ```
+
+   No SQL until it says PASS. PASS means only that the sections are filled, the sketch fits the band
+   and every answer is on file; the answers themselves are yours to read.
+7. **Tell the user** what was found, what is base data and what would have to be injected, and
    which records still need confirming. The user chooses the scenario and the trap.
 
 ## Rules
@@ -57,8 +87,11 @@ The tool retrieves; it proposes no scenario.
 - Prefer base data. Inject only what the storyline lacks (guideline 05).
 - The complexity and the planted failure mode live in the records, never in the prompt
   (guideline 02 section 1.3).
+- **Design before SQL.** A scope change made to settle a fork can push the horizon out of its band:
+  sketch the horizon again after every design change, and ask the portal again.
 
 ## What it writes
 
-`Working_Files/01_Evidence_Dossier.md` (rewritten every run) and `Working_Files/01_Decision_Map.md`
-(created once, never overwritten).
+`Working_Files/01_Evidence_Dossier.md` (rewritten every run), `Working_Files/01_Decision_Map.md`
+(created once, never overwritten), and from the gate `Working_Files/checks/design.json` and a
+history line.

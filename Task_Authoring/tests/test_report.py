@@ -229,6 +229,24 @@ class RealLayouts(unittest.TestCase):
         self.assertEqual(finding["severity"], "fail")
         self.assertEqual(len(got["advisories"]), 1)
 
+    def test_injection_pass_keeps_advisories_written_inside_check_sections(self):
+        text = ("# /injection report: static SQL data integrity\n\n## Check A: Records, references and IDs (PASS)\n\n"
+                "- **Unchanged rows:** nothing new.\n\n"
+                "**A-1 ADVISORY (hygiene, only for an old universe):** the parent keeps its counters unless restored.\n"
+                "`UPDATE t SET n = 1 WHERE id = 'x';`\n\n"
+                "## Check B: SQL structure (PASS)\n\n"
+                "- **B-1 ADVISORY (carried): `payload_json = ''` on 4 rows.** Writing NULL removes the risk.\n\n"
+                "## Check C: Dates (PASS)\n\n### ADVISORY / CHECK (for /prompt and /oe; not injection defects)\n\n"
+                "- **C-1 Slack visibility: resolved.** No injected record remains in the channel.\n"
+                "- **C-2 Pointer (carried).** The rubric must not require opening the file.\n\n"
+                "**Known base issues:** none of the base contradictions touches this task.\n\n"
+                "### FINAL VERDICT: PASS\nExecution status: COMPLETE\n")
+        got = self.parse(text)
+        self.assertEqual((got["review"]["value"], got["verdict"]["value"], got["findings"]), ("injection", "PASS", []))
+        self.assertEqual([a["text"][:4] for a in got["advisories"]], ["A-1 ", "B-1 ", "C-1 ", "C-2 "])
+        self.assertNotIn("UPDATE", got["advisories"][0]["text"])
+        self.assertFalse(any("Known base issues" in a["text"] for a in got["advisories"]))
+
     def test_hardness_report_separates_the_gate_from_what_the_models_got_wrong(self):
         got = self.parse(HARDNESS_FAIL)
         self.assertEqual((got["review"]["value"], got["verdict"]["value"]), ("hardness", "FAIL"))

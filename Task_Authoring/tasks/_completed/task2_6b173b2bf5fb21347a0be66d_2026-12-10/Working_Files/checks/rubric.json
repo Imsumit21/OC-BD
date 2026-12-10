@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "stage": "rubric",
+ "at": "2026-12-10T06:10:04Z",
+ "files": {
+  "09_Rubrics.json": "d959d2a05c7b52676ac231be9837bf4edbd8467661463995f608a4e2199895f2"
+ },
+ "verdict": "PASS",
+ "predicts": "PASS",
+ "findings": [
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: \"and the updated sheet's People tab shows Melissa O. Smith as the name on the Principal eng\"",
+   "where": "row 6"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: \"and the updated sheet's People tab shows Christopher D. Wright as the name on the Summer e\"",
+   "where": "row 10"
+  },
+  {
+   "check": "rubric.changed_rows",
+   "rule": "rubric.export_matches_intent",
+   "level": "info",
+   "message": "since the previous export: 0 new or reworded title(s), 0 gone, and changed fields on row 5 (weight). Check each is a change you meant: the builder can alter a row as it is typed",
+   "where": null
+  },
+  {
+   "check": "rubric.write_coverage",
+   "rule": "rubric.row_per_write_target",
+   "level": "info",
+   "message": "the Oracle Events hold 7 step(s) with a write and the rubric has 2 existence parent(s); every required write needs a parent with its property children",
+   "where": null
+  }
+ ],
+ "summary": {
+  "rows": 23,
+  "parents": 2,
+  "children": 21,
+  "standalone": 0,
+  "outcome": 23,
+  "process": 0,
+  "read_as": "json",
+  "weights": {
+   "0": 2,
+   "1": 4,
+   "3": 11,
+   "5": 6
+  },
+  "qc_tally": {
+   "major_rows": 0,
+   "moderate_rows": 0,
+   "minor_rows": 0,
+   "rows_with_an_issue_on_a_parent": 0,
+   "moderate_allowed": 2,
+   "minor_allowed": 4,
+   "rating_from_these_findings": "PASS"
+  }
+ }
+}

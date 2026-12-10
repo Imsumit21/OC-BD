@@ -168,13 +168,16 @@ class Recording(Base):
         self.assertEqual(self.index(), [record])
 
     def test_matched_rules_get_the_report_once(self):
+        before = self.rules()                                       # the copied register may hold real evidence already
+        hits_before = sum(r["hits"] for r in before.values())
         record, _ = self.file(PROMPT_FAIL)
         rules = self.rules()
         ugt = rules["prompt.unique_ground_truth"]
-        self.assertEqual((ugt["hits"], ugt["first_seen"], ugt["last_seen"]), (1, "2026-12-08", "2026-12-08"))
-        self.assertEqual(len(ugt["examples"]), 2)                   # two findings, one report
-        self.assertEqual({e["sha256"] for e in ugt["examples"]}, {record["sha256"]})
-        self.assertEqual(sum(r["hits"] for r in rules.values()), 3)
+        self.assertEqual(ugt["hits"], before["prompt.unique_ground_truth"]["hits"] + 1)
+        self.assertLessEqual(ugt["first_seen"], "2026-12-08")
+        self.assertGreaterEqual(ugt["last_seen"], "2026-12-08")
+        self.assertEqual(len([e for e in ugt["examples"] if e["sha256"] == record["sha256"]]), 2)   # two findings, one report
+        self.assertEqual(sum(r["hits"] for r in rules.values()) - hits_before, 3)
         self.assertEqual(register.validate(register.load(self.learnings / "rule_register.json"), REFERENCES), [])
 
     def test_unmatched_findings_become_candidate_rules(self):
@@ -357,9 +360,9 @@ class CommandLine(Base):
         self.assertIn("REFUSED", err)
 
     def test_the_real_learnings_folder_was_not_written(self):
+        before = self.tree(REGISTER.parent)
         self.file(PROMPT_FAIL)
-        for rule in register.load(REGISTER)["rules"]:
-            self.assertEqual(rule["hits"], 0)
+        self.assertEqual(self.tree(REGISTER.parent), before)
 
 
 if __name__ == "__main__":

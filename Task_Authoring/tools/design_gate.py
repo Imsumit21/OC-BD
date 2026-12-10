@@ -1,0 +1,241 @@
+"""The design gate: is the scenario ready for SQL? Run before /create-injection.
+
+  python3 -I Task_Authoring/tools/design_gate.py <label>               check the decision map's design sections
+  python3 -I Task_Authoring/tools/design_gate.py <label> --questions   print the design and the five questions, ready to paste
+                                                                      into the Eval Portal chat
+  python3 -I Task_Authoring/tools/design_gate.py <label> --json        the result as JSON
+
+Why: task2_6b173b2bf5fb21347a0be66d took five /injection rounds, three of them for design problems that needed only the
+design text to find (a fork, a horizon short of the band, an optional write). Every SQL edit reopens /injection, so these
+are settled before any SQL (learnings/LEARNINGS.md, task2 lesson 9).
+
+It reads three sections of Working_Files/01_Decision_Map.md, after the five numbered lines:
+
+  ## Horizon sketch      one line per work block a person does by hand:   - C  Credit row: ...
+                         The low and high ends are summed as the /oe review does (A from 0, guideline 06 table beside it)
+                         and the midpoint is checked against the assigned horizon's band.
+  ## Window sweep        what was searched in the persona's own area for the task window, and what it turned up:
+                         - <search>: <what it found>       (an unplanned hire or a reversal there is a fork waiting)
+  ## Design pre-check    the four self-checks of guideline 04 section 4 and the horizon, asked in the Eval Portal chat on
+                         this design, each answer stored in portal_reports/chat/ and named here:
+                         - shallow path: chat_r1_q1_shallow_path.md
+
+PASS means only that these sections are filled in, the sketch fits the band and every answer is on file. Whether an answer
+says "fork" is for you to read: an answer that finds a fork is fixed in the design, then asked again.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import oe_check  # noqa: E402
+import register  # noqa: E402
+import taskfiles  # noqa: E402
+from common import LEARNINGS, TASKS, rel  # noqa: E402
+
+CHECKS = {
+    "design.map_lines": ("design.decision_map", "structural"),
+    "design.sections": ("design.decision_map", "structural"),
+    "design.horizon": ("human_time.range_fits_horizon", "rule"),
+    "design.block_profile": ("human_time.range_fits_horizon", "rule"),
+    "design.window_sweep": ("design.base_history_first", "rule"),
+    "design.precheck": ("design.shallow_path_fails", "structural"),
+}
+SKETCH, SWEEP, PRECHECK = "horizon sketch", "window sweep", "design pre-check"
+QUESTIONS = (
+    ("shallow path", "Shallow path: what answer does an agent get from only the newest record in each place it would look first?"),
+    ("single record", "Single record: does any single record state the final answer or verdict?"),
+    ("decision flip", "Decision flip: if an agent missed each trap record, what changes in the output (a status, number, recipient or write)?"),
+    ("fork check", "Fork check: can a careful reader reach two different valid answers anywhere in this design, including people or "
+                   "events in the window that the design does not mention?"),
+    ("horizon", "Horizon: do these work blocks fit the assigned horizon? Give your own bucket for each block."),
+)
+# the rule each pre-check question applies (guideline 04 sections 3-4, guideline 06)
+QUESTION_RULE = {"shallow path": "design.shallow_path_fails", "single record": "design.no_single_record_verdict",
+                 "decision flip": "design.decision_flip", "fork check": "design.one_defensible_outcome",
+                 "horizon": "human_time.range_fits_horizon"}
+# guideline 06 section 1: the typical number of work blocks per horizon
+PROFILE = {"normal": (4, 6), "medium": (6, 10), "long": (10, 40)}
+RX_BLOCK = re.compile(r"^\s*[-*]\s*(?:Bucket\s+)?([0A-F])\b\s*[:.)\-–]?\s*(\S.*)$")
+RX_ITEM = re.compile(r"^\s*[-*]\s*(\S.*?)\s*:\s*(.*)$")
+RX_NUMBERED = re.compile(r"^(\d)\.\s")
+
+
+def sections(text):
+    """-> {lower-case heading: [(line number, line)]} for every '## ' section, and the numbered lines' groups."""
+    out, current, numbered, inside = {}, None, {}, None
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.startswith("## "):
+            current, inside = line[3:].strip().lower(), None
+            out.setdefault(current, [])
+            continue
+        if line.startswith("# "):
+            current, inside = None, None
+            continue
+        m = RX_NUMBERED.match(line)
+        if current is None and m:
+            inside = int(m.group(1))
+            numbered[inside] = [line]
+            continue
+        if current is None and inside:
+            numbered[inside].append(line)
+        elif current is not None:
+            out[current].append((number, line))
+    return out, numbered
+
+
+def find_section(found, name):
+    return next((key for key in found if key.startswith(name)), None)
+
+
+def sketch_blocks(lines):
+    return [{"bucket": m.group(1), "text": m.group(2).strip(), "line": number}
+            for number, line in lines for m in [RX_BLOCK.match(line)] if m]
+
+
+def sums(blocks, ends):
+    low = round(sum(ends.get(b["bucket"], (0.0, 0.0))[0] for b in blocks), 3)
+    high = round(sum(ends.get(b["bucket"], (0.0, 0.0))[1] for b in blocks), 3)
+    return low, high
+
+
+def check(task_dir, context, registry):
+    """-> (findings, summary)"""
+    path = Path(task_dir) / taskfiles.DECISION_MAP
+    findings, summary = [], {}
+
+    def add(check_id, message, where=None, rule=None):
+        own, kind = CHECKS[check_id]
+        findings.append(taskfiles.finding(check_id, rule or own, taskfiles.level_of(check_id, kind, registry), message, where))
+
+    if not path.is_file():
+        add("design.sections", f"{taskfiles.DECISION_MAP} does not exist yet; run /create-scenario first", taskfiles.DECISION_MAP)
+        return findings, summary
+    found, numbered = sections(path.read_text(encoding="utf-8"))
+    empty = [n for n in range(1, 6) if not any(line.strip() for line in numbered.get(n, [])[1:])
+             and not RX_NUMBERED.sub("", numbered.get(n, [""])[0]).split(":", 1)[-1].strip()]
+    if empty:
+        add("design.map_lines", "decision-map line(s) " + ", ".join(map(str, empty)) + " have nothing written under them",
+            taskfiles.DECISION_MAP)
+
+    a = context["assignment"]
+    band = a.get("horizon_hours")
+    key = find_section(found, SKETCH)
+    blocks = sketch_blocks(found[key]) if key else []
+    if not key:
+        add("design.sections", "no '## Horizon sketch' section: list the work blocks a person does by hand, one per line, "
+            "with a bucket letter ('- C  Credit row: ...')", taskfiles.DECISION_MAP)
+    elif not blocks:
+        add("design.sections", "'## Horizon sketch' has no work block in the form '- C  what the block is'", taskfiles.DECISION_MAP)
+    if blocks:
+        low, high = sums(blocks, oe_check.SKILL_ENDS)
+        guide_low, guide_high = sums(blocks, oe_check.GUIDE_ENDS)
+        midpoint = round((low + high) / 2, 3)
+        summary.update(blocks=len(blocks), low=low, high=high, midpoint=midpoint, guideline_06_low=guide_low,
+                       guideline_06_high=guide_high, horizon=a.get("horizon"), band=band,
+                       buckets="".join(b["bucket"] for b in blocks))
+        if band and not band[0] <= midpoint <= band[1]:
+            side = "short of" if midpoint < band[0] else "over"
+            add("design.horizon", f"the sketch sums to {low:g}–{high:g} h (midpoint {midpoint:g} h), {side} the {a.get('horizon')} "
+                f"band {band[0]}–{band[1]} h. Change the design (real work, not more steps), then sketch it again",
+                f"{taskfiles.DECISION_MAP} line {blocks[0]['line']}")
+        lo, hi = PROFILE.get(a.get("horizon"), (0, 999))
+        if not lo <= len(blocks) <= hi:
+            add("design.block_profile", f"{len(blocks)} work block(s); guideline 06 describes {lo}–{hi} for {a.get('horizon')}",
+                f"{taskfiles.DECISION_MAP} line {blocks[0]['line']}")
+        small = sum(1 for b in blocks if b["bucket"] in "0A")
+        if len(blocks) >= 4 and small * 2 > len(blocks):
+            add("design.block_profile", f"{small} of {len(blocks)} blocks are Bucket 0 or A: group atomic steps into one "
+                "work block (guideline 06 section 5)", f"{taskfiles.DECISION_MAP} line {blocks[0]['line']}")
+
+    key = find_section(found, SWEEP)
+    swept = [line for _, line in (found[key] if key else []) if RX_ITEM.match(line) and RX_ITEM.match(line).group(2).strip()]
+    summary["window_sweep"] = len(swept)
+    if not swept:
+        add("design.window_sweep", "no '## Window sweep' entry ('- <search>: <what it found>'): search the persona's own area "
+            "for everything in the task window (hires, offers, decisions, reversals) before fixing the scope",
+            taskfiles.DECISION_MAP)
+
+    key = find_section(found, PRECHECK)
+    items = {}
+    for number, line in (found[key] if key else []):
+        m = RX_ITEM.match(line)
+        if m:
+            items[m.group(1).strip().lower()] = (m.group(2).strip(), number)
+    chat = Path(task_dir) / "portal_reports" / "chat"
+    answered = {}
+    for name, _ in QUESTIONS:
+        value, number = items.get(name, ("", None))
+        cited = [w.strip("`,;()") for w in value.split() if w.strip("`,;()").endswith((".md", ".txt"))]
+        missing = [c for c in cited if not ((chat / c).is_file() or (Path(task_dir) / c).is_file())]
+        where = f"{taskfiles.DECISION_MAP} line {number}" if number else taskfiles.DECISION_MAP
+        if not cited:
+            add("design.precheck", f"pre-check '{name}' has no stored portal-chat answer named "
+                f"({'pending' if value else 'empty'}); ask it in the Eval Portal chat on this design and store the answer "
+                "in portal_reports/chat/", where, QUESTION_RULE[name])
+        elif missing:
+            add("design.precheck", f"pre-check '{name}' names {', '.join(missing)}, which is not in portal_reports/chat/", where,
+                QUESTION_RULE[name])
+        else:
+            answered[name] = cited
+    summary["precheck"] = answered
+    return findings, summary
+
+
+def questions_text(task_dir, context):
+    """The design and the five questions, ready to paste into the Eval Portal chat."""
+    text = (Path(task_dir) / taskfiles.DECISION_MAP).read_text(encoding="utf-8")
+    found, numbered = sections(text)
+    a = context["assignment"]
+    band = a.get("horizon_hours") or ("?", "?")
+    lines = [f"This is my task design, before any SQL. Slice {a.get('slice')}, persona {a['persona']['name']}, "
+             f"horizon {a.get('horizon')} ({band[0]}-{band[1]} h by hand). Please check it against the slice data:", ""]
+    for n in range(1, 6):
+        lines += [line.rstrip() for line in numbered.get(n, []) if line.strip()]
+    key = find_section(found, SKETCH)
+    if key:
+        lines += ["", "Work blocks a person would do by hand (bucket per block):"]
+        lines += [f"- {b['bucket']}  {b['text']}" for b in sketch_blocks(found[key])]
+    lines += ["", "Questions:"] + [f"{i}. {q}" for i, (_, q) in enumerate(QUESTIONS, 1)]
+    return "\n".join(lines) + "\n"
+
+
+def run(label, tasks_dir=TASKS, learnings_dir=LEARNINGS, now=None):
+    task_dir, context = taskfiles.open_task(label, tasks_dir)
+    registry = taskfiles.checks_registry(learnings_dir)
+    findings, summary = check(task_dir, context, registry)
+    return task_dir, context, taskfiles.save_check(task_dir, "design", [taskfiles.DECISION_MAP], findings, None, summary, now)
+
+
+def render(result):
+    out = [taskfiles.render("DESIGN GATE", result)]
+    if result.get("blocks"):
+        band = result.get("band") or ("?", "?")
+        out.append(f"  sketch  {result['blocks']} block(s) {result['buckets']}: {result['low']:g}–{result['high']:g} h, midpoint "
+                   f"{result['midpoint']:g} h; {result['horizon']} is {band[0]}–{band[1]} h   (guideline 06 table, A from 0.1: "
+                   f"{result['guideline_06_low']:g}–{result['guideline_06_high']:g} h)")
+    out.append("  No SQL until this is PASS. A PASS says the sections are filled and the sketch fits; read each stored answer yourself.")
+    return "\n".join(out)
+
+
+def main(argv):
+    labels = [a for a in argv if not a.startswith("--")]
+    if len(labels) != 1:
+        print(__doc__.strip().split("\n\n")[0], file=sys.stderr)
+        return 2
+    try:
+        task_dir, context, result = run(labels[0])
+    except taskfiles.TaskProblem as problem:
+        print(f"STOP: {problem}", file=sys.stderr)
+        return 2
+    if "--questions" in argv:
+        print(questions_text(task_dir, context))
+        return 0
+    print(json.dumps(result, indent=1, ensure_ascii=False) if "--json" in argv else render(result))
+    return 1 if result["verdict"] == "FAIL" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

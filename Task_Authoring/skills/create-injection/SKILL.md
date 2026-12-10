@@ -10,22 +10,31 @@ that may be drafted with Claude; the checks are the same whoever wrote it.
 
 ## Steps
 
-1. **Draft or edit `01_Universe_Inject.sql`** for the design in the decision map. Column names,
+1. **Confirm the design gate passed** before drafting anything:
+
+   ```sh
+   python3 -I Task_Authoring/tools/design_gate.py <label>
+   ```
+
+   Not PASS: go back to `/create-scenario` (horizon sketch, window sweep, portal pre-check). Each
+   SQL edit reopens `/injection`, so a design fix made after the SQL costs a portal round. A design
+   change made later (to settle a fork or a short horizon) goes through the gate again first.
+2. **Draft or edit `01_Universe_Inject.sql`** for the design in the decision map. Column names,
    types and keys come from `universe_export/py9-sN/_schema/schema.json`; ids and timestamp formats
    are copied from neighbouring base rows, never invented from memory. Keep `01_Changelog.md` in
    step: one line per row added, changed or removed.
-2. **Lint it** from the workspace root:
+3. **Lint it** from the workspace root:
 
    ```sh
    python3 -I Task_Authoring/tools/task_inject.py <label>
    ```
 
-3. **Fix every BLOCK** (the SQL cannot work as written) and read every WARN (a rule the /injection
+4. **Fix every BLOCK** (the SQL cannot work as written) and read every WARN (a rule the /injection
    review enforces looks broken). Each finding names its rule in
    `learnings/rule_register.json`; quote the rule's source when the user asks why.
-4. **Read `Working_Files/01_Inject_Preview.md` with the user**: every row as the agent would see
+5. **Read `Working_Files/01_Inject_Preview.md` with the user**: every row as the agent would see
    it, whether the persona can read it, and the `_changelog` rows the Explorer should list.
-5. **The user runs the SQL in Universe Explorer**, compares `_changelog` with the preview, and
+6. **The user runs the SQL in Universe Explorer**, compares `_changelog` with the preview, and
    clicks Save & Next. Then the `/injection` review in the Eval Portal; file its report with
    `/task-report`.
 

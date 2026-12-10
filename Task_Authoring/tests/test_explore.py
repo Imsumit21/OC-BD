@@ -105,6 +105,9 @@ class Visibility(Base):
         outside = self.see(self.corey, "gdrive.drive_files", "f_bbbbbbbbbbbbbbbbbbbbbb")          # a gmail.com address
         self.assertEqual((outside["visible"], outside["basis"]), ("no", "domain sharing, persona outside the domain"))
         self.assertEqual(self.see(self.david, "gdocs.docs_documents", "f_bbbbbbbbbbbbbbbbbbbbbb")["visible"], "unsure")
+        # The Docs copy says "domain" but its Drive file is private: Drive decides (Eval Portal chat, 2026-12-09)
+        hidden = self.see(self.david, "gdocs.docs_documents", "f_dddddddddddddddddddddd")
+        self.assertEqual((hidden["visible"], hidden["basis"]), ("no", "not shared with the persona"))
 
     def test_unscoped_services_and_services_not_at_the_slice(self):
         self.assertEqual(self.see(self.david, "github.github_pull_requests", f"{_support.REPO}#744")["basis"], "unscoped service")

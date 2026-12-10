@@ -83,6 +83,19 @@ def _unquote(text):
     return text[1:-1].replace("''", "'")
 
 
+# PostgreSQL's reserved key words (appendix C, "reserved"): unquoted, they cannot name a column.
+RESERVED = frozenset("""all analyse analyze and any array as asc asymmetric both case cast check collate column constraint
+create current_catalog current_date current_role current_time current_timestamp current_user default deferrable desc
+distinct do else end except false fetch for foreign from grant group having in initially intersect into lateral leading
+limit localtime localtimestamp not null offset on only or order placing primary references returning select session_user
+some symmetric table then to trailing true union unique user using variadic when where window with""".split())
+
+
+def _unquoted_reserved(tokens):
+    """Column-name tokens written without quotes that PostgreSQL reserves."""
+    return [t[1].lower() for t in tokens if t[0] == "word" and t[1].lower() in RESERVED]
+
+
 def _name(token):
     return token[1][1:-1].replace('""', '"') if token[0] == "quoted" else token[1].lower()
 
@@ -205,6 +218,7 @@ def _statement(parts):
         if inner is None:
             return {**out, "reason": "the column list is not closed"}
         columns = [_name(c[0]) for c in _split_commas(inner) if c]
+        out["reserved"] = _unquoted_reserved([c[0] for c in _split_commas(inner) if c])
         if i >= len(parts) or parts[i][1].upper() != "VALUES":
             return {**out, "reason": "INSERT without VALUES (INSERT ... SELECT is not read; write the rows out)"}
         i += 1
@@ -226,6 +240,7 @@ def _statement(parts):
             return {**out, "reason": "UPDATE without SET"}
         end = next((j for j in range(i, len(parts)) if parts[j][0] == "word" and parts[j][1].upper() == "WHERE"), len(parts))
         assignments = {}
+        out["reserved"] = _unquoted_reserved([item[0] for item in _split_commas(parts[i + 1:end]) if item])
         for item in _split_commas(parts[i + 1:end]):
             if len(item) < 3 or item[1][1] != "=":
                 return {**out, "reason": "a SET item is not 'column = value'"}

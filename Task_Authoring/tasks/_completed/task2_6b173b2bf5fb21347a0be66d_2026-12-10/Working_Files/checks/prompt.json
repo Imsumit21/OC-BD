@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "stage": "prompt",
+ "at": "2026-12-09T14:41:43Z",
+ "files": {
+  "04_Prompt.txt": "35ff4edf9404d251d91f06661645b4bea08d1a9cfd289495ef261cb5f8f10a0b"
+ },
+ "verdict": "PASS",
+ "predicts": "PASS",
+ "findings": [
+  {
+   "check": "prompt.date_after_clock",
+   "rule": "prompt.past_events_before_clock",
+   "level": "info",
+   "message": "'June 10, 2022' is after the slice clock (25 May 2022). Fine for a deadline; a past event dated after the clock fails",
+   "where": "\"June 10, 2022\""
+  }
+ ],
+ "words": 97
+}

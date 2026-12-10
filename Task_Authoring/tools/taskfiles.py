@@ -88,7 +88,7 @@ def records(task_dir):
         if line.startswith("#"):
             inside = line.strip().lower().lstrip("# ").startswith("records")
             continue
-        if not inside or not line.strip() or line.lstrip().startswith(("<!--", ">", "One line per", "Example")):
+        if not inside or not line.strip() or line.lstrip().startswith(("<!--", ">", "One line per", "Example", "/create-scenario and /create-injection")):
             continue
         m = RX_RECORD.match(line)
         if m:
