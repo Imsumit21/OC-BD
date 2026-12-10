@@ -1,0 +1,15 @@
+{"t" : "github.github_labels", "rows" : 12, "row_bytes" : 1854, "max_row" : 163}
+{"t" : "github.github_org_memberships", "rows" : 90, "row_bytes" : 7500, "max_row" : 89}
+{"t" : "github.github_pr_comments", "rows" : 3984, "row_bytes" : 14683075, "max_row" : 176147}
+{"t" : "github.github_pull_request_commits", "rows" : 17421, "row_bytes" : 3038861, "max_row" : 189}
+{"t" : "github.github_pull_requests", "rows" : 4448, "row_bytes" : 9382708, "max_row" : 36657}
+{"t" : "github.github_reactions", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_releases", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_repositories", "rows" : 24, "row_bytes" : 13275, "max_row" : 617}
+{"t" : "github.github_review_comments", "rows" : 4104, "row_bytes" : 12770647, "max_row" : 107490}
+{"t" : "github.github_reviews", "rows" : 4255, "row_bytes" : 11213768, "max_row" : 207275}
+{"t" : "github.github_tags", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_teams", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "github.github_timeline_events", "rows" : 28201, "row_bytes" : 8652172, "max_row" : 536}
+{"t" : "github.github_user_emails", "rows" : 73, "row_bytes" : 8257, "max_row" : 125}
+{"t" : "github.github_users", "rows" : 116, "row_bytes" : 37663, "max_row" : 371}
