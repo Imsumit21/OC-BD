@@ -19,6 +19,7 @@ reference for the folder.
 | `Guide/` | The contributor guide: `00_Start_Here.md` (quick-start), `How_To_Author_A_Task.md` (order, checks, loop-backs), `Manual_Commands.md` (the raw command behind each skill) |
 | `PLAN.md` | The pipeline design, how it learns, the phases and what is proven |
 | `references/Docs/` | The 12 official guideline documents (`pdf/`, and `text/` for searching) and the "Changes in PY-9 & V3" notes |
+| `references/Docs/Known_Data_Issues/` | The platform's known-base-issues file, typed out (nine data gaps, 36 base contradictions), the search terms the checks use for each contradiction, and what the downloaded slices show beside it |
 | `references/universe/` | The Quillfern universe overview page and the catalogue of agent tools |
 | `references/Task_Template/` | The folder a new task starts from |
 | `tools/` | The programs behind the commands. Python standard library only |
@@ -105,6 +106,7 @@ commands are in `Guide/Manual_Commands.md`.
 | any | `stage_gate.py <label> <stage> --paste` | `stage_gate.py` | The chain and the Self-review; pastes the LOCAL block on a pass | |
 | any | `first_pass_controls.py <stage> <label>` | `first_pass_controls.py` | First-pass checks at their register mode | |
 | any | `visibility.py check-sql --task <label>` | `visibility.py` | Final-state visibility of every decision-map record | |
+| any | `known_issues.py <label>` | `known_issues.py` | Which of the platform's known data issues the task touches, in every file, and the decision map's line for each. Writes nothing; the design gate, the injection lint and the prompt, Oracle Events and rubric checks carry the same findings and block on them | |
 | any | `entity.py <label> resolve "<query>"` | `entity.py` | The person join ladder over the slice's Slack users | |
 | last | `/task-archive <label>` | `task_archive.py` | Moves the task to `tasks/_completed/` and opens its section in `LEARNINGS.md` | |
 
@@ -118,11 +120,17 @@ its result to `tasks/<label>/Working_Files/` and a JSON record to `Working_Files
 ### What a check result means
 
 - **BLOCK**: the file cannot work as written (SQL naming a column that does not exist, a rubric
-  file with no readable row): 35 checks. Or it breaks one of the owner's own rules
+  file with no readable row): 39 checks. Or it breaks one of the owner's own rules
   (`references/Docs/Owner_Rules/OWNER_RULES.md`; today: no em dash in any submitted text): 6 checks,
   one per place such text is written. An owner-rule block is not a prediction about the portal.
+  Or it trips over one of the platform's known data issues (the nine data gaps and the 36 base
+  contradictions of `references/Docs/Known_Data_Issues/`): 36 checks of the kind `hard`, which the
+  owner declared hard fails (O04). Those are the platform's own rules, so such a block does predict
+  a portal FAIL. A fact about the data blocks until it is gone; a text or record that touches a
+  contradiction or a gap blocks until the decision map has a line for it under
+  `## Known data issues`, and is then an INFO that shows the line.
 - **WARN**: a rule a portal review enforces looks broken. It names the rule in
-  `learnings/rule_register.json`, which cites the document and section. 93 checks are of this kind.
+  `learnings/rule_register.json`, which cites the document and section. 105 checks are of this kind.
   A warning becomes blocking only through `tools/backtest.py promote`, after the portal has
   confirmed that check twice with no false alarm.
 - **INFO**: something to look at that is not a breach by itself.
@@ -143,6 +151,18 @@ slack.slack_messages  a97750770a028d7ac60e9886290b591b  # the reply with the rev
 
 Later stages read that list: the fact ledger quotes each record, the Oracle Events check verifies
 cited ids against it, and the run readers report the first call at which each model opened it.
+
+Under `## Known data issues` it holds one line per base contradiction (B01 to B36) or data gap
+(Q1 to Q9) the task touches, saying what the task does about it:
+
+```text
+- B08: settled by gmail.gmail_messages corey.combs2@gmail.com/<message id> (the signed terms)
+- B05: lists the contradiction
+- B06: not touched, the task grades the card limit and never whether the card is live
+- Q6: 4be1c0… is Betty's: she signs it and Corey answers her by name
+```
+
+Every stage's check reads those lines. `settled by` has to name a record from `## Records`.
 
 ### After any edit
 
@@ -184,6 +204,8 @@ python3 -I Task_Authoring/tools/register.py show prompt.absolute_dates
 python3 -I Task_Authoring/tools/register.py match "criterion 3 is not atomic" --review rubric
 python3 -I Task_Authoring/tools/register.py stats
 python3 -I Task_Authoring/tools/reference.py          # the allowed values and where each was read
+python3 -I Task_Authoring/tools/known_issues.py --list S2      # the known data gaps and base contradictions at a slice
+python3 -I Task_Authoring/tools/known_issues.py --validate     # the typed-out known-issues file against guideline 03
 ```
 
 ## Tests

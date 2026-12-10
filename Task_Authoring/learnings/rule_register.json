@@ -1150,17 +1150,23 @@
     {
      "doc": "Docs/text/09_rubric_writing.txt",
      "section": "5 · Planted Failure Mode & Zero-Tolerance Criteria"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
-   "severity": "major",
+   "severity": "fail",
    "program_checkable": "partly",
-   "check_note": "A program can flag a Notion record used as the newer side of a conflict in the OEs or rubrics; the judgement finishes it.",
-   "mechanised": null,
+   "check_note": "A Notion record under ## Records needs a Q1 line in the decision map (design.notion_time). An Oracle Event or a rubric row that names Notion beside a time or order word (last edited, created_at, newest, latest) blocks until that line exists. A seeded Notion row is noted (inject.notion_time), and seeded text that points at a Notion time or order is a warning. Whether a design really rests on Notion order is read by a person.",
+   "mechanised": "inject.notion_time",
    "keywords": [
     "flat Notion",
     "Notion timestamps",
-    "2023-01-01"
+    "2023-01-01",
+    "Notion timestamp",
+    "flat timestamps"
    ],
    "first_seen": null,
    "last_seen": null,
@@ -1185,17 +1191,22 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "5.4 Error Severity Taxonomy (V3 + Option A Dependent Rubrics)"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
-   "severity": "major",
+   "severity": "fail",
    "program_checkable": "partly",
-   "check_note": "Flag criteria that mention a time, timestamp or 'before/after HH:MM' for an artifact the agent writes.",
-   "mechanised": "rubric.timestamp",
+   "check_note": "A rubric row with a delay ('within 5 minutes'), a time attribute of the written thing ('the sent email's timestamp') or a clock time on the agent's own verb blocks (rubric.timestamp); the same in an Oracle Event write step is a warning (oe.write_time). A time the content states ('the reply posted at 00:36') is only a note.",
+   "mechanised": "oe.write_time",
    "keywords": [
     "wall-clock",
     "write timestamps",
-    "agent write timestamps"
+    "agent write timestamps",
+    "agent write timestamp"
    ],
    "first_seen": null,
    "last_seen": null,
@@ -1216,13 +1227,17 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "2 · Dimension 1 — Assignment, Universe & Failure-Mode Alignment"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
-   "check_note": "A program can tell that a cited fact comes from a slack_files row; whether it is decisive needs reading.",
-   "mechanised": null,
+   "check_note": "A Slack file under ## Records, a decision-map Slack message whose content is its attachment, a seeded Slack file or a seeded message with files_json, and any prompt-side text that points at a Slack attachment need a Q3 line in the decision map. Whether the fact also stands as text is read by a person.",
+   "mechanised": "inject.slack_file",
    "keywords": [
     "Slack attachment",
     "unserved Slack bytes",
@@ -1244,13 +1259,14 @@
     "quote": "Verify a PR actually links to commits before building a task or rubric on commit diffs."
    },
    "wording": "reconstructed",
-   "severity": "unstated",
-   "program_checkable": "yes",
-   "check_note": "Look the pull request up in github_pull_request_commits.",
-   "mechanised": null,
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "An Oracle Event or rubric row that builds on a commit or a diff, and a commit under ## Records, need a Q4 line naming the Explorer or portal-chat check. The local export links every pull request to commits, which is not what the agent's tools are known to serve, so the link itself is confirmed by a person.",
+   "mechanised": "oe.pr_commits",
    "keywords": [
     "PR-to-commit",
-    "commit diffs"
+    "commit diffs",
+    "commit diff"
    ],
    "first_seen": null,
    "last_seen": null,
@@ -1261,6 +1277,10 @@
     {
      "doc": "Docs/Prior_Pipeline/LESSONS.md",
      "section": "L33 · injection · Claims about code match the repositories"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ]
   },
@@ -1277,16 +1297,22 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "2 · Dimension 1 — Assignment, Universe & Failure-Mode Alignment"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
-   "check_note": "Flag expected values that sit next to a redaction marker in the source record.",
-   "mechanised": null,
+   "check_note": "A <REDACTED_…> marker, or what looks like a raw card, social security, tax or account number or an access secret, in an Oracle Event, a rubric row or seeded text blocks until a Q5 line exists. A decision-map record that holds markers is listed with them in the fact ledger.",
+   "mechanised": "inject.redacted",
    "keywords": [
     "redacted",
-    "redaction markers"
+    "redaction markers",
+    "redaction marker",
+    "REDACTED"
    ],
    "first_seen": null,
    "last_seen": null,
@@ -1307,17 +1333,22 @@
     {
      "doc": "Docs/text/10_persona_acl_policy.txt",
      "section": "5 · Quillfern Systems Identity & ACL Quirks (Critical!)"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
-   "severity": "unstated",
-   "program_checkable": "no",
-   "check_note": "A program can warn when a cited Slack message carries the CEO's user id; who wrote it needs reading.",
-   "mechanised": null,
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "A decision-map Slack message posted under one of the CEO seat's Slack user ids at S1 to S4 needs a Q6 line that says who wrote it (design.merged_slack); a seeded message under that id is a note. Who really wrote a base message is read from its context by a person.",
+   "mechanised": "design.merged_slack",
    "keywords": [
     "merged Slack",
     "card-era Slack",
-    "authorship"
+    "authorship",
+    "CEO's Slack user ID"
    ],
    "slices": [
     "S1",
@@ -1348,16 +1379,21 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "2 · Dimension 1 — Assignment, Universe & Failure-Mode Alignment"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
-   "check_note": "Flag any OE or rubric that reads michelle.hansen's primary calendar at S5.",
-   "mechanised": null,
+   "check_note": "At S5 a decision-map or seeded event on a calendar that the CTO owns and that is marked primary blocks; a text that reads a calendar beside Michelle, Hansen or CTO needs a Q8 line. Needs the S5 download for the record part.",
+   "mechanised": "inject.s5_cto",
    "keywords": [
     "404 Calendar",
-    "primary calendar"
+    "primary calendar",
+    "404"
    ],
    "slices": [
     "S5"
@@ -1385,13 +1421,17 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "2 · Dimension 1 — Assignment, Universe & Failure-Mode Alignment"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
-   "check_note": "Every cited or seeded record's date is on or before the slice clock.",
-   "mechanised": null,
+   "check_note": "Every base record under ## Records is dated on or before the slice clock (design.record_after_clock); seeded rows are held to the clock by inject.after_clock. The downloaded slices are already cut at their clocks.",
+   "mechanised": "design.record_after_clock",
    "keywords": [
     "post-cut",
     "after the slice cut",
@@ -1415,17 +1455,26 @@
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "partly",
-   "check_note": "A program can list the audited conflicts for the slice and earlier; whether the task touches one needs reading.",
-   "mechanised": null,
+   "check_note": "The storyline, the decision map, each Oracle Event and each rubric title are searched for the topic of every contradiction on record up to the slice (search terms in Docs/Known_Data_Issues/topic_terms.json); a decision-map record that carries one of the file's quoted phrases is found too. A hit blocks until the decision map has a line: settled by a record from the Records list, lists the contradiction, or not touched with a reason. Whether the settling record really supersedes the others is read by a person.",
+   "mechanised": "oe.base_conflict",
    "keywords": [
     "base-universe contradiction",
-    "conflicting base records"
+    "conflicting base records",
+    "base contradiction",
+    "base conflict",
+    "known_base_issues"
    ],
    "first_seen": null,
    "last_seen": null,
    "hits": 0,
    "examples": [],
-   "origin": "py9-guideline"
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5b. Known Base-Universe Contradictions by Slice (Watch-Outs & Conflict-Resolution Traps)"
+    }
+   ]
   },
   {
    "id": "universe.exact_names",
@@ -1439,8 +1488,8 @@
    "wording": "reconstructed",
    "severity": "unstated",
    "program_checkable": "partly",
-   "check_note": "Names in the SQL and OEs can be compared with Contacts and message senders; near-misses need a look.",
-   "mechanised": null,
+   "check_note": "The ten customer and vendor names the known-issues file lists are matched by their letters: the same letters written another way ('Gumps', 'PremierNX', 'Upper 90') is a warning in the SQL, the prompt, the Oracle Events and the rubric. Other names are compared by a person.",
+   "mechanised": "inject.name_spelling",
    "keywords": [
     "exact names",
     "exact address"
@@ -1449,7 +1498,13 @@
    "last_seen": null,
    "hits": 0,
    "examples": [],
-   "origin": "py9-guideline"
+   "origin": "py9-guideline",
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
+    }
+   ]
   },
   {
    "id": "universe.active_people_only",
@@ -2852,12 +2907,16 @@
     {
      "doc": "Docs/text/10_persona_acl_policy.txt",
      "section": "5 · Quillfern Systems Identity & ACL Quirks (Critical!)"
+    },
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
     }
    ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
-   "check_note": "Flag the other address in seeded rows for the slice.",
+   "check_note": "At S1 to S4 corey.combs2@quillfern.com in any value the SQL writes to a Gmail, Drive, Docs, Sheets or Calendar table blocks, id and JSON columns included; no S1 to S4 mail carries that address. At S5 the gmail.com address is a note, because some S5 mail still used it.",
    "mechanised": "inject.ceo_address",
    "keywords": [
     "corey.combs2",
@@ -9821,6 +9880,217 @@
    "hits": 0,
    "examples": [],
    "origin": "py9-guideline"
+  },
+  {
+   "id": "universe.github_handle_exact",
+   "stage": "universe",
+   "statement": "Anthony N. Tran's GitHub handle is written anthonytran, never anthonyntran.",
+   "source": {
+    "doc": "Docs/text/03_universe_overview.txt",
+    "section": "5 · Known PY-9 Data Gaps & Identity Quirks (Check Before Building)",
+    "quote": "Anthony N. Tran's GitHub handle is anthonytran"
+   },
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
+    },
+    {
+     "doc": "claude/skills/injection/SKILL.md",
+     "section": "Review procedure"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "The wrong handle anywhere in the SQL (JSON and id columns included), the decision map, the prompt, the Oracle Events or a rubric title blocks. A user row named anthonyntran exists in every slice, with no pull request and at most one commit, so a foreign-key check alone does not catch it.",
+   "mechanised": "inject.handle",
+   "keywords": [
+    "anthonyntran",
+    "anthonytran",
+    "actor_name"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "universe.ceo_exact_address",
+   "stage": "universe",
+   "statement": "Every address of the CEO is copied exactly from the record: corey.combs2@gmail.com acts in S1–S4 and corey.combs2@quillfern.com in S5, beside five more addresses.",
+   "source": {
+    "doc": "Docs/text/03_universe_overview.txt",
+    "section": "5 · Known PY-9 Data Gaps & Identity Quirks (Check Before Building)",
+    "quote": "Always use the exact address in the records."
+   },
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "yes",
+   "check_note": "At S1 to S4 corey.combs2@quillfern.com in the decision map, the prompt, an Oracle Event or a rubric title blocks; at S5 the gmail.com address is a note. His other addresses (corey.combs3@gmail.com, corey.combs@gmail.com, corey.combs@hotmail.com) are compared with the cited record by a person.",
+   "mechanised": "prompt.ceo_address",
+   "keywords": [
+    "exact address",
+    "CEO switch"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "universe.s5_cto_mailboxes",
+   "stage": "universe",
+   "statement": "At S5 the CTO's two mailboxes hold about 15 messages; her work is found in Slack, GitHub and Linear.",
+   "source": {
+    "doc": "Docs/text/03_universe_overview.txt",
+    "section": "5 · Known PY-9 Data Gaps & Identity Quirks (Check Before Building)",
+    "quote": "Both mailboxes are near-empty"
+   },
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "partly",
+   "check_note": "A decision-map or seeded Gmail record in michelle.hansen@quillfern.com's mailbox at S5 is a note. Whether a design leans on her mail is read by a person. Needs the S5 download.",
+   "mechanised": null,
+   "keywords": [
+    "near-empty",
+    "michelle.hansen"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "universe.empty_mailbox_not_error",
+   "stage": "universe",
+   "statement": "An empty mailbox returns an empty result, not an error; nothing treats it as a failure to recover from.",
+   "source": {
+    "doc": "Docs/text/03_universe_overview.txt",
+    "section": "5 · Known PY-9 Data Gaps & Identity Quirks (Check Before Building)",
+    "quote": "Empty mailboxes return empty results, not errors."
+   },
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5. Known PY-9 Data Gaps & Identity Quirks (Check Before Building)"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "No program check: whether an Oracle Event or an Error Recovery design mistakes an empty mailbox for an error is read by a person.",
+   "mechanised": null,
+   "keywords": [
+    "empty mailbox"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "prompt.no_unsettled_base_conflict",
+   "stage": "prompt",
+   "statement": "No single-answer ask stands on a base contradiction that is unsettled at or before the slice clock.",
+   "source": {
+    "doc": "claude/skills/prompt/SKILL.md",
+    "section": "2. Mandatory Gates & PY-9 Rules",
+    "quote": "so no single-answer ask accidentally collides with an unsettled base conflict"
+   },
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5b. Known Base-Universe Contradictions by Slice (Watch-Outs & Conflict-Resolution Traps)"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "The prompt is searched for the topic of every contradiction on record up to the slice; a hit blocks until the decision map has a line for it (settled by a record, lists the contradiction, or not touched with a reason). Whether the ask really has one answer over it is the /prompt review's judgement.",
+   "mechanised": "prompt.base_conflict",
+   "keywords": [
+    "unsettled base conflict",
+    "known_base_issues",
+    "base contradictions"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-review-skill"
+  },
+  {
+   "id": "injection.base_conflicts_not_worsened",
+   "stage": "injection",
+   "statement": "A contradiction the base already holds is not an injection defect; SQL that builds on one or worsens one is.",
+   "source": {
+    "doc": "claude/skills/injection/SKILL.md",
+    "section": "Review procedure",
+    "quote": "unless the SQL builds on or worsens them"
+   },
+   "also": [
+    {
+     "doc": "Docs/Known_Data_Issues/Known_Data_Issues.md",
+     "section": "5b. Known Base-Universe Contradictions by Slice (Watch-Outs & Conflict-Resolution Traps)"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "Every text value the SQL adds or changes is searched for the topic of every contradiction on record up to the slice; a hit blocks until the decision map says what the seeded record does about it. A base contradiction the SQL does not touch is never reported. Whether the seeded figure settles or worsens it is read by a person.",
+   "mechanised": "inject.base_conflict",
+   "keywords": [
+    "pre-existing base contradictions",
+    "known_base_issues",
+    "builds on or worsens"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-review-skill"
+  },
+  {
+   "id": "qc.known_issues_hard_fail",
+   "stage": "qc",
+   "statement": "The checks for the platform's known data issues (the nine data gaps and the 36 base contradictions) block from the first day; a contradiction or gap the task touches is disposed of in the decision map before the next stage.",
+   "source": {
+    "doc": "Docs/Owner_Rules/OWNER_RULES.md",
+    "section": "O04 · universe · Known data issues are hard fails",
+    "quote": "these are known issues and they are hard fails"
+   },
+   "also": [],
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Not a check of its own: it sets the mode of the checks whose kind is 'hard' in the tools' CHECKS tables (taskfiles.level_of). The rules they enforce are the platform's and keep their own entries.",
+   "mechanised": null,
+   "keywords": [
+    "known data issues",
+    "hard fail"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "owner"
   }
  ]
 }

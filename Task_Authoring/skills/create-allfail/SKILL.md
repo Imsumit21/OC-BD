@@ -38,7 +38,11 @@ files, never invented, and a row that is not genuinely valid is fixed, never jus
      still fail the row (the deciding record is unreachable to the persona, the row rejects a fair
      alternative, or an idle agent would pass it).
    - **invalid (environment)**: the required evidence or operation is systematically unreachable or
-     unsupported.
+     unsupported. A row that rests on one of the platform's known data issues belongs here or under
+     invalid (rubric), never under valid: one value graded over a base contradiction that no record
+     settles, the time of the agent's own write, a Notion stamp, a Slack file's bytes, a commit or
+     diff the tools do not serve, a value behind a `<REDACTED_…>` marker
+     (`python3 -I Task_Authoring/tools/known_issues.py <label>` lists what the task touches).
    - **judge error**: a run's trajectory meets the valid criterion but the verifier failed it.
    - **unresolved**: the evidence is missing, so it is not a demonstrated model failure.
 4. **Draft `11_AllFail_Audit.md`**, plain text, no markdown. First an intro line: how many of the

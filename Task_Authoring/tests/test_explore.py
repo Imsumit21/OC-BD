@@ -139,10 +139,13 @@ class Explore(Base):
     def test_dossier_has_every_section_and_the_guidelines_own_words(self):
         text, summary = self.explore("scoreboard")
         for heading in ("## 1. The assignment", "## 2. What the assignment demands", "### E. Analysis — Analysis error",
-                        "## 3. What the persona can read", "## 4. Search hits", "## 5. Contradictions already in the base data",
-                        "### Slice S1 ( ≤ 2021-04-18 · 3 conflicts)", "## 6. Records in the decision map"):
+                        "## 3. What the persona can read", "## 4. Search hits", "## 5. Known data issues at this slice",
+                        "### Data gaps in force", "### Contradictions already in the base data (3 on record up to S1)",
+                        "| B01 | S1 | 2020-07-07 | Cumulative GMV |", "- **Q6** Card-era Slack is merged", "## 6. Records in the decision map"):
             self.assertIn(heading, text)
-        self.assertNotIn("### Slice S2", text)                       # a later slice's conflicts never appear
+        self.assertNotIn("| B04 |", text)                            # a later slice's conflicts never appear
+        self.assertNotIn("**Q8**", text)                             # nor a gap that is only in force at S5
+        self.assertNotIn("touched by", text)                         # the made-up storyline stands on none of the three
         self.assertIn("approximate/stale headline number", text)     # guideline 04's words for the assigned sub-type
         self.assertIn("`design.ambiguity_in_where`", text)           # the assigned characteristic's rule
         self.assertIn("no mailbox of its own", text)

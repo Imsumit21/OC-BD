@@ -51,7 +51,12 @@ nothing and names no storyline, trap or answer.
    (for example: "Gmail is required but David has no mailbox at S1; the Gmail evidence has to be
    mail he is a recipient of, and that basis must be confirmed in the Eval Portal chat"). A thin
    reach is never a reason to change the persona or skip the task: it is a constraint for
-   `/create-scenario`. The next stage is `/create-scenario <label>`.
+   `/create-scenario`. Say which of the platform's known data issues are in force at the slice
+   (`python3 -I Task_Authoring/tools/known_issues.py --list <slice>`): the data gaps, and how many
+   base contradictions are on record up to it. At S1 to S4 Corey's Slack user id also carries the
+   CTO's and engineers' messages; at S5 the CTO's mailboxes are near-empty and her primary
+   calendar returns 404, which matters most when she is the persona. The next stage is
+   `/create-scenario <label>`.
 
 ## Rules
 

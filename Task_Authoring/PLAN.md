@@ -41,7 +41,7 @@ They follow the four official stages (guideline 02). Each command writes into th
 | # | Command | What the pipeline does | What you do | Portal review |
 |---|---|---|---|---|
 | 0 | `/create-goal <label>` | Copies the template, reads `00_Assignment.md`, validates it (persona is a seat at that slice, required apps exist there, failure-mode sub-type is one of the 9), writes `00_Task_Context.json`, prints what the persona can reach | Paste the assignment | |
-| 1 | `/create-scenario` | Researches the storyline in the slice database: storyline hits with record ids, which of them the persona can see, base contradictions nearby, and the guideline's playbook for the assigned failure mode. Writes `01_Evidence_Dossier.md` and the 5-line `01_Decision_Map.md` | Choose the scenario and trap | |
+| 1 | `/create-scenario` | Researches the storyline in the slice database: storyline hits with record ids, which of them the persona can see, the known data issues in force at the slice (the data gaps and every base contradiction on record, the touched ones searched for), and the guideline's playbook for the assigned failure mode. Writes `01_Evidence_Dossier.md` and the 5-line `01_Decision_Map.md`; the design gate blocks until every known data issue the design touches has its line | Choose the scenario and trap | |
 | 2 | `/create-injection` | Lints `01_Universe_Inject.sql` (Claude may draft it): real tables and columns, id conventions, every time on or before the slice clock, parents before replies, persona reachability, no Linear or Calendar in S1–S2, no stub bodies. Replays it in memory on top of the slice's rows, twice, to show what the agent will find and that a second run changes nothing | Run it in the Explorer, check `_changelog`, Save & Next | `/injection` |
 | 2a, 2b | `/create-error-async`, `/create-reference-files` | Skipped by default. The rules an Error Recovery or Async task, or an attachment, brings | Select the async tool; upload the file | |
 | 3 | `/create-prompt-writing`, then `check` | Brief: what the ask must settle, absolute dates, what must not appear. Draft: writes `04_Prompt.txt` openly from the brief (O02). Check: lints `04_Prompt.txt` (relative dates, tool names, meta terms, Markdown, ids, answer-key clauses, the AI-syntax cluster signals, which act as the risk report); Claude reads it for a single ground truth | **Write `04_Prompt.txt` or `draft`** | `/injection` + `/prompt` |
@@ -137,11 +137,26 @@ one skill per stage in `skills/` (fifteen), a contributor guide in `Guide/`, tes
 | `/task-status`, `tools/backtest.py`, `/task-archive` | Work | Tests only |
 
 How a check earns the right to block: a structural check (the file cannot work as written) blocks
-from the start; there are 35. A check of one of the owner's own rules also blocks from the start,
+from the start; there are 39. A check of one of the owner's own rules also blocks from the start,
 because the owner asked for it and the portal has no say in it; there are 6, all for the em-dash
-rule. Every other check, 93 of them, is a warning until the portal has
+rule. A check for one of the platform's known data issues blocks from the start too (kind `hard`,
+36 of them, added 2026-12-10): the owner declared those hard fails (O04), the rules are the
+platform's own, and each stays in the backtest so a false alarm shows. Every other check, 105 of
+them, is a warning until the portal has
 confirmed it twice with no false alarm on the same bytes; `tools/backtest.py promote` is the only way
 to change that, and the modes are kept in `learnings/check_modes.json`.
+
+Known data issues (added 2026-12-10). The platform's known-base-issues file (nine data gaps, 36
+base contradictions by slice) is typed out in `references/Docs/Known_Data_Issues/` and read by
+`tools/known_issues.py` on every run; `--validate` holds it against guideline 03 sections 5 and 5b.
+The design gate, the injection lint and the prompt, Oracle Events and rubric checks each run its
+detectors on their own file, and a hit that is not a plain fact about the data is disposed of by
+one line in the decision map (`## Known data issues`). The search terms for the 36 contradictions
+are this workspace's reading of each row and are unproven on real reports: a dry run on the two
+real tasks of 2026-12-10 found nothing in a prompt, Oracle Event, rubric row or seeded value, and
+found Notion records, file-only Slack messages and messages under the CEO's Slack user id among
+the decision-map records. `What_The_Slices_Show.md` lists where the downloaded slices differ from
+the file's wording.
 
 Open:
 

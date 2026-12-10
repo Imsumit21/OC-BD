@@ -19,6 +19,8 @@ twice and has never raised a false alarm. A check can be demoted at any time, wi
 Structural checks (the file cannot work as written) block from the start and are not part of this.
 Neither are the owner's own rules (references/Docs/Owner_Rules): they block because the owner asked for them,
 whatever the portal says, and only `demote` turns one off.
+A hard check (the known data issues, owner rule O04) blocks from the start too, but it is still a claim about the
+portal: it is counted below like a rule check, so a false alarm shows here, and `demote` turns it into a warning.
 The modes are kept in learnings/check_modes.json.
 """
 
@@ -96,6 +98,8 @@ def promote(check, learnings_dir=LEARNINGS, now=None):
         return False, f"{check} is structural: it blocks already"
     if checks[check]["kind"] == "owner":
         return False, f"{check} is the owner's own rule: it blocks already, and the portal does not judge it"
+    if checks[check]["kind"] == "hard" and taskfiles.level_of(check, "hard", taskfiles.checks_registry(learnings_dir)) == "block":
+        return False, f"{check} is a known-data-issue check: it blocks already (owner rule O04)"
     record = measure(learnings_dir)["checks"][check]
     if record["false_alarm"]:
         return False, (f"{check} has raised {record['false_alarm']} false alarm(s): the portal passed a file it flagged. It stays a warning; "

@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import known_issues  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
 import task_inject  # noqa: E402
@@ -69,6 +70,17 @@ CHECKS = {
     "time.long_mix": ("human_time.long_is_substantive", "rule"),
     "oe.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
     "time.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
+    # the known data issues (tools/known_issues.py): hard fails at the portal, so they block from the first day (O04)
+    "oe.base_conflict": ("universe.base_contradictions", "hard"),
+    "oe.notion_time": ("universe.notion_flat_timestamps", "hard"),
+    "oe.slack_file": ("universe.slack_file_bytes", "hard"),
+    "oe.pr_commits": ("universe.pr_commit_links", "hard"),
+    "oe.redacted": ("universe.redacted_values", "hard"),
+    "oe.s5_cto": ("universe.s5_cto_calendar", "hard"),
+    "oe.handle": ("universe.github_handle_exact", "hard"),
+    "oe.ceo_address": ("universe.ceo_exact_address", "hard"),
+    "oe.write_time": ("universe.agent_write_timestamps", "rule"),
+    "oe.name_spelling": ("universe.exact_names", "rule"),
 }
 SKILL_ENDS = {"A": (0.0, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
 GUIDE_ENDS = {"0": (0.0, 0.0), "A": (0.1, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
@@ -325,13 +337,30 @@ def check(oe_text, time_text, context, ref, registry, piece=None, persona=None, 
     return findings, summary
 
 
-def ledger(label, context, piece, persona, ref, task_dir, seeded_rows):
+def known_issue_findings(oe_text, task_dir, context, registry, references_dir=REFERENCES):
+    """Each Oracle Event against the platform's known data issues. A step that stands on a base contradiction, a Notion
+    stamp, a Slack file, a commit or a redacted value blocks until the decision map disposes of it."""
+    catalogue = known_issues.load(references_dir)
+    slice_name, kinds, placed = context["assignment"]["slice"], known_issues.kinds_of("oe", CHECKS), []
+    for event in parse_oes(oe_text)[0]:
+        where = f"OE {event['n']}, line {event['line']}"
+        placed += [(where, hit) for hit in known_issues.scan_text(event["text"], slice_name, catalogue, kinds=kinds)]
+        action = re.split(r"\bExpected\b", event["text"], maxsplit=1)[0]
+        timed = known_issues.write_time(event["text"]) if WRITE_VERBS.search(action) else None
+        if timed and timed[1]:
+            placed.append((where, known_issues._hit("write_time", "Q2", f"states when the agent's own write happens ('{timed[0]}'); a write made "
+                                                    "during a run carries wall-clock time, so no step and no rubric row can rest on it", strict=True)))
+    return known_issues.stage_findings("oe", placed, task_dir, CHECKS, registry)
+
+
+def ledger(label, context, piece, persona, ref, task_dir, seeded_rows, references_dir=REFERENCES):
     a = context["assignment"]
     lines = [f"# Fact ledger: {label}", "",
              "Verified facts to write the Oracle Events from. Every value below was read from the slice database or from your injection SQL; "
              "nothing is recalled. It holds no Oracle Event text: those are typed by you.", "",
              f"Slice {piece.name}, clock {piece.clock:%Y-%m-%d %H:%M} UTC, persona {a['persona']['name']} ({a['persona']['email']}).", ""]
     listed, problems = taskfiles.records(task_dir)
+    catalogue, ceo = known_issues.load(references_dir), known_issues.ceo_slack_ids(piece, ref)
     if not listed:
         lines += [f"_No records are listed under `## Records` in {taskfiles.DECISION_MAP}. List them there (service.table and row id), then run this again._", ""]
     for record in listed:
@@ -345,6 +374,9 @@ def ledger(label, context, piece, persona, ref, task_dir, seeded_rows):
             continue
         seen = visibility.check(piece, persona, ref, record["table"], row)
         lines += ["", f"- Source: {origin}", f"- Persona: **{seen['visible']}** — {seen['why']}" + (" _(confirm in the portal chat)_" if seen["confirm"] else "")]
+        if origin == "base":
+            lines += [f"- Known data issue {hit['issue']}: this record {hit['message']}"
+                      for hit in known_issues.scan_record(piece, ref, catalogue, record["table"], row, ceo)]
         for column in ("channel_id", "user_id", "thread_parent_id", "ts", "created_at", "user_email", "from_email", "to_json", "cc_json", "date", "subject",
                        "title", "name", "owner_email", "modified_time", "number", "state", "author_login", "last_edited_time"):
             if row.get(column) not in (None, "", "[]"):
@@ -360,6 +392,7 @@ def ledger(label, context, piece, persona, ref, task_dir, seeded_rows):
               "- Characteristic: " + ", ".join(a["task_characteristic"])
               + (" (the retry, fallback or wait-and-resume step is an Oracle Event of its own)" if {"Error Recovery", "Async Tool Calls"} & set(a["task_characteristic"]) else ""),
               "- Every required write, and every discovery or cross-check a write depends on", ""]
+    lines += known_issues.page_lines(task_dir, context, references_dir)
     return "\n".join(lines)
 
 
@@ -373,7 +406,7 @@ def run(label, ledger_only=False, tasks_dir=TASKS, universe_root=UNIVERSE, refer
         seeded_map = task_inject.seeded_rows(task_dir, piece, ref, persona)      # from the SQL as it is now, not from an older check
         seeded = {row_id for _, row_id in seeded_map}
         if ledger_only:
-            page = ledger(label, context, piece, persona, ref, task_dir, seeded_map)
+            page = ledger(label, context, piece, persona, ref, task_dir, seeded_map, references_dir)
             write_text_atomic(task_dir / LEDGER, page + "\n".join(taskfiles.owner_rule_lines(learnings_dir)))
             return {"ledger": rel(task_dir / LEDGER)}
         path = task_dir / OE_FILE
@@ -383,6 +416,8 @@ def run(label, ledger_only=False, tasks_dir=TASKS, universe_root=UNIVERSE, refer
         time_path = task_dir / TIME_FILE
         time_text = time_path.read_text(encoding="utf-8", errors="replace") if time_path.is_file() else ""
         findings, summary = check(oe_text, time_text, context, ref, taskfiles.checks_registry(learnings_dir), piece, persona, seeded)
+        if summary.get("events"):
+            findings += known_issue_findings(oe_text, task_dir, context, taskfiles.checks_registry(learnings_dir), references_dir)
     finally:
         piece.close()
     rules = {r["id"]: r for r in register.load(Path(learnings_dir) / "rule_register.json")["rules"]}

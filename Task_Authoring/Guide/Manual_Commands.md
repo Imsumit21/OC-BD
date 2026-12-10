@@ -46,9 +46,18 @@ python3 -I $T/task_explore.py <label> --query "recount" --query '"week 3" OR tar
 python3 -I $T/task_explore.py <label> --query KPI --after 2021-03-17 --before 2021-04-17 --limit 20
 python3 -I $T/task_explore.py <label> --query KPI --all                       # also list hits the persona cannot read
 python3 -I $T/visibility.py check --task <label> slack.slack_messages <id> [<id> …]
+python3 -I $T/known_issues.py <label>                                         # known data issues the task touches, and the map's line for each
+python3 -I $T/known_issues.py <label> --locate B05                            # where one base contradiction sits in the slice
+python3 -I $T/known_issues.py --list S2                                       # the data gaps and contradictions in force at a slice
 python3 -I $T/design_gate.py <label> --questions                              # the design + 5 questions for the portal chat
 python3 -I $T/design_gate.py <label>                                          # the design gate: no SQL until PASS
 ```
+
+`known_issues.py` writes nothing. Each contradiction or gap it marks `BLOCK` gets one line under
+`## Known data issues` in the decision map (`- B08: settled by <record id>`, `- B05: lists the
+contradiction`, `- B06: not touched, <why>`, `- Q6: <who wrote it, and how you know>`); the design
+gate and every later check read those lines. `known_issues.py --validate` compares the typed-out
+file with guideline 03.
 
 Lookups outside the dossier (they ignore persona access; add `--slice s2` when the task's slice is
 not the one marked `*` in `grab.py status`):

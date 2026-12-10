@@ -45,6 +45,23 @@ that may be drafted with Claude; the checks are the same whoever wrote it.
   `date`, whatever guideline 05's example shows); Linear and Notion store dates as text, so copy an
   existing string's format exactly; nothing may be dated after the slice clock; S1 and S2 have no
   Linear or Calendar.
+- **Known data issues block** (owner rule O04; `tools/known_issues.py`). In any value the SQL
+  adds or changes: `anthonyntran` (the handle is `anthonytran`, though a user row of the other
+  name exists); `corey.combs2@quillfern.com` at S1 to S4 in a Gmail, Drive, Docs, Sheets or
+  Calendar table, JSON and id columns included; a raw card, social security, tax or account
+  number or a secret (the base shows those as `<REDACTED_…>` markers); a seeded Slack file or a
+  message that carries one in `files_json` (the bytes are not served: the fact has to stand in
+  the text); text that touches a base contradiction on record at the slice. The last one, and the
+  Slack file, block until the decision map has the line (`## Known data issues`); the others are
+  fixed in the SQL.
+- **Never repair a base contradiction by changing base rows.** `/injection` does not blame a
+  contradiction the base already holds; it does judge SQL that builds on one or worsens one. To
+  settle one, seed a later authoritative record and name it in the decision map (`settled by`).
+- A seeded Notion row copies a neighbouring base row's stamp format (most pages are date-only,
+  `2021-03-28T00:00:00Z`, with the edit time equal to the creation time) and never carries the
+  task's timeline: Notion stamps prove no order.
+- A message seeded under the CEO's Slack user id in S1 to S4 makes its author plain in the text:
+  that id also carries the CTO's and the engineers' messages.
 - Injected text must read like the people in the slice wrote it: no stub bodies, no evaluation
   words, no instructions to a reader.
 - **No em dashes in seeded text.** The owner's own rule (`register.py show qc.no_em_dash`): a

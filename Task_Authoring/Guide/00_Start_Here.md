@@ -184,7 +184,7 @@ Two commands belong to no single step:
 
 | Level | Meaning |
 |---|---|
-| `BLOCK` | The file cannot work as written (SQL naming a column that does not exist, a rubric file with no readable row), or it breaks one of the owner's own rules (an em dash in a submitted text). Fix it |
+| `BLOCK` | The file cannot work as written (SQL naming a column that does not exist, a rubric file with no readable row), or it breaks one of the owner's own rules (an em dash in a submitted text), or it trips over one of the platform's known data issues (one value graded over a base contradiction, a Notion stamp, `anthonyntran`). Fix it; for a known data issue the fix is the design, or a line in the decision map that says what the task does about it (`Guide/How_To_Author_A_Task.md`, "Known data issues") |
 | `WARN` | A rule a portal review enforces looks broken. The line names the rule; `python3 -I Task_Authoring/tools/register.py show <rule id>` shows the document, the section and the quoted words. Treat it as a defect to fix |
 | `INFO` | Something to look at that is not a breach on its own |
 | `PASS` | These mechanical checks found nothing. It does not mean the portal will pass the file |
@@ -258,6 +258,12 @@ The command names and their order are kept. These are the differences that matte
   lines, a rubric row, an all-fail justification, or seeded text. It is this workspace's own rule
   (`references/Docs/Owner_Rules/OWNER_RULES.md`) and every check blocks on one. The en dash in
   `OE 3–6` is fine.
+- Never build on one of the platform's known data issues: one value where the base records
+  contradict each other, a Notion created or edited time, a Slack attachment's contents, an
+  unchecked commit or diff, a redacted value, the time of the agent's own write, the wrong
+  address for Corey, `anthonyntran`. They are hard fails and the checks block on them from the
+  first day (owner rule O04). Never write a line under `## Known data issues` that you have not
+  verified in the slice, and never reword a text to get past the search terms.
 - Never change a stored portal report or a downloaded run file.
 - Never edit `learnings/check_modes.json` by hand to make a warning go away.
 - Never edit `claude/` or the slice data; keep every task artifact in its own task folder.
@@ -272,3 +278,4 @@ The command names and their order are kept. These are the differences that matte
 | A rule and where it comes from | `python3 -I Task_Authoring/tools/register.py show <rule id>`; the guideline text in `references/Docs/text/` |
 | Getting or sharing slice data | `universe_export/README.md` |
 | What earlier tasks taught | `learnings/LEARNINGS.md`, `learnings/README.md` |
+| The platform's known data issues | `references/Docs/Known_Data_Issues/Known_Data_Issues.md`; `python3 -I Task_Authoring/tools/known_issues.py --list S2` |

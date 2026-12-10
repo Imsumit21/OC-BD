@@ -79,3 +79,38 @@ Said on 2026-12-10:
   recommends deleting a valid row to move the numbers.
 - Not covered: the rest of O01. The no-em-dash rule still blocks `11_AllFail_Audit.md`, drafted or
   hand-written.
+
+### O04 · universe · Known data issues are hard fails
+
+Said on 2026-12-10, with six screenshots of the platform's known-base-issues file:
+
+> these are known issues and they are hard fails. SO update everything carefully to produce high quality tasks
+
+- Rule: a task never breaches one of the platform's known data issues: the nine data gaps and identity
+  quirks (Q1 to Q9) and the 36 audited base contradictions (B01 to B36), typed out in
+  `references/Docs/Known_Data_Issues/Known_Data_Issues.md`. The checks for them block from the first
+  day. They do not wait for two portal confirmations as other rule checks do.
+- What is new here: only the mode. The rules themselves are the platform's (guideline 03 sections 5
+  and 5b, the `/injection` and `/prompt` review skills, the known-base-issues file), so, unlike O01,
+  these checks are a prediction about the portal: a block predicts a FAIL, and the checks stay in the
+  backtest. Their kind in the tools is `hard`.
+- Where it is checked: the design gate (the storyline, the five lines, the sketch and every base
+  record under `## Records`), the injection lint (every value the SQL adds or changes), and the
+  prompt, Oracle Events and rubric checks. `tools/known_issues.py <label>` shows all of it at once.
+- Two kinds of block. A fact about the data blocks until it is gone: `anthonyntran`, the CEO address
+  of another slice, a record dated after the slice clock, the S5 CTO's primary calendar. A text or a
+  record that touches a contradiction or a gap blocks until the decision map says what the task does
+  about it, one line under `## Known data issues`: `settled by <record id>`, `lists the
+  contradiction`, `not touched, <why>`, or for a gap how the task stays clear of it. The line turns
+  the block into a note; the note still shows the line.
+- A line is a claim, not a switch. `settled by` has to name a record from the Records list that
+  supersedes the conflicting ones and that the persona can read; `not touched` is written only after
+  reading the task against the contradiction. Never write a line to silence a block.
+- Severity: the register now scores every one of these rules `fail`, on the owner's word. Where the
+  documents themselves only say "never", a stored portal report will confirm or correct the label.
+- To turn one check off after a false alarm on a real task:
+  `python3 -I Task_Authoring/tools/backtest.py demote <check id> --because "<reason>"`. Prefer
+  narrowing its search terms in `references/Docs/Known_Data_Issues/topic_terms.json`.
+- Not covered: the search terms for the 36 contradictions are this workspace's reading of each
+  table row. A task can stand on a contradiction in words the terms do not hold, so the dossier's
+  section 5 is still read in full for every task.

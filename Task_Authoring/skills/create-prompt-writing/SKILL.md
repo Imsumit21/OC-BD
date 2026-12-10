@@ -25,12 +25,15 @@ screens prompts for AI text and guideline 07 section 4 still stands; that risk i
    ```
 
    `Working_Files/04_Prompt_Brief.md` lists the assignment the prompt must fit, the persona's
-   "today", the decision-map lines the ask must settle, and the register's /prompt rules. It holds
-   no prompt text.
+   "today", the decision-map lines the ask must settle, the register's /prompt rules, and under
+   `## Known data issues` the base contradictions the design touches with the decision map's line
+   for each. It holds no prompt text.
 2. **To draft it** (`draft`), write `04_Prompt.txt` from the brief and the decision map: absolute
    dates, the persona's seat and voice, every ask settled by one record-backed answer, no tool
-   names, no trap hints, no em dashes. Say that it is drafted. Then run `check` on it and go
-   through the findings.
+   names, no trap hints, no em dashes. No ask takes one value for granted where the base records
+   contradict each other, unless the decision map settles it with a record or the task grades
+   listing the contradiction; names and addresses are copied from the records. Say that it is
+   drafted. Then run `check` on it and go through the findings.
    The draft reads only `Working_Files/04_Prompt_Brief.md`, `01_Decision_Map.md` and the slice;
    it never reads the Self-review, the stage evidence or check-sql output (those are the review's
    own, and the prompt must not repeat the trap's wording).
@@ -67,7 +70,13 @@ screens prompts for AI text and guideline 07 section 4 still stands; that risk i
   one and quotes the words around it; the user rewords. The en dash is not an em dash.
 - The check's PASS means only that these mechanical checks found nothing. Say so.
 - Every finding is a warning until `tools/backtest.py` has shown that check agrees with stored
-  portal reports. A warning is still a reason to look.
+  portal reports. A warning is still a reason to look. The exceptions block from the first day:
+  the owner's own rules, and the known data issues (owner rule O04).
+- **Known data issues.** An ask that stands on a base contradiction on record at the slice blocks
+  until the decision map disposes of it (`## Known data issues`: settled by a record, lists the
+  contradiction, or not touched with a reason). The prompt is never reworded to dodge the search
+  terms: the fix is the line, or the design. `anthonyntran` and the CEO address of another slice
+  block outright.
 - A `/prompt` FAIL is fixed at its root, usually in the data (`/create-injection`), not by bolting
   a rule onto the prompt (guideline 02 section 2.2).
 - An edit to the prompt after `/prompt` passed reopens `/prompt`, `/hardness`, `/oe` and `/rubric`.

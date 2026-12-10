@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import known_issues  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
 import taskfiles  # noqa: E402
@@ -50,6 +51,11 @@ CHECKS = {
     "prompt.app_not_at_slice": ("assignment.apps_exist_at_slice", "rule"),
     "prompt.trap_overlap": ("qc.prompt_trap_overlap", "rule"),
     "prompt.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
+    # the known data issues (tools/known_issues.py): hard fails at the portal, so they block from the first day (O04)
+    "prompt.base_conflict": ("prompt.no_unsettled_base_conflict", "hard"),
+    "prompt.handle": ("universe.github_handle_exact", "hard"),
+    "prompt.ceo_address": ("universe.ceo_exact_address", "hard"),
+    "prompt.name_spelling": ("universe.exact_names", "rule"),
 }
 MONTHS = "January February March April May June July August September October November December".split()
 WEEKDAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
@@ -276,7 +282,15 @@ def trap_overlap_findings(text, task_dir, registry):
     return findings
 
 
-def brief(label, context, ref, rules, task_dir):
+def known_issue_findings(text, task_dir, context, registry, references_dir=REFERENCES):
+    """The prompt against the platform's known data issues: an ask that stands on a base contradiction on record at the
+    slice blocks until the decision map says what the task does about it (## Known data issues)."""
+    catalogue = known_issues.load(references_dir)
+    hits = known_issues.scan_text(text, context["assignment"]["slice"], catalogue, kinds=known_issues.kinds_of("prompt", CHECKS))
+    return known_issues.stage_findings("prompt", [(PROMPT, hit) for hit in hits], task_dir, CHECKS, registry)
+
+
+def brief(label, context, ref, rules, task_dir, references_dir=REFERENCES):
     a = context["assignment"]
     clock = parse_time(a["clock_utc"])
     lines = [f"# Prompt brief: {label}", "",
@@ -307,7 +321,8 @@ def brief(label, context, ref, rules, task_dir):
     if owner:
         lines += ["", "## Your own rules", "", "Set by you, not by a PY-9 document (`references/Docs/Owner_Rules/OWNER_RULES.md`). The check blocks on them.", ""]
         lines += [f"- `{r['id']}`: {r['statement']}" for r in owner]
-    lines += ["", "## Before /prompt", "",
+    lines += [""] + known_issues.page_lines(task_dir, context, references_dir)
+    lines += ["## Before /prompt", "",
               "Run `/create-prompt-writing check` once the prompt is written. Then, in the Eval Portal chat, ask the four self-check questions of guideline 04 "
               "section 4 (shallow path, single record, decision flip, fork check).", ""]
     return "\n".join(lines)
@@ -332,7 +347,7 @@ def run(label, brief_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
     ref = reference.load(references_dir)
     rules = {r["id"]: r for r in register.load(Path(learnings_dir) / "rule_register.json")["rules"]}
     if brief_only:
-        write_text_atomic(task_dir / BRIEF, brief(label, context, ref, rules, task_dir))
+        write_text_atomic(task_dir / BRIEF, brief(label, context, ref, rules, task_dir, references_dir))
         return {"brief": rel(task_dir / BRIEF)}
     path = task_dir / PROMPT
     text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
@@ -341,6 +356,7 @@ def run(label, brief_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
         raise taskfiles.TaskProblem(f"{rel(path)} is empty. Write the prompt by hand first; /create-prompt-writing lists what it has to carry.")
     findings = check(text, context, ref, taskfiles.checks_registry(learnings_dir), reference.tool_names(references_dir))
     findings += trap_overlap_findings(text, task_dir, taskfiles.checks_registry(learnings_dir))
+    findings += known_issue_findings(text, task_dir, context, taskfiles.checks_registry(learnings_dir), references_dir)
     result = taskfiles.save_check(task_dir, "prompt", [PROMPT], findings, taskfiles.predict(findings, rules), {"words": len(text.split())}, now)
     write_text_atomic(task_dir / REPORT, render_report(label, text, result))
     return result

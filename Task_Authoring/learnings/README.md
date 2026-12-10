@@ -33,7 +33,11 @@ The `fields` block at the top of the file describes every field. Three things to
   the portal prediction, and are not counted in the backtest.
 - **`severity`** is how a document says a breach is scored. Where no document says, it is
   `unstated`; several `fail` labels are read from "must" and "never" wording and from the list of
-  things a review enforces, so treat them as provisional until a report confirms them.
+  things a review enforces, so treat them as provisional until a report confirms them. The rules
+  for the platform's known data issues (guideline 03 sections 5 and 5b, and the typed-out
+  `references/Docs/Known_Data_Issues/Known_Data_Issues.md`) are all scored `fail` on the owner's
+  word (owner rule O04, `qc.known_issues_hard_fail`), and their checks have the kind `hard`: they
+  block from the first day, still predict the portal, and stay in the backtest.
 
 Promoting a candidate: when a finding in `candidate_rules.jsonl` is a real rule, add it to `rules`
 by hand with `"source": {"report": "<stored report path>", "excerpt": "<the finding's words>"}` and
@@ -65,7 +69,11 @@ and the portal passed the file) and **missed** (the portal's findings matched it
 run on the same bytes, did not fire). A rule check starts as a warning. `backtest.py promote <check>`
 makes it blocking only with two confirmations and no false alarm, and records that evidence in
 `check_modes.json`; `demote <check> --because "<reason>"` turns it back. A missed finding is a
-reason to improve the check or to mark the rule `program_checkable: no`.
+reason to improve the check or to mark the rule `program_checkable: no`. A `hard` check (the
+known data issues) blocks without a promotion; `demote` is how one is turned into a warning after
+a false alarm on a real task. When a portal finding names a base contradiction that the check did
+not fire on, widen that row's terms in `references/Docs/Known_Data_Issues/topic_terms.json`; when
+the check fired on a task the contradiction does not touch, narrow them.
 
 ## candidate_rules.jsonl
 

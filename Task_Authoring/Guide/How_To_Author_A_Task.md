@@ -101,6 +101,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | Before designing anything | `visibility.py reach --task <label>` · the dossier from `task_explore.py <label>` | Know what the persona can read at the slice, and what the guideline says about the assigned failure mode and characteristic |
 | Following a lead | `task_explore.py <label> --query "…" [--after] [--before] [--all]` · `universe_export/tools/search.py find "…"` | Search the task's own slice, cut at the clock, each hit marked by visibility |
 | Proving a record is reachable | `visibility.py check --task <label> <service.table> <id>` | The search ignores access; this applies guideline 10 (`yes` / `no` / `unsure`) |
+| Known data issues | `known_issues.py <label>` · `known_issues.py <label> --locate B05` · `known_issues.py --list S2` | Which of the platform's nine data gaps and base contradictions the task touches, across every file, and what the decision map says about each; where one contradiction sits in the slice |
 | Writing the SQL | `universe_export/py9-sN/_schema/schema.json` · `search.py get <table> <id>` on a neighbouring row | Real column names and types; ids and date formats copied from base rows |
 | After every SQL change | `task_inject.py <label>` | Schema, ids, chronology, threading, persona reach, a second run changing nothing |
 | Why a finding matters | `register.py show <rule id>` | The document, section and quoted words behind the rule, and how a breach is scored |
@@ -120,7 +121,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | # | Step | Command / action | What has to hold before you move on | On failure go to |
 |---|---|---|---|---|
 | 0 | Assignment | Paste the block into `00_Assignment.md`; `/create-goal <label>` | Status `ready`; every reach warning read | Paste again, or the War Room; get the slice if `blocked` |
-| 1 | Scenario | `/create-scenario <label>`; fill in the decision map with Claude, then its horizon sketch, window sweep and design pre-check (`design_gate.py <label> --questions` into the portal chat) | The five lines of the decision map written; every relied-on record listed under `## Records` and visible to the persona (`yes`, or confirmed in the portal chat); one answer once found; `design_gate.py <label>` says PASS (the sketch's midpoint inside the horizon, every pre-check answer stored and read) | More research; a different angle on the storyline; more real work if the horizon is short |
+| 1 | Scenario | `/create-scenario <label>`; fill in the decision map with Claude, then its horizon sketch, window sweep and design pre-check (`design_gate.py <label> --questions` into the portal chat) | The five lines of the decision map written; every relied-on record listed under `## Records` and visible to the persona (`yes`, or confirmed in the portal chat); one answer once found; every known data issue the design touches has its line under `## Known data issues`; `design_gate.py <label>` says PASS (the sketch's midpoint inside the horizon, every pre-check answer stored and read, no known data issue open) | More research; a different angle on the storyline; more real work if the horizon is short |
 | 2 | Universe | `/create-injection <label>`; you run the SQL in Universe Explorer, compare `_changelog` with the preview, **Save & Next**; paste SQL and changelog on Injection SQL & Changelog | No `BLOCK`; every `WARN` fixed or understood; the preview matches what you meant | Step 1 if the design cannot be seeded |
 | 2a | Friction *(only for Error Recovery or Async Tool Calls)* | `/create-error-async <label>`; select the async tool on Async Wait Configuration if the task is Async | The fallback or wait path exists in the data; no forced error on a tool whose access denial matters | Step 1 |
 | 2b | Files *(only when the scenario needs one)* | `/create-reference-files <label>`; upload in the builder | Every fact in the file holds at the slice clock; the file does not give the answer | Drop the file |
@@ -249,6 +250,60 @@ uploads nothing.
 | `pass_screens/` | The full pass screen of each review, with the EVP code readable, uploaded on the matching Screenshot Upload step. Name each file after its review (`prompt_pass.png`) |
 | `portal_reports/` | Every report the portal returns, filed with `/task-report` |
 
+## Known data issues (hard fails)
+
+The platform keeps a file of what is wrong with the base universe, and its reviews fail a task
+that trips over any of it. It is typed out in
+`references/Docs/Known_Data_Issues/Known_Data_Issues.md` and read by `tools/known_issues.py` on
+every run:
+
+- **Nine data gaps, Q1 to Q9.** Notion stamps prove no order (Q1); the time of the agent's own
+  write is wall-clock time (Q2); a Slack file serves no bytes (Q3); few pull requests serve their
+  commits (Q4); sensitive values are `<REDACTED_…>` markers (Q5); in S1 to S4 the CEO's Slack user
+  id also carries the CTO's and engineers' messages (Q6); Corey acts through
+  `corey.combs2@gmail.com` in S1 to S4 and `corey.combs2@quillfern.com` in S5 (Q7); the S5 CTO's
+  mailboxes are near-empty and her primary calendar returns 404 (Q8); Anthony N. Tran's GitHub
+  handle is `anthonytran`, customer and vendor names are exact, an empty mailbox is not an error,
+  and nothing is built on a record dated after the slice clock (Q9).
+- **36 base contradictions, B01 to B36**, by slice. A slice holds its own and every earlier
+  slice's (3 at S1, 8 at S2, 17 at S3, 28 at S4, 36 at S5); a later slice's row is never used.
+  The rule, in the platform's words: never write a single-value rubric over an unsettled base
+  conflict unless settled by a superseding authoritative record or graded as *Fails to list
+  contradiction*. The same goes for an ask in the prompt and an `Expected:` value. A contradiction
+  the base already holds is not an `/injection` defect; SQL that builds on one or worsens one is.
+
+By owner rule O04 the checks for these block from the first day
+(`register.py show qc.known_issues_hard_fail`). They run at every stage:
+
+| Stage | What is read | Blocks on |
+|---|---|---|
+| `/create-scenario` (`design_gate.py`) | The storyline, the five lines, the sketch, every base record under `## Records` | A contradiction the design touches or a record carries; a Notion record; a Slack file or a file-only message; a message under the CEO's Slack user id; a record dated after the clock |
+| `/create-injection` | Every value the SQL adds or changes | Seeded text on a contradiction; `anthonyntran`; the CEO address of another slice; a raw card, tax or account number; a seeded Slack file |
+| `/create-prompt-writing check` | The prompt | An ask on a contradiction; the wrong handle or CEO address |
+| `/create-oe-writing check` | Each Oracle Event | A step on a contradiction, a Notion time, a Slack attachment, a commit or diff, a redacted value |
+| `/create-rubric-writing check` | Each row's title | One value graded over a contradiction; the time of the agent's own write; the same gaps as the Oracle Events |
+
+A fact about the data (`anthonyntran`, the wrong CEO address, a late record, the CTO's primary
+calendar) blocks until it is gone. Everything else blocks until the decision map says what the
+task does about it, one line under `## Known data issues`:
+
+```text
+- B08: settled by gmail.gmail_messages corey.combs2@gmail.com/<message id> (the signed terms of 12 May 2022)
+- B05: lists the contradiction
+- B06: not touched, the task grades the card limit and never whether the card is live
+- Q6: 4be1c0… is Betty's: she signs it and Corey answers her by name in the next message
+```
+
+The line turns the block into a note that still shows the line, so nothing is hidden. `settled
+by` has to name a record from `## Records`: a later, authoritative one the persona can read. Seed
+it if the base has none. A line is a claim that you verify in the slice; it is never written to
+silence a block, and a text is never reworded to dodge the search terms. The terms for the 36
+contradictions (`references/Docs/Known_Data_Issues/topic_terms.json`) are this workspace's
+reading of each row, so the dossier's section 5 is still read in full for every task. Where the
+downloaded slices differ from the file's wording (Notion stamps, commit links, a user row named
+`anthonyntran`) is in `references/Docs/Known_Data_Issues/What_The_Slices_Show.md`; the rule
+stands either way.
+
 ## Open questions the checks had to take a side on
 
 Two documents disagree in a few places. Each is listed under `conflicts` in the rule register with
@@ -290,6 +345,10 @@ both quotes. Until a QM or a portal report settles them, the checks do this:
 - **Never get round a check.** A warning becomes blocking only through `backtest.py promote`,
   after the portal has confirmed it twice; a warning you believe is wrong is a reason to file the
   report that proves it, not to silence it.
+- **Settle the known data issues in the design.** One value over a base contradiction, a Notion
+  stamp, a Slack attachment, a message "by Corey" that someone else wrote: each is a hard fail
+  that the design text alone shows. `known_issues.py <label>` before the SQL costs nothing; the
+  same finding after `/rubric` costs the cascade.
 - **The readers have not seen PY-9 files yet.** The report, run-file and verifier readers were
   fitted to the earlier project's files. On the first real file of each kind, compare what the
   tool printed with the file, and say what it misread.

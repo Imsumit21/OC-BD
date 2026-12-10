@@ -37,6 +37,7 @@
 
 # Task_Authoring: screenshots and large run files stay local
 /Task_Authoring/references/Docs/Changes_PY9_V3/Screenshots/
+/Task_Authoring/references/Docs/Known_Data_Issues/Screenshots/
 /Task_Authoring/tasks/*/pass_screens/*
 !/Task_Authoring/tasks/*/pass_screens/README.md
 /Task_Authoring/tasks/*/Working_Files/scratch/

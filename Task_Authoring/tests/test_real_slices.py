@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _support import BUNDLE, REFERENCES  # noqa: E402
 
+import known_issues  # noqa: E402
 import reference  # noqa: E402
 import slicedb  # noqa: E402
 import visibility  # noqa: E402
@@ -44,6 +45,37 @@ class RealSlice:
         for table, column in (("slack.slack_messages", "created_at"), ("gmail.gmail_messages", "date")):
             latest = self.piece.scalar(f'SELECT max({column}) FROM "{self.name_of(table)}"')
             self.assertLessEqual(slicedb.parse_time(latest), self.piece.clock, f"{table}.{column}")
+
+    def test_what_the_known_data_issue_checks_assume(self):
+        """references/Docs/Known_Data_Issues/What_The_Slices_Show.md, held against this slice (tools/known_issues.py)."""
+        facts = known_issues.load(REFERENCES)["facts"]
+        # Q6: the CEO seat resolves to Slack user ids, and one of them posts a large share of all messages
+        ceo = known_issues.ceo_slack_ids(self.piece, self.ref)
+        self.assertIn("UMQQFP6BKKN", ceo)
+        total = self.piece.scalar(f'SELECT count(*) FROM "{self.name_of("slack.slack_messages")}"')
+        under = self.piece.scalar(f'SELECT count(*) FROM "{self.name_of("slack.slack_messages")}" WHERE user_id = ?', ("UMQQFP6BKKN",))
+        self.assertGreater(under / total, 0.05)
+        # Q7: before S5 no mail carries the later CEO address
+        if self.NAME != "S5":
+            late = self.piece.scalar(f'SELECT count(*) FROM "{self.name_of("gmail.gmail_messages")}" WHERE lower(coalesce(from_email, \'\') || '
+                                     "coalesce(to_json, '') || coalesce(cc_json, '')) LIKE ?", (f"%{facts['ceo_s5']}%",))
+            self.assertEqual(late, 0)
+        # Q9: a user row carries the wrong handle, but no pull request is authored under it
+        users = self.name_of("github.github_users")
+        self.assertEqual(self.piece.scalar(f'SELECT count(*) FROM "{users}" WHERE login = ?', (facts["wrong_handle"],)), 1)
+        pulls = self.name_of("github.github_pull_requests")
+        self.assertEqual(self.piece.scalar(f'SELECT count(*) FROM "{pulls}" WHERE author_login = ?', (facts["wrong_handle"],)), 0)
+        # Q1: a Notion page's edit time is its creation time on almost every row, and most stamps are date-only
+        pages = self.name_of("notion.notion_pages")
+        count = self.piece.scalar(f'SELECT count(*) FROM "{pages}"')
+        self.assertLess(self.piece.scalar(f'SELECT count(*) FROM "{pages}" WHERE created_time <> last_edited_time') / count, 0.01)
+        self.assertLess(self.piece.scalar(f'SELECT count(*) FROM "{pages}" WHERE created_time NOT LIKE \'%T00:00:00%\'') / count, 0.05)
+        # Q3: no Slack file carries its content inline
+        files = self.name_of("slack.slack_files")
+        self.assertEqual(self.piece.scalar(f'SELECT count(*) FROM "{files}" WHERE coalesce(content_inline, \'\') <> \'\''), 0)
+        # Q5: redaction markers have the shape the checks look for
+        marked = self.piece.rows("gmail.gmail_messages", "body_text LIKE '%<REDACTED_%'", limit=5, columns="body_text")
+        self.assertTrue(marked and all(known_issues.RX_MARKER.search(row["body_text"]) for row in marked))
 
     def test_slack_ids_are_a_hash_of_channel_and_ts(self):
         rows = self.piece.rows("slack.slack_messages", limit=SAMPLE, columns="id, channel_id, ts, created_at")

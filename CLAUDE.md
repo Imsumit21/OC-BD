@@ -25,6 +25,19 @@ Pipeline design and build order: `Task_Authoring/PLAN.md`.
   Events, the human-time lines, the rubric rows, the all-fail justifications, or text seeded by the
   injection SQL. The checks block on one. Never put one into SQL you draft; when reviewing what the
   user wrote, point each one out and let the user reword. The en dash in `OE 3–6` is not one.
+- **Known data issues are hard fails.** The platform's known-base-issues file (nine data gaps Q1
+  to Q9, 36 base contradictions B01 to B36 by slice) is typed out in
+  `Task_Authoring/references/Docs/Known_Data_Issues/`, and by owner rule O04 its checks block from
+  the first day, at the design gate and in the SQL, prompt, Oracle Events and rubric checks. Run
+  `python3 -I Task_Authoring/tools/known_issues.py <label>` before the SQL and before every portal
+  round. Never write one value over a base contradiction (in an ask, an `Expected:` line or a
+  rubric row) unless a superseding authoritative record in `## Records` settles it or the task
+  grades listing the contradiction; never build on a Notion created or edited time, a Slack
+  attachment's contents, an unchecked commit or diff, a redacted value, the time of the agent's
+  own write, or a later slice's row. A hit that is not a plain fact about the data is disposed of
+  by one line under `## Known data issues` in the decision map. Write a line only after verifying
+  it in the slice; never write one to silence a block, and never reword a text to get past the
+  search terms.
 - **Commit only when asked.**
 
 ## The stages
@@ -52,7 +65,8 @@ python3 -I tools/grab.py status
 ```
 
 Guideline text: `Task_Authoring/references/Docs/text/NN_*.txt`. Column types and keys for
-injection SQL: `universe_export/py9-s1/_schema/schema.json`.
+injection SQL: `universe_export/py9-s1/_schema/schema.json`. The known data gaps and base
+contradictions in force at a slice: `python3 -I Task_Authoring/tools/known_issues.py --list S2`.
 
 ## Known traps in the reference material
 
@@ -79,6 +93,15 @@ injection SQL: `universe_export/py9-s1/_schema/schema.json`.
 - At S1 and S2 only Corey I. Combs and Betty R. Hamilton own a Gmail mailbox. Every other persona
   reaches Gmail only as a recipient of mail stored in those two: confirm in the Eval Portal chat
   before a task depends on such a message.
+- The known-issues file and the downloaded slices do not always read alike
+  (`Task_Authoring/references/Docs/Known_Data_Issues/What_The_Slices_Show.md`). Notion page stamps
+  are mostly date-only and bunched on a few dates locally, with the edit time equal to the creation
+  time, not `2023-01-01`: copy a neighbouring row's format, and never use one for order. A `github_users` row named `anthonyntran` exists in every slice, but all of
+  Anthony N. Tran's pull requests and commits are under `anthonytran`. Every local pull request
+  links to commits, though the file says about one in ten does for the agent: a commit or diff
+  needs its own check in the Explorer or the portal chat. Redaction markers look like
+  `<REDACTED_BANK_ACCOUNT>`. Corey has two Slack users (`UMQQFP6BKKN`, `UQ8EQVDZUVM`); in S1 to
+  S4 the first also carries the CTO's and engineers' messages.
 - No PY-9 portal report, run file or verifier screen has been read yet. The readers were fitted to
   the earlier project's files: check each against the first real file and say what it misread.
 - `claude/CLAUDE.md` is the official skills' instruction file. It applies only once `Evals/` is

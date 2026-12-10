@@ -24,12 +24,16 @@ the builder; `09_Rubrics.json` is always the builder's View Rubrics JSON export,
    ```
 
    `Working_Files/09_Gradable_Facts.md` lists each Oracle Event as a write or a finding, with its
-   expected values. It holds no criterion wording.
+   expected values, and under `## Known data issues` the base contradictions the design touches
+   with the decision map's line for each. It holds no criterion wording.
 2. **To draft it** (`draft`), write `Working_Files/09_Criteria_Draft.md`: Option A, one layer
    (weight-0 existence parents; children that start with the parent's words and "and", at weights
-   1, 3 or 5), positive-only rows, no em dashes, every row grounded in the ledger. Say that it is
-   drafted. The contributor types the rows into the Criteria Builder and pastes the export; then
-   run `check`.
+   1, 3 or 5), positive-only rows, no em dashes, every row grounded in the ledger. No row grades
+   one value over a base contradiction unless the decision map settles it with a record; where the
+   map says `lists the contradiction`, the row grades reporting both sides. No row grades the time
+   of the agent's own write, a Notion stamp, a Slack file's contents, an unchecked commit or
+   diff, or a value behind a `<REDACTED_…>` marker. Say that it is drafted. The contributor types
+   the rows into the Criteria Builder and pastes the export; then run `check`.
 3. **After the export is pasted** (`check`), check it:
 
    ```sh
@@ -65,6 +69,13 @@ the builder; `09_Rubrics.json` is always the builder's View Rubrics JSON export,
   check flags them; tell the user about the conflict rather than hiding it.
 - **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`): no `—` in any title, justification or evidence note. The check blocks on
   one and quotes the words around it; the user rewrites the row in the builder and exports again. The en dash is not an em dash.
+- **Known data issues block** (owner rule O04). "Never write a single-value rubric over an
+  unsettled base conflict unless settled by a superseding authoritative record or graded as
+  Fails to list contradiction" is the platform's own sentence. A title that touches a
+  contradiction on record at the slice, a Notion time, a Slack attachment, a commit or diff or a
+  redacted value blocks until the decision map has its line; a row that grades when the agent's
+  write happened, `anthonyntran`, or the CEO address of another slice blocks outright. Never
+  reword a row to dodge the search terms.
 - Weights follow criticality: 5 critical, 3 important, 1 minor, 0 on existence parents only.
 - The tally at the end applies the V3 caps to the mechanical findings only. A clean tally is not
   a pass.

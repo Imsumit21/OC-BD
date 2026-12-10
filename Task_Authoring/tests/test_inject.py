@@ -268,7 +268,7 @@ COMMIT;"""
         ids = {r["id"] for r in register.load(_support.REGISTER)["rules"]}
         for check, (rule, kind) in task_inject.CHECKS.items():
             self.assertIn(rule, ids, check)
-            self.assertIn(kind, ("structural", "rule", "owner"), check)
+            self.assertIn(kind, ("structural", "rule", "owner", "hard"), check)
 
     def test_an_em_dash_in_seeded_text_breaks_the_owners_rule(self):
         result = self.lint(reply(text="pulled the signups again \u2014 it is 41 once the test accounts are out"))

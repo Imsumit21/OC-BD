@@ -28,11 +28,18 @@ checks what was written. The time buckets are `/create-humantime`.
    `Working_Files/08_Fact_Ledger.md` holds, for each record under `## Records` in the decision map:
    where it is, who wrote it and when, whether the persona can read it, and its exact text, read
    from the slice database or from the injection SQL. Nothing in it is recalled, and it holds no
-   Oracle Event text.
+   Oracle Event text. Under a base record it also says which known data issue the record brings
+   (`Known data issue Q6: this record is posted under the CEO's Slack user id …`), and it ends
+   with `## Known data issues`: the contradictions the design touches and the decision map's line
+   for each.
 2. **To draft it** (`draft`), write `08_Oracle_Events.md` from the ledger and the decision map: one
    OE per step in the builder's exact format, every `Expected:` value copied from the ledger, no
-   non-actions, no final-response text, no em dashes. Say that it is drafted. Then run `check` on
-   it and go through the findings.
+   non-actions, no final-response text, no em dashes. No `Expected:` line states one value over a
+   base contradiction unless the decision map settles it; where the map says `lists the
+   contradiction`, the expected finding is both sides with their records. No step rests on a
+   Notion stamp, a Slack file's bytes, an unchecked commit or diff, a value behind a
+   `<REDACTED_…>` marker, or the time of the agent's own write. Say that it is drafted. Then run
+   `check` on it and go through the findings.
 3. **After the file is written** (`check`), check it:
 
    ```sh
@@ -68,6 +75,12 @@ checks what was written. The time buckets are `/create-humantime`.
 - **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`): no `—` anywhere in `08_Oracle_Events.md`. The check blocks on
   one and quotes the words around it; the user retypes the line. The en dash is not an em dash.
 - No non-actions ("does not give up") and no final-response text: those are graded in the rubric.
+- **Known data issues block** (owner rule O04). A step that touches a base contradiction, a
+  Notion time or order, a Slack attachment, a commit or diff, or a redacted value blocks until
+  the decision map has its line under `## Known data issues`; `anthonyntran` and the CEO address
+  of another slice block outright. A message under the CEO's Slack user id (S1 to S4) is
+  attributed only as the decision map's Q6 line says. Never reword a step to dodge the search
+  terms.
 - On an Error Recovery or Async Tool Calls task the retry, fallback or wait-and-resume path is an
   Oracle Event of its own.
 - An edit to the Oracle Events after `/oe` passed reopens `/oe`. `/rubric` is run again only if

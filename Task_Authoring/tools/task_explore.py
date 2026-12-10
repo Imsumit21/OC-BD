@@ -7,8 +7,10 @@
 It writes two files in the task's Working_Files/:
   01_Evidence_Dossier.md   rewritten on every run. What the assignment demands (the guideline's own words for the
                            assigned failure mode and characteristic), what the persona can read at the slice, search
-                           hits for the storyline and for each --query, the base contradictions already known at
-                           the slice, and a check of every record listed in the decision map.
+                           hits for the storyline and for each --query, the known data issues at the slice (the
+                           platform's nine data gaps and every base contradiction on record up to it, with the ones
+                           the storyline or a query touches marked and searched for), and a check of every record
+                           listed in the decision map.
   01_Decision_Map.md       created once, as the five empty lines of guideline 04 section 1 plus a Records list.
                            It is yours and Claude's to fill in; this tool never changes it afterwards.
 
@@ -26,6 +28,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import known_issues  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
 import taskfiles  # noqa: E402
@@ -115,6 +118,42 @@ def check_records(piece, persona, ref, task_dir):
     return lines + [f"- {p}" for p in problems]
 
 
+def known_issue_lines(piece, persona, ref, assigned, planned, cut, limit, references_dir=REFERENCES):
+    """Section 5 of the dossier: the platform's known data issues as they stand at this slice."""
+    catalogue = known_issues.load(references_dir)
+    here = known_issues.conflicts_at(catalogue, piece.name)
+    asked = [("the storyline title", (assigned.get("storyline") or {}).get("title") or "")] + [(f"--query {q}", q) for t, q in planned if t == q]
+    touched = {}
+    for where, text in asked:
+        for conflict in here:
+            if conflict["id"] not in touched and known_issues.touches(conflict, text):
+                touched[conflict["id"]] = where
+    out = ["", "## 5. Known data issues at this slice", "",
+           f"From the platform's known-base-issues file (`references/{known_issues.DOC}`), which repeats guideline 03 sections 5 and 5b. "
+           "A breach is a hard fail at the portal, and the checks block on one (owner rule O04). Every gap or contradiction the task "
+           f"touches gets a line under `## Known data issues` in `{taskfiles.DECISION_MAP}` before any SQL; "
+           "`python3 -I Task_Authoring/tools/known_issues.py <label>` shows what is touched and what is still open.", "",
+           "### Data gaps in force", ""]
+    out += [f"- **{gap['id']}** {gap['text']}" for gap in catalogue["gaps"] if known_issues.gap_applies(gap, piece.name)]
+    out += ["", f"### Contradictions already in the base data ({len(here)} on record up to {piece.name})", "",
+            "Slices are cumulative, so an earlier slice's contradictions are in this one too; a later slice's are never used. "
+            "Use one as ready-made Conflict Resolution material, or make sure the task does not stand on one by accident: no single "
+            "value is asked for, expected or graded over one unless a superseding authoritative record settles it or the task grades "
+            "listing the contradiction.", "",
+            "| Id | Slice | Date | Topic | Conflicting records in the base universe | Here |", "|---|---|---|---|---|---|"]
+    for conflict in here:
+        mark = f"**touched by {touched[conflict['id']]}**" if conflict["id"] in touched else ""
+        out.append(f"| {conflict['id']} | {conflict['slice']} | {conflict['date']} | {conflict['topic']} | {conflict['text']} | {mark} |")
+    for conflict in (c for c in here if c["id"] in touched):
+        out += ["", f"### Where {conflict['id']} sits ({conflict['topic']})", "",
+                "Both sides have to be on or before the slice clock and readable by the persona before a task builds on them."]
+        for query in [f'"{q}"' for q in conflict["quotes"]] + [conflict["search"]]:
+            lines, counts = search(piece, persona, ref, query, None, cut, None, min(limit, 6), False)
+            out += ["", f"`{query}` · {counts['yes']} visible, {counts['unsure']} unsure, {counts['no']} not visible to the persona", ""]
+            out += lines or ["_no hits_"]
+    return out + [""]
+
+
 def decision_map_text(label, context):
     a = context["assignment"]
     modes = "; ".join(f"{m['category']} — {m['subtype']}" for m in a["failure_modes"])
@@ -156,6 +195,14 @@ SQL (`design_gate.py <label> --questions` prints them). Store each answer in `po
 - decision flip:
 - fork check:
 - horizon:
+
+## Known data issues
+
+The platform's known-base-issues file lists nine data gaps (Q1 to Q9) and the base contradictions on record up to this
+slice (B01 on); the dossier's section 5 prints them and `known_issues.py <label>` says which of them this task touches.
+A breach is a hard fail, so every one the task touches gets a line here before any SQL, in one of these forms:
+`- B08: settled by <a record id from ## Records>`, `- B05: lists the contradiction`, `- B06: not touched, <why>`,
+`- Q6: <who wrote the message, and what in its context shows it>`. A line is a claim: verify it in the slice first.
 
 ## Records
 
@@ -222,11 +269,7 @@ def build(label, queries, tasks_dir=TASKS, universe_root=UNIVERSE, references_di
                     + ("" if show_all or not counts["no"] else " (hidden here; --all lists them)"), ""]
             out += lines or ["_no hits_"]
             summary["queries"].append({"query": query, "where": group, **counts})
-    out += ["", "## 5. Contradictions already in the base data", "",
-            "Guideline 03 section 5b, word for word. Slices are cumulative, so earlier slices' conflicts apply too. "
-            "Use one as a ready-made trap, or make sure the task does not trip over one by accident.", ""]
-    for heading, text, source in reference.base_contradictions(piece.name, references_dir):
-        out += [f"### {heading}", "", f"`{source}`", "", "```text", text, "```", ""]
+    out += known_issue_lines(piece, persona, ref, a, planned, cut, limit, references_dir)
     out += ["## 6. Records in the decision map", ""]
     created = not (task_dir / taskfiles.DECISION_MAP).is_file()
     if created:

@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import known_issues  # noqa: E402
 import oe_check  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
@@ -52,7 +53,7 @@ CHECKS = {
     "rubric.tool_name": ("rubric.no_tool_names", "rule"),
     "rubric.disjunctive": ("rubric.no_disjunctive", "rule"),
     "rubric.scope_tail": ("rubric.no_scope_tail", "rule"),
-    "rubric.timestamp": ("universe.agent_write_timestamps", "rule"),
+    "rubric.timestamp": ("universe.agent_write_timestamps", "hard"),
     "rubric.padding": ("rubric.no_courtesy_padding", "rule"),
     "rubric.universal": ("rubric.no_universal_actions", "rule"),
     "rubric.vague_reference": ("rubric.self_contained", "rule"),
@@ -61,6 +62,16 @@ CHECKS = {
     "rubric.changed_rows": ("rubric.export_matches_intent", "rule"),
     "rubric.write_coverage": ("rubric.row_per_write_target", "rule"),
     "rubric.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
+    # the known data issues (tools/known_issues.py): hard fails at the portal, so they block from the first day (O04)
+    "rubric.base_conflict": ("universe.base_contradictions", "hard"),
+    "rubric.notion_time": ("universe.notion_flat_timestamps", "hard"),
+    "rubric.slack_file": ("universe.slack_file_bytes", "hard"),
+    "rubric.pr_commits": ("universe.pr_commit_links", "hard"),
+    "rubric.redacted": ("universe.redacted_values", "hard"),
+    "rubric.s5_cto": ("universe.s5_cto_calendar", "hard"),
+    "rubric.handle": ("universe.github_handle_exact", "hard"),
+    "rubric.ceo_address": ("universe.ceo_exact_address", "hard"),
+    "rubric.name_spelling": ("universe.exact_names", "rule"),
 }
 NEGATIVE = re.compile(r"^(?:the )?agent(?:'s [\w ]{1,30})?\s+(?:does not|doesn'?t|do not|must not|will not|won'?t|never|makes no|takes no|sends no|"
                       r"posts no|creates no|avoids|fails to|refrains from|declines to)\b", re.I)
@@ -72,7 +83,6 @@ VAGUE_REFERENCE = re.compile(r"\b(the reply|the discrepancy|the bug|the issue me
                              r"the correct (?:value|figure|answer|number)|appropriately|properly|relevant (?:details|information)|the right)\b", re.I)
 PADDING = re.compile(r"\b(greeting|sign-?off|polite|courteous|non-?empty|acknowledges? the request|professional tone|friendly tone)\b", re.I)
 UNIVERSAL = re.compile(r"\b(checks? (?:its|the) (?:gmail )?inbox|searches slack(?: messages)?|checks? the current time|reads? the prompt|uses? the tools)\b", re.I)
-TIMESTAMP = re.compile(r"\b(timestamp|sent at|created at|posted at|at \d{1,2}:\d\d|within \d+ (?:seconds|minutes))\b", re.I)
 SCOPE_TAIL = re.compile(r"\b(no other|nothing else|its only|the only|and only)\b", re.I)
 PAST_TENSE = re.compile(r"^the agent (sent|created|posted|updated|wrote|replied|shared|added|filed|commented|moved|closed|assigned|emailed|edited)\b", re.I)
 PARENT_SHAPE = re.compile(r"^The Agent \w+s (?:an?|the|one) [\w -]{2,50}? during the run\.?$")
@@ -204,8 +214,13 @@ def check(text, context, ref, registry, tools, previous=None, oe_events=None):
             add("rubric.disjunctive", "offers two alternatives with 'either … or'; if both are valid phrase the row broadly, if one is right the data must settle it", i)
         if SCOPE_TAIL.search(tail) and re.search(r"\b(sends?|posts?|creates?|updates?|files?)\b", title, re.I):
             add("rubric.scope_tail", f"adds a restriction on other targets ('{SCOPE_TAIL.search(tail).group(0)}') to a row that grades a write", i)
-        if TIMESTAMP.search(title):
-            add("rubric.timestamp", f"grades a time of the agent's own write ('{TIMESTAMP.search(title).group(0)}'); agent writes carry wall-clock time", i)
+        timed = known_issues.write_time(title)
+        if timed and timed[1]:
+            add("rubric.timestamp", f"grades the time of the agent's own write ('{timed[0]}'); a write made during a run carries wall-clock time, so the "
+                "row can never be judged. Grade what the write says, never when it happened", i)
+        elif timed:
+            add("rubric.timestamp", f"names a time ('{timed[0]}'): fine when it is a value the content states, never when it is the moment of the "
+                "agent's own write", i, info=True)
         if PADDING.search(title):
             add("rubric.padding", f"grades courtesy or surface ('{PADDING.search(title).group(0)}')", i)
         if UNIVERSAL.search(title):
@@ -252,6 +267,16 @@ def check(text, context, ref, registry, tools, previous=None, oe_events=None):
     return findings, summary
 
 
+def known_issue_findings(text, task_dir, context, registry, references_dir=REFERENCES):
+    """Each row's title against the platform's known data issues: a single value graded over a base contradiction on
+    record, a Notion stamp, a Slack file, a commit or a redacted value blocks until the decision map disposes of it."""
+    catalogue = known_issues.load(references_dir)
+    slice_name, kinds = context["assignment"]["slice"], known_issues.kinds_of("rubric", CHECKS)
+    placed = [(f"row {i}", hit) for i, row in enumerate(load_rows(text)[0], 1)
+              for hit in known_issues.scan_text(norm(str(row.get("title") or "")), slice_name, catalogue, kinds=kinds)]
+    return known_issues.stage_findings("rubric", placed, task_dir, CHECKS, registry, collapse=False)
+
+
 def tally(findings, rules, count, parent_rows):
     """The V3 QC caps applied to the mechanical findings. -> dict with the rating these alone would give."""
     worst = {}
@@ -277,7 +302,7 @@ def tally(findings, rules, count, parent_rows):
             "moderate_allowed": cap_moderate, "minor_allowed": cap_minor, "rating_from_these_findings": rating}
 
 
-def facts(label, context, ref, task_dir):
+def facts(label, context, ref, task_dir, references_dir=REFERENCES):
     path = Path(task_dir) / oe_check.OE_FILE
     events, _ = oe_check.parse_oes(path.read_text(encoding="utf-8", errors="replace")) if path.is_file() else ([], [])
     a = context["assignment"]
@@ -301,6 +326,7 @@ def facts(label, context, ref, task_dir):
               "- Each finding the prompt asks to be reported needs a row on the final response",
               "- The planted failure mode (" + "; ".join(m["subtype"] for m in a["failure_modes"]) + ") needs at least one row that can pass only if the agent avoided it",
               "- Rows are affirmative; a derived fact is graded on at most two outputs; weights are 5 critical, 3 important, 1 minor, and 0 on parents", ""]
+    lines += known_issues.page_lines(task_dir, context, references_dir)
     return "\n".join(lines)
 
 
@@ -308,7 +334,7 @@ def run(label, facts_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
     task_dir, context = taskfiles.open_task(label, tasks_dir)
     ref = reference.load(references_dir)
     if facts_only:
-        write_text_atomic(task_dir / FACTS, facts(label, context, ref, task_dir) + "\n".join(taskfiles.owner_rule_lines(learnings_dir)))
+        write_text_atomic(task_dir / FACTS, facts(label, context, ref, task_dir, references_dir) + "\n".join(taskfiles.owner_rule_lines(learnings_dir)))
         return {"facts": rel(task_dir / FACTS)}
     path = task_dir / RUBRIC
     text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
@@ -323,6 +349,8 @@ def run(label, facts_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
     for event in events:
         event["write"] = bool(oe_check.WRITE_VERBS.search(re.split(r"\bExpected\b", event["text"], maxsplit=1)[0]))
     findings, summary = check(text, context, ref, taskfiles.checks_registry(learnings_dir), reference.tool_names(references_dir), previous, events)
+    if summary.get("rows"):
+        findings += known_issue_findings(text, task_dir, context, taskfiles.checks_registry(learnings_dir), references_dir)
     rows, _ = load_rows(text)
     if rows and not (exports / f"{sha[:12]}.json").exists():
         write_json_atomic(exports / f"{sha[:12]}.json", rows)                      # this export, to compare the next one with

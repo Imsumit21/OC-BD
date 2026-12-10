@@ -100,7 +100,7 @@ class Gate(TempCase):
 
     def test_run_saves_the_result_and_main_refuses_without_a_label(self):
         (self.task / taskfiles.DECISION_MAP).write_text(LINES + FITS + SWEEP + precheck(*self.answers) + RECORDS, encoding="utf-8")
-        _, _, result = design_gate.run("made_up_task", self.tasks, self.learn)
+        _, _, result = design_gate.run("made_up_task", self.tasks, self.learn, universe_root=self.root)
         self.assertEqual(result["verdict"], "PASS")
         self.assertEqual(taskfiles.load_check(self.task, "design")["midpoint"], 4.5)
         self.assertEqual(design_gate.main([]), 2)

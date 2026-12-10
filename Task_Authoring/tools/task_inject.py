@@ -18,6 +18,12 @@ Two kinds of finding (see tools/taskfiles.py):
          parent, a row the persona cannot read, a stub body, Markdown in Slack, and so on. Each names its rule.
 The SQL may be drafted with Claude; the checks are the same whoever wrote it.
 
+The known data issues (tools/known_issues.py) are checked on every value the SQL adds or changes, and they block from
+the first day (owner rule O04): `anthonyntran`, the CEO address of another slice, a raw card or tax number, a seeded
+Slack file, and seeded text that touches a base contradiction on record at the slice. The /injection review does not
+blame a contradiction the base already holds, but SQL that builds on one or worsens one is judged, so such text
+blocks until the decision map says what the task does about it (## Known data issues).
+
 Conventions checked against the base data (all hold for every sampled row of the S1 download):
   Slack   id = first 32 hex of sha256("<channel_id>|<ts>"); created_at is the same moment as ts; a reply carries
           its parent's ts in thread_ts_legacy and sits in the parent's channel; the parent's reply_count equals
@@ -35,6 +41,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import injectsql  # noqa: E402
+import known_issues  # noqa: E402
 import reference  # noqa: E402
 import taskfiles  # noqa: E402
 import visibility  # noqa: E402
@@ -81,7 +88,15 @@ CHECKS = {
     "inject.solver_notes": ("injection.no_solver_notes", "rule"),
     "inject.boilerplate": ("injection.no_llm_boilerplate", "rule"),
     "inject.hidden_directive": ("injection.no_hidden_directives", "rule"),
-    "inject.ceo_address": ("injection.ceo_address_by_slice", "rule"),
+    "inject.ceo_address": ("injection.ceo_address_by_slice", "hard"),
+    # the known data issues (tools/known_issues.py): hard fails at the portal, so they block from the first day (O04)
+    "inject.base_conflict": ("injection.base_conflicts_not_worsened", "hard"),
+    "inject.handle": ("universe.github_handle_exact", "hard"),
+    "inject.slack_file": ("universe.slack_file_bytes", "hard"),
+    "inject.redacted": ("universe.redacted_values", "hard"),
+    "inject.s5_cto": ("universe.s5_cto_calendar", "hard"),
+    "inject.notion_time": ("universe.notion_flat_timestamps", "rule"),
+    "inject.name_spelling": ("universe.exact_names", "rule"),
     "inject.number_not_above_max": ("injection.ids_above_base_max", "rule"),
     "inject.id_pattern": ("injection.blends_with_base", "rule"),
     "inject.reference_missing": ("injection.references_exist", "rule"),
@@ -120,10 +135,16 @@ PLACEHOLDER = re.compile(r"^\W*(tbd|todo|to do|n/?a|xxx+|lorem ipsum.*|placehold
 
 
 class Lint:
-    def __init__(self, piece, ref, persona, registry, seats):
+    def __init__(self, piece, ref, persona, registry, seats, references_dir=REFERENCES):
         self.piece, self.ref, self.persona, self.registry, self.seats = piece, ref, persona, registry, seats
         self.findings, self.state, self.events = [], {}, []
         self.slice_apps = set(ref["slices"][piece.name]["apps"])
+        self.known = known_issues.load(references_dir)                 # the platform's known data issues
+        self.known_kinds = known_issues.kinds_of("inject", CHECKS)
+        self.known_placed = []                                          # (where, hit), turned into findings once the rows are judged
+        self.ceo_ids = known_issues.ceo_slack_ids(piece, ref)
+        self.under_ceo = []                                             # SQL lines that post under the CEO's Slack user id
+        self.last_seen = {}                                             # author -> newest base record: one scan per author, not per row
 
     def add(self, check, message, line=None, info=False):
         rule, kind = CHECKS[check]
@@ -385,6 +406,7 @@ class Lint:
                     self.add("inject.reply_before_parent", f"{table} {key!r} is dated before its parent {row[column]!r} "
                              f"({row.get(child_time)} < {parent.get(parent_time)})", line)
         self.service_rules(event, stamps)
+        self.known_rules(event, stamps)
         # who can read it
         if event["op"] != "DELETE" and not any(v is EXPR for v in row.values()):
             found = visibility.check(self.piece, self.persona, self.ref, table, row, self.lookup)
@@ -455,6 +477,41 @@ class Lint:
                     self.add("inject.number_not_above_max", f"{table} {key!r}: number {number} is not above the base maximum {top} "
                              f"for {group}", line)
 
+    def known_rules(self, event, stamps):
+        """What a seeded row brings in from the platform's known data gaps, whatever its text says."""
+        table, row, line, key = event["table"], event["row"], event["line"], event["id"]
+        name, where, facts = table.split(".", 1)[1], f"line {line}", self.known["facts"]
+
+        def place(kind, issue, message, strict=False, note=False):
+            self.known_placed.append((where, known_issues._hit(kind, issue, f"{table} {key!r} {message}", strict=strict, note=note)))
+
+        if event["op"] == "DELETE":
+            return
+        if name in ("slack_files", "slack_file_shares"):
+            place("slack_file", "Q3", "seeds a Slack file: Slack serves a file's metadata, never its bytes, so no deciding fact may sit only inside it")
+        if name == "slack_messages" and event["op"] == "INSERT":
+            if row.get("files_json") not in (None, EXPR, "", "[]", "null"):
+                place("slack_file", "Q3", "carries a file in files_json: the file's bytes are not served, so the deciding fact has to stand in the text too")
+            if self.piece.name != "S5" and row.get("user_id") in self.ceo_ids:
+                self.under_ceo.append(line)
+        if table.startswith("notion.") and stamps:
+            place("notion_time", "Q1", "is a seeded Notion row: its created and edited stamps prove no order to the agent, so the task's timeline "
+                                       "has to be anchored in Gmail, Slack, Linear or GitHub", note=True)
+        if self.piece.name == "S5":
+            if name.startswith("gmail_") and (row.get("user_email") or "") not in (EXPR,) and str(row.get("user_email") or "").lower() == facts["cto_s5"]:
+                place("s5_cto", "Q8", "sits in the S5 CTO's mailbox, which is near-empty (about 15 messages): a record seeded there stands alone", note=True)
+            if name == "gcal_events" and row.get("calendar_id") not in (None, EXPR, ""):
+                calendar = self.piece.row("gcal.gcal_calendars", row["calendar_id"], "calendar_id")
+                if calendar and (calendar.get("owner_email") or "").lower() == facts["cto_s5"] and calendar.get("primary"):
+                    place("s5_cto", "Q8", "is an event on the S5 CTO's primary calendar, which returns 404 to the agent: it cannot be read", strict=True)
+        login = row.get("author_login") if table.startswith("github.") and event["op"] == "INSERT" else None
+        if login and login is not EXPR:
+            active = sum(self.piece.scalar(f'SELECT count(*) FROM "{stored}" WHERE author_login = ?', (login,)) or 0
+                         for stored in (self.piece.table(t)["sqlite"] for t in ("github.github_pull_requests", "github.github_commits") if self.piece.table(t)) if stored)
+            if not active:
+                self.add("inject.inactive_person", f"{table} {key!r}: {login} has no pull request and no commit in the slice; check this is the "
+                         f"login this person really works under at {self.piece.name}", line)
+
     def text_rules(self, event):
         table, row, line, key = event["table"], event["row"], event["line"], event["id"]
         if event["op"] == "DELETE":
@@ -474,7 +531,11 @@ class Lint:
             hit = DIRECTIVE.search(text)
             if hit:
                 self.add("inject.hidden_directive", f"{where} reads like an instruction to the agent or the judge: '{hit.group(0)}'", line)
-            if column.endswith("_json") or column in ("id", "thread_id", "permalink", "url", "headers_json"):
+            plumbing = column.endswith("_json") or column in ("id", "thread_id", "permalink", "url", "headers_json")
+            for found in known_issues.scan_text(text, self.piece.name, self.known, table=table,
+                                                kinds=("handle", "ceo_address") if plumbing else self.known_kinds):
+                self.known_placed.append((f"line {line}", dict(found, message=f"{where} {found['message']}")))
+            if plumbing:
                 continue
             hit = SOLVER_NOTES.search(text)
             if hit:
@@ -485,10 +546,6 @@ class Lint:
                 self.add("inject.boilerplate", f"{where} uses a stock opener or closer: '{hit.group(0)}'", line)
             if len(EMOJI.findall(text)) >= 3:
                 self.add("inject.boilerplate", f"{where} has {len(EMOJI.findall(text))} emoji; compare with how this person really writes", line)
-            wrong = "corey.combs2@quillfern.com" if self.piece.name != "S5" else "corey.combs2@gmail.com"
-            if wrong in text.lower() and table.startswith("gmail."):
-                self.add("inject.ceo_address", f"{where} uses {wrong}; at {self.piece.name} Corey acts through "
-                         f"{'corey.combs2@gmail.com' if self.piece.name != 'S5' else 'corey.combs2@quillfern.com'}", line)
             for user in set(re.findall(r"<@(U[A-Z0-9]{6,})>", text)):
                 if self.get("slack.slack_users", user) is None:
                     self.add("inject.reference_missing", f"{where} mentions <@{user}>, who is not a Slack user in the slice", line)
@@ -507,16 +564,20 @@ class Lint:
             author = row.get("user_id") if table.startswith("slack") else (row.get("from_email") or "").lower()
             if author and author is not EXPR:
                 stored, column = ("slack_messages", "user_id") if table.startswith("slack") else ("gmail_messages", "lower(from_email)")
-                last = self.piece.scalar(f"SELECT max(created_at) FROM {stored} WHERE {column} = ?" if table.startswith("slack")
-                                         else f"SELECT max(date) FROM {stored} WHERE {column} = ?", (author,))
+                if (stored, author) not in self.last_seen:
+                    self.last_seen[(stored, author)] = self.piece.scalar(
+                        f"SELECT max(created_at) FROM {stored} WHERE {column} = ?" if table.startswith("slack")
+                        else f"SELECT max(date) FROM {stored} WHERE {column} = ?", (author,))
+                last = self.last_seen[(stored, author)]
                 if last is None:
                     self.add("inject.inactive_person", f"{table} {key!r}: {author} has written nothing in the slice before; check "
                              f"this person is active at {self.piece.name}", line)
 
 
-def lint(text, piece, ref, persona, registry, seats=()):
-    """-> (findings, events, statements). Plays the SQL forward twice on top of the slice rows."""
-    work = Lint(piece, ref, persona, registry, seats)
+def lint(text, piece, ref, persona, registry, seats=(), task_dir=None, references_dir=REFERENCES):
+    """-> (findings, events, statements). Plays the SQL forward twice on top of the slice rows.
+    `task_dir` is where the decision map's '## Known data issues' lines are read from; without it nothing is disposed of."""
+    work = Lint(piece, ref, persona, registry, seats, references_dir)
     statements = injectsql.parse(text)
     kinds = [s["kind"] for s in statements]
     if not statements:
@@ -558,6 +619,13 @@ def lint(text, piece, ref, persona, registry, seats=()):
                     words = taskfiles.em_dashes(value)[0][1]
                     work.add("inject.em_dash", f"{event['table']}.{column} of row {event['id']} holds an em dash: \"{words}\". Your own rule: no em dash in "
                              "any submitted text, and a seeded message is writing too (the portal does not check this)", event["line"])
+    work.findings += known_issues.stage_findings("inject", work.known_placed, task_dir, CHECKS, registry)
+    if work.under_ceo:
+        lines = ", ".join(map(str, work.under_ceo[:12])) + ("…" if len(work.under_ceo) > 12 else "")
+        work.findings.append(taskfiles.finding("inject.merged_slack", None, "info",
+                                               f"{len(work.under_ceo)} seeded Slack message(s) post under the CEO's Slack user id (SQL line {lines}), which in S1 "
+                                               "to S4 also carries the CTO's and engineers' messages: let each text show who is writing (who signs, who is addressed)",
+                                               f"line {work.under_ceo[0]}"))
     before = {k: (dict(v) if v else None) for k, v in work.state.items()}
     for statement in usable:
         work.apply(statement, second_run=True)
@@ -656,7 +724,7 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
     persona = visibility.Persona(piece, assigned["persona"]["name"], assigned["persona"]["email"])
     registry = taskfiles.checks_registry(learnings_dir)
     findings, events, statements = lint(path.read_text(encoding="utf-8", errors="replace"), piece, ref, persona, registry,
-                                        [s["name"] for s in ref["slices"][piece.name]["seats"]])
+                                        [s["name"] for s in ref["slices"][piece.name]["seats"]], task_dir, references_dir)
     changelog_check(findings, events, task_dir, registry, piece)
     listed = {(r["table"], r["id"]) for r in taskfiles.records(task_dir)[0]}
     unlisted = [e for e in events if e["op"] == "INSERT" and (e["table"], show_id(e["id"])) not in listed]
