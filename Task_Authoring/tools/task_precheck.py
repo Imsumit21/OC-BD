@@ -13,10 +13,15 @@ It writes Working_Files/06_PreCheck_Analysis.md and Working_Files/checks/prechec
              that the run never saw it. A run is tied to a record by the record's id or a stretch of its text
   the task   required apps no run touched; an assigned Error Recovery whose error never fired
 
+  the trap   per run, whether its writes and final reply carry the trap plan's right answer, its careless answer,
+             both or neither (the hardness guide, owner rule O05, tools/hardness.py): 'fell' when only the careless
+             answer is there, 'avoided' when only the right one is. A warning when every run avoided the trap
+
 It does not score difficulty. Whether a model "fell into the trap" is read from this evidence by you and by
 the /hardness review: a run that never opened the deciding record missed it by search; a run that opened it
 and still wrote the wrong thing fell for it; a run that opened it and wrote the right thing did not.
 That a run never read a record does not prove the record is hidden: look at what the run searched for.
+'both' and 'neither' need reading: a third wrong value, or a hedge that names both, is not a pass.
 """
 
 import json
@@ -26,6 +31,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hardness  # noqa: E402
 import reference  # noqa: E402
 import runs  # noqa: E402
 import task_inject  # noqa: E402
@@ -42,7 +48,9 @@ CHECKS = {
     "precheck.app_untouched": ("design.cross_service", "rule"),
     "precheck.error_never_fired": ("baseline.error_or_async_fired", "rule"),
     "precheck.every_record_opened": ("hardness.record_off_swept_paths", "rule"),
+    "precheck.trap_held": ("hardness.models_fall_into_trap", "rule"),   # the hardness guide's trap plan (owner rule O05)
 }
+TRAP_VERDICT = {(True, False): "avoided", (False, True): "fell", (True, True): "both", (False, False): "neither"}
 BODY = ("text", "body_text", "body", "description", "text_content", "subject", "title", "name")
 
 
@@ -70,6 +78,7 @@ def analyse(files, task_dir, piece, context, ref):
     """-> [per-run dict]. Shared with the baseline reader (/create-allfail, /create-difficulty)."""
     wanted = needles(task_dir, piece, ref)
     required = [ref["apps"][k]["server"] for k in context["assignment"]["required_apps"]]
+    right, careless = hardness.trap_values(task_dir)
     out = []
     for path in files:
         run = runs.load(path)
@@ -83,11 +92,20 @@ def analyse(files, task_dir, piece, context, ref):
             "flags": run["flags"], "turns": run["turns"],
             "required_untouched": [s for s in required if not brief["by_service"].get(s)],
             "writes": [{"n": c["n"], "tool": c["tool"], "input": json.dumps(c["input"], ensure_ascii=False)[:400]} for c in run["writes"]],
-            "final": norm(run["final"] or "")[:1500], "seen": seen,
+            "final": norm(run["final"] or "")[:1500], "seen": seen, "trap": trap_reading(run, right, careless),
             "searches": [f"call {c['n']} {c['tool']}: {json.dumps(c['input'], ensure_ascii=False)[:140]}" for c in run["calls"]
                          if re.search(r"search|list|history|query", c["tool"])][:40],
         })
     return out, wanted
+
+
+def trap_reading(run, right, careless):
+    """Whether a run's writes and final reply carry the right or the careless answer. None when the plan gives neither."""
+    if not right or not careless:
+        return None
+    said = " ".join(json.dumps(c["input"], ensure_ascii=False) for c in run["writes"]) + " " + (run["final"] or "")
+    hit_right, hit_careless = hardness.mentions(said, right), hardness.mentions(said, careless)
+    return {"verdict": TRAP_VERDICT[(bool(hit_right), bool(hit_careless))], "right": hit_right, "careless": hit_careless}
 
 
 def findings_for(analysed, wanted, context, ref, registry, expect=None):
@@ -133,6 +151,12 @@ def findings_for(analysed, wanted, context, ref, registry, expect=None):
         for server in sorted(never):
             name = next(app["name"] for app in ref["apps"].values() if app["server"] == server)
             add("precheck.app_untouched", f"no run made a single call to {name}, a required app: the task may not need it")
+        readings = [a.get("trap") for a in usable]
+        subtype = " + ".join(m["subtype"] for m in assigned["failure_modes"])
+        if all(readings) and all(r["verdict"] == "avoided" for r in readings):
+            add("precheck.trap_held", f"every run wrote the trap plan's right answer and none its careless one: no model fell into the planted {subtype}. "
+                "/hardness reads that as Easy. Deepen the trap in the data (guideline 04 sections 2 and 3: a non-obvious placement, a decision "
+                "flip, facts across apps), never in the prompt")
         if wanted and all(all(a["seen"].get(name) for name in wanted) for a in usable):
             add("precheck.every_record_opened", f"every run opened all {len(wanted)} record(s) of the decision map. Nothing was hard to find, so the difficulty "
                 "has to come from what the runs did with them: compare their writes with the decision map", info=True)
@@ -162,6 +186,15 @@ def render(label, analysed, wanted, result, title="Pre-check"):
                   "concluding the record is hidden.", ""]
     else:
         lines += [f"_No records are listed under `## Records` in {taskfiles.DECISION_MAP}, so nothing could be traced._", ""]
+    if any(a.get("trap") for a in analysed):
+        lines += ["## Did the planted failure fire?", "", "From the trap plan's right and careless answers, read in each run's writes and final reply "
+                  "(owner rule O05).", "", "| Run | Reading | Right answer written | Careless answer written |", "|---|---|---|---|"]
+        for a in analysed:
+            t = a.get("trap") or {}
+            lines.append(f"| {a['file'][:40]} | **{t.get('verdict', '—')}** | {', '.join(t.get('right') or []) or '—'} | {', '.join(t.get('careless') or []) or '—'} |")
+        lines += ["", "'fell' is what the task is built for; 'avoided' in every run means the trap did not hold. 'both' and 'neither' need reading.", ""]
+    else:
+        lines += ["## Did the planted failure fire?", "", f"_Not read: the trap plan in {taskfiles.DECISION_MAP} gives no right and careless answer._", ""]
     for a in analysed:
         if a["searches"]:
             lines += [f"## Searches of {a['file']}", ""] + [f"- {s}" for s in a["searches"]] + [""]
@@ -204,8 +237,9 @@ def main(argv):
         print(taskfiles.render("PRE-CHECK RUNS", result))
         for a in result["runs"]:
             opened = sum(1 for v in a["seen"].values() if v)
+            trap = (a.get("trap") or {}).get("verdict", "not read")
             print(f"  {a['file'][:40]:<40} {a['state']:<10} {str(a['model'])[:22]:<22} {a['calls']:>4} calls {len(a['writes']):>3} writes  "
-                  f"opened {opened}/{len(a['seen'])} decision-map records")
+                  f"opened {opened}/{len(a['seen'])} decision-map records  trap: {trap}")
         print(f"Analysis: Task_Authoring/tasks/{labels[0]}/{ANALYSIS}")
     return 1 if result["verdict"] == "FAIL" else 0
 

@@ -31,7 +31,11 @@ Step 11 of `Task_Authoring/Guide/How_To_Author_A_Task.md`, the last check before
    so before anything else.
 4. **If a band fails**, the task is too easy. Deepen the trap in the universe or tighten the
    scenario (`/create-hardening` to read where every run got through, then `/create-scenario` and
-   `/create-injection`). Never delete valid rows or add unfair ones to move the numbers.
+   `/create-injection`), following the hardness guide (`python3 -I Task_Authoring/tools/hardness.py <label>`,
+   owner rule O05). Never delete valid rows or add unfair ones to move the numbers. The analysis
+   also says whether the row aimed at the planted failure mode (the weighted row naming the trap
+   plan's right answer) failed in any run; a warning when it passed in every run, because QC asks
+   that the failure-mode row actually caught failures.
 5. **If every band holds**, run `/task-status <label>`: it says whether all five reviews still
    pass on the files as they are now and whether each pass screen is saved.
 

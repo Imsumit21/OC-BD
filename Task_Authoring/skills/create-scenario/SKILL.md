@@ -1,6 +1,6 @@
 ---
 name: create-scenario
-description: "Design a PY-9 task's scenario from its own slice, through its persona's eyes, before any SQL. Use /create-scenario <label> after /create-goal says the assignment is ready, and again with --query for each new lead. Writes Working_Files/01_Evidence_Dossier.md (what the assignment demands, what the persona can read, search hits marked by visibility, the platform's known data issues at the slice: nine data gaps and every base contradiction on record) and creates the five-line 01_Decision_Map.md once; the user chooses the scenario and the trap. Ends with the design gate (design_gate.py: horizon sketch against the assigned band, window sweep, portal pre-check answers on file, a line in the decision map for every known data issue the design touches): no SQL until it passes."
+description: "Design a PY-9 task's scenario from its own slice, through its persona's eyes, before any SQL. Use /create-scenario <label> after /create-goal says the assignment is ready, and again with --query for each new lead. Writes Working_Files/01_Evidence_Dossier.md (what the assignment demands, what the persona can read, search hits marked by visibility, the platform's known data issues at the slice: nine data gaps and every base contradiction on record) and creates the five-line 01_Decision_Map.md once; the user chooses the scenario and the trap, built from the hardness guide (guideline 04's patterns for the assigned failure mode, written as the decision map's trap plan). Ends with the design gate (design_gate.py: the trap plan against the hardness guide, horizon sketch against the assigned band, window sweep, portal pre-check answers on file, a line in the decision map for every known data issue the design touches): no SQL until it passes."
 ---
 
 # /create-scenario <label>
@@ -46,7 +46,42 @@ The tool retrieves; it proposes no scenario.
    section 1 and, under `## Records`, one line per record the task relies on
    (`service.table  <row id>  # what it is`). Later stages read that list. Run the tool again: the
    dossier's last section checks each listed record.
-6. **Dispose of every known data issue the design touches.** A breach is a hard fail at the portal,
+6. **Plan the trap from the hardness guide** (owner rule O05). The hardness guide is guideline 04;
+   the dossier's section 2 lists the patterns of the assigned sub-type, its grading rule and the
+   suggested stacks, and so does:
+
+   ```sh
+   python3 -I Task_Authoring/tools/hardness.py <label>
+   ```
+
+   Choose with the user, then fill `## Trap plan` in the decision map, one line per field:
+   - `pattern:` one of guideline 04 section 2's patterns for the assigned sub-type, by its name
+     (more than one, separated by `;`, when the trap stacks).
+   - `stack:` `none`, or the failure modes planted together, joined by `+`, the assigned one among
+     them. Prefer one of the ten stacks of section 2b; plant 2-3 traps at most, all behind one
+     natural ask, never one prompt request per trap.
+   - `careless path:` the shortcut a careless agent takes and the record it stops at.
+   - `careful path:` what a careful agent reads and applies to reach the one answer. If a careful
+     reader could reach two answers, settle it in the data; never add ambiguity to make a task
+     "harder".
+   - `placement:` where the deciding record sits, off the path every run sweeps: a thread reply,
+     SENT mail, a second Sheets tab, a comment or review, an older record, another app, a clause
+     inside a long doc, an automated-looking mail. A stale top-level message against a newer one
+     alone is a routine trap that current models check by default.
+   - `right answer:` and `careless answer:` the exact status, number, recipient or value each one
+     writes; `|` between spellings a grader would accept. They must differ: a missed trap changes
+     a graded output, not a footnote (the decision flip).
+   - `cascade:` the distinct, prompt-backed outputs a missed trap changes together, separated by
+     `;` (a derived total, a listed item, a required write). One upstream mistake should fail a
+     group of genuinely distinct rubric rows; that is how the trap gets the weight to bring the
+     average under 80%.
+
+   The deciding facts have to sit in two or more of the required apps (line 3, the placement and
+   the Records list are read), so no single record states the verdict. The two answers are what
+   every later stage holds the task to: the prompt must not carry them, an Expected line states the
+   right one, a weighted rubric row grades it, and the pre-check and baseline readers say whether
+   each run wrote the right or the careless one.
+7. **Dispose of every known data issue the design touches.** A breach is a hard fail at the portal,
    so this is settled in the design, before any SQL (owner rule O04):
 
    ```sh
@@ -72,7 +107,7 @@ The tool retrieves; it proposes no scenario.
    A line is a claim: verify it in the slice first, and never write one to silence a block. Facts
    about the data cannot be disposed of: `anthonyntran`, the CEO address of another slice, a
    record dated after the slice clock, the S5 CTO's primary calendar. Those are fixed.
-7. **Pass the design gate before any SQL.** Every SQL edit reopens `/injection`, so a design problem
+8. **Pass the design gate before any SQL.** Every SQL edit reopens `/injection`, so a design problem
    found after the SQL costs a full portal round each time (task2 needed five rounds; three were
    design problems the design text alone would have shown). Fill the three sections under line 5:
    - **`## Horizon sketch`**: one line per work block a person does by hand, with its bucket
@@ -100,13 +135,17 @@ The tool retrieves; it proposes no scenario.
    python3 -I Task_Authoring/tools/design_gate.py <label>
    ```
 
-   No SQL until it says PASS. PASS means only that the sections are filled, the sketch fits the band,
-   every answer is on file and every known data issue the design touches has its line; the answers
-   and the lines themselves are yours to read. The pre-check text carries the lines, so the portal
-   chat sees what the design does about each contradiction.
-8. **Tell the user** what was found, what is base data and what would have to be injected, which
-   known data issues the design touches and how each is disposed of, and which records still need
-   confirming. The user chooses the scenario and the trap.
+   No SQL until it says PASS. PASS means only that the sections are filled, the trap plan follows the
+   hardness guide, the sketch fits the band, every answer is on file and every known data issue the
+   design touches has its line; the answers and the lines themselves are yours to read. The
+   pre-check text carries the trap plan and the lines, so the portal chat sees the trap and what the
+   design does about each contradiction. The trap checks that block: no plan or an empty field, a
+   pattern that is not the assigned sub-type's, a stack without the assigned sub-type, the same right
+   and careless answer, a one-output cascade, deciding facts in fewer than two required apps.
+9. **Tell the user** what was found, what is base data and what would have to be injected, which
+   pattern of the assigned failure mode the trap uses and what a careless agent would write instead
+   of the right answer, which known data issues the design touches and how each is disposed of, and
+   which records still need confirming. The user chooses the scenario and the trap.
 
 ## Rules
 
@@ -121,6 +160,10 @@ The tool retrieves; it proposes no scenario.
   (guideline 02 section 1.3).
 - **Design before SQL.** A scope change made to settle a fork can push the horizon out of its band:
   sketch the horizon again after every design change, and ask the portal again.
+- **The hardness guide is followed** (`register.py show qc.hardness_guide_followed`). The core trap
+  is one of guideline 04 section 2's patterns for the assigned sub-type, a careless agent falls into
+  it and a careful one reaches one answer; the trap plan is a claim about the records, so never
+  write a value or a spelling into it to quiet a check.
 - **Known data issues are hard fails** (`register.py show qc.known_issues_hard_fail`). No single
   value is asked for, expected or graded where the base records contradict each other, unless a
   superseding authoritative record settles it or the task grades listing the contradiction. Only

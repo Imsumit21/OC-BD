@@ -46,6 +46,8 @@ python3 -I $T/task_explore.py <label> --query "recount" --query '"week 3" OR tar
 python3 -I $T/task_explore.py <label> --query KPI --after 2021-03-17 --before 2021-04-17 --limit 20
 python3 -I $T/task_explore.py <label> --query KPI --all                       # also list hits the persona cannot read
 python3 -I $T/visibility.py check --task <label> slack.slack_messages <id> [<id> …]
+python3 -I $T/hardness.py <label>                                             # the hardness guide's patterns for the task's failure mode, and its trap plan
+python3 -I $T/hardness.py --mode "Bad rule application"                       # the patterns, grading rule and stacks of one failure mode
 python3 -I $T/known_issues.py <label>                                         # known data issues the task touches, and the map's line for each
 python3 -I $T/known_issues.py <label> --locate B05                            # where one base contradiction sits in the slice
 python3 -I $T/known_issues.py --list S2                                       # the data gaps and contradictions in force at a slice
@@ -58,6 +60,12 @@ python3 -I $T/design_gate.py <label>                                          # 
 contradiction`, `- B06: not touched, <why>`, `- Q6: <who wrote it, and how you know>`); the design
 gate and every later check read those lines. `known_issues.py --validate` compares the typed-out
 file with guideline 03.
+
+`hardness.py` writes nothing either. It prints the hardness guide (guideline 04) for the task's
+failure mode and checks the decision map's `## Trap plan` as the design gate does (owner rule O05):
+`- pattern:`, `- stack:`, `- careless path:`, `- careful path:`, `- placement:`, `- right answer:`,
+`- careless answer:`, `- cascade:`, one line each (`|` between spellings of an answer, `;` between
+cascade outputs). `hardness.py --validate` says what it read from guideline 04.
 
 Lookups outside the dossier (they ignore persona access; add `--slice s2` when the task's slice is
 not the one marked `*` in `grab.py status`):

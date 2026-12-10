@@ -114,3 +114,47 @@ Said on 2026-12-10, with six screenshots of the platform's known-base-issues fil
 - Not covered: the search terms for the 36 contradictions are this workspace's reading of each
   table row. A task can stand on a contradiction in words the terms do not hold, so the dossier's
   section 5 is still read in full for every task.
+
+### O05 · design · The hardness guide is followed at every stage
+
+Said on 2026-12-10, with ten screenshots of the hardness guide (`Hardness-guide/` at the workspace root):
+
+> whenever we create a task we make sure we are following these hardness guides to get failure as per task requirement
+
+- What the guide is: guideline 04, "Building a Task That Passes & Failure Modes Guide", word for word. All ten screenshots
+  were compared with `references/Docs/text/04_building_a_task_and_failure_modes.txt`, section by section, on 2026-12-11
+  (`references/Docs/Hardness_Guide/README.md`). So the pipeline reads guideline 04 and keeps no copy:
+  `tools/hardness.py` takes the named trap patterns of each failure-mode sub-type, each sub-type's grading rule, the ten
+  suggested stacks, section 3's "do these" and "avoid these" and section 4's self-checks from it on every run.
+- Rule: every task builds its core trap from one of guideline 04 section 2's patterns for the assigned sub-type and says
+  how, before any SQL, under `## Trap plan` in the decision map: the pattern, the stack (the assigned sub-type always among
+  it), the careless and the careful path, where the deciding record sits, the right and the careless answer, and the
+  distinct outputs a missed trap changes. Every later stage holds the task to that plan.
+- What is new here: only the mode. The rules are the platform's (guideline 04 sections 1 to 3, guideline 09 section 5, the
+  /hardness review), so, like O04 and unlike O01, these checks are a prediction about the portal and stay in the backtest.
+  The ones a program can decide block from the first day (kind `hard`): the plan is there and complete, its pattern is one
+  of the assigned sub-type's, a stack holds the assigned sub-type, the right and careless answers differ, the cascade
+  names two or more outputs, the deciding facts sit in two or more of the required apps, and a weighted rubric row names
+  the right answer.
+- Where it is checked, and how hard:
+  - design gate (`design_gate.py`): the plan as above, blocking; a placement that names no non-obvious surface and more
+    than three planted modes are warnings; a stack outside the ten suggested is a note. The plan goes into the portal
+    pre-check paste.
+  - dossier and pages: the evidence dossier lists the patterns, grading rule and stacks of the assigned sub-type; the
+    prompt brief, the fact ledger and the gradable-facts page carry the plan and what that stage owes it.
+  - prompt check: the right or careless answer in the prompt is a warning, and the trap-wording overlap check also reads
+    the plan's careless path, careful path and placement.
+  - Oracle Events check: no Expected line naming the right answer is a warning.
+  - rubric check: no weighted row naming the right answer blocks; rows tied to the trap carrying 20% of the weight or less
+    (task2 lesson 16) and four or more rows grading the same value (artificial masking) are warnings.
+  - pre-check and baseline readers: each run is read as fell, avoided, both or neither against the two answers; every run
+    avoiding the trap is a warning, and so is the trap's row passing in every baseline run.
+- Severity: a hard check enforces a rule scored `fail`. Guideline 04 says a trap that flips only a footnote misses the Hard
+  bar but gives no score, so the register scores `design.decision_flip` and `design.upstream_cascade` `fail` on the
+  owner's word, as O04 did; a stored portal report will confirm or correct the label.
+- A plan line is a claim, not a switch. The right answer is the one the records settle for a careful agent; never write a
+  value into the plan, or a spelling into 'right answer', to quiet a check.
+- To turn one check off after a false alarm on a real task:
+  `python3 -I Task_Authoring/tools/backtest.py demote <check id> --because "<reason>"`.
+- Not covered: whether the trap is fair, whether the careful path really reaches one answer and whether a model will fall
+  for it. Those stay with the design pre-check in the Eval Portal chat, the /hardness review and the baseline.

@@ -1810,11 +1810,77 @@
    "severity": "fail",
    "program_checkable": "no",
    "check_note": "Needs a reading of the prompt.",
-   "mechanised": null,
+   "mechanised": "design.trap_crowded",
    "keywords": [
     "bolt on",
     "bolt-on",
     "contrived"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "design.trap_from_playbook",
+   "stage": "design",
+   "statement": "The core trap is built from one of guideline 04 section 2's patterns for the assigned failure-mode sub-type, a careless agent falls into it, a careful one reaches one answer, and at least one rubric row can pass only if the agent avoids it.",
+   "source": {
+    "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
+    "section": "2 · The 9 PY-9 Planted Failure Modes (Playbook)",
+    "quote": "around your assigned sub-type and ensure at least one rubric row can only pass if the agent avoids it"
+   },
+   "also": [
+    {
+     "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
+     "section": "1 · The Core Rule & Decision Map"
+    },
+    {
+     "doc": "Docs/Owner_Rules/OWNER_RULES.md",
+     "section": "O05 · design · The hardness guide is followed at every stage"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "The decision map's '## Trap plan' names a pattern; a program checks it is one of the assigned sub-type's patterns as guideline 04 reads, that the plan is complete, and later that the Oracle Events reach its right answer. Whether the trap is fair and holds needs the portal chat, /hardness and the baseline.",
+   "mechanised": "oe.trap_value",
+   "keywords": [
+    "planted failure mode",
+    "core trap",
+    "assigned sub-type"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "py9-guideline"
+  },
+  {
+   "id": "design.upstream_cascade",
+   "stage": "design",
+   "statement": "The trap sits upstream on a core decision, scope boundary or required artifact, so one mistake fails a group of genuinely distinct, prompt-backed rubric rows and carries real weight, not one weight-1 footnote.",
+   "source": {
+    "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
+    "section": "2b · Suggested Failure Mode Stacks & How to Stack Without Contrivance",
+    "quote": "one upstream mistake naturally causes a group of genuinely distinct rubric rows to fail together"
+   },
+   "also": [
+    {
+     "doc": "Docs/text/04_building_a_task_and_failure_modes.txt",
+     "section": "3 · What Makes a Task Truly Hard (vs. Too Easy)"
+    }
+   ],
+   "wording": "reconstructed",
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "The trap plan's cascade names two or more outputs; at the rubric, the rows naming the trap's right answer and the children under them carry more than 20% of the weight (task2 lesson 16). Whether each row grades a distinct output needs reading.",
+   "mechanised": "rubric.trap_weight",
+   "keywords": [
+    "upstream impact",
+    "cascading failure",
+    "weight-1 footnote"
    ],
    "first_seen": null,
    "last_seen": null,
@@ -1838,10 +1904,10 @@
     }
    ],
    "wording": "reconstructed",
-   "severity": "unstated",
-   "program_checkable": "no",
-   "check_note": "Needs the decision map: what changes if the trap record is missed.",
-   "mechanised": null,
+   "severity": "fail",
+   "program_checkable": "partly",
+   "check_note": "The trap plan's right and careless answers have to differ (design gate); whether missing the record really changes a graded status, number, recipient or write needs the portal chat's decision-flip answer.",
+   "mechanised": "design.decision_flip",
    "keywords": [
     "decision flip"
    ],
@@ -3552,7 +3618,7 @@
    "severity": "fail",
    "program_checkable": "no",
    "check_note": "Needs a reading against the decision map.",
-   "mechanised": null,
+   "mechanised": "prompt.trap_answer",
    "keywords": [
     "trap hint",
     "riddle",
@@ -4280,7 +4346,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "A program can show whether each run read the trap record and what it wrote; whether that is a fall needs reading.",
-   "mechanised": null,
+   "mechanised": "precheck.trap_held",
    "keywords": [
     "INSUFFICIENT_DIFFICULTY",
     "breezes through",
@@ -4342,7 +4408,7 @@
    "severity": "unstated",
    "program_checkable": "no",
    "check_note": "Needs a reading of where the overriding record sits.",
-   "mechanised": null,
+   "mechanised": "design.routine_trap",
    "keywords": [
     "routine traps",
     "stale-vs-newer"
@@ -5968,7 +6034,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "A program can check that a row names the trap's wrong value or the right one; whether it gates the trap needs reading.",
-   "mechanised": null,
+   "mechanised": "rubric.trap_row",
    "keywords": [
     "not graded by any rubric",
     "trap isn't graded",
@@ -6638,7 +6704,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Same comparison as the overlap rule, across the rows a single upstream mistake would fail.",
-   "mechanised": null,
+   "mechanised": "rubric.masking",
    "keywords": [
     "artificial masking",
     "overlap padding"
@@ -7075,7 +7141,7 @@
    "severity": "fail",
    "program_checkable": "partly",
    "check_note": "Once the failure-mode row is marked, count the runs that failed it.",
-   "mechanised": null,
+   "mechanised": "baseline.trap_row_caught",
    "keywords": [
     "genuinely caught failures"
    ],
@@ -10085,6 +10151,31 @@
    "keywords": [
     "known data issues",
     "hard fail"
+   ],
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "origin": "owner"
+  },
+  {
+   "id": "qc.hardness_guide_followed",
+   "stage": "qc",
+   "statement": "Every task follows the hardness guide (guideline 04): its trap plan names a pattern of the assigned failure mode, its careless and careful paths, its placement, its right and careless answers and the outputs they change, and the checks a program can decide on it block from the first day.",
+   "source": {
+    "doc": "Docs/Owner_Rules/OWNER_RULES.md",
+    "section": "O05 · design · The hardness guide is followed at every stage",
+    "quote": "whenever we create a task we make sure we are following these hardness guides to get failure as per task requirement"
+   },
+   "also": [],
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "yes",
+   "check_note": "Not a check of its own: it sets the mode of the hardness checks whose kind is 'hard' in the tools' CHECKS tables (design_gate, rubric_check). The rules they enforce are the platform's and keep their own entries.",
+   "mechanised": null,
+   "keywords": [
+    "hardness guide",
+    "trap plan"
    ],
    "first_seen": null,
    "last_seen": null,

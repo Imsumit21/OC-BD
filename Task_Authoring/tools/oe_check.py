@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hardness  # noqa: E402
 import known_issues  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
@@ -81,6 +82,7 @@ CHECKS = {
     "oe.ceo_address": ("universe.ceo_exact_address", "hard"),
     "oe.write_time": ("universe.agent_write_timestamps", "rule"),
     "oe.name_spelling": ("universe.exact_names", "rule"),
+    "oe.trap_value": ("design.trap_from_playbook", "rule"),        # the hardness guide's trap plan (owner rule O05)
 }
 SKILL_ENDS = {"A": (0.0, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
 GUIDE_ENDS = {"0": (0.0, 0.0), "A": (0.1, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
@@ -353,6 +355,20 @@ def known_issue_findings(oe_text, task_dir, context, registry, references_dir=RE
     return known_issues.stage_findings("oe", placed, task_dir, CHECKS, registry)
 
 
+def trap_findings(oe_text, task_dir, registry):
+    """The Oracle Events follow the careful path of the trap plan: an Expected line states its right answer
+    (the hardness guide, owner rule O05). Nothing is said when the plan gives no right answer."""
+    right, _ = hardness.trap_values(task_dir)
+    if not right:
+        return []
+    expected = " ".join(t for event in parse_oes(oe_text)[0] for _, t in event["expected"])
+    if hardness.mentions(expected, right):
+        return []
+    return [taskfiles.finding("oe.trap_value", CHECKS["oe.trap_value"][0], taskfiles.level_of("oe.trap_value", "rule", registry),
+                              f"no Expected line names the trap's right answer ({' | '.join(right)}) from the trap plan in {taskfiles.DECISION_MAP}: "
+                              "the path has to reach the deciding record and state what a careful agent writes", OE_FILE)]
+
+
 def ledger(label, context, piece, persona, ref, task_dir, seeded_rows, references_dir=REFERENCES):
     a = context["assignment"]
     lines = [f"# Fact ledger: {label}", "",
@@ -393,6 +409,7 @@ def ledger(label, context, piece, persona, ref, task_dir, seeded_rows, reference
               + (" (the retry, fallback or wait-and-resume step is an Oracle Event of its own)" if {"Error Recovery", "Async Tool Calls"} & set(a["task_characteristic"]) else ""),
               "- Every required write, and every discovery or cross-check a write depends on", ""]
     lines += known_issues.page_lines(task_dir, context, references_dir)
+    lines += hardness.page_lines(task_dir, context, "oe", references_dir)
     return "\n".join(lines)
 
 
@@ -418,6 +435,7 @@ def run(label, ledger_only=False, tasks_dir=TASKS, universe_root=UNIVERSE, refer
         findings, summary = check(oe_text, time_text, context, ref, taskfiles.checks_registry(learnings_dir), piece, persona, seeded)
         if summary.get("events"):
             findings += known_issue_findings(oe_text, task_dir, context, taskfiles.checks_registry(learnings_dir), references_dir)
+            findings += trap_findings(oe_text, task_dir, taskfiles.checks_registry(learnings_dir))
     finally:
         piece.close()
     rules = {r["id"]: r for r in register.load(Path(learnings_dir) / "rule_register.json")["rules"]}

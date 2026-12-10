@@ -28,8 +28,19 @@ the task's slice. A breach is a hard fail at the portal, so these block from the
                          - B08: settled by <a record id from ## Records>      - B05: lists the contradiction
                          - B06: not touched, <why>                            - Q6: <who wrote the message, and how you know>
 
-PASS means only that these sections are filled in, the sketch fits the band, every answer is on file and every known issue
-the design touches has its line. Whether an answer says "fork" is for you to read: an answer that finds a fork is fixed in
+And it checks the trap against the hardness guide, which is guideline 04 (tools/hardness.py, owner rule O05):
+
+  ## Trap plan           the pattern of the assigned sub-type the trap uses (guideline 04 section 2), the stack, the careless
+                         and careful paths, the placement, the right and careless answers and the outputs they change:
+                         - pattern: Tempting status field loses to the stated rule
+                         - right answer: Hold | on hold          - careless answer: Cut
+                         The pattern has to be one of the assigned sub-type's, a stack has to hold the assigned sub-type, the
+                         two answers have to differ (a decision flip), the cascade has to name two or more outputs and the
+                         deciding facts have to sit in two or more of the required apps. These block from the first day; a
+                         placement that names no non-obvious surface is a warning.
+
+PASS means only that these sections are filled in, the sketch fits the band, every answer is on file, the trap plan follows
+the guide and every known issue the design touches has its line. Whether an answer says "fork" is for you to read: an answer that finds a fork is fixed in
 the design, then asked again. A line under ## Known data issues is a claim, and it is yours to verify in the slice.
 """
 
@@ -39,6 +50,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hardness  # noqa: E402
 import known_issues  # noqa: E402
 import oe_check  # noqa: E402
 import reference  # noqa: E402
@@ -66,6 +78,15 @@ CHECKS = {
     "design.ceo_address": ("universe.ceo_exact_address", "hard"),
     "design.record_after_clock": ("universe.no_later_slice_records", "hard"),
     "design.name_spelling": ("universe.exact_names", "rule"),
+    # the hardness guide (tools/hardness.py): guideline 04's playbook, made blocking from the first day by owner rule O05
+    "design.trap_plan": ("design.trap_from_playbook", "hard"),
+    "design.trap_pattern": ("design.trap_from_playbook", "hard"),
+    "design.trap_stack": ("design.trap_from_playbook", "hard"),
+    "design.trap_crowded": ("design.one_natural_ask", "rule"),
+    "design.decision_flip": ("design.decision_flip", "hard"),
+    "design.cascade": ("design.upstream_cascade", "hard"),
+    "design.trap_apps": ("design.cross_service", "hard"),
+    "design.routine_trap": ("hardness.not_a_routine_trap", "rule"),
 }
 SKETCH, SWEEP, PRECHECK = "horizon sketch", "window sweep", "design pre-check"
 QUESTIONS = (
@@ -232,8 +253,9 @@ def check(task_dir, context, registry, piece=None, ref=None, references_dir=REFE
         else:
             answered[name] = cited
     summary["precheck"] = answered
+    trap, summary["trap"] = hardness.design_findings(task_dir, context, registry, CHECKS, ref or reference.load(references_dir), references_dir)
     known, summary["known_issues"] = known_issue_findings(task_dir, context, registry, piece, ref, references_dir)
-    return findings + known, summary
+    return findings + trap + known, summary
 
 
 def questions_text(task_dir, context):
@@ -246,6 +268,11 @@ def questions_text(task_dir, context):
              f"horizon {a.get('horizon')} ({band[0]}-{band[1]} h by hand). Please check it against the slice data:", ""]
     for n in range(1, 6):
         lines += [line.rstrip() for line in numbered.get(n, []) if line.strip()]
+    plan, _ = hardness.read_plan(task_dir)
+    if plan:
+        assigned = " + ".join(m["subtype"] for m in a["failure_modes"])
+        lines += ["", f"Trap plan (assigned failure mode: {assigned}; guideline 04 section 2 pattern named below):"]
+        lines += [f"- {name}: {plan[name]['text']}" for name in hardness.FIELD_NAMES if name in plan]
     key = find_section(found, SKETCH)
     if key:
         lines += ["", "Work blocks a person would do by hand (bucket per block):"]
@@ -286,14 +313,20 @@ def render(result):
         out.append(f"  sketch  {result['blocks']} block(s) {result['buckets']}: {result['low']:g}–{result['high']:g} h, midpoint "
                    f"{result['midpoint']:g} h; {result['horizon']} is {band[0]}–{band[1]} h   (guideline 06 table, A from 0.1: "
                    f"{result['guideline_06_low']:g}–{result['guideline_06_high']:g} h)")
+    trap = result.get("trap") or {}
+    if trap.get("plan"):
+        out.append(f"  trap plan  {' + '.join(trap.get('planted') or trap.get('assigned') or [])}; pattern "
+                   + ("; ".join(n for names in (trap.get("patterns") or {}).values() for n in names) or "not named")
+                   + f"; cascade {len(trap.get('cascade') or [])} output(s); apps {', '.join(trap.get('apps') or []) or 'none'}"
+                   + f" of {', '.join(trap.get('required_apps') or [])}")
     known = result.get("known_issues") or {}
     if known:
         read = known.get("base_records_read")
         out.append(f"  known data issues  {known['on_record']} base contradiction(s) on record at this slice; the design touches "
                    f"{', '.join(known['touched']) or 'none'}; lines in the map: {', '.join(known['lines']) or 'none'}"
                    + ("" if read is None else f"; {read} base record(s) read"))
-    out.append("  No SQL until this is PASS. A PASS says the sections are filled, the sketch fits and every known issue the design "
-               "touches has its line; read each stored answer and verify each line yourself.")
+    out.append("  No SQL until this is PASS. A PASS says the sections are filled, the sketch fits, the trap plan follows the hardness "
+               "guide and every known issue the design touches has its line; read each stored answer and verify each line yourself.")
     return "\n".join(out)
 
 

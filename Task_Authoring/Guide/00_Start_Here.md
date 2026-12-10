@@ -264,6 +264,10 @@ The command names and their order are kept. These are the differences that matte
   address for Corey, `anthonyntran`. They are hard fails and the checks block on them from the
   first day (owner rule O04). Never write a line under `## Known data issues` that you have not
   verified in the slice, and never reword a text to get past the search terms.
+- Never design a trap outside the hardness guide. The owner's hardness guide is guideline 04, and by
+  owner rule O05 the trap is one of section 2's patterns for the assigned failure mode, written under
+  `## Trap plan` in the decision map before any SQL (`python3 -I Task_Authoring/tools/hardness.py <label>`
+  lists them). Never write a value or a spelling into the plan to quiet a check.
 - Never change a stored portal report or a downloaded run file.
 - Never edit `learnings/check_modes.json` by hand to make a warning go away.
 - Never edit `claude/` or the slice data; keep every task artifact in its own task folder.
@@ -279,3 +283,4 @@ The command names and their order are kept. These are the differences that matte
 | Getting or sharing slice data | `universe_export/README.md` |
 | What earlier tasks taught | `learnings/LEARNINGS.md`, `learnings/README.md` |
 | The platform's known data issues | `references/Docs/Known_Data_Issues/Known_Data_Issues.md`; `python3 -I Task_Authoring/tools/known_issues.py --list S2` |
+| The hardness guide (trap patterns per failure mode) | Guideline 04, `references/Docs/text/04_building_a_task_and_failure_modes.txt`; `python3 -I Task_Authoring/tools/hardness.py --mode "Bad rule application"` |

@@ -38,6 +38,16 @@ Pipeline design and build order: `Task_Authoring/PLAN.md`.
   by one line under `## Known data issues` in the decision map. Write a line only after verifying
   it in the slice; never write one to silence a block, and never reword a text to get past the
   search terms.
+- **The hardness guide is followed.** The owner's hardness guide is guideline 04 word for word
+  (`Task_Authoring/references/Docs/Hardness_Guide/README.md`), and by owner rule O05 every task builds
+  its core trap from one of section 2's patterns for the assigned failure mode and writes it, before
+  any SQL, under `## Trap plan` in the decision map: pattern, stack, careless and careful path,
+  placement, right and careless answer, and the distinct outputs a missed trap changes. Run
+  `python3 -I Task_Authoring/tools/hardness.py <label>` for the patterns of the task's failure mode.
+  The design gate blocks on an incomplete plan, a pattern of another sub-type, a stack without the
+  assigned one, equal answers, a one-output cascade and deciding facts in fewer than two required
+  apps; the rubric check blocks when no weighted row names the right answer. The plan is a claim
+  about the records: never write a value or a spelling into it to quiet a check.
 - **Commit only when asked.**
 
 ## The stages
@@ -66,7 +76,8 @@ python3 -I tools/grab.py status
 
 Guideline text: `Task_Authoring/references/Docs/text/NN_*.txt`. Column types and keys for
 injection SQL: `universe_export/py9-s1/_schema/schema.json`. The known data gaps and base
-contradictions in force at a slice: `python3 -I Task_Authoring/tools/known_issues.py --list S2`.
+contradictions in force at a slice: `python3 -I Task_Authoring/tools/known_issues.py --list S2`. The
+hardness guide's patterns for a failure mode: `python3 -I Task_Authoring/tools/hardness.py --mode "Bad rule application"`.
 
 ## Known traps in the reference material
 

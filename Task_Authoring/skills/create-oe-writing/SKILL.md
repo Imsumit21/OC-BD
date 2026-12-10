@@ -75,6 +75,10 @@ checks what was written. The time buckets are `/create-humantime`.
 - **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`): no `—` anywhere in `08_Oracle_Events.md`. The check blocks on
   one and quotes the words around it; the user retypes the line. The en dash is not an em dash.
 - No non-actions ("does not give up") and no final-response text: those are graded in the rubric.
+- **The careful path of the trap plan** (owner rule O05, the hardness guide). The ledger carries
+  the decision map's trap plan. The Oracle Events follow its careful path to the deciding record
+  where the plan places it, and an Expected line states the right answer; the check warns when no
+  Expected line names it. The careless answer never appears as an expected value.
 - **Known data issues block** (owner rule O04). A step that touches a base contradiction, a
   Notion time or order, a Slack attachment, a commit or diff, or a redacted value blocks until
   the decision map has its line under `## Known data issues`; `anthonyntran` and the CEO address

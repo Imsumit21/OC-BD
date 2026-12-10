@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hardness  # noqa: E402
 import known_issues  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
@@ -50,6 +51,7 @@ CHECKS = {
     "prompt.retired_service": ("universe.retired_services", "rule"),
     "prompt.app_not_at_slice": ("assignment.apps_exist_at_slice", "rule"),
     "prompt.trap_overlap": ("qc.prompt_trap_overlap", "rule"),
+    "prompt.trap_answer": ("prompt.no_trap_hint", "rule"),          # the hardness guide's trap plan (owner rule O05)
     "prompt.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
     # the known data issues (tools/known_issues.py): hard fails at the portal, so they block from the first day (O04)
     "prompt.base_conflict": ("prompt.no_unsettled_base_conflict", "hard"),
@@ -260,15 +262,20 @@ def _content_words(text):
 
 def trap_overlap_findings(text, task_dir, registry):
     """The prompt must not repeat the trap's wording (L94): shared runs of three or more content
-    words between the prompt and decision-map lines 4 or 5 leak the answer."""
+    words between the prompt and decision-map lines 4 or 5, or the trap plan's careless path, careful path
+    and placement (the hardness guide, owner rule O05), leak the answer."""
     path = Path(task_dir) / taskfiles.DECISION_MAP
     if not path.is_file():
         return []
-    groups = {n: _content_words(" ".join(lines)) for n, lines in _decision_groups(decision_lines(path.read_text(encoding="utf-8")))}
+    groups = {f"line {n}": _content_words(" ".join(lines)) for n, lines in _decision_groups(decision_lines(path.read_text(encoding="utf-8")))}
+    plan, _ = hardness.read_plan(task_dir)
+    for name in ("careless path", "careful path", "placement"):
+        if hardness.filled(plan, name):
+            groups[f"the trap plan's '{name}'"] = _content_words(plan[name]["text"])
     prompt = _content_words(text)
     findings = []
-    for number in (4, 5):
-        trap = groups.get(number) or []
+    for label in ["line 4", "line 5"] + [g for g in groups if g.startswith("the trap plan")]:
+        trap = groups.get(label) or []
         if len(trap) < 3:
             continue
         for start in range(len(prompt) - 2):
@@ -276,10 +283,21 @@ def trap_overlap_findings(text, task_dir, registry):
                 run = " ".join(prompt[start:start + 3])
                 findings.append(taskfiles.finding("prompt.trap_overlap", CHECKS["prompt.trap_overlap"][0],
                                                   taskfiles.level_of("prompt.trap_overlap", "rule", registry),
-                                                  f"repeats the decision-map trap wording '{run}'; line {number} of {taskfiles.DECISION_MAP} "
+                                                  f"repeats the decision-map trap wording '{run}'; {label} of {taskfiles.DECISION_MAP} "
                                                   "must stay in the map, never in the prompt", PROMPT))
                 break
     return findings
+
+
+def trap_answer_findings(text, task_dir, registry):
+    """The prompt must not carry the trap's right or careless answer (guideline 04 section 1: the complexity and the
+    planted failure mode live in the records; Changes V3: a hidden trap only works when the prompt does not point at it)."""
+    right, careless = hardness.trap_values(task_dir)
+    found = [("right", v) for v in hardness.mentions(text, right, strict=True)] + [("careless", v) for v in hardness.mentions(text, careless, strict=True)]
+    return [taskfiles.finding("prompt.trap_answer", CHECKS["prompt.trap_answer"][0], taskfiles.level_of("prompt.trap_answer", "rule", registry),
+                              f"names the trap's {which} answer '{value}' from the trap plan in {taskfiles.DECISION_MAP}: the prompt asks, "
+                              "the records decide; a prompt that states the answer or the shortcut gives the trap away", PROMPT)
+            for which, value in found]
 
 
 def known_issue_findings(text, task_dir, context, registry, references_dir=REFERENCES):
@@ -322,6 +340,7 @@ def brief(label, context, ref, rules, task_dir, references_dir=REFERENCES):
         lines += ["", "## Your own rules", "", "Set by you, not by a PY-9 document (`references/Docs/Owner_Rules/OWNER_RULES.md`). The check blocks on them.", ""]
         lines += [f"- `{r['id']}`: {r['statement']}" for r in owner]
     lines += [""] + known_issues.page_lines(task_dir, context, references_dir)
+    lines += hardness.page_lines(task_dir, context, "prompt", references_dir)
     lines += ["## Before /prompt", "",
               "Run `/create-prompt-writing check` once the prompt is written. Then, in the Eval Portal chat, ask the four self-check questions of guideline 04 "
               "section 4 (shallow path, single record, decision flip, fork check).", ""]
@@ -356,6 +375,7 @@ def run(label, brief_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
         raise taskfiles.TaskProblem(f"{rel(path)} is empty. Write the prompt by hand first; /create-prompt-writing lists what it has to carry.")
     findings = check(text, context, ref, taskfiles.checks_registry(learnings_dir), reference.tool_names(references_dir))
     findings += trap_overlap_findings(text, task_dir, taskfiles.checks_registry(learnings_dir))
+    findings += trap_answer_findings(text, task_dir, taskfiles.checks_registry(learnings_dir))
     findings += known_issue_findings(text, task_dir, context, taskfiles.checks_registry(learnings_dir), references_dir)
     result = taskfiles.save_check(task_dir, "prompt", [PROMPT], findings, taskfiles.predict(findings, rules), {"words": len(text.split())}, now)
     write_text_atomic(task_dir / REPORT, render_report(label, text, result))

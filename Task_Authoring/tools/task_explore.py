@@ -11,7 +11,9 @@ It writes two files in the task's Working_Files/:
                            platform's nine data gaps and every base contradiction on record up to it, with the ones
                            the storyline or a query touches marked and searched for), and a check of every record
                            listed in the decision map.
-  01_Decision_Map.md       created once, as the five empty lines of guideline 04 section 1 plus a Records list.
+  01_Decision_Map.md       created once, as the five empty lines of guideline 04 section 1, the trap plan the
+                           hardness guide asks for (owner rule O05, tools/hardness.py), the design gate's sections
+                           and a Records list.
                            It is yours and Claude's to fill in; this tool never changes it afterwards.
 
 Every search is cut at the slice clock, and every hit is marked: visible, visible? (confirm in the portal
@@ -29,6 +31,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import known_issues  # noqa: E402
+import hardness  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
 import taskfiles  # noqa: E402
@@ -45,8 +48,9 @@ CHARACTERISTIC_RULES = {
     "Error Recovery": ["prompt.no_error_or_async_mention", "oe.error_or_async_path_included", "baseline.error_or_async_fired"],
     "Async Tool Calls": ["design.async_configured", "prompt.async_no_exact_ids", "oe.error_or_async_path_included"],
 }
-ALWAYS = ["design.decision_map", "design.one_defensible_outcome", "design.decision_flip", "design.no_single_record_verdict",
-          "design.shallow_path_fails", "design.cross_service", "rubric.catches_failure_mode"]
+ALWAYS = ["design.decision_map", "design.trap_from_playbook", "design.one_defensible_outcome", "design.decision_flip",
+          "design.upstream_cascade", "design.no_single_record_verdict", "design.shallow_path_fails", "design.cross_service",
+          "hardness.not_a_routine_trap", "rubric.catches_failure_mode"]
 STOP = frozenset("""a an and are as at be between by for from how in into is it its of on or over that the their then to
 versus vs was were what when which who why with within without after before during through until while via per
 jan feb mar apr may jun jul aug sep sept oct nov dec january february march april june july august september october
@@ -158,6 +162,8 @@ def decision_map_text(label, context):
     a = context["assignment"]
     modes = "; ".join(f"{m['category']} — {m['subtype']}" for m in a["failure_modes"])
     band = f"{a['horizon_hours'][0]}-{a['horizon_hours'][1]} h" if a.get("horizon_hours") else "see the assignment"
+    subtypes = " and ".join(m["subtype"] for m in a["failure_modes"])
+    patterns = "; ".join(p["name"] for m in a["failure_modes"] for p in hardness.mode_of(m["subtype"])["patterns"])
     return f"""# Decision map: {label}
 
 Five lines, drafted before any SQL or prompt (guideline 04 section 1). Claude may help draft this file;
@@ -173,6 +179,21 @@ it is not one of the hand-written files. Keep each line to what the records sett
    write changes if it does:
 
 5. **Why only one answer** (what in the records settles every borderline item and every fork):
+
+## Trap plan
+
+How this task follows the hardness guide, which is guideline 04 (owner rule O05). One line per field; a line indented
+under a field continues it. `hardness.py <label>` lists the patterns of {subtypes}, and the design gate checks this.
+Patterns: {patterns}.
+
+- pattern:
+- stack: none
+- careless path:
+- careful path:
+- placement:
+- right answer:
+- careless answer:
+- cascade:
 
 ## Horizon sketch
 
@@ -241,6 +262,7 @@ def build(label, queries, tasks_dir=TASKS, universe_root=UNIVERSE, references_di
     for mode in a["failure_modes"]:
         heading, text, source = reference.failure_mode_playbook(mode["subtype"], references_dir)
         out += [f"### {heading}", "", f"Guideline 04 section 2, word for word (`{source}`):", "", "```text", text, "```", ""]
+    out += hardness.menu_lines([m["subtype"] for m in a["failure_modes"]], references_dir)
     wanted = [r for c in a["task_characteristic"] for r in CHARACTERISTIC_RULES.get(c, [])] + ALWAYS
     out += ["Rules from the register that shape the design:", ""]
     for rule_id in dict.fromkeys(wanted):

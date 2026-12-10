@@ -107,6 +107,7 @@ commands are in `Guide/Manual_Commands.md`.
 | any | `first_pass_controls.py <stage> <label>` | `first_pass_controls.py` | First-pass checks at their register mode | |
 | any | `visibility.py check-sql --task <label>` | `visibility.py` | Final-state visibility of every decision-map record | |
 | any | `known_issues.py <label>` | `known_issues.py` | Which of the platform's known data issues the task touches, in every file, and the decision map's line for each. Writes nothing; the design gate, the injection lint and the prompt, Oracle Events and rubric checks carry the same findings and block on them | |
+| any | `hardness.py <label>` | `hardness.py` | The hardness guide (guideline 04, owner rule O05) for the task's failure mode: its patterns, grading rule and suggested stacks, the trap plan as written, and what the design gate says of it. Writes nothing; the design gate, the prompt, Oracle Events and rubric checks and the run readers carry the same plan | |
 | any | `entity.py <label> resolve "<query>"` | `entity.py` | The person join ladder over the slice's Slack users | |
 | last | `/task-archive <label>` | `task_archive.py` | Moves the task to `tasks/_completed/` and opens its section in `LEARNINGS.md` | |
 
@@ -124,13 +125,15 @@ its result to `tasks/<label>/Working_Files/` and a JSON record to `Working_Files
   (`references/Docs/Owner_Rules/OWNER_RULES.md`; today: no em dash in any submitted text): 6 checks,
   one per place such text is written. An owner-rule block is not a prediction about the portal.
   Or it trips over one of the platform's known data issues (the nine data gaps and the 36 base
-  contradictions of `references/Docs/Known_Data_Issues/`): 36 checks of the kind `hard`, which the
-  owner declared hard fails (O04). Those are the platform's own rules, so such a block does predict
-  a portal FAIL. A fact about the data blocks until it is gone; a text or record that touches a
-  contradiction or a gap blocks until the decision map has a line for it under
-  `## Known data issues`, and is then an INFO that shows the line.
+  contradictions of `references/Docs/Known_Data_Issues/`), or it breaks the hardness guide's trap
+  plan: 43 checks of the kind `hard`, which the owner declared hard fails (36 for the known data
+  issues, O04; 7 for the trap plan, O05). Those are the platform's own rules, so such a block does
+  predict a portal FAIL. A fact about the data blocks until it is gone; a text or record that
+  touches a contradiction or a gap blocks until the decision map has a line for it under
+  `## Known data issues`, and is then an INFO that shows the line. A trap-plan block is fixed in the
+  plan or the design.
 - **WARN**: a rule a portal review enforces looks broken. It names the rule in
-  `learnings/rule_register.json`, which cites the document and section. 105 checks are of this kind.
+  `learnings/rule_register.json`, which cites the document and section. 113 checks are of this kind.
   A warning becomes blocking only through `tools/backtest.py promote`, after the portal has
   confirmed that check twice with no false alarm.
 - **INFO**: something to look at that is not a breach by itself.
@@ -151,6 +154,20 @@ slack.slack_messages  a97750770a028d7ac60e9886290b591b  # the reply with the rev
 
 Later stages read that list: the fact ledger quotes each record, the Oracle Events check verifies
 cited ids against it, and the run readers report the first call at which each model opened it.
+
+Under `## Trap plan` it says how the task follows the hardness guide (guideline 04, owner rule O05),
+one line per field; `tools/hardness.py` reads it and every later stage holds the task to it:
+
+```text
+- pattern: Tempting status field loses to the stated rule
+- stack: Trusts wrong record + Bad rule application
+- careless path: takes the "Approved" status on the tracker tab
+- careful path: applies the covenant clause in the credit memo to the account's days past due
+- placement: the clause sits in section 4 of the memo; the status is on the first Sheets tab
+- right answer: Hold | on hold
+- careless answer: Approved
+- cascade: the account's row on the tracker; the reserve total in the email; the account named in the Slack note
+```
 
 Under `## Known data issues` it holds one line per base contradiction (B01 to B36) or data gap
 (Q1 to Q9) the task touches, saying what the task does about it:
@@ -206,6 +223,8 @@ python3 -I Task_Authoring/tools/register.py stats
 python3 -I Task_Authoring/tools/reference.py          # the allowed values and where each was read
 python3 -I Task_Authoring/tools/known_issues.py --list S2      # the known data gaps and base contradictions at a slice
 python3 -I Task_Authoring/tools/known_issues.py --validate     # the typed-out known-issues file against guideline 03
+python3 -I Task_Authoring/tools/hardness.py --mode "Bad rule application"   # the hardness guide's patterns for one failure mode
+python3 -I Task_Authoring/tools/hardness.py --validate         # guideline 04 read as the hardness guide (patterns, stacks, self-checks)
 ```
 
 ## Tests

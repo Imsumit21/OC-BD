@@ -101,6 +101,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | Before designing anything | `visibility.py reach --task <label>` · the dossier from `task_explore.py <label>` | Know what the persona can read at the slice, and what the guideline says about the assigned failure mode and characteristic |
 | Following a lead | `task_explore.py <label> --query "…" [--after] [--before] [--all]` · `universe_export/tools/search.py find "…"` | Search the task's own slice, cut at the clock, each hit marked by visibility |
 | Proving a record is reachable | `visibility.py check --task <label> <service.table> <id>` | The search ignores access; this applies guideline 10 (`yes` / `no` / `unsure`) |
+| Planning the trap | `hardness.py <label>` · `hardness.py --mode "Bad rule application"` | The hardness guide (guideline 04) for the task's failure mode: the patterns to build the trap from, the grading rule, the suggested stacks; the trap plan as written and what the design gate says of it (owner rule O05) |
 | Known data issues | `known_issues.py <label>` · `known_issues.py <label> --locate B05` · `known_issues.py --list S2` | Which of the platform's nine data gaps and base contradictions the task touches, across every file, and what the decision map says about each; where one contradiction sits in the slice |
 | Writing the SQL | `universe_export/py9-sN/_schema/schema.json` · `search.py get <table> <id>` on a neighbouring row | Real column names and types; ids and date formats copied from base rows |
 | After every SQL change | `task_inject.py <label>` | Schema, ids, chronology, threading, persona reach, a second run changing nothing |
@@ -121,7 +122,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | # | Step | Command / action | What has to hold before you move on | On failure go to |
 |---|---|---|---|---|
 | 0 | Assignment | Paste the block into `00_Assignment.md`; `/create-goal <label>` | Status `ready`; every reach warning read | Paste again, or the War Room; get the slice if `blocked` |
-| 1 | Scenario | `/create-scenario <label>`; fill in the decision map with Claude, then its horizon sketch, window sweep and design pre-check (`design_gate.py <label> --questions` into the portal chat) | The five lines of the decision map written; every relied-on record listed under `## Records` and visible to the persona (`yes`, or confirmed in the portal chat); one answer once found; every known data issue the design touches has its line under `## Known data issues`; `design_gate.py <label>` says PASS (the sketch's midpoint inside the horizon, every pre-check answer stored and read, no known data issue open) | More research; a different angle on the storyline; more real work if the horizon is short |
+| 1 | Scenario | `/create-scenario <label>`; fill in the decision map with Claude, then its trap plan, horizon sketch, window sweep and design pre-check (`design_gate.py <label> --questions` into the portal chat) | The five lines of the decision map written; the trap plan built from a guideline 04 pattern of the assigned failure mode, with two different answers, a cascade of two or more outputs and deciding facts in two or more required apps; every relied-on record listed under `## Records` and visible to the persona (`yes`, or confirmed in the portal chat); one answer once found; every known data issue the design touches has its line under `## Known data issues`; `design_gate.py <label>` says PASS (the sketch's midpoint inside the horizon, every pre-check answer stored and read, no known data issue open) | More research; a different angle on the storyline; more real work if the horizon is short |
 | 2 | Universe | `/create-injection <label>`; you run the SQL in Universe Explorer, compare `_changelog` with the preview, **Save & Next**; paste SQL and changelog on Injection SQL & Changelog | No `BLOCK`; every `WARN` fixed or understood; the preview matches what you meant | Step 1 if the design cannot be seeded |
 | 2a | Friction *(only for Error Recovery or Async Tool Calls)* | `/create-error-async <label>`; select the async tool on Async Wait Configuration if the task is Async | The fallback or wait path exists in the data; no forced error on a tool whose access denial matters | Step 1 |
 | 2b | Files *(only when the scenario needs one)* | `/create-reference-files <label>`; upload in the builder | Every fact in the file holds at the slice clock; the file does not give the answer | Drop the file |
@@ -250,6 +251,32 @@ uploads nothing.
 | `pass_screens/` | The full pass screen of each review, with the EVP code readable, uploaded on the matching Screenshot Upload step. Name each file after its review (`prompt_pass.png`) |
 | `portal_reports/` | Every report the portal returns, filed with `/task-report` |
 
+## The hardness guide (owner rule O05)
+
+The owner's hardness guide is guideline 04, "Building a Task That Passes & Failure Modes Guide",
+word for word (`references/Docs/Hardness_Guide/README.md`). `tools/hardness.py` reads it on every run:
+the named trap patterns of each of the nine failure-mode sub-types (section 2), each sub-type's
+grading rule, the ten suggested stacks (section 2b), what makes a task hard and what to avoid
+(section 3) and the four self-checks (section 4). Every task says how it follows the guide, before
+any SQL, under `## Trap plan` in the decision map: the pattern, the stack, the careless and careful
+paths, the placement, the right and careless answers, and the distinct outputs a missed trap changes
+(`register.py show qc.hardness_guide_followed`). Every later stage holds the task to that plan:
+
+| Stage | What is read | Blocks on | Warns on |
+|---|---|---|---|
+| `/create-scenario` (`design_gate.py`) | `## Trap plan`, line 3, `## Records` | No plan or an empty field; a pattern that is not the assigned sub-type's; a stack without the assigned sub-type; the same right and careless answer; a one-output cascade; deciding facts in fewer than two required apps | A placement on no non-obvious surface (a routine trap); more than three planted modes |
+| `/create-prompt-writing check` | The prompt | | The right or careless answer in the prompt; a run of words shared with the careless path, careful path or placement |
+| `/create-oe-writing check` | The Expected lines | | No Expected line names the right answer |
+| `/create-rubric-writing check` | Each row's title and weight | No weighted row names the right answer | The rows tied to the trap carry 20% of the weight or less; four or more rows grade the same value |
+| `/create-hardening` | Each run's writes and final reply | | Every run wrote the right answer and none the careless one: no model fell for the trap |
+| `/create-difficulty` | The verifier results | | The trap's row passed in every baseline run |
+
+The dossier lists the patterns of the assigned sub-type, and the prompt brief, the fact ledger and
+the gradable-facts page carry the plan and what that stage owes it. The plan is a claim about the
+records: the right answer is the one the records settle for a careful agent, and no value or
+spelling is written into it to quiet a check. Whether the trap is fair, has one answer and holds
+against a real model stays with the portal chat, `/hardness` and the baseline.
+
 ## Known data issues (hard fails)
 
 The platform keeps a file of what is wrong with the base universe, and its reviews fail a task
@@ -345,6 +372,10 @@ both quotes. Until a QM or a portal report settles them, the checks do this:
 - **Never get round a check.** A warning becomes blocking only through `backtest.py promote`,
   after the portal has confirmed it twice; a warning you believe is wrong is a reason to file the
   report that proves it, not to silence it.
+- **Build the trap from the hardness guide.** A trap that is only a stale top-level message
+  against a newer one, or that flips one weight-1 footnote, does not reach the 80% bar. The guide's
+  patterns, a non-obvious placement, a decision flip, facts across apps and a cascade of distinct
+  outputs are what does; write them in the trap plan before the SQL.
 - **Settle the known data issues in the design.** One value over a base contradiction, a Notion
   stamp, a Slack attachment, a message "by Corey" that someone else wrote: each is a hard fail
   that the design text alone shows. `known_issues.py <label>` before the SQL costs nothing; the

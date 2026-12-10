@@ -19,8 +19,9 @@ twice and has never raised a false alarm. A check can be demoted at any time, wi
 Structural checks (the file cannot work as written) block from the start and are not part of this.
 Neither are the owner's own rules (references/Docs/Owner_Rules): they block because the owner asked for them,
 whatever the portal says, and only `demote` turns one off.
-A hard check (the known data issues, owner rule O04) blocks from the start too, but it is still a claim about the
-portal: it is counted below like a rule check, so a false alarm shows here, and `demote` turns it into a warning.
+A hard check (the known data issues, owner rule O04; the hardness guide's trap plan, owner rule O05) blocks from the
+start too, but it is still a claim about the portal: it is counted below like a rule check, so a false alarm shows
+here, and `demote` turns it into a warning.
 The modes are kept in learnings/check_modes.json.
 """
 
@@ -99,6 +100,9 @@ def promote(check, learnings_dir=LEARNINGS, now=None):
     if checks[check]["kind"] == "owner":
         return False, f"{check} is the owner's own rule: it blocks already, and the portal does not judge it"
     if checks[check]["kind"] == "hard" and taskfiles.level_of(check, "hard", taskfiles.checks_registry(learnings_dir)) == "block":
+        import hardness
+        if check in hardness.HARD_CHECKS:
+            return False, f"{check} is a hardness-guide check: it blocks already (owner rule O05)"
         return False, f"{check} is a known-data-issue check: it blocks already (owner rule O04)"
     record = measure(learnings_dir)["checks"][check]
     if record["false_alarm"]:

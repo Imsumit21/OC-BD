@@ -72,6 +72,11 @@ screens prompts for AI text and guideline 07 section 4 still stands; that risk i
 - Every finding is a warning until `tools/backtest.py` has shown that check agrees with stored
   portal reports. A warning is still a reason to look. The exceptions block from the first day:
   the owner's own rules, and the known data issues (owner rule O04).
+- **The trap stays in the records** (owner rule O05, the hardness guide). The brief carries the
+  decision map's trap plan. The check warns when the prompt names the plan's right or careless
+  answer (`prompt.no_trap_hint`) and when it shares a run of words with the plan's careless path,
+  careful path or placement. One natural ask; the stacked traps sit in the data, never one prompt
+  request per trap.
 - **Known data issues.** An ask that stands on a base contradiction on record at the slice blocks
   until the decision map disposes of it (`## Known data issues`: settled by a record, lists the
   contradiction, or not touched with a reason). The prompt is never reworded to dodge the search

@@ -27,6 +27,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hardness  # noqa: E402
 import known_issues  # noqa: E402
 import oe_check  # noqa: E402
 import reference  # noqa: E402
@@ -72,7 +73,12 @@ CHECKS = {
     "rubric.handle": ("universe.github_handle_exact", "hard"),
     "rubric.ceo_address": ("universe.ceo_exact_address", "hard"),
     "rubric.name_spelling": ("universe.exact_names", "rule"),
+    # the hardness guide's trap plan (tools/hardness.py, owner rule O05)
+    "rubric.trap_row": ("rubric.catches_failure_mode", "hard"),
+    "rubric.trap_weight": ("design.upstream_cascade", "rule"),
+    "rubric.masking": ("rubric.no_masking_rows", "rule"),
 }
+TRAP_SHARE = 0.2      # below this, a run that misses only the trap keeps more than 80% of the weight (task2 lesson 16)
 NEGATIVE = re.compile(r"^(?:the )?agent(?:'s [\w ]{1,30})?\s+(?:does not|doesn'?t|do not|must not|will not|won'?t|never|makes no|takes no|sends no|"
                       r"posts no|creates no|avoids|fails to|refrains from|declines to)\b", re.I)
 NEGATIVE_TAIL = re.compile(r"\band (?:does not|doesn'?t|never|keeps [^.]{1,60}? (?:out of|off)|leaves [^.]{1,60}? (?:out|unchanged|untouched|as (?:is|found))|"
@@ -277,6 +283,49 @@ def known_issue_findings(text, task_dir, context, registry, references_dir=REFER
     return known_issues.stage_findings("rubric", placed, task_dir, CHECKS, registry, collapse=False)
 
 
+def trap_findings(rows, task_dir, registry):
+    """The rows against the trap plan (the hardness guide, owner rule O05). -> (findings, summary)
+
+    A weighted row has to name the trap's right answer (guideline 09 section 5: a criterion that can pass only if the agent
+    avoided the planted failure mode); the rows that name it, with the children under them, have to carry more than 20% of
+    the weight (guideline 04 section 2b); and no four rows re-grade the same value (section 3, artificial masking). The
+    findings carry no row position, so they stay out of the V3 QC tally, which counts row defects."""
+    right, _ = hardness.trap_values(task_dir)
+    if not right or not rows:
+        return [], {}
+    out = []
+
+    def add(check_id, message):
+        rule, kind = CHECKS[check_id]
+        out.append(taskfiles.finding(check_id, rule, taskfiles.level_of(check_id, kind, registry), message, None))
+
+    weight = lambda row: row.get("weight") if isinstance(row.get("weight"), (int, float)) else 0   # noqa: E731
+    total = sum(max(0, weight(r)) for r in rows) or 1
+    named = {i: hardness.mentions(norm(str(r.get("title") or "")), right) for i, r in enumerate(rows, 1)}
+    named = {i: v for i, v in named.items() if v}
+    weighted = sorted(i for i in named if weight(rows[i - 1]) > 0)
+    under = {i for i, r in enumerate(rows, 1) if str(_parent_of(r) or "").isdigit() and int(_parent_of(r)) in named}
+    tied = sorted(set(named) | under)
+    share = sum(max(0, weight(rows[i - 1])) for i in tied) / total
+    if not weighted:
+        add("rubric.trap_row", f"no weighted row's title names the trap's right answer ({' | '.join(right)}) from the trap plan: at least one row "
+            "has to pass only if the agent avoided the planted failure mode, worded so a hedge fails. If a row grades it in other words, "
+            f"add those words to 'right answer' in {taskfiles.DECISION_MAP}")
+    elif share <= TRAP_SHARE:
+        add("rubric.trap_weight", f"the rows that name the trap's right answer, with the children under them (rows {', '.join(map(str, tied))}), carry "
+            f"{share:.0%} of the weight: a run that misses only the trap keeps {1 - share:.0%}, above the 80% bar. Put the trap upstream so its "
+            "distinct, prompt-backed outputs carry the weight (guideline 04 section 2b); never pad rows to get there")
+    by_value = {}
+    for i in weighted:
+        for value in named[i]:
+            by_value.setdefault(value, []).append(i)
+    for value, where in by_value.items():
+        if len(where) >= 4:
+            add("rubric.masking", f"rows {', '.join(map(str, where))} all grade '{value}': four or more rows re-grading one hidden fact is artificial "
+                "masking (guideline 04 section 3). Each cascaded row grades a different output")
+    return out, {"trap_rows": tied, "trap_weight_share": round(share, 3)}
+
+
 def tally(findings, rules, count, parent_rows):
     """The V3 QC caps applied to the mechanical findings. -> dict with the rating these alone would give."""
     worst = {}
@@ -327,6 +376,7 @@ def facts(label, context, ref, task_dir, references_dir=REFERENCES):
               "- The planted failure mode (" + "; ".join(m["subtype"] for m in a["failure_modes"]) + ") needs at least one row that can pass only if the agent avoided it",
               "- Rows are affirmative; a derived fact is graded on at most two outputs; weights are 5 critical, 3 important, 1 minor, and 0 on parents", ""]
     lines += known_issues.page_lines(task_dir, context, references_dir)
+    lines += hardness.page_lines(task_dir, context, "rubric", references_dir)
     return "\n".join(lines)
 
 
@@ -352,6 +402,8 @@ def run(label, facts_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
     if summary.get("rows"):
         findings += known_issue_findings(text, task_dir, context, taskfiles.checks_registry(learnings_dir), references_dir)
     rows, _ = load_rows(text)
+    trap, summary["trap"] = trap_findings(rows, task_dir, taskfiles.checks_registry(learnings_dir))
+    findings += trap
     if rows and not (exports / f"{sha[:12]}.json").exists():
         write_json_atomic(exports / f"{sha[:12]}.json", rows)                      # this export, to compare the next one with
     rules = {r["id"]: r for r in register.load(Path(learnings_dir) / "rule_register.json")["rules"]}
@@ -365,6 +417,9 @@ def run(label, facts_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
              f"V3 QC caps applied to the findings below only: {t['major_rows']} row(s) with a Major-class finding, {t['moderate_rows']} Moderate "
              f"(allowed {t['moderate_allowed']}), {t['minor_rows']} Minor (allowed {t['minor_allowed']}), {t['rows_with_an_issue_on_a_parent']} on a parent "
              f"(zero tolerance) → **{t['rating_from_these_findings']}**. A clean tally is not a pass: fairness, grounding and the failure-mode row are not checked here.", "",
+             (f"Trap plan: rows {', '.join(map(str, summary['trap']['trap_rows'])) or 'none'} name the right answer or sit under one that does, "
+              f"{summary['trap']['trap_weight_share']:.0%} of the weight (more than 20% is needed for a missed trap alone to pull a run under 80%)."
+              if summary.get("trap") else f"Trap plan: no right answer in {taskfiles.DECISION_MAP}, so the failure-mode row could not be found."), "",
              "```text", taskfiles.render("RUBRIC", result, limit=300), "```", "", "Nothing above is a suggested wording.", ""]
     write_text_atomic(task_dir / REPORT, "\n".join(lines))
     return result

@@ -106,12 +106,13 @@ class Seeded(unittest.TestCase):
                 self.assertEqual(rule["source"]["doc"], "Docs/Owner_Rules/OWNER_RULES.md", rule["id"])
                 self.assertEqual(rule["severity"], "unstated", rule["id"])
         self.assertEqual(set(origins), {"py9-guideline", "py9-review-skill", "prior-project", "owner"})
-        self.assertEqual(origins["owner"], 4)                 # O01 to O04
+        self.assertEqual(origins["owner"], 5)                 # O01 to O05
         # 230 seeded + universe.docs_sheets_follow_drive_sharing (2026-12-09) + rubric.title_carries_accepted_answers
         # and rubric.accepts_every_alias (2026-12-10, from the /rubric reports of task2_6b173b2bf5fb21347a0be66d)
         # + four from guideline 03 section 5 that the known-data-issue checks needed (2026-12-10): universe.github_handle_exact,
         # universe.ceo_exact_address, universe.s5_cto_mailboxes and universe.empty_mailbox_not_error
-        self.assertEqual(origins["py9-guideline"], 237)
+        # + design.trap_from_playbook and design.upstream_cascade, the hardness guide's checks (2026-12-11, owner rule O05)
+        self.assertEqual(origins["py9-guideline"], 239)
         text = (REFERENCES / "Docs/Prior_Pipeline/LESSONS.md").read_text(encoding="utf-8")
         self.assertIn("PY-9 wins every disagreement", text)
         for dropped in ("L43", "L49", "L86"):                 # weight by kind of work, redundant existence row, hours

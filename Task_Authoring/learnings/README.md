@@ -37,7 +37,10 @@ The `fields` block at the top of the file describes every field. Three things to
   for the platform's known data issues (guideline 03 sections 5 and 5b, and the typed-out
   `references/Docs/Known_Data_Issues/Known_Data_Issues.md`) are all scored `fail` on the owner's
   word (owner rule O04, `qc.known_issues_hard_fail`), and their checks have the kind `hard`: they
-  block from the first day, still predict the portal, and stay in the backtest.
+  block from the first day, still predict the portal, and stay in the backtest. The hardness guide's
+  trap-plan checks have the same kind (owner rule O05, `qc.hardness_guide_followed`); the rules they
+  enforce (`design.trap_from_playbook`, `design.decision_flip`, `design.upstream_cascade`,
+  `design.cross_service`, `rubric.catches_failure_mode`) are scored `fail` on the owner's word.
 
 Promoting a candidate: when a finding in `candidate_rules.jsonl` is a real rule, add it to `rules`
 by hand with `"source": {"report": "<stored report path>", "excerpt": "<the finding's words>"}` and

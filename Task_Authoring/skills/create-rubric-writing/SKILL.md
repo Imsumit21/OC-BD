@@ -69,6 +69,16 @@ the builder; `09_Rubrics.json` is always the builder's View Rubrics JSON export,
   check flags them; tell the user about the conflict rather than hiding it.
 - **No em dashes.** The owner's own rule (`register.py show qc.no_em_dash`): no `—` in any title, justification or evidence note. The check blocks on
   one and quotes the words around it; the user rewrites the row in the builder and exports again. The en dash is not an em dash.
+- **The trap's row and its weight** (owner rule O05, the hardness guide). The gradable-facts page
+  carries the decision map's trap plan and the assigned sub-type's grading rule from guideline 04
+  (for Bad rule application: word the row so a hedge fails, "classifies Account X as Hold", not
+  satisfied by "either Cut or Hold"). The check **blocks** when no weighted row's title names the
+  plan's right answer (`rubric.catches_failure_mode`); it warns when the rows naming it, with the
+  children under them, carry 20% of the weight or less (a run that misses only the trap would still
+  clear the 80% bar) and when four or more rows grade the same value (artificial masking). Each
+  output in the plan's cascade gets its own distinct row; never pad rows to move the numbers. If a
+  row grades the right answer in other words, add those words to `right answer` in the plan only
+  when a grader would accept them as the same answer.
 - **Known data issues block** (owner rule O04). "Never write a single-value rubric over an
   unsettled base conflict unless settled by a superseding authoritative record or graded as
   Fails to list contradiction" is the platform's own sentence. A title that touches a

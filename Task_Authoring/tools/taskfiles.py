@@ -14,9 +14,10 @@ Finding levels come from learnings/check_modes.json (see checks_registry below):
              from the first day: they are facts about the file, not guesses about the portal.
   rule checks predict what a portal review will say. They start as warnings and block only after a backtest
              against stored portal reports (tools/backtest.py).
-  hard checks are rule checks for the platform's known data issues (tools/known_issues.py). The owner declared
-             those hard fails (owner rule O04), so they block from the first day. They stay a prediction about
-             the portal and stay in the backtest, so a false alarm shows and `backtest.py demote` can turn one off.
+  hard checks are rule checks for the platform's known data issues (tools/known_issues.py, owner rule O04) and
+             for the hardness guide's trap plan (tools/hardness.py, owner rule O05). The owner declared those hard
+             fails, so they block from the first day. They stay a prediction about the portal and stay in the
+             backtest, so a false alarm shows and `backtest.py demote` can turn one off.
 """
 
 import json
@@ -116,7 +117,8 @@ def level_of(check, kind, registry):
     owner       a rule the task owner set (references/Docs/Owner_Rules): blocks, because the owner asked for it,
                 and says nothing about what the portal will do
     hard        a rule a portal review enforces that the owner declared a hard fail (owner rule O04: the known
-                data issues): blocks from the first day, and is still a prediction about the portal"""
+                data issues; owner rule O05: the hardness guide's trap plan): blocks from the first day, and is
+                still a prediction about the portal"""
     entry = registry["checks"].get(check) or {}
     mode = entry.get("mode") or ("block" if kind in ("structural", "owner", "hard") else "warn")
     return "block" if mode == "block" else "warn"

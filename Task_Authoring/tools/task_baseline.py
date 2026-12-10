@@ -34,6 +34,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import hardness  # noqa: E402
 import reference  # noqa: E402
 import register  # noqa: E402
 import rubric_check  # noqa: E402
@@ -54,6 +55,7 @@ CHECKS = {
     "baseline.all_fail_block": ("baseline.no_unreachable_block", "rule"),
     "baseline.always_pass_weight": ("baseline.estimate_on_forced_rubric", "rule"),
     "baseline.em_dash": (taskfiles.EM_DASH_RULE, "owner"),
+    "baseline.trap_row_caught": ("baseline.failure_mode_failed", "rule"),   # the hardness guide's trap plan (owner rule O05)
 }
 RX_RUN = re.compile(r"^\s*Run\s*#?\s*(\d+)\s*$", re.I)
 RX_ROW = re.compile(r"^(.*?)\t\s*(Pass|Fail)(?:ed)?\s*(?:\t(.*))?$", re.I)
@@ -199,6 +201,15 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
             if stats["all_fail_weight"] > 0.2:
                 add("baseline.all_fail_block", f"rows that failed every run carry {stats['all_fail_weight']:.0%} of the weight. If one record no run reached decides them, "
                     "that is one cause, not many: see which decision-map record every run missed", info=True)
+            right, _ = hardness.trap_values(task_dir)
+            aimed = [i for i, r in enumerate(rows, 1) if (r.get("weight") or 0) > 0 and hardness.mentions(norm(str(r.get("title") or "")), right)]
+            stats["trap_rows"] = {i: sum(1 for r in stats["runs"] if not r["results"][i]) for i in aimed}
+            if aimed and not any(stats["trap_rows"].values()):
+                add("baseline.trap_row_caught", f"the row(s) aimed at the planted failure mode (rows {', '.join(map(str, aimed))}, naming the trap plan's right "
+                    "answer) passed in every run: the trap caught no failure in the baseline. QC asks that the failure-mode row actually failed")
+            elif aimed:
+                add("baseline.trap_row_caught", "the trap's row(s) failed in " + ", ".join(f"row {i}: {n} of {len(stats['runs'])} runs" for i, n in stats["trap_rows"].items()),
+                    info=True)
             if stats["always_pass_weight"] > 0.6:
                 add("baseline.always_pass_weight", f"rows every run passed carry {stats['always_pass_weight']:.0%} of the weight; the average cannot fall far below that", info=True)
     rules = {r["id"]: r for r in register.load(Path(learnings_dir) / "rule_register.json")["rules"]}

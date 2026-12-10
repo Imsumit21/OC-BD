@@ -141,10 +141,23 @@ from the start; there are 39. A check of one of the owner's own rules also block
 because the owner asked for it and the portal has no say in it; there are 6, all for the em-dash
 rule. A check for one of the platform's known data issues blocks from the start too (kind `hard`,
 36 of them, added 2026-12-10): the owner declared those hard fails (O04), the rules are the
-platform's own, and each stays in the backtest so a false alarm shows. Every other check, 105 of
-them, is a warning until the portal has
+platform's own, and each stays in the backtest so a false alarm shows. So do 7 checks of the
+hardness guide's trap plan (kind `hard`, added 2026-12-11, owner rule O05). Every other check, 113
+of them, is a warning until the portal has
 confirmed it twice with no false alarm on the same bytes; `tools/backtest.py promote` is the only way
 to change that, and the modes are kept in `learnings/check_modes.json`.
+
+The hardness guide (added 2026-12-11). The owner's hardness guide is guideline 04 word for word
+(`references/Docs/Hardness_Guide/README.md` records the comparison of its ten screenshots), so
+`tools/hardness.py` reads guideline 04 on every run: 47 named trap patterns across the nine
+sub-types, each sub-type's grading rule, the ten suggested stacks, section 3's do and avoid lists
+and section 4's self-checks; `--validate` says what it read. A task writes `## Trap plan` in the
+decision map before any SQL (pattern, stack, careless and careful path, placement, right and
+careless answer, cascade). The design gate checks the plan; the prompt, Oracle Events and rubric
+checks and the pre-check and baseline readers hold the task to its two answers (owner rule O05).
+Unproven: no portal report has yet scored a task built this way, the rubric's 20% weight line
+comes from task2 lesson 16, not a document, and the run readers' fell/avoided reading is a
+substring match on the plan's spellings, so `both` and `neither` are read by hand.
 
 Known data issues (added 2026-12-10). The platform's known-base-issues file (nine data gaps, 36
 base contradictions by slice) is typed out in `references/Docs/Known_Data_Issues/` and read by
