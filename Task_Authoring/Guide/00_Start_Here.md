@@ -169,7 +169,7 @@ rule O02, §10), and `check` checks what was written.
 | 7 | `/create-humantime` | **Type the buckets in `05_Human_Time.md` (or `draft`)** | (the same check record) | `/oe` |
 | 8 | `/create-rubric-writing` → **write or `draft`** → `/create-rubric-writing check` | **Write the criteria (or type the draft); paste `09_Rubrics.json`** | `09_Gradable_Facts.md`, `09_Rubric_Check.md` | `/rubric` |
 | 9 | *platform*: verifier on the 4 rollouts | Paste the screen into `10_Verifier_Results.md` | | |
-| 10 | `/create-allfail` | Rate each all-fail row in `11_AllFail_Audit.md` | `11_AllFail_Sheet.md` | |
+| 10 | `/create-allfail` | Run the verifier; fix any invalid row | `11_AllFail_Sheet.md`; drafts `11_AllFail_Audit.md` (O03) | |
 | 11 | `/create-difficulty` | Confirm the difficulty check | `10_Baseline_Analysis.md` | |
 | 12 | `/task-status`, then `/task-archive` | Submit | a section in `learnings/LEARNINGS.md` | |
 

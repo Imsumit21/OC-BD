@@ -97,7 +97,7 @@ commands are in `Guide/Manual_Commands.md`.
 | 7 | `/create-humantime <label>` | `oe_check.py --time` | The bucket arithmetic for `05_Human_Time.md` | `/oe` |
 | 8 | `/create-rubric-writing <label>` | `rubric_check.py --facts` | The gradable facts the Oracle Events commit the rubric to | |
 | 8c | `/create-rubric-writing <label> check` | `rubric_check.py` | Checks the `09_Rubrics.json` export | `/rubric` |
-| 10 | `/create-allfail <label>` | `task_baseline.py` | The all-fail sheet: every row that failed all four runs, with the verifier's words | |
+| 10 | `/create-allfail <label>` | `task_baseline.py` | The all-fail sheet (every row that failed all four runs, with the verifier's words); and it drafts the justifications in `11_AllFail_Audit.md` (O03) | |
 | 11 | `/create-difficulty <label>` | `task_baseline.py` | Reward per run, the average, pass@1 | |
 | any | `/task-report <file>` | `task_report.py` | Files a portal report; run after every round | |
 | any | `/task-status <label>` | `gate.py`, `backtest.py` | Which passes still stand, and the next step | |

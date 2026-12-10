@@ -9587,6 +9587,31 @@
    "examples": [],
    "origin": "prior-project",
    "confirmed_in_py9": false
+  },
+  {
+   "id": "qc.allfail_drafting",
+   "stage": "qc",
+   "statement": "11_AllFail_Audit.md is drafted by the pipeline, openly and disclosed, in the structure and length the earlier project used: an intro line with the counts, one block per valid all-fail (the criterion title and one 200 to 1400 character paragraph whose first sentence names the figure), and a not-justified line per invalid row; plain text, no markdown.",
+   "source": {
+    "doc": "Docs/Owner_Rules/OWNER_RULES.md",
+    "section": "O03 · baseline · All-fail justifications drafted by the pipeline",
+    "quote": "you have to write all fail justifications"
+   },
+   "wording": "reconstructed",
+   "severity": "unstated",
+   "program_checkable": "no",
+   "check_note": "A workspace policy, not a prediction about the portal. The field is not screened for AI text; the portal QC still scores the justification for being factual and relevant (baseline.all_fail_justification_factual), and an invalid row is fixed, not justified (baseline.invalid_all_fails).",
+   "mechanised": null,
+   "first_seen": null,
+   "last_seen": null,
+   "hits": 0,
+   "examples": [],
+   "keywords": [
+    "all-fail justifications",
+    "disclosed drafting",
+    "throughput"
+   ],
+   "origin": "owner"
   }
  ]
 }

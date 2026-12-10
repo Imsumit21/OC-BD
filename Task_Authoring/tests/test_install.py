@@ -102,7 +102,7 @@ class RealSkills(unittest.TestCase):
         "create-oe-writing": ("oe_check.py", r"Draft openly or not at all"),
         "create-humantime": ("oe_check.py", r"Draft openly or not at all"),
         "create-rubric-writing": ("rubric_check.py", r"Draft openly or not at all"),
-        "create-allfail": ("task_baseline.py", r"do not write the entry"),
+        "create-allfail": ("task_baseline.py", r"Draft openly or not at all"),
         "create-difficulty": ("task_baseline.py", r"Never delete valid rows"),
         "task-report": ("task_report.py", r"A report's findings on the prompt"),
         "task-status": ("gate.py", r"it writes nothing"),

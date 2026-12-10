@@ -194,7 +194,7 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
                        and clean_title(rows[i - 1].get("title") or "")[:40] not in clean_title(audit)]
             if missing:
                 add("baseline.all_fail_not_audited", f"{len(missing)} row(s) failed every run and have no entry in {AUDIT}: rows {', '.join(map(str, missing[:20]))}. "
-                    "Each needs its number and why it is valid, or a fix")
+                    "/create-allfail drafts a block (the criterion title and why it is valid) or a 'Not justified:' line for each")
             if stats["all_fail_weight"] > 0.2:
                 add("baseline.all_fail_block", f"rows that failed every run carry {stats['all_fail_weight']:.0%} of the weight. If one record no run reached decides them, "
                     "that is one cause, not many: see which decision-map record every run missed", info=True)
@@ -218,7 +218,8 @@ def run(label, tasks_dir=TASKS, universe_root=UNIVERSE, references_dir=REFERENCE
                  f"The {len(stats['all_fail'])} row(s) that failed in every finished run, with what the verifier said each time. For each, guideline 09 section 8 asks: "
                  "is the row self-contained, atomic, affirmative and grounded in what the persona can see; does it accept valid phrasing and valid alternatives; "
                  "is it truly required by the prompt; and, where errors or async waits were configured, did they fire and does the fallback exist. "
-                 f"A row that fails one of these is fixed, not justified. Your entries go in `{AUDIT}`.", ""]
+                 f"A row that fails one of these is fixed, not justified. /create-allfail drafts the justifications for the valid rows "
+                 f"into `{AUDIT}` and names each invalid row not justified.", ""]
         for i in stats["all_fail"]:
             row = rows[i - 1]
             parent = stats["parents"].get(i)

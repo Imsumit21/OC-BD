@@ -217,8 +217,11 @@ python3 -I $T/task_baseline.py <label>           # writes Working_Files/11_AllFa
 python3 -I $T/runs.py Task_Authoring/tasks/<label>/07_Baseline_Trajectories/<file>.json --calls
 ```
 
-You write one entry per all-fail row in `11_AllFail_Audit.md` (the row number and why it is valid,
-or what was fixed). Run the tool again until no row is listed as unaudited.
+`/create-allfail` drafts `11_AllFail_Audit.md` from the sheet and the runs (owner rule O03): an
+intro line with the counts, one block per valid all-fail (the criterion title copied from
+`09_Rubrics.json` and one paragraph, 200 to 1400 characters, first sentence naming the figure), and
+a `Not justified:` line per invalid row. Plain text, no markdown. Run the tool again until no row is
+listed as unaudited; an invalid row is fixed, not justified.
 
 ## 11 · Difficulty · `/create-difficulty`
 

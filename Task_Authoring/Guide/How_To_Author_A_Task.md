@@ -60,7 +60,7 @@ flowchart TD
   RC --> ER{{"/rubric"}}
   ER -->|FAIL| HR
   ER --> V["PLATFORM · verifier on the 4 rollouts<br/>(all must have finished)"]
-  V --> AF["/create-allfail → 11 all-fail sheet"]
+  V --> AF["/create-allfail → sheet + drafted justifications"]
   AF -->|"invalid all-fail"| HR
   AF --> D["/create-difficulty<br/>average ≤ 80% · pass@1 ≤ 26%"]
   D -->|"a band fails"| H2["/create-hardening on the baseline runs"]
@@ -91,7 +91,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | **Oracle Events** (`08_Oracle_Events.md`) | **You, typed, or the `draft` form (O02)** | `/create-oe-writing` gives a verified fact ledger, `draft` writes the file openly, `check` reports defects |
 | **Time buckets** (`05_Human_Time.md` and the `Time:` lines) | **You, typed, or the `draft` form (O02)** | `/create-humantime` writes them on `draft`, does the arithmetic and reports it; it never tunes a bucket |
 | **Rubric criteria** (`09_Rubrics.json`) | **You, in the Criteria Builder, or typed from the `draft` form (O02)** | `/create-rubric-writing` lists the gradable facts, `draft` writes the rows, `check` reports defects row by row |
-| All-fail ratings (`11_AllFail_Audit.md`) | **You** | `/create-allfail` lays out the evidence for each row |
+| **All-fail justifications** (`11_AllFail_Audit.md`) | **`/create-allfail`, drafted (O03)** | `/create-allfail` judges each all-fail row and drafts the justifications; you run the verifier and fix any invalid row |
 | Run analysis, difficulty numbers, the status of every review | **The pipeline** | `/create-hardening`, `/create-difficulty`, `/task-status` |
 
 ## Toolbox — what to run when
@@ -144,7 +144,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | 8g | Certify and attest | `stage_gate.py <label> rubric --paste`; `stage_evidence.py <label> rubric make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/rubric.md` and the attestation is current | Step 8w |
 | 8e | Eval | `/rubric` | PASS or NON-FAIL; pass screen saved | Step 8w |
 | 9 | Verifier | Platform: confirm all 4 rollouts finished with no errors, run Run Verifiers — Baseline once; save the run files in `07_Baseline_Trajectories/`, paste the results into `10_Verifier_Results.md` | All 4 completed | Re-run an errored rollout |
-| 10 | All-fails | `/create-allfail <label>`; rate each row on Rate All-Fail Rubrics — BASELINE and in `11_AllFail_Audit.md` | Every all-fail row audited; fewer than 2 invalid (aim for none) | Step 8w for a broken row, then `/rubric` and the verifier again |
+| 10 | All-fails | `/create-allfail <label>` drafts `11_AllFail_Audit.md`; you enter the justifications on Rate All-Fail Rubrics — BASELINE and fix any invalid row | Every all-fail row has a block or a not-justified line; fewer than 2 invalid (aim for none) | Step 8w for a broken row, then `/rubric` and the verifier again |
 | 11 | Difficulty | `/create-difficulty <label>`; compare with Baseline Difficulty Statistics | 4 completed rollouts; average weighted reward ≤ 80%; pass@1 ≤ 26%; one layer of dependencies; the failure-mode row caught failures | Fix unfair rows first; if still too easy, `/create-hardening` on the baseline runs, then step 1 |
 | 12 | Submit | `/task-status <label>`; run the guideline 11 section 7 checklist; submit; `/task-archive <label>` | `ready to submit`: every review passes on the current files, every pass screen is saved, the numbers are inside the bar | The step the status names |
 
@@ -245,7 +245,7 @@ uploads nothing.
 | `05_Human_Time.md` | Human Time (OE Buckets): the work blocks and the low and high totals |
 | `09_Rubrics.json` | Comes **from** the builder: copy View Rubrics JSON into this file, unchanged, and give the same JSON to `/rubric` |
 | `07_Baseline_Trajectories/`, `10_Verifier_Results.md` | Downloaded and copied from the baseline runs and Run Verifiers — Baseline |
-| `11_AllFail_Audit.md` | Your ratings for Rate All-Fail Rubrics — BASELINE |
+| `11_AllFail_Audit.md` | Drafted by `/create-allfail`; the justifications you enter on Rate All-Fail Rubrics — BASELINE |
 | `pass_screens/` | The full pass screen of each review, with the EVP code readable, uploaded on the matching Screenshot Upload step. Name each file after its review (`prompt_pass.png`) |
 | `portal_reports/` | Every report the portal returns, filed with `/task-report` |
 

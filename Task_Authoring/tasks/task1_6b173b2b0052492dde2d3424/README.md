@@ -13,5 +13,6 @@ the ones that go into the task builder; `Working_Files/` holds what the pipeline
 | `06_PreCheck_Trajectories/`, `07_Baseline_Trajectories/` | Downloaded run files | You (download) |
 | `08_Oracle_Events.md` | Oracle Events | **You, by hand, or the `draft` form (O02)** |
 | `09_Rubrics.json` | Rubrics, copied from View Rubrics JSON | **You, by hand, or typed from the `draft` form (O02)** |
-| `10_Verifier_Results.md`, `11_AllFail_Audit.md` | Verifier output and the all-fail audit | You (paste); pipeline analyses |
+| `10_Verifier_Results.md` | Verifier output | You (paste); pipeline analyses |
+| `11_AllFail_Audit.md` | The all-fail justifications | **`/create-allfail`, drafted (O03)** |
 | `portal_reports/`, `pass_screens/` | Eval Portal reports and pass screens | You (save) |

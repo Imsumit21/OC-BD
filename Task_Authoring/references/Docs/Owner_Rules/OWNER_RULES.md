@@ -53,3 +53,29 @@ Said on 2026-12-09:
 - Not covered: the task builder's mechanics. The Oracle Events field still blocks pasting and the
   Criteria Builder still expects typed rows, so a drafted file is retyped there by the
   contributor.
+
+### O03 · baseline · All-fail justifications drafted by the pipeline
+
+Said on 2026-12-10:
+
+> after the rubric step, whenever the user gives you the verifier's result, you have to write all fail justifications, like creating all fail skills used to write in the earlier OC repo. Adopt that change, and the structuring of the justification and length should be the same, without mds, obviously
+
+- Rule: once the verifier screen is pasted, `/create-allfail` judges each row that failed every
+  finished rollout and drafts `11_AllFail_Audit.md`, openly and disclosed. It is no longer the
+  contributor who writes the entries. The structure and length are the earlier project's: an intro
+  line with the counts, then one block per valid all-fail (the criterion title copied from
+  `09_Rubrics.json` and one paragraph of 200 to 1400 characters whose first sentence is at most 220
+  characters and names the expected figure), and a `Not justified:` line per invalid row. Plain
+  text, no markdown.
+- Why it is safe here, unlike a drafted prompt: the all-fail justification is not screened for AI
+  text (guideline 12 names the prompt, Oracle Events and rubrics, not this field). So there is no
+  detector risk to accept.
+- What stays in force: the portal still QC-scores the justification. A valid all-fail with an
+  unfactual or irrelevant justification is a non-fail (`baseline.all_fail_justification_factual`),
+  so every clause is grounded in the run files, never invented. An invalid, unreachable or
+  judge-error row is named `Not justified:` and fixed, never justified
+  (`baseline.all_fail_list_from_statistics`, `baseline.invalid_all_fails`); two or more invalid
+  rows fail the task. Claude never justifies an invalid row to reach a count of zero, and never
+  recommends deleting a valid row to move the numbers.
+- Not covered: the rest of O01. The no-em-dash rule still blocks `11_AllFail_Audit.md`, drafted or
+  hand-written.
