@@ -1,0 +1,15 @@
+{"t" : "gsheets.sheets_sheets", "rows" : 7995, "row_bytes" : 1032744256, "max_row" : 85164561}
+{"t" : "gsheets.sheets_spreadsheets", "rows" : 1532, "row_bytes" : 592143, "max_row" : 623}
+{"t" : "linear._universe_scalars", "rows" : 3, "row_bytes" : 123, "max_row" : 42}
+{"t" : "linear.linear_attachments", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_comments", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_cycles", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_documents", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_issue_labels", "rows" : 20, "row_bytes" : 3736, "max_row" : 195}
+{"t" : "linear.linear_issue_relations", "rows" : 113, "row_bytes" : 21461, "max_row" : 192}
+{"t" : "linear.linear_issues", "rows" : 4083, "row_bytes" : 4151595, "max_row" : 9164}
+{"t" : "linear.linear_pending_uploads", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_project_members", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "linear.linear_project_statuses", "rows" : 6, "row_bytes" : 488, "max_row" : 84}
+{"t" : "linear.linear_project_teams", "rows" : 64, "row_bytes" : 8832, "max_row" : 138}
+{"t" : "linear.linear_projects", "rows" : 41, "row_bytes" : 21684, "max_row" : 554}

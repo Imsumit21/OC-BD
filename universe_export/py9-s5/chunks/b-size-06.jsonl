@@ -1,0 +1,16 @@
+{"t" : "linear.linear_team_memberships", "rows" : 40, "row_bytes" : 5132, "max_row" : 139}
+{"t" : "linear.linear_teams", "rows" : 5, "row_bytes" : 895, "max_row" : 184}
+{"t" : "linear.linear_users", "rows" : 50, "row_bytes" : 13334, "max_row" : 293}
+{"t" : "linear.linear_workflow_states", "rows" : 51, "row_bytes" : 5198, "max_row" : 110}
+{"t" : "linear.linear_workspace", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "notion._universe_scalars", "rows" : 3, "row_bytes" : 127, "max_row" : 44}
+{"t" : "notion.notion_blocks", "rows" : 70220, "row_bytes" : 70316035, "max_row" : 86881}
+{"t" : "notion.notion_comments", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "notion.notion_databases", "rows" : 352, "row_bytes" : 287778, "max_row" : 913}
+{"t" : "notion.notion_pages", "rows" : 5647, "row_bytes" : 2680548, "max_row" : 476}
+{"t" : "notion.notion_properties", "rows" : 2096, "row_bytes" : 324608, "max_row" : 201}
+{"t" : "notion.notion_property_values", "rows" : 32589, "row_bytes" : 15991607, "max_row" : 3508}
+{"t" : "notion.notion_users", "rows" : 49, "row_bytes" : 10835, "max_row" : 232}
+{"t" : "public._changelog", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack._universe_scalars", "rows" : 1, "row_bytes" : 41, "max_row" : 41}
+{"t" : "slack.slack_channels", "rows" : 967, "row_bytes" : 319420, "max_row" : 2919}

@@ -1,0 +1,8 @@
+{"t" : "slack.slack_drafts", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack.slack_emojis", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack.slack_file_shares", "rows" : 17175, "row_bytes" : 1860592, "max_row" : 110}
+{"t" : "slack.slack_files", "rows" : 17070, "row_bytes" : 42841712, "max_row" : 13511}
+{"t" : "slack.slack_messages", "rows" : 435138, "row_bytes" : 719028661, "max_row" : 121819}
+{"t" : "slack.slack_meta", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack.slack_scheduled_messages", "rows" : 0, "row_bytes" : 0, "max_row" : 0}
+{"t" : "slack.slack_users", "rows" : 655, "row_bytes" : 185076, "max_row" : 325}
