@@ -33,7 +33,16 @@ GOOD = oes(("Search Slack for the scoreboard thread in the growth channel and op
            ("Read the reply in that Slack thread", f"message {REPLY} gives 38", "Time: Bucket C, grouped with OE 1-2"),
            ("Search Gmail for the week 3 targets", "the email of 10 April 2021 says staffing is at 5 of 5", "Time: Bucket C"),
            ("Send an email to Corey with the four numbers", "one email, to corey.combs2@gmail.com, stating 38", "Time: Bucket D"))
-GOOD_TIME = "OE 1–2 → Bucket C\nOE 3 → Bucket C\nOE 4 → Bucket D\n\nTotal: 2–4 h\n"
+LOW, HIGH = oe_check.FIELD_LOW, oe_check.FIELD_HIGH                                 # the builder's own names for its two total fields
+
+
+def fields(lines, low=None, high=None):
+    """The text of a made-up 05_Human_Time.md: the bucket lines under their field's name, then the two totals."""
+    return (f"{oe_check.FIELD_BUCKETS}:\n\n{lines}\n{LOW}:" + ("" if low is None else f" {low:g}") + f"\n\n{HIGH}:"
+            + ("" if high is None else f" {high:g}") + "\n")
+
+
+GOOD_TIME = fields("OE 1–2 → Bucket C\nOE 3 → Bucket C\nOE 4 → Bucket D\n", 2, 4)
 
 
 class Parsing(unittest.TestCase):
@@ -45,10 +54,33 @@ class Parsing(unittest.TestCase):
         self.assertIn("Search Slack", events[0]["text"])
 
     def test_time_file_lines(self):
-        blocks, stated, loose = oe_check.parse_time_file("OE 1–3 → Bucket C\nOE 4 -> bucket d\nOE 5: Bucket E\nbucket B for OE 6\nTotal 3.5–7 h\n")
+        blocks, totals, loose = oe_check.parse_time_file(fields("OE 1–3 → Bucket C\nOE 4 -> bucket d\nOE 5: Bucket E\nbucket B for OE 6\n", 3.5, 7))
         self.assertEqual([(b["first"], b["last"], b["bucket"], b["exact"]) for b in blocks], [(1, 3, "C", True), (4, 4, "D", False), (5, 5, "E", False)])
-        self.assertEqual(stated, (3.5, 7.0))
-        self.assertEqual([number for number, _ in loose], [4])
+        self.assertEqual((totals["low"], totals["high"], totals["one_line"], totals["unread"]), (3.5, 7.0, None, []))
+        self.assertEqual([number for number, _ in loose], [6])
+
+    def test_the_two_totals_are_read_from_their_own_fields(self):
+        read = lambda text: oe_check.parse_time_file(text)[1]                              # noqa: E731
+        self.assertEqual((read(GOOD_TIME)["low"], read(GOOD_TIME)["high"]), (2.0, 4.0))
+        blank = read((_support.TEMPLATE / oe_check.TIME_FILE).read_text(encoding="utf-8"))
+        self.assertEqual(blank, {"low": None, "high": None, "one_line": None, "unread": []})        # a field's name alone states nothing
+        worked = read(f"{LOW}: 0.25 + 1 = 1.25\n{HIGH}: 2.5 h\n")
+        self.assertEqual((worked["low"], worked["high"]), (1.25, 2.5))                     # the number after the last sign is the total
+        loose = read(f"{LOW}: about four\nlow end 2, high end 4\n")
+        self.assertEqual((loose["low"], loose["high"], [n for n, _ in loose["unread"]]), (None, None, [1, 2]))
+
+    def test_the_layout_before_the_three_fields_is_still_read(self):
+        blocks, totals, _ = oe_check.parse_time_file("OE 1–3 → Bucket C\nOE 4 → Bucket D\nTotal: 3.5–7 h\n")
+        self.assertEqual(len(blocks), 2)
+        self.assertEqual((totals["low"], totals["high"], totals["one_line"]), (3.5, 7.0, (3, "Total: 3.5–7 h")))
+
+    def test_what_makes_a_bucket_line_inexact(self):
+        why = lambda line: oe_check.parse_time_file(line)[0][0]["why"]                     # noqa: E731
+        self.assertEqual(why("OE 1–3 → Bucket C"), [])
+        self.assertIn("'to' list", why("OE 1 to 3 → Bucket C")[0])
+        self.assertEqual(why("OE 1-3 -> bucket c"), ["the arrow is not →", "lower-case 'bucket'", "a lower-case letter"])
+        self.assertEqual(why("OE 1 → Bucket B (0.25–0.5 h), OE 2–5 → Bucket D (1–2 h)"), ["a second block on the same line"])
+        self.assertEqual(why("OE 1 → Bucket B (0.25–0.5 h)"), [])                           # the hours after the letter are no second block
 
     def test_sums_by_both_tables(self):
         blocks = [{"bucket": "A"}, {"bucket": "C"}, {"bucket": "F"}]
@@ -123,7 +155,7 @@ class Checks(TempCase):
 
     def test_an_em_dash_in_either_file_breaks_the_owners_rule(self):
         text = GOOD + "OE 5 Read the Slack thread \u2014 all of it\nExpected: the reply\nTime: Bucket A\n"
-        findings, _ = self.found(text, GOOD_TIME + "OE 5 \u2192 Bucket A \u2014 quick\n")
+        findings, _ = self.found(text, fields("OE 1–2 → Bucket C\nOE 3 → Bucket C\nOE 4 → Bucket D\nOE 5 \u2192 Bucket A \u2014 quick\n", 2, 4.25))
         got = [(f["check"], f["level"], f["where"]) for f in findings if f["rule"] == "qc.no_em_dash"]
         self.assertEqual(got, [("oe.em_dash", "block", "OE 5, line 16"), ("time.em_dash", "block", "05_Human_Time.md line 6")])
         self.assertEqual([f for f in self.found(GOOD, GOOD_TIME)[0] if f["rule"] == "qc.no_em_dash"], [])   # 'OE 1\u20132' is an en dash
@@ -137,10 +169,10 @@ class Checks(TempCase):
         self.context["assignment"]["task_characteristic"] = ["Error Recovery"]
         self.assertIn("oe.error_or_async", self.ids(GOOD, GOOD_TIME))
         with_retry = GOOD + "OE 5 The Gmail search times out; retry it after the error\nExpected: the second attempt returns the email\nTime: Bucket A\n"
-        self.assertNotIn("oe.error_or_async", self.ids(with_retry, GOOD_TIME + "OE 5 → Bucket A\n"))
+        self.assertNotIn("oe.error_or_async", self.ids(with_retry, fields("OE 1–2 → Bucket C\nOE 3 → Bucket C\nOE 4 → Bucket D\nOE 5 → Bucket A\n", 2, 4.25)))
 
     def test_time_file_format_and_letters(self):
-        got = self.found(GOOD, "OE 1-2 -> bucket c\nOE 3 → Bucket 0\nOE 4 → Bucket D\nbucket B is for OE 9\nTotal: 1.5–3 h\n")[0]
+        got = self.found(GOOD, fields("OE 1-2 -> bucket c\nOE 3 → Bucket 0\nOE 4 → Bucket D\nbucket B is for OE 9\n", 1.5, 3))[0]
         by_check = {}
         for f in got:
             by_check.setdefault(f["check"], []).append(f["message"])
@@ -148,8 +180,20 @@ class Checks(TempCase):
         self.assertIn("Bucket 0", by_check["time.bucket_letter"][0])
         self.assertIn("A to F only", by_check["time.bucket_letter"][0])
 
+    def test_lists_the_builders_parser_cuts_short(self):
+        # the builder's own field text: a comma list or a "to" list "breaks the parser and drops OEs 2-3"
+        got = [f["message"] for f in self.found(GOOD, fields("OE 1, 2, 3 → Bucket C\nOE 4 → Bucket D\n", 1.5, 3))[0] if f["check"] == "time.line_format"]
+        self.assertEqual(len(got), 1)
+        self.assertIn("lists its OEs with commas", got[0])
+        got = [f["message"] for f in self.found(GOOD, fields("OE 1 to 2 → Bucket C\nOE 3 → Bucket C\nOE 4 → Bucket D\n", 2, 4))[0] if f["check"] == "time.line_format"]
+        self.assertEqual(len(got), 1)
+        self.assertIn("a 'to' list", got[0])
+        two = self.found(GOOD, fields("OE 1–2 → Bucket C, OE 3 → Bucket C\nOE 4 → Bucket D\n", 2, 4))[0]
+        self.assertIn("a second block on the same line", next(f["message"] for f in two if f["check"] == "time.line_format"))
+        self.assertIn("not covered: OE 3", next(f["message"] for f in two if f["check"] == "time.coverage"))
+
     def test_every_oe_in_exactly_one_line(self):
-        message = next(f["message"] for f in self.found(GOOD, "OE 1–2 → Bucket C\nOE 2–3 → Bucket C\nOE 6 → Bucket A\nTotal: 1–2.25 h\n")[0]
+        message = next(f["message"] for f in self.found(GOOD, fields("OE 1–2 → Bucket C\nOE 2–3 → Bucket C\nOE 6 → Bucket A\n", 1, 2.25))[0]
                        if f["check"] == "time.coverage")
         self.assertIn("not covered: OE 4", message)
         self.assertIn("covered twice: OE 2", message)
@@ -157,17 +201,38 @@ class Checks(TempCase):
 
     def test_stated_total_and_the_two_bucket_tables(self):
         time_text = "OE 1–2 → Bucket A\nOE 3 → Bucket C\nOE 4 → Bucket D\n"
-        self.assertIn("no stated total", next(f["message"] for f in self.found(GOOD, time_text)[0] if f["check"] == "time.sum"))
-        wrong = next(f["message"] for f in self.found(GOOD, time_text + "Total: 3–5 h\n")[0] if f["check"] == "time.sum")
-        self.assertIn("is not the sum of the buckets, 1.5–3.25 h", wrong)
-        guideline = next(f["message"] for f in self.found(GOOD, time_text + "Total: 1.6–3.25 h\n")[0] if f["check"] == "time.sum")
-        self.assertIn("bucket-zero", guideline)                                            # the sum by guideline 06's table: named, not silently accepted
-        self.assertEqual([f for f in self.found(GOOD, time_text + "Total: 1.5–3.25 h\n")[0] if f["check"] == "time.sum"], [])
+        sums = lambda low=None, high=None: [f["message"] for f in self.found(GOOD, fields(time_text, low, high))[0] if f["check"] == "time.sum"]   # noqa: E731
+        missing = sums()
+        self.assertEqual(len(missing), 1)
+        self.assertIn("no stated total", missing[0])
+        self.assertIn(f"'{LOW}: 1.5' and '{HIGH}: 3.25'", missing[0])                        # the sums, under the two fields' own names
+        self.assertIn("is not the sum of the buckets, 1.5–3.25 h", sums(3, 5)[0])
+        self.assertIn("bucket-zero", sums(1.6, 3.25)[0])                                    # the sum by guideline 06's table: named, not silently accepted
+        self.assertEqual(sums(1.5, 3.25), [])
+
+    def test_each_total_has_its_own_field(self):
+        time_text = "OE 1–2 → Bucket A\nOE 3 → Bucket C\nOE 4 → Bucket D\n"
+        one, summary = self.found(GOOD, fields(time_text, low=1.5))
+        self.assertEqual([f["message"][:28] for f in one if f["check"] == "time.sum"], ["the high end is not stated i"])
+        self.assertEqual((summary["stated"], summary["stated_low"], summary["stated_high"]), (None, 1.5, None))
+        off = [f["message"] for f in self.found(GOOD, fields(time_text, high=4))[0] if f["check"] == "time.sum"]
+        self.assertEqual(len(off), 2)                                                      # the low end is missing and the high end is wrong
+        self.assertIn("the stated high end 4 h is not the sum of the buckets", off[1])
+        unread = [f["message"] for f in self.found(GOOD, fields(time_text, high=3.25) + f"{LOW}: about one and a half\n")[0] if f["check"] == "time.sum"]
+        self.assertIn("does not give it as one number of hours", unread[0])
+
+    def test_one_total_line_is_read_and_named_as_the_earlier_layout(self):
+        findings, summary = self.found(GOOD, "OE 1–2 → Bucket A\nOE 3 → Bucket C\nOE 4 → Bucket D\nTotal: 1.5–3.25 h\n")
+        self.assertEqual(summary["stated"], (1.5, 3.25))
+        self.assertEqual([f for f in findings if f["check"] == "time.sum"], [])
+        note = next(f for f in findings if f["check"] == "time.layout")
+        self.assertEqual((note["level"], note["rule"]), ("info", None))                     # the file is ours; no portal review reads its layout
+        self.assertIn(f"'{LOW}: 1.5' and '{HIGH}: 3.25'", note["message"])
 
     def test_time_file_and_oe_time_lines_must_agree(self):
-        got = [f for f in self.found(GOOD, "OE 1–2 → Bucket C\nOE 3 → Bucket C\nOE 4 → Bucket E\nTotal: 3–6 h\n")[0] if f["check"] == "time.disagrees_with_oes"]
+        got = [f for f in self.found(GOOD, fields("OE 1–2 → Bucket C\nOE 3 → Bucket C\nOE 4 → Bucket E\n", 3, 6))[0] if f["check"] == "time.disagrees_with_oes"]
         self.assertEqual([f["message"][:5] for f in got], ["OE 4 "])                         # D on the OE, E in the file
-        regrouped = [f["message"] for f in self.found(GOOD, "OE 1 → Bucket C\nOE 2–3 → Bucket C\nOE 4 → Bucket D\nTotal: 2–4 h\n")[0]
+        regrouped = [f["message"] for f in self.found(GOOD, fields("OE 1 → Bucket C\nOE 2–3 → Bucket C\nOE 4 → Bucket D\n", 2, 4))[0]
                      if f["check"] == "time.disagrees_with_oes"]
         self.assertEqual(len(regrouped), 3)                                                # OE 1, 2 and 3 sit in other blocks than their Time lines say
         self.assertIn("grouped with OE 1-2", regrouped[0])
@@ -178,7 +243,7 @@ class Checks(TempCase):
         self.assertIn("does not contain OE 1", " ".join(f["message"] for f in self.found(text)[0] if f["check"] == "oe.time_line"))
 
     def test_horizon_band_uses_the_midpoint(self):
-        inside = "OE 1–2 → Bucket D\nOE 3 → Bucket D\nOE 4 → Bucket E\nTotal: 4–8 h\n"
+        inside = fields("OE 1–2 → Bucket D\nOE 3 → Bucket D\nOE 4 → Bucket E\n", 4, 8)
         self.assertNotIn("time.horizon", {f["check"] for f in self.found(GOOD, inside)[0]})
         self.assertEqual(self.found(GOOD, inside)[1]["midpoint"], 6.0)
 
@@ -189,9 +254,21 @@ class Checks(TempCase):
         partial = oes(("Search Slack and Gmail", "found", "Time: Bucket A"), ("Send the email", "sent", None))
         self.assertIn("time.missing", {f["check"] for f in self.found(partial, "")[0]})
 
+    def test_a_blank_template_is_an_unwritten_file(self):
+        blank = (_support.TEMPLATE / oe_check.TIME_FILE).read_text(encoding="utf-8")
+        earlier = ("# Human time (OE buckets)\n\nType the bucket for each Oracle Event or work block here (0, A–F), then the low and high totals.\n"
+                   "This is typed by you in the task builder; the field blocks pasting.\n")
+        self.assertTrue(taskfiles.is_earlier_blank(oe_check.TIME_FILE, earlier.encode("utf-8")))       # the blank until 2026-12-11
+        for text in (blank, earlier):
+            findings, summary = self.found(GOOD, text)
+            self.assertIn("time.source", {f["check"] for f in findings})
+            self.assertNotIn("time.coverage", {f["check"] for f in findings})
+            self.assertEqual((summary["work_blocks"], summary["low"], summary["high"]), (3, 2.0, 4.0))
+        self.assertFalse(taskfiles.is_earlier_blank(oe_check.TIME_FILE, (earlier + "OE 1 → Bucket A\n").encode("utf-8")))
+
     def test_five_single_a_buckets_in_a_row(self):
         steps = [(f"Search Slack and Gmail for item {i}", "found", "Time: Bucket A") for i in range(6)]
-        time_text = "".join(f"OE {i} → Bucket A\n" for i in range(1, 7)) + "Total: 0–1.5 h\n"
+        time_text = fields("".join(f"OE {i} → Bucket A\n" for i in range(1, 7)), 0, 1.5)
         self.assertIn("time.ungrouped", self.ids(oes(*steps), time_text))
 
     def test_rule_checks_warn_and_name_their_rule(self):
@@ -236,6 +313,8 @@ class Run(TempCase):
         view = oe_check.render_time(result)
         self.assertIn("HUMAN TIME: WARN", view)
         self.assertIn("sum of the buckets   2–4 h", view)
+        self.assertIn("stated low end       2 h", view)
+        self.assertIn("stated high end      4 h", view)
         self.assertIn("midpoint             3 h   medium is 4–15 h", view)
         self.assertIn("not covered: OE 5", view)
         self.assertNotIn("non-action", view)                                           # an Oracle Events finding, shown by the full check

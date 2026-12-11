@@ -138,7 +138,7 @@ openly, no disguise, and the portal's detector and QC risk is accepted.
 | 6w | **Oracle Events** | You type `08_Oracle_Events.md`, or `draft` writes it openly (pasting is still blocked in the builder, so a draft is retyped) | | |
 | 6c | OE check | `/create-oe-writing <label> check` | No finding left; Claude's reading finds the path complete and every `Expected:` value in the ledger | Step 6w |
 | 6g | Certify and attest | `stage_gate.py <label> oe --paste`; `stage_evidence.py <label> oe make` and `role-review` | The LOCAL block is pasted into `Working_Files/self_review/oe.md` and the attestation is current | Step 6w |
-| 7 | Human time | You type the buckets, or `draft` writes them; `/create-humantime <label>` | Every OE in exactly one block; the stated total is the sum; the midpoint is inside the horizon | Regroup honestly, or change the scenario; never tune a bucket |
+| 7 | Human time | You type the buckets and the two totals, or `draft` writes them; `/create-humantime <label>` | Every OE in exactly one block; the stated low end and high end are the sums; the midpoint is inside the horizon | Regroup honestly, or change the scenario; never tune a bucket |
 | 7e | Eval | `/oe` | PASS; pass screen saved | Step 6w or 7 |
 | 8 | Rubric writing (prep) | `/create-rubric-writing <label>` | You have read the gradable facts | |
 | 8w | **Criteria** | You write them in the Criteria Builder (or type the `draft` rows); copy View Rubrics JSON into `09_Rubrics.json` | | |
@@ -244,7 +244,7 @@ uploads nothing.
 | `04_Prompt.txt` | Write Prompt; the exact same text in the Eval Portal |
 | `06_PreCheck_Trajectories/` | Downloaded from the two pre-check runs; attached in the Eval Portal for `/hardness` |
 | `08_Oracle_Events.md` | Oracle Events, typed (pasting is blocked) |
-| `05_Human_Time.md` | Human Time (OE Buckets): the work blocks and the low and high totals |
+| `05_Human_Time.md` | The Human Time step's three fields: OE time buckets (one line per work block), Total human time, low end (hours), and Total human time, high end (hours) |
 | `09_Rubrics.json` | Comes **from** the builder: copy View Rubrics JSON into this file, unchanged, and give the same JSON to `/rubric` |
 | `07_Baseline_Trajectories/`, `10_Verifier_Results.md` | Downloaded and copied from the baseline runs and Run Verifiers — Baseline |
 | `11_AllFail_Audit.md` | Drafted by `/create-allfail`; the justifications you enter on Rate All-Fail Rubrics — BASELINE |
@@ -339,7 +339,7 @@ both quotes. Until a QM or a portal report settles them, the checks do this:
 | Question | What the checks do |
 |---|---|
 | May a rubric hold a negative row? Guideline 09 allows guarded ones and shows two in its own example; the `/rubric` review skill fails every negative row | Flag every negative row. An affirmative row satisfies both documents |
-| Is there a Bucket 0, and does A start at 0.1 h? Guideline 06 says yes; the `/oe` review skill and the Changes notes list A to F only, A from 0 | Follow the review skill; show both sums; say which one a stated total matches |
+| Is there a Bucket 0, and does A start at 0.1 h? Guideline 06 says yes; the builder's own Human Time fields, the `/oe` review skill and the Changes notes list A to F only, A from 0 | Follow the builder; show both sums; say which one a stated total matches |
 | Can `/oe` return NON-FAIL? | Record it as stated; do not count it as a pass |
 | Is a reversal in a later reply of the same thread a working trap? Guideline 04 lists it; in the earlier project a thread read returned the correction with the original | Do not rest a task on it alone. `/create-hardening` shows whether each run opened the reply |
 

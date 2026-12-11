@@ -101,6 +101,12 @@
      "section": "2. Three Scored Dimensions (oracle-events-v3)",
      "quote": "A (0–0.25 h, 0–15m), B (0.25–0.5 h, 15–30m)",
      "says": "The PY-9 /oe review lists buckets A to F only and its parser expects 'Time: Bucket <A–F>'."
+    },
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "Total human time, low end (hours)",
+     "quote": "A = 0, B = 0.25, C = 0.5, D = 1, E = 2, F = 4",
+     "says": "The task builder's own Human Time fields (read 2026-12-11) list buckets A to F only, sum the low end with A as 0, and fold UI-free API lookups and retries into the surrounding work block."
     }
    ],
    "rules": [
@@ -109,7 +115,7 @@
     "human_time.buckets_a_to_f"
    ],
    "status": "settled for /oe",
-   "effect": "Use A to F only, with A from 0 hours, and fold API-only steps into their work block. A 'Bucket 0' line may not parse in the task builder. The local check sums both ways and follows the skill."
+   "effect": "Use A to F only, with A from 0 hours, and fold API-only steps into their work block: the task builder's own Human Time fields say so. A 'Bucket 0' line may not parse in the task builder. The local check sums both ways and follows the builder."
   },
   {
    "id": "seeding-rule-count",
@@ -5031,6 +5037,10 @@
     {
      "doc": "Docs/text/12_qc_spec_reviewer_guide.txt",
      "section": "4 · Dimension 3 — Oracle Events & Horizon (OE Time Buckets 0, A–F)"
+    },
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "OE time buckets"
     }
    ],
    "wording": "reconstructed",
@@ -5061,7 +5071,7 @@
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
-   "check_note": "Guideline 06's table. The PY-9 /oe skill and the Changes notes use A to F only, with A from 0; see the conflict 'bucket-zero'. The local check sums both ways and follows the skill.",
+   "check_note": "Guideline 06's table. The builder's Human Time fields, the PY-9 /oe skill and the Changes notes use A to F only, with A from 0; see the conflict 'bucket-zero'. The local check sums both ways and follows the builder.",
    "mechanised": null,
    "keywords": [
     "low ends",
@@ -7999,6 +8009,20 @@
     "section": "2. Three Scored Dimensions (oracle-events-v3)",
     "quote": "A (0–0.25 h, 0–15m), B (0.25–0.5 h, 15–30m)"
    },
+   "also": [
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "OE time buckets"
+    },
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "Total human time, low end (hours)"
+    },
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "Total human time, high end (hours)"
+    }
+   ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
@@ -8024,6 +8048,12 @@
     "section": "2. Three Scored Dimensions (oracle-events-v3)",
     "quote": "each line uses OE <n> → Bucket <A–F> or OE <a>–<b> → Bucket <A–F>"
    },
+   "also": [
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "OE time buckets"
+    }
+   ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
@@ -8072,10 +8102,20 @@
     "section": "2. Three Scored Dimensions (oracle-events-v3)",
     "quote": "verify author's stated low/high sum (±0.01 h)"
    },
+   "also": [
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "Total human time, low end (hours)"
+    },
+    {
+     "doc": "Docs/Task_Builder/Human_Time_Fields.md",
+     "section": "Total human time, high end (hours)"
+    }
+   ],
    "wording": "reconstructed",
    "severity": "fail",
    "program_checkable": "yes",
-   "check_note": "Recompute both totals and the midpoint.",
+   "check_note": "Recompute both totals and the midpoint. The builder takes the two totals in two fields, so 05_Human_Time.md states the low end and the high end on a line each.",
    "mechanised": "time.sum",
    "origin": "py9-review-skill",
    "keywords": [

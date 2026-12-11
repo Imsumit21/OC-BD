@@ -16,13 +16,17 @@ The layout it checks is the one the task builder's own parser enforces (PY-9 /oe
     Expected: <exact values>
     Time: Bucket <A–F>                      one per OE, exact case; may add "grouped with OE <a>-<b>"
 
-and in 05_Human_Time.md, one line per work block, then the totals:
+and in 05_Human_Time.md, the three fields of the builder's Human Time step under their own names
+(references/Docs/Task_Builder/Human_Time_Fields.md): one line per work block, then the two totals:
 
+    OE time buckets:
     OE <n> → Bucket <A–F>        or        OE <a>–<b> → Bucket <A–F>
+    Total human time, low end (hours): <low>
+    Total human time, high end (hours): <high>
 
 Buckets are A to F: A 0–0.25 h, B 0.25–0.5, C 0.5–1, D 1–2, E 2–4, F 4–6. Guideline 06 also describes a
-"Bucket 0" and starts A at 0.1 h; the /oe review skill and the Changes notes do not (register conflict
-'bucket-zero'). The check follows the skill and shows the other sum beside it.
+"Bucket 0" and starts A at 0.1 h; the builder's fields, the /oe review skill and the Changes notes do not
+(register conflict 'bucket-zero'). The check follows the builder and shows the other sum beside it.
 """
 
 import json
@@ -84,6 +88,8 @@ CHECKS = {
     "oe.name_spelling": ("universe.exact_names", "rule"),
     "oe.trap_value": ("design.trap_from_playbook", "rule"),        # the hardness guide's trap plan (owner rule O05)
 }
+# the builder's three Human Time fields, by their own names (references/Docs/Task_Builder/Human_Time_Fields.md)
+FIELD_BUCKETS, FIELD_LOW, FIELD_HIGH = "OE time buckets", "Total human time, low end (hours)", "Total human time, high end (hours)"
 SKILL_ENDS = {"A": (0.0, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
 GUIDE_ENDS = {"0": (0.0, 0.0), "A": (0.1, 0.25), "B": (0.25, 0.5), "C": (0.5, 1.0), "D": (1.0, 2.0), "E": (2.0, 4.0), "F": (4.0, 6.0)}
 RX_OE = re.compile(r"^(?P<lead>\s*(?:#{1,6}\s*)?(?:\*\*)?)(?P<word>OE|Oe|oe|Oracle Event|Step)\s*[-#]?\s*(?P<n>\d+)\b(?P<rest>.*)$")
@@ -93,6 +99,10 @@ RX_TIME_EXACT = re.compile(r"^Time: Bucket ([A-F])(?:\s*[,(]?\s*grouped with OE 
 RX_BUCKET_LINE = re.compile(r"^\s*(?:[-*]\s*)?OE\s*(\d+)(?:\s*([-–—]|to|through)\s*(?:OE\s*)?(\d+))?\s*(→|->|=>|:|-|–)\s*[Bb]ucket\s*([A-Za-z0-9])\b(.*)$")
 RX_LOOSE_BUCKET = re.compile(r"\bOE\s*\d+.*\b[Bb]ucket\b|\b[Bb]ucket\s+[A-F0]\b.*\bOE\b")
 RX_RANGE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:h(?:ours?)?)?\s*(?:[-–—]|to)\s*(\d+(?:\.\d+)?)\s*h")
+RX_COMMA_LIST = re.compile(r"\bOE\s*\d+\s*(?:,|&|\band\b)\s*(?:OE\s*)?\d+", re.I)
+RX_SECOND_BLOCK = re.compile(r"\bOE\s*\d+.*\b[Bb]ucket\b")
+RX_END = re.compile(r"\b(low|high)[ -]?end\b", re.I)
+RX_HOURS = re.compile(r"(\d+(?:\.\d+)?)\s*(?:h|hrs?|hours?)?\.?")
 NON_ACTION = re.compile(r"\b(does not|doesn'?t|do not|don'?t|never|refrains? from|avoids?|declines? to|is careful not to|without (?:giving up|stopping|assuming))\b", re.I)
 FINAL_RESPONSE = re.compile(r"\b(final (?:response|reply|answer|message)|(?:tells|informs|responds to|replies to|reports back to) the user|"
                             r"in (?:its|the) (?:final )?(?:chat )?(?:response|reply)|summari[sz]es? (?:for|to) the user)\b", re.I)
@@ -135,21 +145,45 @@ def parse_oes(text):
 
 
 def parse_time_file(text):
-    """-> (blocks [{first, last, bucket, line, exact}], stated (low, high) or None, lines that mention a bucket but do not parse)"""
-    blocks, loose, stated = [], [], None
+    """-> (blocks [{first, last, bucket, line, exact, why, text}],
+           totals {low, high, one_line (line number, text) or None, unread [(line number, text)]},
+           lines that mention a bucket but do not parse)
+
+    The two totals are read from the lines that name the low end and the high end, each with one number of hours
+    after its colon. The layout before the builder's three fields, one 'Total: <low>–<high> h' line, is still read."""
+    blocks, loose, totals = [], [], {"low": None, "high": None, "one_line": None, "unread": []}
     for number, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
         m = RX_BUCKET_LINE.match(line)
         if m:
             first, last = int(m.group(1)), int(m.group(3) or m.group(1))
-            exact = (m.group(2) in (None, "-", "–", "—")) and m.group(4) == "→" and "Bucket" in line and (m.group(5).isupper() or m.group(5).isdigit())
-            blocks.append({"first": first, "last": last, "bucket": m.group(5).upper(), "line": number, "exact": bool(exact), "text": line.strip()})
+            why = (["a 'to' list, which the builder's parser cuts at the first OE"] if m.group(2) in ("to", "through") else []) \
+                + (["the arrow is not →"] if m.group(4) != "→" else []) + (["lower-case 'bucket'"] if "Bucket" not in line else []) \
+                + (["a lower-case letter"] if m.group(5).islower() else []) \
+                + (["a second block on the same line"] if RX_SECOND_BLOCK.search(m.group(6)) else [])
+            blocks.append({"first": first, "last": last, "bucket": m.group(5).upper(), "line": number, "exact": not why, "why": why, "text": line.strip()})
             continue
         if RX_LOOSE_BUCKET.search(line):
             loose.append((number, line.strip()))
+            continue
         found = RX_RANGE.search(line)
         if found and re.search(r"\b(total|sum|range|overall|human time)\b", line, re.I):
-            stated = (float(found.group(1)), float(found.group(2)))
-    return blocks, stated, loose
+            totals["one_line"] = (number, line.strip(), float(found.group(1)), float(found.group(2)))
+            continue
+        ends = {m.group(1).lower() for m in RX_END.finditer(line)}
+        if not ends:
+            continue
+        value = re.split(r"[:=]", line)[-1].strip() if re.search(r"[:=]", line) else line.strip()
+        hours = RX_HOURS.fullmatch(value)
+        if len(ends) == 1 and hours:
+            totals[ends.pop()] = float(hours.group(1))
+        elif len(ends) == 2 or value:                              # a field name with nothing after it is a field not filled in yet
+            totals["unread"].append((number, line.strip()))
+    if totals["one_line"]:
+        for end, value in zip(("low", "high"), totals["one_line"][2:]):
+            if totals[end] is None:
+                totals[end] = value
+        totals["one_line"] = totals["one_line"][:2]
+    return blocks, totals, loose
 
 
 def sums(blocks, ends):
@@ -261,32 +295,36 @@ def check(oe_text, time_text, context, ref, registry, piece=None, persona=None, 
             "or wait-and-resume step", OE_FILE)
 
     # ---- human time
-    blocks, stated, loose = parse_time_file(time_text)
+    blocks, totals, loose = parse_time_file(time_text)
     template = (TEMPLATE / TIME_FILE).read_text(encoding="utf-8") if (TEMPLATE / TIME_FILE).is_file() else ""
     summary = {"events": len(events), "writes": sum(1 for e in events if e["write"])}
-    if not blocks and time_text.strip() in ("", template.strip()):
+    if not blocks and (time_text.strip() in ("", template.strip()) or taskfiles.is_earlier_blank(TIME_FILE, time_text.encode("utf-8"))):
         if inline == len(events):
             seen_groups = set()
             for e in events:                                   # one block per stated group, one per OE that states none
                 first, last = e["group"] or (e["n"], e["n"])
                 if (first, last) not in seen_groups:
                     seen_groups.add((first, last))
-                    blocks.append({"first": first, "last": last, "bucket": e["bucket"] or "?", "line": e["line"], "exact": True, "text": ""})
+                    blocks.append({"first": first, "last": last, "bucket": e["bucket"] or "?", "line": e["line"], "exact": True, "why": [], "text": ""})
             findings.append(taskfiles.finding("time.source", None, "info", f"{TIME_FILE} is not written; buckets are read from the Time lines of the OEs, "
                                               "one block per 'grouped with' range and one per OE that states none"))
         else:
             add("time.missing", f"{TIME_FILE} holds no bucket lines and not every Oracle Event has a Time line: without buckets the /oe review cannot pass", TIME_FILE)
             return findings, summary
     for number, line in loose:
-        add("time.line_format", f"'{line[:70]}' mentions a bucket but is not 'OE <n> → Bucket <A–F>' or 'OE <a>–<b> → Bucket <A–F>'", f"{TIME_FILE} line {number}")
+        if RX_COMMA_LIST.search(line):
+            add("time.line_format", f"'{line[:70]}' lists its OEs with commas; the builder's parser reads the first and drops the rest. "
+                "Write a dash range ('OE <a>–<b> → Bucket <A–F>') or one line per OE", f"{TIME_FILE} line {number}")
+        else:
+            add("time.line_format", f"'{line[:70]}' mentions a bucket but is not 'OE <n> → Bucket <A–F>' or 'OE <a>–<b> → Bucket <A–F>'", f"{TIME_FILE} line {number}")
     for block in blocks:
         where = f"{TIME_FILE} line {block['line']}" if block["text"] else f"OE {block['first']}"
         if block["text"] and not block["exact"]:
-            add("time.line_format", f"'{block['text'][:60]}' is readable but not the exact form the task builder parses: 'OE <a>–<b> → Bucket <A–F>' "
-                "(a dash range, the arrow →, the word Bucket, an upper-case letter)", where)
+            add("time.line_format", f"'{block['text'][:60]}' is readable here but not the exact form the task builder parses ({'; '.join(block['why'])}): "
+                "'OE <a>–<b> → Bucket <A–F>', one line per OE or dash range (a dash range, the arrow →, the word Bucket, an upper-case letter)", where)
         if block["bucket"] not in SKILL_ENDS and block["bucket"] != "?":          # "?" was already reported on its Time line
-            note = (" Guideline 06 describes a Bucket 0, but the /oe review skill and the Changes notes list A to F only: fold an API-only "
-                    "step into its work block" if block["bucket"] == "0" else "")
+            note = (" Guideline 06 describes a Bucket 0, but the builder's field, the /oe review skill and the Changes notes list A to F only: "
+                    "fold an API-only step into its work block" if block["bucket"] == "0" else "")
             add("time.bucket_letter", f"bucket '{block['bucket']}' is not one of A to F.{note}", where)
         if block["last"] < block["first"]:
             add("time.line_format", f"the range OE {block['first']}–{block['last']} runs backwards", where)
@@ -314,16 +352,31 @@ def check(oe_text, time_text, context, ref, registry, piece=None, persona=None, 
     guide_low, guide_high = sums(blocks, GUIDE_ENDS)
     band = assigned["horizon_hours"]
     midpoint = (low + high) / 2
+    said, mine, guide = (totals["low"], totals["high"]), (low, high), (guide_low, guide_high)
     summary.update(work_blocks=len(blocks), low=low, high=high, midpoint=round(midpoint, 3), guideline_06_low=guide_low, guideline_06_high=guide_high,
-                   stated=stated, horizon=assigned["horizon"], band=band)
-    if stated is None:
-        add("time.sum", f"no stated total was found in {TIME_FILE}; the buckets sum to {low:g}–{high:g} h. State the low and high totals", TIME_FILE)
-    elif abs(stated[0] - low) > 0.01 or abs(stated[1] - high) > 0.01:
-        if abs(stated[0] - guide_low) <= 0.01 and abs(stated[1] - guide_high) <= 0.01:
-            add("time.sum", f"the stated total {stated[0]:g}–{stated[1]:g} h is the sum by guideline 06's table (A from 0.1 h). The /oe review skill sums A from 0, "
-                f"which gives {low:g}–{high:g} h; it checks the stated total to within 0.01 h (register conflict 'bucket-zero')", TIME_FILE)
-        else:
-            add("time.sum", f"the stated total {stated[0]:g}–{stated[1]:g} h is not the sum of the buckets, {low:g}–{high:g} h", TIME_FILE)
+                   stated=said if None not in said else None, stated_low=said[0], stated_high=said[1], horizon=assigned["horizon"], band=band)
+    if totals["one_line"]:
+        findings.append(taskfiles.finding("time.layout", None, "info", f"'{totals['one_line'][1][:60]}' gives both totals on one line, the layout before the builder's "
+                                          f"three fields; the builder takes them apart: '{FIELD_LOW}: {said[0]:g}' and '{FIELD_HIGH}: {said[1]:g}'",
+                                          f"{TIME_FILE} line {totals['one_line'][0]}"))
+    for number, line in totals["unread"]:
+        add("time.sum", f"'{line[:70]}' names a total but does not give it as one number of hours after the field's name, as in '{FIELD_LOW}: {low:g}'",
+            f"{TIME_FILE} line {number}")
+    if said == (None, None):
+        add("time.sum", f"no stated total was found in {TIME_FILE}; the buckets sum to {low:g}–{high:g} h. The builder takes the two ends in two fields: "
+            f"'{FIELD_LOW}: {low:g}' and '{FIELD_HIGH}: {high:g}'", TIME_FILE)
+    else:
+        for end, field, value, own in zip(("low", "high"), (FIELD_LOW, FIELD_HIGH), said, mine):
+            if value is None:
+                add("time.sum", f"the {end} end is not stated in {TIME_FILE}; the {end} ends of the buckets sum to {own:g} h. The builder asks for it in "
+                    f"its own field: '{field}: {own:g}'", TIME_FILE)
+        shown = f"total {said[0]:g}–{said[1]:g} h" if None not in said else f"low end {said[0]:g} h" if said[1] is None else f"high end {said[1]:g} h"
+        if any(value is not None and abs(value - own) > 0.01 for value, own in zip(said, mine)):
+            if all(value is None or abs(value - other) <= 0.01 for value, other in zip(said, guide)):
+                add("time.sum", f"the stated {shown} is the sum by guideline 06's table (A from 0.1 h). The builder's own low-end field and the /oe review skill "
+                    f"sum A from 0, which gives {low:g}–{high:g} h; the review checks the stated total to within 0.01 h (register conflict 'bucket-zero')", TIME_FILE)
+            else:
+                add("time.sum", f"the stated {shown} is not the sum of the buckets, {low:g}–{high:g} h", TIME_FILE)
     if not band[0] <= midpoint <= band[1]:
         add("time.horizon", f"the buckets sum to {low:g}–{high:g} h, midpoint {midpoint:g} h, outside the {assigned['horizon']} band of {band[0]}–{band[1]} h", TIME_FILE)
     run, longest = 0, 0
@@ -443,7 +496,7 @@ def run(label, ledger_only=False, tasks_dir=TASKS, universe_root=UNIVERSE, refer
     lines = [f"# Oracle Events check: {label}", "", f"{summary.get('events', 0)} Oracle Events, {summary.get('writes', 0)} with a write verb, "
              f"{summary.get('work_blocks', '?')} work blocks.", ""]
     if "low" in summary:
-        lines += [f"Human time by the /oe review's buckets (A from 0): **{summary['low']:g}–{summary['high']:g} h**, midpoint {summary['midpoint']:g} h; "
+        lines += [f"Human time by the builder's buckets (A from 0, as the /oe review sums): **{summary['low']:g}–{summary['high']:g} h**, midpoint {summary['midpoint']:g} h; "
                   f"{summary['horizon']} is {summary['band'][0]}–{summary['band'][1]} h. By guideline 06's table (A from 0.1): "
                   f"{summary['guideline_06_low']:g}–{summary['guideline_06_high']:g} h.", ""]
     lines += ["```text", taskfiles.render("ORACLE EVENTS", result, limit=200), "```", "",
@@ -460,11 +513,12 @@ def render_time(result):
     verdict = taskfiles.verdict_of(chosen)
     lines = [f"HUMAN TIME: {verdict}"]
     if "low" in summary:
-        stated = f"{summary['stated'][0]:g}–{summary['stated'][1]:g} h" if summary.get("stated") else "none found"
+        stated = ["none found" if summary.get(key) is None else f"{summary[key]:g} h" for key in ("stated_low", "stated_high")]
         lines += [f"  {summary['work_blocks']} work block(s) over {summary['events']} Oracle Event(s)",
-                  f"  sum of the buckets   {summary['low']:g}–{summary['high']:g} h   (A from 0, as the /oe review sums)",
+                  f"  sum of the buckets   {summary['low']:g}–{summary['high']:g} h   (A from 0, as the builder's fields and the /oe review sum)",
                   f"  by guideline 06      {summary['guideline_06_low']:g}–{summary['guideline_06_high']:g} h   (A from 0.1)",
-                  f"  stated total         {stated}",
+                  f"  stated low end       {stated[0]}",
+                  f"  stated high end      {stated[1]}",
                   f"  midpoint             {summary['midpoint']:g} h   {summary['horizon']} is {summary['band'][0]}–{summary['band'][1]} h"]
     lines += taskfiles.render("", dict(result, findings=chosen, predicts=None)).split("\n")[1:]
     return "\n".join(lines)

@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import LEARNINGS, TASKS, UNIVERSE, now_utc, read_json, sha256_file, write_json_atomic  # noqa: E402
+from common import LEARNINGS, TASKS, UNIVERSE, now_utc, read_json, sha256_bytes, sha256_file, write_json_atomic  # noqa: E402
 from slicedb import Slice  # noqa: E402
 
 CONTEXT = "Working_Files/00_Task_Context.json"
@@ -63,19 +63,31 @@ def open_slice(context, universe_root=UNIVERSE):
 
 
 ARTIFACTS = ("01_Universe_Inject.sql", "04_Prompt.txt", "05_Human_Time.md", "08_Oracle_Events.md", "09_Rubrics.json")
+# A blank template that was replaced. A task folder made before the change still holds the old blank, and that
+# file is as unwritten as it was: a portal report filed over it recorded no hash for it.
+EARLIER_BLANKS = {
+    # until 2026-12-11: a heading and two lines of instructions, before the builder's three Human Time fields
+    "05_Human_Time.md": ("b94507dabb6d6dc62f671ce8282035fcc0a0568c14e666f23f2a072a58c10956",),
+}
+
+
+def is_earlier_blank(name, data):
+    """True for the bytes of a blank template this file had before its template changed."""
+    return sha256_bytes(data) in EARLIER_BLANKS.get(name, ())
 
 
 def artifact_hashes(task_dir, template_dir=None):
-    """sha256 of each file a portal review reads, or None while it is empty or still the untouched template."""
+    """sha256 of each file a portal review reads, or None while it is empty or still an untouched template."""
     from common import TEMPLATE
     template_dir = Path(template_dir or TEMPLATE)
     out = {}
     for name in ARTIFACTS:
         path, blank = Path(task_dir) / name, template_dir / name
-        if not path.is_file() or not path.stat().st_size or (blank.is_file() and blank.read_bytes() == path.read_bytes()):
+        data = path.read_bytes() if path.is_file() else b""
+        if not data or (blank.is_file() and blank.read_bytes() == data) or is_earlier_blank(name, data):
             out[name] = None
         else:
-            out[name] = sha256_file(path)
+            out[name] = sha256_bytes(data)
     return out
 
 
