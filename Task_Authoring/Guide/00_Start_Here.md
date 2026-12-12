@@ -166,7 +166,7 @@ rule O02, §10), and `check` checks what was written.
 | 4 | *platform*: 2 pre-check runs → `/create-hardening` | Download both run files | `06_PreCheck_Analysis.md` | `/hardness` |
 | 5 | *platform*: trigger the 4 baseline rollouts | Click Next; do not wait | | |
 | 6 | `/create-oe-writing` → **type or `draft`** → `/create-oe-writing check` | **Type `08_Oracle_Events.md` (or `draft`)** | `08_Fact_Ledger.md`, `08_OE_Check.md` | |
-| 7 | `/create-humantime` | **Type the buckets in `05_Human_Time.md` (or `draft`)** | (the same check record) | `/oe` |
+| 7 | `/create-humantime` | **Type the buckets and the two totals in `05_Human_Time.md` (or `draft`)** | (the same check record) | `/oe` |
 | 8 | `/create-rubric-writing` → **write or `draft`** → `/create-rubric-writing check` | **Write the criteria (or type the draft); paste `09_Rubrics.json`** | `09_Gradable_Facts.md`, `09_Rubric_Check.md` | `/rubric` |
 | 9 | *platform*: verifier on the 4 rollouts | Paste the screen into `10_Verifier_Results.md` | | |
 | 10 | `/create-allfail` | Run the verifier; fix any invalid row | `11_AllFail_Sheet.md`; drafts `11_AllFail_Audit.md` (O03) | |
@@ -237,7 +237,7 @@ The command names and their order are kept. These are the differences that matte
 | `/create-goal` printed a session goal and a fit census | `/create-goal <label>` creates the folder, checks the assignment and prints the fit census |
 | `/create-prompt-writing draft`, `/create-oe-writing draft`, `/create-rubric-writing draft` | **Returned, openly.** PY-9 still forbids a model writing or polishing the prompt, the Oracle Events or the rubrics on the portal side, screens prompts for AI text, and blocks pasting into the Oracle Events field. This workspace permits disclosed drafting (owner rule O02) and accepts the portal risk. The bare command (facts only) and `check` remain |
 | `check` gave suggested wording | `check` quotes your words, names the rule and says why. You reword |
-| `/create-humantime` built a worksheet of minutes after the prompt | `/create-humantime` checks the bucket arithmetic after the Oracle Events: human time is now the sum of the A to F buckets on the Oracle Events |
+| `/create-humantime` built a worksheet of minutes after the prompt | `/create-humantime` checks the bucket arithmetic after the Oracle Events: human time is now the sum of the A to F buckets on the Oracle Events, entered as bucket lines, a low end and a high end |
 | 1 pre-check run and 6 baseline rollouts, one model | 2 pre-check runs and 4 baseline rollouts: Fable 5.2 and GPT 6.2 Astra |
 | Average below 90 / 85 / 70% by mode, fewer than 5 full passes | Average weighted reward 80% or less; pass@1 26% or less (at most 1 of 4) |
 | `stage_gate.py <stage> --paste` after every stage, then a release gate | `/task-status <label>` plus `stage_gate.py <label> <stage> --paste`: the hash gate stays the source of truth (Rule H), and the pasted LOCAL block is a second channel that only ever adds WARN lines. A block is labelled LOCAL, never pasted into the portal, and pasting it never changes a file hash |

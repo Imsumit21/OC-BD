@@ -104,6 +104,21 @@ class Gate(GateCase):
         self.assertTrue(found["baseline"]["inside_the_bar"])
         self.assertEqual((found["ready_to_submit"], found["next"]), (True, "everything passes on the current files: submit"))
 
+    def test_a_blank_time_file_of_either_template_is_unwritten(self):
+        # /oe filed while 05_Human_Time.md was still blank: swapping one blank template for the other is no edit
+        self.write_files()
+        earlier = ("# Human time (OE buckets)\n\nType the bucket for each Oracle Event or work block here (0, A–F), then the low and high totals.\n"
+                   "This is typed by you in the task builder; the field blocks pasting.\n")
+        (self.task / "05_Human_Time.md").write_text(earlier, encoding="utf-8")                  # the blank until 2026-12-11
+        self.assertIsNone(taskfiles.artifact_hashes(self.task)["05_Human_Time.md"])
+        for review in ("injection", "prompt", "hardness", "oe"):
+            self.file_report(review)
+        shutil.copy(REFERENCES / "Task_Template" / "05_Human_Time.md", self.task / "05_Human_Time.md")
+        self.assertIsNone(taskfiles.artifact_hashes(self.task)["05_Human_Time.md"])
+        self.assertEqual(self.states()["oe"], "passed")
+        (self.task / "05_Human_Time.md").write_text(earlier + "OE 1 → Bucket A\n", encoding="utf-8")
+        self.assertEqual(self.states()["oe"], "passed on an older version")
+
     def test_the_rerun_cascade(self):
         self.everything_passes()
         (self.task / "09_Rubrics.json").write_text(json.dumps(rubric()[:4], indent=1), encoding="utf-8")

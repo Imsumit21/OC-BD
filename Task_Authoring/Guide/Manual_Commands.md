@@ -188,21 +188,31 @@ python3 -I $T/oe_check.py <label> --json
 
 ## 7 · Human time · `/create-humantime`
 
-You type the work blocks and totals in `05_Human_Time.md`, or `/create-humantime <label> draft`
-writes them from the Oracle Events' Time lines (owner rule O02):
+You type the three fields of the builder's Human Time step in `05_Human_Time.md` (the bucket
+lines, the low end, the high end), or `/create-humantime <label> draft` writes them from the
+Oracle Events' Time lines (owner rule O02):
 
 ```text
+OE time buckets:
+
 OE <n> → Bucket <A–F>
 OE <a>–<b> → Bucket <A–F>
-Total: <low>–<high> h
+
+Total human time, low end (hours): <low>
+
+Total human time, high end (hours): <high>
 ```
+
+One line per Oracle Event or dash range: never `OE 1, 2, 3` or `OE 1 to 3`, which the builder's
+parser cuts at the first number, and never lower-case `bucket`.
 
 ```sh
 python3 -I $T/oe_check.py <label> --time         # the sums, the midpoint, the horizon band, the time findings
 ```
 
-Buckets: A 0–0.25 h, B 0.25–0.5, C 0.5–1, D 1–2, E 2–4, F 4–6. Horizons: normal 2–4 h, medium
-4–15 h, long 20–50 h. Then `/oe` in the portal.
+Buckets: A 0–0.25 h, B 0.25–0.5, C 0.5–1, D 1–2, E 2–4, F 4–6. The low end adds the low ends
+(A counts 0), the high end the high ends. Horizons: normal 2–4 h, medium 4–15 h, long 20–50 h.
+Then `/oe` in the portal.
 
 ## 8 · Rubric writing (prep: the gradable facts) · `/create-rubric-writing`
 

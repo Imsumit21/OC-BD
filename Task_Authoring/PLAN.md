@@ -47,7 +47,7 @@ They follow the four official stages (guideline 02). Each command writes into th
 | 3 | `/create-prompt-writing`, then `check` | Brief: what the ask must settle, absolute dates, what must not appear. Draft: writes `04_Prompt.txt` openly from the brief (O02). Check: lints `04_Prompt.txt` (relative dates, tool names, meta terms, Markdown, ids, answer-key clauses, the AI-syntax cluster signals, which act as the risk report); Claude reads it for a single ground truth | **Write `04_Prompt.txt` or `draft`** | `/injection` + `/prompt` |
 | 4 | `/create-hardening` | Reads the two pre-check trajectories: which records each model opened and at which call, what it wrote, what taints the run | Run both pre-checks, download the JSON | `/hardness` |
 | 6 | `/create-oe-writing`, then `check` | Fact ledger: every decision-map record's location, author, date, visibility and exact text, from the database plus your SQL. Draft: writes `08_Oracle_Events.md` openly from the ledger (O02). Check: format, `Expected:` lines, every required app covered, no non-actions, cited ids | **Write `08_Oracle_Events.md` or `draft`** | |
-| 7 | `/create-humantime` | The bucket arithmetic: every OE in one block, the sums, the stated total, the midpoint inside the horizon. Draft: writes `05_Human_Time.md` openly from the OE Time lines (O02) | **Write `05_Human_Time.md` or `draft`** | `/oe` |
+| 7 | `/create-humantime` | The bucket arithmetic for the builder's three Human Time fields: every OE in one block, the sums, the stated low end and high end, the midpoint inside the horizon. Draft: writes `05_Human_Time.md` openly from the OE Time lines (O02) | **Write `05_Human_Time.md` or `draft`** | `/oe` |
 | 8 | `/create-rubric-writing`, then `check` | List of gradable facts from your OEs. Draft: writes the criteria rows for the builder (O02). Check: Option A structure (weight-0 parents, one-layer children that start with the parent action and name the container), weights 1/3/5, positive-only rows, no vague exemplars, the V3 QC bar tally | **Write the rubrics (or type the draft); paste `09_Rubrics.json`** | `/rubric` |
 | 10 | `/create-allfail` | Binds the verifier's rows to the rubric, writes the all-fail sheet, and drafts the justifications in `11_AllFail_Audit.md` (O03) | Run the verifier; fix any invalid row | |
 | 11 | `/create-difficulty` | Completed runs, average weighted reward with the parent cascade, pass@1 | Confirm the difficulty check | |
@@ -179,8 +179,8 @@ Open:
 - **Document conflicts the checks had to take a side on** (all listed in the register's
   `conflicts`): negative rubric rows (guideline 09 allows guarded ones and shows two in its own
   example; the `/rubric` skill fails every one: the check follows the skill); bucket 0 (guideline 06
-  has it; the `/oe` skill and the Changes notes list A to F only: the check follows the skill and
-  shows both sums); `/oe` NON-FAIL; a reply-only trap in a thread. A QM's answer would settle them.
+  has it; the builder's Human Time fields, the `/oe` skill and the Changes notes list A to F only:
+  the check follows the builder and shows both sums); `/oe` NON-FAIL; a reply-only trap in a thread. A QM's answer would settle them.
 - **Severity labels are a reading of the documents.** Reports will confirm or correct them, and the
   V3 QC tally in `/create-rubric-writing` inherits that uncertainty.
 - **At S1 and S2 only two seats (Corey I. Combs and Betty R. Hamilton) own a Gmail mailbox.** Every

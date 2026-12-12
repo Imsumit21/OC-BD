@@ -59,8 +59,8 @@ checks what was written. The time buckets are `/create-humantime`.
    required write; is each `Expected:` value the value in the ledger; would a careful agent follow
    it without the trap being named. Verify each cited value against the ledger or the slice.
    Report discrepancies with the record id; a drafted file is fixed in the `draft` form.
-6. Run `/create-humantime <label>` for the buckets, then `/oe` in the portal, and `/task-report`
-   for its report.
+6. Run `/create-humantime <label>` for the buckets and the two totals, then `/oe` in the portal,
+   and `/task-report` for its report.
 7. **Certify and attest** once the check passes and before the portal round:
    `python3 -I Task_Authoring/tools/stage_gate.py <label> oe --paste`, then
    `stage_evidence.py <label> oe make` and `stage_evidence.py <label> oe role-review --reviewer "<who reviewed it>"`.
