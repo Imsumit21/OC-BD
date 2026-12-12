@@ -38,7 +38,8 @@ MODES = "check_modes.json"
 STAGES = ("inject", "prompt", "precheck", "oe", "human_time", "rubric", "baseline")
 # the portal review each local stage prepares for (a prediction is a prediction of that review's verdict)
 REVIEW_OF = {"inject": "injection", "prompt": "prompt", "precheck": "hardness", "oe": "oe", "human_time": "oe", "rubric": "rubric"}
-RX_RECORD = re.compile(r"^\s*(?:[-*]\s+)?`?([a-z]+\.[a-z_]+)`?\s+`?(\S.*?)`?\s*(?:#\s*(.*))?$")
+# The note starts at a '#' that follows white space: a GitHub id carries its own ('repo#30#rev_1').
+RX_RECORD = re.compile(r"^\s*(?:[-*]\s+)?`?([a-z]+\.[a-z_]+)`?\s+`?(\S.*?)`?(?:\s+#\s*(.*))?\s*$")
 
 
 class TaskProblem(Exception):

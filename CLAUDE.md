@@ -113,6 +113,12 @@ hardness guide's patterns for a failure mode: `python3 -I Task_Authoring/tools/h
   needs its own check in the Explorer or the portal chat. Redaction markers look like
   `<REDACTED_BANK_ACCOUNT>`. Corey has two Slack users (`UMQQFP6BKKN`, `UQ8EQVDZUVM`); in S1 to
   S4 the first also carries the CTO's and engineers' messages.
+- The S5 rows downloaded from Universe Explorer on 2026-12-10 (env 116622) are a renamed build of
+  the export the portal reviews read: they say "Tallowin", `tallowin-dbt` and channel `tallowin`
+  where the export says "Luca", `luca-dbt` and `luca`. Record ids for Slack, Linear and Gmail
+  match; GitHub ids carry the repo name, so they differ. Settled by an /admin answer on
+  2026-12-10: the live environment renamed Luca to Tallowin on 2026-12-09, SQL uses the Tallowin
+  names (`Quillfern Systems/tallowin-dbt#30`), and the portal treats the two names as the same.
 - No PY-9 portal report, run file or verifier screen has been read yet. The readers were fitted to
   the earlier project's files: check each against the first real file and say what it misread.
 - `claude/CLAUDE.md` is the official skills' instruction file. It applies only once `Evals/` is

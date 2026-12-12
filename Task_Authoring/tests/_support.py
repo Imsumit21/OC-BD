@@ -11,6 +11,7 @@ Every fixture under fixtures/ is MADE UP and says so in its first lines. There i
 and no real portal report in this repository yet.
 """
 
+import copy
 import json
 import shutil
 import sys
@@ -21,6 +22,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 BUNDLE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BUNDLE / "tools"))
+
+import register  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 REFERENCES = BUNDLE / "references"
@@ -52,13 +55,24 @@ class TempCase(unittest.TestCase):
         return root
 
     def fresh_learnings(self):
-        """A private copy of the register, so no test writes into the real learnings folder."""
+        """A private copy of the register, so no test writes into the real learnings folder.
+
+        The copy starts with no report recorded: the real register gains hits with every filed
+        portal report, and a test that counts hits must not depend on how many there are."""
         self.learnings.mkdir(parents=True, exist_ok=True)
-        shutil.copy(REGISTER, self.learnings / "rule_register.json")
+        register.save(unrecorded_register(), self.learnings / "rule_register.json")
         return self.learnings
 
     def tree(self, folder):
         return {str(p.relative_to(folder)): p.read_bytes() for p in sorted(Path(folder).rglob("*")) if p.is_file()}
+
+
+def unrecorded_register():
+    """The real register with every rule's record of portal reports cleared (hits, dates, examples)."""
+    data = copy.deepcopy(register.load(REGISTER))
+    for rule in data["rules"]:
+        rule.update(hits=0, first_seen=None, last_seen=None, examples=[])
+    return data
 
 
 # ---------------------------------------------------------------------------- a small made-up slice

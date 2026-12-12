@@ -68,7 +68,13 @@ def clean_title(text):
     text = html.unescape(str(text))
     text = re.sub(r"\[([^\]]+)\]\((?:https?://|mailto:)[^)]*\)", r"\1", text)
     text = text.replace("\\[", "[").replace("\\]", "]").replace("\\_", "_").replace("\\*", "*").replace("**", "").replace("`", "")
-    return norm(text).casefold().rstrip(". ")
+    text = norm(text)
+    half = len(text) // 2                                      # the PY-9 screen can copy a short title twice, end to end
+    for cut, rest in ((half, half), (half, half + 1)):         # (task3, 2026-12-12: "...during the run.The Agent adds...")
+        if half and text[:cut] == text[rest:] and text[cut:rest].strip() == "":
+            text = text[:cut]
+            break
+    return text.casefold().rstrip(". ")
 
 
 def parse_verifier(text):

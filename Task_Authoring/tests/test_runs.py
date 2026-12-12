@@ -284,6 +284,13 @@ class Verifier(unittest.TestCase):
         self.assertEqual(task_baseline.clean_title("The Agent’s **reply** names \\[Corey\\] at [a@b.example](mailto:a@b.example) &amp; `#growth`. "),
                          "the agent's reply names [corey] at a@b.example & #growth")
 
+    def test_a_title_copied_twice_end_to_end_is_read_once(self):
+        """The PY-9 verifier screen pasted one parent's title twice with no break (task3, 2026-12-12)."""
+        once = "The Agent adds a comment to a GitHub pull request during the run."
+        self.assertEqual(task_baseline.clean_title(once + once), task_baseline.clean_title(once))
+        self.assertEqual(task_baseline.clean_title(once + " " + once), task_baseline.clean_title(once))
+        self.assertEqual(task_baseline.clean_title("ab ab ab"), "ab ab ab")    # not two equal halves: left alone
+
     def test_both_layouts_parse_to_the_same_rows(self):
         marks = [[1, 1, 1, 0, 1], [1, 0, 1, 0, 0]]
         table, raw = task_baseline.parse_verifier(paste(marks)), task_baseline.parse_verifier(paste(marks, raw=True))

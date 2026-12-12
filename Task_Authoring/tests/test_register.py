@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _support import REFERENCES, REGISTER  # noqa: E402
+from _support import REFERENCES, REGISTER, unrecorded_register  # noqa: E402
 
 import assignment  # noqa: E402
 import backtest  # noqa: E402
@@ -213,7 +213,7 @@ class Matching(unittest.TestCase):
 
 class Recording(unittest.TestCase):
     def setUp(self):
-        self.register = copy.deepcopy(register.load(REGISTER))
+        self.register = unrecorded_register()              # the real register gains hits from real reports
 
     def test_a_report_counts_once_per_rule_and_can_be_forgotten(self):
         sha_a, sha_b = "a" * 64, "b" * 64
