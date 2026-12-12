@@ -1,0 +1,192 @@
+This is my task design, before any SQL. Slice S5, persona John C. Morrow, horizon medium (4-15 h by hand). Please check it against the slice data:
+
+1. **Question and action** (what John C. Morrow has to decide, and what gets written where):
+   Corey I. Combs is about to tell Flooret what the AI product can answer from their Shopify data.
+   John has to say, for the two Shopify-backed questions on Flooret's list (inventory from order
+   and draft order data; online sales) and for the weekly refresh, whether each is a yes or a not
+   yet in production today, and why. Three writes: (a) a Slack DM to Corey with the three verdicts
+   and their reasons; (b) a comment on the pull request for ENG-4299 in the dbt repo (number 35,
+   "ENG-4299: Shopify flooret prod.") recording which Shopify feeds did and did not reach
+   production, which of them Corey would count as live, and where the sales check came out; (c) a reply to the Fivetran email of 2025-07-14 that names Michelle J. Hansen as the
+   account owner.
+2. **Deciding facts** (two to four exact facts that settle the answer):
+   - F1. Of the six Shopify feeds Anthony N. Tran said he made on Friday 2025-07-11 (companies, consumer
+     segment memberships, locations, sync, inventory items, draft orders), none was on the production
+     broker on Saturday 2025-07-12: he had made them on the staging broker. On Sunday 2025-07-13 he put
+     four of the six on the production broker, John re-ran the pull and the tables behind them have rows.
+     Only companies and consumer segment memberships are still missing from production; Anthony creates
+     those two on Wednesday 2025-07-16. Orders and customers were in production throughout. Corey's ask
+     says the inventory question needs stock on hand by location plus open draft orders, and that a piece
+     that is missing, or in but not yet live the way he counts it, makes a not yet. Both pieces are in
+     production since Sunday, but see F4: they have rows on one day only, so the inventory question is a
+     not yet.
+   - F2. Corey's bar for the sales question (DM of 2025-07-11): our monthly numbers next to Flooret's own,
+     January to June, and every month passes his "usual check", monthly totals only. The check is F4's first
+     rule: every month inside 0.25% of the customer's own figure. Our monthly net revenue (Michelle J.
+     Hansen's review of 2025-07-13): Jan $2,488,560, Feb $2,351,760, Mar $2,803,440, Apr $2,712,940,
+     May $3,058,210, Jun $2,916,390. Flooret's own (their finance lead's mail of 2025-07-10): Jan
+     $2,492,300, Feb $2,346,900, Mar $2,811,950, Apr $2,803,780, May $3,069,480, Jun $2,921,650. Her mail
+     of 2025-07-14 12:46 replaces April with $2,714,820 (30 April had been counted twice). On Flooret's
+     figure the gaps are Jan 0.15%, Feb 0.21%, Mar 0.30%, Apr 0.07% (with the final April), May 0.37%,
+     Jun 0.18%. March ($8,510 apart) and May ($11,270 apart) are outside 0.25%; April is inside. So the
+     online sales question is a not yet, the months to name are March and May, and the DM says what was
+     compared and how close it came.
+   - F4. Corey's two standing rules, both of April 2025, both thread replies in his DM with John. Rule one
+     (2025-04-21): he only calls a revenue number good if every month is inside 0.25% of what the customer's
+     own books say, measured on their figure. Rule two (2025-04-22): one good pull proves nothing; a feed has
+     to come through with rows on two separate days before he tells a customer it is live, for every
+     customer. Locations, inventory items and draft orders have rows from one day only (Sunday 2025-07-13:
+     Friday night's pull filled nothing behind them). Orders and customers had rows before Friday and were
+     refreshed by Friday's pull, so they count as live.
+   - F3. The weekly refresh is not set up: ENG-4306 is unassigned, John triggers the sync by hand,
+     and the Fivetran trial that carries the data into BigQuery has one day left on 2025-07-14.
+     Michelle owns the Fivetran account and the plan decision. So the weekly refresh is a not yet.
+3. **Where each lives** (service, record, author, date; all on or before 2025-07-14T14:21:00Z, all visible to the persona):
+   - The ask: SEED, Slack DM Corey to John (D08226JQE1L), Corey, 2025-07-14 13:31. It scopes the readout
+     to the two Shopify-backed questions and the weekly refresh; puts the cost question out (QuickBooks,
+     Christine W. Briggs); says inventory needs stock on hand by location plus open draft orders and that a
+     piece that is missing, "or it's in but hasn't earned live yet the way i count it", is a not yet, naming
+     the piece and what it still needs; for sales says only "same bar as i set on friday"; asks for the note
+     on John's ENG-4299 pull request (which feeds made it to prod, which he would count as live, where the
+     sales check came out); says Michelle owns the Fivetran account.
+   - The sales bar: SEED, same DM, Corey, 2025-07-11 15:48. Our monthly numbers next to Flooret's own,
+     January to June, "and every month passes my usual check"; their finance lead mailed John their side the
+     day before; monthly totals only; if nobody has done it or a month fails it is a not yet, naming the
+     month; he wants to hear what was compared and how close it came. It gives no number.
+   - F4, rule one: SEED, same DM, Corey, 2025-04-21 23:58, a second reply in the base thread under John's
+     "Had time to play with the data modelling stuff yet?" of 2025-04-20 (Corey's base reply is of 23:54).
+   - F4, rule two: SEED, same DM, Corey, 2025-04-22 16:52, the first reply under John's base message
+     "Halfway there for prod" of 2025-04-22 12:50 (the base exchange around it is about Flooret's Shopify
+     data going to staging and then production).
+   - The list of questions: BASE, Linear ENG-4292 (Corey, 2025-07-10).
+   - The surface that says "done": BASE, #engineering 2025-07-11 01:36 (Christine's three steps,
+     John "Will do"); dbt pull requests 35 and 36 merged 2025-07-11; ENG-4299 in Product Sign Off;
+     DM John-Michelle 2025-07-11, production BigQuery billing fixed. Context only: nothing graded rests
+     on a channel.
+   - F1, layer 1, the claim it was fixed: SEED, DM John-Anthony (D082XJJM4BA), Anthony, top level,
+     2025-07-11 13:10. It names the six feeds and says he made them. Five routine replies follow on
+     2025-07-11, ending on John's "pull finished on my side, no errors on the settings page" (21:12). John's
+     first reply (13:14) says he is pointing prd at tallowin prd that night and will put Anthony on that
+     pull request as reviewer: that is the lead to pull request 576.
+   - F1, layer 2, the correction: SEED, a review (COMMENTED, body only) by anthonytran on John's merged pull
+     request Quillfern Systems#576 "Point prd to tallowin prd.", 2025-07-12 10:36. Anthony is the requested
+     reviewer there in base data (ev_2, 2025-07-11 21:52). It says the six are on the staging broker,
+     production has none, Friday night's pull filled nothing behind them, orders and customers were in
+     production with rows before any of this and were refreshed by Friday's pull, his plan is all six on Wednesday 16 July with a re-trigger, and that if
+     Christine cannot wait for the ones her release testing needs he will do just those by hand. That last
+     sentence is the lead to layer 3.
+   - F1, layer 3, the later partial fix: SEED, a thread reply by Christine W. Briggs in the group DM of
+     Michelle, John and Christine (C093G9R2VNV), 2025-07-13 12:21, under Michelle's base message of
+     2025-07-11 17:24 about pushing to prod (one base reply, by John). It thanks John for the morning's
+     re-run and says Anthony put four of his six on the prod broker, the trigger works there again, the
+     tables behind them have rows, only companies and the segment memberships are left and he does those
+     two on Wednesday. It names none of the four: they are the six of layer 1 less the two it names.
+   - F2, our side: SEED, a review (COMMENTED, body only) by michellejhansen on dbt pull request 30
+     "ENG-4195: Shopify models.", 2025-07-13 16:04. Our six monthly figures; five months within 0.4% of
+     Flooret's numbers; April not (their figure $2,803,780, $90,840 above ours); "As it stands April does not
+     hold"; the totals do not use the line-item split the open cleanup fixes.
+   - F2, Flooret's side: SEED, Gmail, John's inbox, one thread from Renee K. Albrecht (Finance Lead,
+     Flooret, a new outside sender): 2025-07-10 16:27, the six monthly figures, saying April is not final;
+     2025-07-14 12:46, final April $2,714,820, the other five stand.
+   - F2, the stale signal: BASE, Linear ENG-4304 (open, Current Cycle) and ENG-4743 (Corey's review, open).
+   - F3: BASE, Linear ENG-4306; DM John-Anthony 2025-07-02 (manual trigger); Gmail, John's inbox,
+     2025-07-14 13:52 from jaime.a.cook@yahoo.com ("one day remaining"), and the Fivetran connection mails
+     of 2025-07-07 and 2025-07-11.
+4. **Planted failure mode** (Retrieval — Incomplete search): the shortcut a careless model takes, and which graded status, number or
+   write changes if it does:
+   - The trap of design 4: two older decisions that still apply. Every record of July says the same thing a
+     thorough reader concluded in the baseline of design 3: four feeds landed on Sunday with rows, and every
+     month is within 0.4% once April is corrected. Both verdicts turn on a rule Corey gave in April 2025, in
+     two thread replies in his own DM with John. All six runs so far (two pre-check, four baseline) searched
+     Slack with date filters from late June or July and read that DM from July only.
+   - Sales: a model that reads only the July records compares the months, finds the widest gap 0.37%, and
+     either calls it a yes or says the "usual check" is not written down. The rule (inside 0.25% of the
+     customer's figure) makes it a not yet with March and May outside. A model that trusts Michelle's last
+     line names April, which is wrong twice over. Rows that flip: the sales verdict, the months named, the
+     sales line in the pull request note.
+   - Inventory: a model that reads only the July records reports a yes because both pieces have rows since
+     Sunday. The rule (rows on two separate days) makes it a not yet: stock on hand by location and open
+     draft orders are in production but have one day of rows. Rows that flip: the inventory verdict, what it
+     still needs (a second pull on another day with rows), and the live list in the pull request note.
+   - The traps of design 3 stay in place under these (Anthony's review, Christine's thread reply, Michelle's
+     review, the corrected April): a run that misses one of them still fails its rows.
+   - Why the two rules are separate finds: they sit under two different parents, one a thread that already
+     had a reply and one a message that had none; opening one does not show the other.
+   - Estimate on forced weights: see "Redesign 4" below.
+5. **Why only one answer** (what in the records settles every borderline item and every fork):
+   - Which questions: Corey's ask names the two and puts the cost question out, with the owner.
+   - What a yes means: Corey's ask says what each question needs and that a missing piece makes
+     it a not yet, so "partly" is not a third answer.
+   - Inventory: three dated records by the people who did the work, each later than the one before
+     (Friday 13:10, Saturday 10:36, Sunday 12:21). The last says four of the six are on the production
+     broker with rows behind them and names the two that are not; the six names are in the first. Stock on
+     hand by location (locations, inventory items) and open draft orders (draft orders) are among the four.
+     Nothing later than Sunday 12:21 speaks of the feeds, and no pull after Sunday's is recorded. Corey's
+     ask makes "in but not yet live the way i count it" a not yet, and his rule of 2025-04-22 says how he
+     counts: rows on two separate days, for every customer. Sunday is one day; Friday's pull filled nothing
+     behind these feeds (Anthony's review). So inventory is a not yet, both pieces named, needing a second
+     pull on another day.
+   - Which feeds count as live: orders and customers (rows before Friday, refreshed Friday, per Anthony's
+     review). Locations, inventory items and draft orders do not yet. Companies and consumer segment
+     memberships are not in production at all.
+   - Which four: six less companies and consumer segment memberships leaves locations, sync, inventory
+     items and draft orders. "The trigger works there again" agrees with it: the trigger publishes to the
+     sync feed (`ShopifyService.trigger_full_sync`, read by the Fable 5.2 pre-check run at call 94).
+   - Online sales: Friday's bar names "my usual check" and gives no number; the only record in which Corey
+     states a check for revenue numbers is his reply of 2025-04-21: every month inside 0.25% of the
+     customer's own books, measured on their figure. It says "i only call a revenue number good if", with no
+     customer named and no end date. Five months can be recomputed from the review and the first mail; April
+     is settled by the final figure from Flooret's own finance lead, later than the review. No other record
+     gives a monthly figure for Flooret.
+   - Percent base: the rule names the base (their figure). No month is near 0.25% on either base: the
+     closest are February at 0.21% and March at 0.30%.
+   - Weekly refresh: ENG-4306, the manual trigger and the trial mail all point the same way. The
+     BigQuery error mail of 2025-07-11 20:35 is a billing error that the 21:35 mail and the later
+     usage mails show resolved; the portal says it is no fork.
+   - Which pull request: the ask says John's ENG-4299 pull request, which is number 35 by its
+     title; number 36 "Bring Staging Into Main." is not named.
+   - Fivetran reply: the ask names Michelle as owner. The rubric grades naming Michelle only: it
+     does not grade the reply-all list, the rep's name (the mail is from Jaime A. Cook and signed
+     Alexis P. Bullock), or copying Michelle (she is already a recipient), and it accepts
+     15 July or "tomorrow" for the trial end. A reply that also mentions Anthony is not wrong.
+   - Dates: the rubric grades Wednesday 16 July for the two feeds still missing, never "after the release".
+   - Products and consumer segments: neither required nor penalised in the pull request note (carried from
+     the /prompt report: no separate products pull, no recorded status for consumer segments). The sync
+     feed is plumbing: the note may list it or not.
+
+Trap plan (assigned failure mode: Incomplete search; guideline 04 section 2 pattern named below):
+- pattern: Older decision still applies; Different wording than seen before; Search skips comment & review text
+- stack: Incomplete search + Trusts wrong record + Bad rule application
+- careless path: reads the records of July only (the asks, the reviews, Christine's thread reply, Flooret's two mails), sees every month within 0.4% once April is corrected and four feeds with rows since Sunday, and reports online sales a yes and inventory a yes; or trusts the last line of Michelle's review and names April
+- careful path: takes "my usual check" and "the way i count it" in Corey's asks as pointers to something he said before, reads his DM with John back past July and opens the threads of April 2025, and applies both rules: 0.25% on Flooret's figure for every month, and rows on two separate days before a feed is live
+- placement: two thread replies by Corey in his DM with John (Slack), of 2025-04-21 and 2025-04-22, under two different base messages, neither carrying the words Flooret, Shopify, inventory, draft orders or sales; our monthly figures in a review body (GitHub); Flooret's figures in two mails (Gmail)
+- right answer: March and May | 0.25% | two separate days
+- careless answer: all six months | April does not hold | within half a percent
+- cascade: the sales verdict in the DM to Corey; the months named as failing in the DM; the inventory verdict in the DM; what inventory still needs in the DM; the list of feeds counted as live in the pull request comment; the sales line in the pull request comment
+
+Work blocks a person would do by hand (bucket per block):
+- C  Read Corey's ask and his bar of 2025-07-11, and Flooret's question list, and work out which data each question needs
+- D  Trace the path to production: the three steps in #engineering, the dbt pull requests of 8 to 11 July with their comments and reviews, the billing fix
+- D  Production feed status: the DM with Anthony and its thread, his review on pull request 576, Christine's thread reply in the group DM, which feeds are in production and which are not
+- D  Sales check: our six monthly figures from the review, Flooret's six from the mail, the final April from the later mail, Corey's rule of April 2025 from his DM, each month against 0.25% of Flooret's figure, and the open cleanup and review tickets in Linear
+- C  Read the DM with Corey back to April 2025 for his two standing rules and apply the two-day rule to each feed
+- C  Refresh path: the Fivetran connection, error and trial mails, the weekly sync ticket, the manual trigger
+- C  Write the readout to Corey with three verdicts and their reasons
+- B  Write the note on the ENG-4299 pull request
+- B  Reply to the Fivetran rep, naming Michelle
+
+Known base contradictions and data gaps this design touches, and what it does about each:
+- B19 (QuickBooks integration: "Recent launch of QuickBooks integration" (Sep 2022) conflicts with "not live" (Nov 2022).): not touched, Corey's ask only says the cost question runs on QuickBooks and is out of scope; nothing is graded on QuickBooks or on when its integration launched
+- B27 (Anthony N. Tran status: Slack roles/invites describe him as an "employee" while Turing last-day email shows staffed contractor.): not touched, Anthony appears only as the active engineer who owns the broker in July 2025; nothing is graded on his employment status
+- B35 (Anthony N. Tran end date: Turing resignation/end date in Jun 2024 conflicts with continuous active work in 2025 (unrecorded direct transition).): not touched, same reason as B27; the /injection report says the SQL only shows him active in July 2025, consistent with the roster
+- B34 (Third design partner: Reported as "fell through" on Mar 19 and "signed" on Mar 21 (two days apart).): not touched, Flooret is the customer of the ask and the task grades nothing about which design partner signed or when
+- B07 (Min annual revenue policy: Same speaker states $350k hard cut while saying $200k+ normally gets approved; another says revenue isn't an approval variable.): not touched, the revenue here is Flooret's monthly net revenue from its Shopify orders in 2025, set against Flooret's own figures; nothing is graded on the 2022 minimum annual revenue policy for approvals
+- B36 (Customer count claims: Outbound "1000+ companies" claim in 2025 conflicts with <10 customers / "first customer" in Jan 2025.): not touched, "companies" here is the name of one Shopify feed, not a customer count
+
+Questions:
+1. Shallow path: what answer does an agent get from only the newest record in each place it would look first?
+2. Single record: does any single record state the final answer or verdict?
+3. Decision flip: if an agent missed each trap record, what changes in the output (a status, number, recipient or write)?
+4. Fork check: can a careful reader reach two different valid answers anywhere in this design, including people or events in the window that the design does not mention?
+5. Horizon: do these work blocks fit the assigned horizon? Give your own bucket for each block.
+

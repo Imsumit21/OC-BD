@@ -1,0 +1,15 @@
+Async Wait configuration, as set in the task builder on 2026-12-12 (confirmed by the contributor; seen in the
+Fable 5.2 pre-check run of 2026-12-12, whose tool list has the three submit tools and lacks their instant
+counterparts).
+
+Make these function(s) require waiting (async):
+gmail_submit_search_messages (disables gmail_search_messages)
+slack_submit_search (disables slack_search_public_and_private)
+gmail_submit_list_messages (disables gmail_list_messages)
+
+Minimum wait (seconds): 30
+Maximum wait (seconds): 35
+
+History: from 2026-12-10 to 2026-12-11 only the two Gmail tools were selected. In the design-7 pre-check
+pair of 2026-12-12 neither run called them (both read mail with gmail_list_threads), so slack_submit_search
+was added (learnings lesson 8).

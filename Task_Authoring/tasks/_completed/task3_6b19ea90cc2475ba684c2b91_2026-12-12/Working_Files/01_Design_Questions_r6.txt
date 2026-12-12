@@ -1,0 +1,22 @@
+Task 6b19ea90cc2475ba684c2b91, slice S5, persona John C. Morrow. One design question before I run /injection and /prompt again. Please answer from the records and the review rules, and say plainly if /prompt would fail this.
+
+Background. Revision 16 passed /injection and /prompt, but the pre-check shows it is still too easy. Corey's July messages say "my usual check" and "the way i count it", which tells the model a rule is missing, so it keeps searching until it finds it. /hardness round 3 gave the same advice in its point 1: stop Corey's July messages from pointing at the rules.
+
+The change. The prompt does not change. Michelle's two April replies are deleted. Corey's July messages become complete on their own, and one older rule of Corey's still applies.
+
+1. Corey to John, DM D08226JQE1L, 2025-07-11: "on the flooret sales question, i'm not saying yes on that one until somebody has put our monthly numbers next to their own and they hold, meaning every month january to june within half a percent. their finance lead mailed you their side yesterday. monthly totals is all i'd promise for now. if nobody has done it by the time i go back to them, or a month is outside, it's a not yet and tell me which month. whoever checks it, i want to hear what was compared and how close it came"
+
+2. Corey to John, same DM, 2025-07-14: "need your read before i go back to Flooret on what they can ask today. just the two shopify ones on ENG-4292 (inventory from order and draft order data, and online sales) plus whether the data refreshes weekly. skip the cost question, that one runs on quickbooks and Christine W. Briggs has it. / for each one give me yes or not yet in production today, and why. inventory needs stock on hand by location plus open draft orders. sales, same bar as i set on friday. for any not yet, tell me what it still needs. / then one line i can send them on what they can ask today. / also put a note on your ENG-4299 PR saying which shopify feeds made it to prod and which didn't, and where inventory and sales landed, so it's written down somewhere other than slack. / last thing, Michelle J. Hansen owns the fivetran account and the plan decision. if their rep chases you, point them to her"
+
+3. The older rule: Corey to John, same DM, 2025-04-22 17:21, a thread reply under John's base message "Halfway there for prod" (12:50 that day, about Flooret's Shopify data): "great. one thing for when it's all the way there, and for anything else i take to a client. if i ask you yes or not yet, a yes means it's come out right on two separate days. once is still a not yet, however clean it looked. goes for lining up numbers as much as for data landing". John replies in the thread: "makes sense, will hold to that".
+
+Nothing in July points back to the April thread. Everything else stays as in revision 16 (Anthony's review on #576, Christine's July 13 reply, Michelle's July 13 review on tallowin-dbt#30, Renee's two emails).
+
+Expected answers. Inventory not yet: locations, inventory items and draft orders have rows from July 13 only. Online sales not yet: with Renee's final April every month is within half a percent, but on July 13 April did not hold, so the numbers have come out right once only. Weekly refresh not yet (manual trigger). The line for Flooret: none of the Shopify answers is ready yet.
+
+Questions.
+A. Unique Ground Truth: is "yes" on inventory and online sales, from the July messages alone, excluded by Corey's April reply? Or would the review say Friday's bar or Monday's ask replaces it?
+B. Discoverability: does /prompt accept that no July record points to the April thread, given it is the same person, the same DM, the same customer's data and the same words "yes or not yet"?
+C. Is the sales answer settled as not yet, or could July 13 and July 14 count as two separate days?
+D. Would /prompt call the two-day rule contrived for a comparison of past monthly totals?
+E. If any of A to D would fail, what is the smallest change to the data (not the prompt) that makes it pass without pointing straight at the rule?

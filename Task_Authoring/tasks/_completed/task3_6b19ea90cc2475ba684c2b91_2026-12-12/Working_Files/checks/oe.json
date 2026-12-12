@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "stage": "oe",
+ "at": "2026-12-12T06:09:33Z",
+ "files": {
+  "08_Oracle_Events.md": "ce7255b90e9a2f7bff17e68a8056d384d01c25140563cc84f2213671c72e197e",
+  "05_Human_Time.md": "80e210e482954561d196cb38d377be176d120d322914d2aeac2fed7a38984a64"
+ },
+ "verdict": "PASS",
+ "predicts": "PASS",
+ "findings": [
+  {
+   "check": "oe.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B19 (S4, 2023-07-25, QuickBooks integration: \"Recent launch of QuickBooks integration\" (Sep 2022) conflicts with \"not live\" (Nov 2022).) through QuickBooks. The decision map disposes of B19: 'not touched, Corey's ask only says the cost question runs on QuickBooks and is out of scope; nothing is graded on QuickBooks or on when its integration launched'",
+   "where": "OE 1, line 1"
+  }
+ ],
+ "summary": {
+  "events": 16,
+  "writes": 8,
+  "work_blocks": 9,
+  "low": 4.25,
+  "high": 8.75,
+  "midpoint": 6.5,
+  "guideline_06_low": 4.35,
+  "guideline_06_high": 8.75,
+  "stated": [
+   4.25,
+   8.75
+  ],
+  "horizon": "medium",
+  "band": [
+   4,
+   15
+  ]
+ }
+}

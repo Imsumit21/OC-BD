@@ -1,0 +1,236 @@
+{
+ "schema": 1,
+ "stage": "rubric",
+ "at": "2026-12-12T09:05:50Z",
+ "files": {
+  "09_Rubrics.json": "df1253e89cd032af053a491e58eb57907b94888fea3f4339be5cdd1940205342"
+ },
+ "verdict": "FAIL",
+ "predicts": "FAIL",
+ "findings": [
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 2"
+  },
+  {
+   "check": "rubric.disjunctive",
+   "rule": "rubric.no_disjunctive",
+   "level": "warn",
+   "message": "offers two alternatives with 'either … or'; if both are valid phrase the row broadly, if one is right the data must settle it",
+   "where": "row 2"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 3"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQ'",
+   "where": "row 3"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 4"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 5"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 6"
+  },
+  {
+   "check": "rubric.disjunctive",
+   "rule": "rubric.no_disjunctive",
+   "level": "warn",
+   "message": "offers two alternatives with 'either … or'; if both are valid phrase the row broadly, if one is right the data must settle it",
+   "where": "row 6"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 7"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 8"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 9"
+  },
+  {
+   "check": "rubric.scope_tail",
+   "rule": "rubric.no_scope_tail",
+   "level": "warn",
+   "message": "adds a restriction on other targets ('the only') to a row that grades a write",
+   "where": "row 9"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 11"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 12"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the comment lists orders, customers and consumer segments among the Shopify feeds that'",
+   "where": "row 12"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 13"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the comment lists locations, inventory items and draft orders as not yet having made i'",
+   "where": "row 13"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 14"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 15"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 16"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 17"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 19"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 20"
+  },
+  {
+   "check": "rubric.vague_reference",
+   "rule": "rubric.self_contained",
+   "level": "info",
+   "message": "leans on something outside the row ('the reply'); the judge reads each row alone",
+   "where": "row 20"
+  },
+  {
+   "check": "rubric.changed_rows",
+   "rule": "rubric.export_matches_intent",
+   "level": "info",
+   "message": "since the previous export: 14 new or reworded title(s), 11 gone, and changed fields on row 11 (depends_on), row 12 (depends_on), row 19 (depends_on). Check each is a change you meant: the builder can alter a row as it is typed",
+   "where": null
+  },
+  {
+   "check": "rubric.write_coverage",
+   "rule": "rubric.row_per_write_target",
+   "level": "info",
+   "message": "the Oracle Events hold 8 step(s) with a write and the rubric has 3 existence parent(s); every required write needs a parent with its property children",
+   "where": null
+  },
+  {
+   "check": "rubric.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B07 (S2, 2022-04-28, Min annual revenue policy: Same speaker states $350k hard cut while saying $200k+ normally gets approved; another says revenue isn't an approval variable.) through revenue + required. The decision map disposes of B07: 'not touched, the revenue here is Flooret's monthly net revenue from its Shopify orders in 2025, set against Flooret's own figures; nothing is graded on the 2022'",
+   "where": "row 7"
+  },
+  {
+   "check": "rubric.trap_row",
+   "rule": "rubric.catches_failure_mode",
+   "level": "block",
+   "message": "no weighted row's title names the trap's right answer (inventory: not yet | two different days | second day) from the trap plan: at least one row has to pass only if the agent avoided the planted failure mode, worded so a hedge fails. If a row grades it in other words, add those words to 'right answer' in Working_Files/01_Decision_Map.md",
+   "where": null
+  }
+ ],
+ "summary": {
+  "rows": 20,
+  "parents": 3,
+  "children": 17,
+  "standalone": 0,
+  "outcome": 20,
+  "process": 0,
+  "read_as": "json",
+  "weights": {
+   "0": 3,
+   "1": 0,
+   "3": 10,
+   "5": 7
+  },
+  "trap": {
+   "trap_rows": [],
+   "trap_weight_share": 0.0
+  },
+  "qc_tally": {
+   "major_rows": 1,
+   "moderate_rows": 0,
+   "minor_rows": 0,
+   "rows_with_an_issue_on_a_parent": 0,
+   "moderate_allowed": 2,
+   "minor_allowed": 4,
+   "rating_from_these_findings": "FAIL"
+  }
+ }
+}

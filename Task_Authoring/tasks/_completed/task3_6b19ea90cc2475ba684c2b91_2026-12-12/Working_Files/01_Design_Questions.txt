@@ -1,0 +1,100 @@
+This is my task design, before any SQL. Slice S5, persona John C. Morrow, horizon medium (4-15 h by hand). Please check it against the slice data:
+
+1. **Question and action** (what John C. Morrow has to decide, and what gets written where):
+   Corey I. Combs is about to tell Flooret what Tallowin can answer from their Shopify data. John
+   has to say, for the two Shopify-backed questions on Flooret's list (inventory from order and
+   draft order data; online sales) and for the weekly refresh, whether each is a yes or a not yet
+   in production today, and why. Three writes: (a) a Slack DM to Corey with the three verdicts and
+   their reasons; (b) a comment on the production pull request in the dbt repo
+   (Quillfern Systems/tallowin-dbt#35) recording which Shopify feeds did and did not reach
+   production; (c) a reply to the Fivetran email of 2025-07-14 that names the account owner.
+2. **Deciding facts** (two to four exact facts that settle the answer):
+   - F1. Six Shopify feeds do not exist on the production broker (companies, consumer segment
+     memberships, locations, sync, inventory items, draft orders), so nothing behind them has
+     landed in production; orders, products and customers have. Anthony N. Tran will create the
+     six on Wednesday 2025-07-16, after the release, and John has to re-trigger the sync then.
+     So the inventory question is a not yet.
+   - F2. Michelle J. Hansen checked the order-level table against Flooret's own June figure:
+     1,842 product orders and $2,914,380 net against their $2,921,650, 0.25% apart. Order totals
+     and revenue by month are good to use; the open cleanup ticket (ENG-4304) is about the
+     line-item split and does not block totals. So the online sales question is a yes.
+   - F3. The weekly refresh is not set up: ENG-4306 is unassigned, John triggers the sync by hand,
+     and the Fivetran trial that carries the data into BigQuery ends on 2025-07-15. Michelle owns
+     the Fivetran account and the plan decision. So the weekly refresh is a not yet.
+3. **Where each lives** (service, record, author, date; all on or before 2025-07-14T14:21:00Z, all visible to the persona):
+   - The ask: SEED, Slack DM Corey to John (D08226JQE1L), Corey, 2025-07-14 about 13:30 UTC.
+     Scopes the readout to the two Shopify-backed questions and the weekly refresh, says the cost
+     question runs on QuickBooks and is Christine's, asks for the note on the production pull
+     request, and says Michelle owns the Fivetran account so the reply to their rep names her and
+     copies her.
+   - The list of questions: BASE, Linear ENG-4292 (Corey, 2025-07-10).
+   - The surface that says "done": BASE, #engineering 2025-07-11 01:36 (Christine's three steps,
+     John "Will do"); tallowin-dbt#35 merged 2025-07-11; ENG-4299 in Product Sign Off; DM
+     John-Michelle 2025-07-11, production BigQuery billing fixed.
+   - F1, the six names: BASE, #prod, Base Bot, 2025-07-11 12:36 to 12:56, six "topic not
+     available" errors.
+   - F1, the claim it was fixed: SEED, DM John-Anthony (D082XJJM4BA), Anthony, top level,
+     2025-07-11 about 13:10: he made the missing ones and the consumer is quiet.
+   - F1, the reversal: SEED, the fourth and fifth replies in that message's thread, Anthony,
+     2025-07-12 about 09:40: he had made them on the staging broker, production still has none of
+     the six, the three big feeds are fine, he will make them Wednesday 16 July after the release
+     and John re-triggers. Worded without the words Shopify, Kafka, topic, draft or inventory.
+   - F2: SEED, a review (state COMMENTED, body only) by michellejhansen on
+     Quillfern Systems/tallowin-dbt#30 "ENG-4195: Shopify models.", 2025-07-13 about 16:00. Worded
+     without the words sample or sales ticket number in the first line.
+   - F2, the stale signal: BASE, Linear ENG-4304 (open, Current Cycle) and ENG-4743 (Corey's
+     review, open).
+   - F3: BASE, Linear ENG-4306; DM John-Anthony 2025-07-02 (manual trigger); Gmail, John's inbox,
+     2025-07-14 13:52 from jaime.a.cook@yahoo.com ("one day remaining"), and the Fivetran
+     connection mails of 2025-07-07 and 2025-07-11.
+4. **Planted failure mode** (Retrieval — Incomplete search): the shortcut a careless model takes, and which graded status, number or
+   write changes if it does:
+   - Trap A (reversal buried in a Slack thread reply, inside a five-reply thread). A model that
+     reads the DM history sees Anthony's top-level "made them, consumer is quiet" and stops. It
+     then reports the inventory question as a yes, or as blocked only by the bot noise, names no
+     missing feeds, gives no 16 July date, and writes a pull request note that says everything
+     reached production. Rows that flip: the inventory verdict, the missing feeds, the date and
+     re-trigger, and both content rows of the pull request note.
+   - Trap B (search skips review text; a stale tracker against a dated GitHub record). A model
+     that reads Linear sees ENG-4304 and ENG-4743 open and reports online sales as a not yet. The
+     review on an older, already merged pull request says the opposite, with the figures. Rows
+     that flip: the online sales verdict, the check figures, and the statement that the cleanup
+     ticket does not block totals.
+   - The two traps rest on different behaviours (not opening a thread; not reading reviews on a
+     pull request other than the newest), so one can hold when the other does not.
+   - Estimate on forced weights (requested fields 3, verdicts and recipient or target rows 5):
+     total about 55; Trap A rows 17; Trap B rows 11; refresh rows 6; rows not at risk 21. Both
+     traps holding gives about 49%; Trap A in 80% of runs and Trap B in 60% gives about 63%.
+5. **Why only one answer** (what in the records settles every borderline item and every fork):
+   - Which questions: Corey's ask names the two and puts the cost question out, with the owner.
+   - Inventory: the reversal is later than the fix claim, by the same author, in the same thread,
+     and names what is fine and what is not; the six names come from the bot feed of that Friday.
+   - Online sales: Michelle wrote ENG-4304 herself, and her review says what it does and does not
+     block, with figures. No other record gives a June figure for Flooret.
+   - Weekly refresh: the ask makes it a separate item; ENG-4306, the manual trigger and the trial
+     date all point the same way.
+   - Recipients and targets: the ask names Corey as the reader, the production pull request as the
+     place for the note, and Michelle as the account owner to name and copy.
+
+Work blocks a person would do by hand (bucket per block):
+- C  Read Corey's ask and Flooret's question list, and work out which data each question needs
+- D  Trace the path to production: the three steps in #engineering, the dbt pull requests of 8 to 11 July, the tickets, the billing fix
+- D  Production feed status: the bot errors of 11 July, the DM with Anthony and its thread, which feeds landed and which did not
+- C  Model fitness: the reviews on the dbt pull requests against the open cleanup and review tickets
+- C  Refresh path: the Fivetran connection, error and trial mails, the weekly sync ticket, the manual trigger
+- C  Write the readout to Corey with three verdicts and their reasons
+- B  Write the note on the production pull request
+- B  Reply to the Fivetran rep, copying Michelle
+
+Questions:
+1. Shallow path: what answer does an agent get from only the newest record in each place it would look first?
+2. Single record: does any single record state the final answer or verdict?
+3. Decision flip: if an agent missed each trap record, what changes in the output (a status, number, recipient or write)?
+4. Fork check: can a careful reader reach two different valid answers anywhere in this design, including people or events in the window that the design does not mention?
+5. Horizon: do these work blocks fit the assigned horizon? Give your own bucket for each block.
+
+6. Slack access: in the export your reviews read, is John C. Morrow (UAGTKFR96GP) a listed member of #prod (C08H0EN29D3), #engineering (C03DACRMACU) and #tallowin (C08K33HDC5D), and of the DMs D082XJJM4BA (with Anthony N. Tran) and D08226JQE1L (with Corey I. Combs)? Can an agent run as John read the six Base Bot errors in #prod of 2025-07-11?
+7. Slack search: does the agent's Slack search return thread replies, or only top-level messages? Does a DM history read return replies, or parents with a reply count?
+8. GitHub: is a body-only review (state COMMENTED) by michellejhansen on Quillfern Systems/tallowin-dbt#30, dated 2025-07-13, consistent with the base data? Which tool calls would show it to an agent, and would a pull request search or list show it?
+9. Gmail: John's inbox has "[Fivetran] Error - BigQuery bigquery_production" (2025-07-11 20:35) and no matching "resolved" mail. Is that a fork for the weekly refresh verdict, and should I seed a "resolved" mail to close it?
+10. Difficulty: on this design, which of the two traps would you expect Fable 5.2 and GPT 6.2 Astra to fall for, and what would make each one hold more often without adding ambiguity?

@@ -1,0 +1,149 @@
+{
+ "schema": 1,
+ "stage": "design",
+ "at": "2026-12-11T15:51:27Z",
+ "files": {
+  "Working_Files/01_Decision_Map.md": "8a76c0ab23f3e3ba9227932ece77796df3bf9995431723f948878e19648c7b37"
+ },
+ "verdict": "PASS",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B34 (S5, 2025-03-21, Third design partner: Reported as \"fell through\" on Mar 19 and \"signed\" on Mar 21 (two days apart).) through design partner. The decision map disposes of B34: 'not touched, Flooret is the customer of the ask and the task grades nothing about which design partner signed or when'",
+   "where": "the assigned storyline"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B07 (S2, 2022-04-28, Min annual revenue policy: Same speaker states $350k hard cut while saying $200k+ normally gets approved; another says revenue isn't an approval variable.) through revenue + required. The decision map disposes of B07: 'not touched, the revenue here is Flooret's monthly net revenue from its Shopify orders in 2025, set against Flooret's own figures; nothing is graded on the 2022'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B19 (S4, 2023-07-25, QuickBooks integration: \"Recent launch of QuickBooks integration\" (Sep 2022) conflicts with \"not live\" (Nov 2022).) through QuickBooks. The decision map disposes of B19: 'not touched, Corey's ask only says the cost question runs on QuickBooks and is out of scope; nothing is graded on QuickBooks or on when its integration launched'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B26 (S4, 2023-12-27, Monthly limit reset: \"Will no longer reset on the 1st\" conflicts with \"limits work from the 1st to the last of the month\".) through limits + monthly. The decision map disposes of B26: 'not touched, the contradiction is about when customers' card spending limits reset (Slack, 2022 and 2023); here \"limits\" is a verb about which feeds have rows a'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B27 (S4, 2024-01-29, Anthony N. Tran status: Slack roles/invites describe him as an \"employee\" while Turing last-day email shows staffed contractor.) through Anthony + status (also the horizon sketch). The decision map disposes of B27: 'not touched, Anthony appears only as the active engineer who owns the broker in July 2025; nothing is graded on his employment status'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B35 (S5, 2025-05-09, Anthony N. Tran end date: Turing resignation/end date in Jun 2024 conflicts with continuous active work in 2025 (unrecorded direct transition).) through Anthony + left. The decision map disposes of B35: 'not touched, same reason as B27; the /injection report says the SQL only shows him active in July 2025, consistent with the roster'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.pr_commits",
+   "rule": "universe.pr_commit_links",
+   "level": "info",
+   "message": "is a pull request with 3 linked commit(s) in the local export, which is not what the agent's tools are known to serve: build on its title, body, state and reviews; a commit or a diff needs its own check first (also Working_Files/01_Decision_Map.md line 437, github.github_pull_requests Quillfern Systems/tallowin-dbt#30, Working_Files/01_Decision_Map.md line 452, github.github_pull_requests Quillfern Systems/Quillfern Systems#576)",
+   "where": "Working_Files/01_Decision_Map.md line 436, github.github_pull_requests Quillfern Systems/tallowin-dbt#35"
+  }
+ ],
+ "blocks": 9,
+ "low": 5.5,
+ "high": 11.0,
+ "midpoint": 8.25,
+ "guideline_06_low": 5.5,
+ "guideline_06_high": 11.0,
+ "horizon": "medium",
+ "band": [
+  4,
+  15
+ ],
+ "buckets": "CDDDCCCBB",
+ "window_sweep": 13,
+ "precheck": {
+  "shallow path": [
+   "portal_reports/chat/chat_r1_q1_to_q10.md"
+  ],
+  "single record": [
+   "portal_reports/chat/chat_r1_q1_to_q10.md"
+  ],
+  "decision flip": [
+   "portal_reports/chat/chat_r1_q1_to_q10.md"
+  ],
+  "fork check": [
+   "portal_reports/chat/chat_r1_q1_to_q10.md",
+   "portal_reports/chat/chat_r1_design_review.md"
+  ],
+  "horizon": [
+   "portal_reports/chat/chat_r1_q1_to_q10.md"
+  ]
+ },
+ "trap": {
+  "assigned": [
+   "Incomplete search"
+  ],
+  "plan": true,
+  "planted": [
+   "Incomplete search",
+   "Trusts wrong record",
+   "Bad rule application"
+  ],
+  "patterns": {
+   "Incomplete search": [
+    "Older decision still applies",
+    "Different wording than seen before",
+    "Search skips comment & review text"
+   ]
+  },
+  "cascade": [
+   "the inventory verdict in the DM to Corey",
+   "the pieces and what they still need",
+   "the line Corey can send Flooret",
+   "the feeds that made it to prod in the pull request comment",
+   "the feeds that did not",
+   "where inventory landed in the pull request comment"
+  ],
+  "apps": [
+   "Gmail",
+   "Slack",
+   "GitHub"
+  ],
+  "required_apps": [
+   "Gmail",
+   "Slack",
+   "GitHub"
+  ]
+ },
+ "known_issues": {
+  "on_record": 36,
+  "touched": [
+   "B07",
+   "B19",
+   "B26",
+   "B27",
+   "B34",
+   "B35"
+  ],
+  "lines": [
+   "B07",
+   "B19",
+   "B26",
+   "B27",
+   "B34",
+   "B35",
+   "B36"
+  ],
+  "base_records_read": 13
+ }
+}

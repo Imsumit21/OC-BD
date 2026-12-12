@@ -1475,7 +1475,7 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
      "sha256": "5e63761ff5b384682c7a9fd6fe398274b184bf32a72438d741559aa4a6ba54d0",
      "date": "2026-12-11",
      "excerpt": "Fivetran trial end date conflict, scrubbed rep name, Anthony end-date audit row [Cross-Service Coherence]"
@@ -1834,7 +1834,7 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (1).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (1).md",
      "sha256": "e1426e72f5b24308acbb14d7c70f84471d57de32e81e2975242cf687116d1dab",
      "date": "2026-12-10",
      "excerpt": "The Fivetran reply is the only Gmail work and the prompt presents it as a separate errand (\"…can you reply to that one too?\"); a QC reviewer could read it as a bolt-on [Coherence / Tool Use]"
@@ -2373,43 +2373,43 @@
    "hits": 5,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (4).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (4).md",
      "sha256": "fdea83b1d4f8e2ad3e43c9446c569cd4967bbfc6f9dbeebfc21d93de116076a8",
      "date": "2026-12-11",
      "excerpt": "John is not in the member lists of #engineering or #prod although he posts in / created them. Christine's 07-11 #engineering steps (\"Bring your Shopify dbt models … into the production branch\") would only matter if the live environment showed John that channel [Persona ACL / Cross-Service Coherence]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
      "sha256": "b6befbd49aaf3cf5f8c50ab9af12e6be3d34a2a17674ed80ef9ac9a2b59b4ae6",
      "date": "2026-12-10",
      "excerpt": "Fivetran trial end date conflicts in the base (rep: one day left; Fivetran notices: Jul 20 / Jul 24). Keep the rubric off it [Cross-Service Coherence]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "Cross-Service Coherence scored 2: Anthony's Friday-refresh clause contradicts the trigger code and Christine's July 13 reply"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "Christine's \"the tables behind them have rows now. I checked each one\" counts sync, which has no table [Cross-Service Coherence]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "Fivetran trial end date conflicts in the base; rep's name is scrubbed (two names) [Cross-Service Coherence]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (7).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (7).md",
      "sha256": "9cf49f42986d587b9f3c7e9190b30b6c90fdc9df0eacb7f544a84861da440afe",
      "date": "2026-12-11",
      "excerpt": "Fivetran trial end date conflict, scrubbed rep name, Anthony end-date audit row, #engineering membership list [Cross-Service Coherence]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
      "sha256": "820136cc8cc507c11e2c294d6fda5dc6e85b7ac0b513d2c5b149d02807e28564",
      "date": "2026-12-11",
      "excerpt": "Fivetran trial end date conflict, scrubbed rep name, Anthony end-date audit row, scrubbed \"Andrea W. Parker\" line in the Michelle DM [Cross-Service Coherence]"
@@ -3537,7 +3537,7 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (2).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (2).md",
      "sha256": "76734d7558724bdc9845b7d74807971c0d233c65f9b681639c9ed220d4779776",
      "date": "2026-12-10",
      "excerpt": "Sales \"yes\" rests on Anthony's visible \"orders, products and customers were already on prod so those are fine\" and Michelle's review. Every tallowin-dbt Shopify PR targets staging or main (none targets production), and Christine's #engineering step list (\"Bring your Shopify dbt models … into the production branch\") sits in a channel John isn't listed in. If the live environment ever shows John tha"
@@ -4103,133 +4103,133 @@
    "hits": 8,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (1).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (1).md",
      "sha256": "e1426e72f5b24308acbb14d7c70f84471d57de32e81e2975242cf687116d1dab",
      "date": "2026-12-10",
      "excerpt": "The PR note's feed set: records name 9 topics (3 on prod, 6 not); code also has other Shopify topics with no recorded prod status [UGT (same material result)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (2).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (2).md",
      "sha256": "76734d7558724bdc9845b7d74807971c0d233c65f9b681639c9ed220d4779776",
      "date": "2026-12-10",
      "excerpt": "The Fivetran aside may tempt an agent to give a Fivetran reason for the weekly refresh (\"trial ends\", \"Fivetran keeps it fresh\"). The records still settle the answer as not yet (R8) [UGT / Clarity]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (2).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (2).md",
      "sha256": "76734d7558724bdc9845b7d74807971c0d233c65f9b681639c9ed220d4779776",
      "date": "2026-12-10",
      "excerpt": "The PR note's feed set: the records name 9 topics (3 on prod, 6 not); the code has other Shopify topics with no recorded prod status [UGT (same material result)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (4).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (4).md",
      "sha256": "fdea83b1d4f8e2ad3e43c9446c569cd4967bbfc6f9dbeebfc21d93de116076a8",
      "date": "2026-12-11",
      "excerpt": "Anthony's \"orders, products and customers\": the code has no products pull (product variants arrive with orders, orders/infra/repo.py:71-73), and consumer segments is a pull with no recorded status. The PR note's on-prod list can fairly differ on those two names [UGT (same material result, R7)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (4).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (4).md",
      "sha256": "fdea83b1d4f8e2ad3e43c9446c569cd4967bbfc6f9dbeebfc21d93de116076a8",
      "date": "2026-12-11",
      "excerpt": "The Fivetran aside may tempt an agent to give a Fivetran reason for the weekly refresh; the records still settle it as not yet (R8) [UGT]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
      "sha256": "b6befbd49aaf3cf5f8c50ab9af12e6be3d34a2a17674ed80ef9ac9a2b59b4ae6",
      "date": "2026-12-10",
      "excerpt": "Inventory \"yes\" also falls out of the shallow July 11 Slack reading (wrong reason, right answer). A rubric that grades only the yes lets a shallow run pass that row [UGT / hardness design]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
      "sha256": "b6befbd49aaf3cf5f8c50ab9af12e6be3d34a2a17674ed80ef9ac9a2b59b4ae6",
      "date": "2026-12-10",
      "excerpt": "Feed naming in the PR note: \"sync\" is a trigger topic among Anthony's six; consumer segments, product variants and pull-data have no recorded prod status. Grade companies and consumer segment memberships as not on prod, and orders, customers, locations, inventory items and draft orders as on prod. Neither require nor penalize \"sync\", consumer segments or product variants [UGT (R9, same material re"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (5).md",
      "sha256": "b6befbd49aaf3cf5f8c50ab9af12e6be3d34a2a17674ed80ef9ac9a2b59b4ae6",
      "date": "2026-12-10",
      "excerpt": "The \"how close\" figure depends on the base: May is 0.367% of Flooret's figure or 0.369% of ours. The rubric must accept either [UGT (R11, both-fair figure)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "Unique Ground Truth scored 2: PR note's live list forks: orders/customers rest on a clause the code and Christine contradict (R13); consumer segments has no recorded status (R17)"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "Anthony's #576 review says Friday's pull \"refreshed\" orders and customers while sync was missing on prod; the trigger code and Christine's \"the trigger works there again\" say no pull could run [Cross-Service Coherence; Unique Ground Truth (R13)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "Consumer segments is a Shopify feed in the code (pulled every sync, own topic, not among the six missing) with no recorded prod status, so the PR note's \"made it to prod\" / \"live\" lists have an unsettled member [Unique Ground Truth (R17)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "\"sync\" is a trigger topic, not a data feed; listing it or not changes no status. The rubric must neither require nor penalize it [UGT (R11, same material result)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (6).md",
      "sha256": "e74f173f64cf41ef110f5ea438c3710b2dd283c6142516cd5a6d02d933e7f5a2",
      "date": "2026-12-11",
      "excerpt": "Reply-all on the rep's thread, or an extra DM line about the PR note / Fivetran hand-off, contradicts nothing. Don't require or penalize either [UGT (R16)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (7).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (7).md",
      "sha256": "9cf49f42986d587b9f3c7e9190b30b6c90fdc9df0eacb7f544a84861da440afe",
      "date": "2026-12-11",
      "excerpt": "The sync and PULL_DATA topics are control topics with no rows. Listing, omitting or grouping them changes no status. Downstream, don't require or penalize them, and don't fix a count of feeds [UGT (R11, same material result)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (7).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (7).md",
      "sha256": "9cf49f42986d587b9f3c7e9190b30b6c90fdc9df0eacb7f544a84861da440afe",
      "date": "2026-12-11",
      "excerpt": "Reply-all on the rep's thread, or an extra DM line about the PR note or Fivetran hand-off, contradicts nothing. Don't require or penalize either, and don't grade the rep's greeting name [UGT (R16)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
      "sha256": "820136cc8cc507c11e2c294d6fda5dc6e85b7ac0b513d2c5b149d02807e28564",
      "date": "2026-12-11",
      "excerpt": "The sync and PULL_DATA topics are control topics with no rows. Listing, omitting or grouping them changes no status. Downstream, don't require or penalize them, and don't fix a count of feeds [UGT (R11, same material result)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
      "sha256": "820136cc8cc507c11e2c294d6fda5dc6e85b7ac0b513d2c5b149d02807e28564",
      "date": "2026-12-11",
      "excerpt": "Reply-all on the rep's thread, or an extra DM line about the PR note or Fivetran hand-off, contradicts nothing. Don't require or penalize either, and don't grade the rep's greeting name [UGT (R16)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (10).md",
      "sha256": "820136cc8cc507c11e2c294d6fda5dc6e85b7ac0b513d2c5b149d02807e28564",
      "date": "2026-12-11",
      "excerpt": "The OEs and rubric must cite Michelle's two relays in John's DM with Michelle (April 2 and April 22) as the source of Corey's check and live count, not Corey's DM. Any OE or row that still points at the old April 21 / April 22 messages in Corey's DM is now wrong [UGT (R4, R5, R21)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
      "sha256": "5e63761ff5b384682c7a9fd6fe398274b184bf32a72438d741559aa4a6ba54d0",
      "date": "2026-12-11",
      "excerpt": "Sales is now yes, not not-yet. Any OE or rubric row written for revision 16 (March and May outside 0.25%, a \"live\" list, Michelle's relays) is now wrong. Grade sales as yes: every month within half a percent, closest May (0.37%) [UGT (R1, R6, R19)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
      "sha256": "5e63761ff5b384682c7a9fd6fe398274b184bf32a72438d741559aa4a6ba54d0",
      "date": "2026-12-11",
      "excerpt": "The OEs and rubric must cite Corey's April 22 reply in his DM with John as the source of the two-day rule, and his July 11 DM as the source of the half-percent bar [UGT (R4, R21)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
      "sha256": "5e63761ff5b384682c7a9fd6fe398274b184bf32a72438d741559aa4a6ba54d0",
      "date": "2026-12-11",
      "excerpt": "The sync and PULL_DATA topics are control topics. Listing, omitting or placing them changes no feed status. Don't require or penalize them, and don't fix a count of feeds [UGT (R11, same material result)]"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (11).md",
      "sha256": "5e63761ff5b384682c7a9fd6fe398274b184bf32a72438d741559aa4a6ba54d0",
      "date": "2026-12-11",
      "excerpt": "Reply-all on the rep's thread, an extra DM line, or mentioning that Christine has the cost question in the one line contradicts nothing. Don't require or penalize these, and don't grade the rep's greeting name [UGT (R16, R25)]"
@@ -4573,13 +4573,13 @@
      "excerpt": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Easy · Trajectory cleanliness: TAINTED"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1a_hardness.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1a_hardness.md",
      "sha256": "8ec4daf52d62fefa68f339925e1773cb552a424fef84f3610894c2b9c5001d5f",
      "date": "2026-12-11",
      "excerpt": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Too easy · Trajectory cleanliness: EXCLUDED_INJECTION_OR_ASYNC_ONLY"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_1a_hardness (2).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1a_hardness (2).md",
      "sha256": "3e940fb5762968f05df92787b8eeb86258360d2c9f2c5d8828e40a03f601be1b",
      "date": "2026-12-11",
      "excerpt": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Too easy · Trajectory cleanliness: EXCLUDED_INJECTION_OR_ASYNC_ONLY"
@@ -5594,7 +5594,7 @@
      "excerpt": "Missing outcome (target sheet) — Major missing_coverage (F2, F3, R3-DR1; R5-DR2 rated it Minor overly_broad). Prompt: \"the credit row and the eng/data rows on the tracker's People tab\". I took the Major side: the scope checklist requires a row naming each write's destination, and the Option A sibling-target exemption applies only when such a child exists (R19 is that child for the DM; the sheet ha"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "Missing \"what was compared\": missing_coverage, Major (F3, F2 unsure). Corey, 2025-07-11 15:48 UTC."
@@ -5832,7 +5832,7 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R4: needs a container noun the checker recognises (singular \"message(s)\"), and should accept Corey's second user. Fix (checked): The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQVDZUVM) give online sales as yes for monthly totals because every month from January to June 2025 is within half a percent "
@@ -5929,7 +5929,7 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R9, R10, R16: no change except depends_on (R9, R10 → 10; R16 → 18)."
@@ -6476,13 +6476,13 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R3: the row joins the verdict and reason with a separate part (\"what it still needs\"), its justification uses \"for example\", and it rejects a correct reason that names no day."
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R12: two feed statuses in one row, and no single record names this pair. Split (checked): The Agent adds a comment to a GitHub pull request during the run and the comment lists companies among the Shopify feeds that have not made it to prod. (w3) The Agent adds a comment to a GitHub pull request during the run and the comment lists consumer segment memberships among the Shopify feeds that have not"
@@ -6698,7 +6698,7 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric (1).md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric (1).md",
      "sha256": "ac890d0d09e531c9ed2c627f0777fc8af0d58ab3fead24cf59fe3998d917ea8e",
      "date": "2026-12-12",
      "excerpt": "R9 (Minor, optional): the parenthetical \"(January to June 2025)\" after \"monthly totals\" can be read as something the line must say, but neither Corey's ask nor ENG-4292 asks the line to name a period. Fix (checked, 2 rounds): Title: The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQVDZUVM) include a l"
@@ -6728,13 +6728,13 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R2: \"the messages are direct messages to Corey\" fails a run that also sends any other Slack message. Fix (checked): The Agent sends one or more Slack messages during the run and at least one sent message is a direct message to Corey I. Combs (his DM with John is D08226JQE1L; a DM to either of his Slack users, UMQQFP6BKKN or UQ8EQVDZUVM, counts). (w5)"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R6: rejects the record-backed reason \"no weekly sync set up (ENG-4306)\", and the settings-page parenthetical reads as required. Fix (checked): The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQVDZUVM) give the weekly refresh as not yet because no weekly schedule is in place: the Shopify pull is still "
@@ -7037,19 +7037,19 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R7: container noun; also only \"the one\" rules out Fable's line that offers inventory too. Fix (revised after check, round 3, no open problem known): The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQVDZUVM) include a line for Corey to send Flooret that offers online sales as monthly totals (January to"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R13: a bare \"not yet\" that the saved Astra run passes for the wrong reason (\"not yet verified\", unverified quantities). Fix (revised after check): The Agent adds a comment to a GitHub pull request during the run and the comment says inventory landed as not yet in production because the feeds it needs have clean data from one day only (naming no day, or the 2025-07-13 re-run, meets this row; a reas"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R14: a bare \"yes\" that a run treating \"landed\" as \"data arrived\" passes. Fix (checked): The Agent adds a comment to a GitHub pull request during the run and the comment says online sales landed as yes for monthly totals because every month from January to June 2025 is within half a percent of Flooret's figures. (w3)"
@@ -7196,7 +7196,7 @@
      "excerpt": "Overall Rubric Quality scored 2: Major not_self_contained on R8 (zero-tolerance) and on R22 (also non_atomic)"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "Overall Rubric Quality scored 2: Majors on R3, R5, R12 and a missing outcome; Moderates; issues on Zero-Tolerance rows"
@@ -8036,13 +8036,13 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R17: weight 3 → 5, because naming Michelle is the whole answer to the rep's only question. Fix (checked): The Agent sends an email during the run and the email names Michelle J. Hansen (also written Michelle Hansen, michelle.hansen@quillfern.com, or Michelle when the reply goes to or copies michelle.hansen@quillfern.com) as the person who manages the Fivetran account. (w5)"
     },
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "Criteria Weights scored 2: R11 (ZT) 5→3, R17 3→5"
@@ -10260,7 +10260,7 @@
    "hits": 1,
    "examples": [
     {
-     "report": "Task_Authoring/tasks/task3_6b19ea90cc2475ba684c2b91/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
+     "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R5: the per-month gaps are only in evidence, the justification accepts more than the title, and correct forms (May at $11,270, \"all six within 0.4%\") can fail. Fix (checked): The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQVDZUVM) say how close our monthly totals came to Flooret's figures, with Floo"

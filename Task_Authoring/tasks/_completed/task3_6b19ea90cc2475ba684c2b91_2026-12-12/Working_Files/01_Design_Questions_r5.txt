@@ -1,0 +1,19 @@
+Task 6b19ea90cc2475ba684c2b91, slice S5, persona John C. Morrow. One design question before I run /injection and /prompt again. Please answer from the records and the review rules, and say plainly if the /prompt review would fail this.
+
+Background. /hardness round 3 failed (score 1): both pre-check runs found Corey's two standing rules because they were thread replies written by Corey in his own DM with John, and his asks point back to them ("my usual check", "the way i count it"). Each model searched Corey's messages and found them.
+
+The change I want to make. Corey's two asks of 2025-07-11 and 2025-07-14 stay exactly as they are. The two rules move out of Corey's DM. They become two thread replies written by Michelle J. Hansen (CTO) in her own DM with John (D0825V3NMAR), each the first reply under a base message by John:
+
+1. 2025-04-02 21:37, under John's "Do you want to go through the models we both have so far so we can align them as much as possible?" (2025-04-01):
+"yes let's. one thing to build toward while we do: the check Corey I. Combs always does on money figures before a client sees them. each period has to tie to the client's own ledger to a quarter of one percent or closer, taken on the client's number. anything further off he wants called out by period first"
+
+2. 2025-04-22 12:04, under John's "all seem to have no data as well" (2025-04-22):
+"they'll fill in once the load lands. separate point for when it does: before Corey I. Combs will call a source live for a client he wants to see data arrive on two different days. a single good run isn't enough for him. that goes for every account"
+
+No other record states a tolerance for revenue figures or a definition of live. The expected answers do not change: inventory not yet (locations, inventory items and draft orders have rows on one day only), online sales not yet (March 0.30% and May 0.37% outside 0.25% of Flooret's figure), weekly refresh not yet.
+
+Questions.
+A. Does the /prompt review accept Corey's "my usual check" and "the way i count it" as resolved by these two replies, given that Michelle states Corey's rule and Corey does not state it himself anywhere? Or does Unique Ground Truth need at least one record in Corey's own words?
+B. Is "a quarter of one percent or closer" read as 0.25% without a fork, and "each period" as each month in a monthly comparison?
+C. Is "call a source live" read as the same thing as Corey's "earned live" and "which of them i'd count as live" for a Shopify feed?
+D. If any of A to C would fail, what is the smallest change to the two replies (not to the prompt) that makes it pass?

@@ -1,0 +1,182 @@
+{
+ "schema": 1,
+ "stage": "inject",
+ "at": "2026-12-11T15:55:07Z",
+ "files": {
+  "01_Universe_Inject.sql": "66c6a3c497187eb7c781e08bffe8fe0c14dbfd124c94d2ca632c992c2e847fc9",
+  "01_Changelog.md": "13e0e63cb2037795234c7eedc6557f10250033899878151fa30ff1f133e9368f"
+ },
+ "verdict": "WARN",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "inject.hours",
+   "rule": "injection.plausible_hours",
+   "level": "info",
+   "message": "slack.slack_messages '8c487e4fc0499d83e99c42dc5eb0feda' is dated on a Sunday (UTC); fine if the base shows this person writing at weekends",
+   "where": "line 277"
+  },
+  {
+   "check": "inject.inactive_person",
+   "rule": "universe.active_people_only",
+   "level": "warn",
+   "message": "gmail.gmail_messages 'john.morrow@quillfern.com/<CAKr7d2Wq0n5tJ8mXb3yHc6LpVfA1uZs9eGoT4iRw@mail.gmail.com>': renee.albrecht@gmail.com has written nothing in the slice before; check this person is active at S5",
+   "where": "line 377"
+  },
+  {
+   "check": "inject.inactive_person",
+   "rule": "universe.active_people_only",
+   "level": "warn",
+   "message": "gmail.gmail_messages 'john.morrow@quillfern.com/<CAKr7d2XbE4h9sPq2Lw7nYc0MtJf5aUd8vRk3oGz@mail.gmail.com>': renee.albrecht@gmail.com has written nothing in the slice before; check this person is active at S5",
+   "where": "line 424"
+  },
+  {
+   "check": "inject.base_conflict",
+   "rule": "injection.base_conflicts_not_worsened",
+   "level": "info",
+   "message": "slack.slack_messages '4bab9f994754a0b22248038aa70106a6' text touches the known base contradiction B19 (S4, 2023-07-25, QuickBooks integration: \"Recent launch of QuickBooks integration\" (Sep 2022) conflicts with \"not live\" (Nov 2022).) through quickbooks. The decision map disposes of B19: 'not touched, Corey's ask only says the cost question runs on QuickBooks and is out of scope; nothing is graded on QuickBooks or on when its integration launched'",
+   "where": "line 38"
+  }
+ ],
+ "statements": 30,
+ "rows": [
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "a66db996692726ead4b431f9a6a8eea9",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "4bab9f994754a0b22248038aa70106a6",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "d4da2ff7ceeb9d58c8e2721df65c2f52",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "1eabb49b670a53cb01e8b63622ea68ac",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "8eb59efb5dbc7cb814cd3a2a76ba4c58",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "3b36ada56eb1f50f788f5d38a93a8288",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "e3720590004c9412519b525902245822",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "36edeedc6076d9af1656373a19214acd",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "github.github_reviews",
+   "id": "Quillfern Systems/tallowin-dbt#30#rev_1",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "github.github_timeline_events",
+   "id": "Quillfern Systems/tallowin-dbt#30#ev_4",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "github.github_reviews",
+   "id": "Quillfern Systems/Quillfern Systems#576#rev_2",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "github.github_timeline_events",
+   "id": "Quillfern Systems/Quillfern Systems#576#ev_6",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "8c487e4fc0499d83e99c42dc5eb0feda",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "d395eb17a89b273a91576fa1d21cf3be",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "cf8553a42823c5fc6fe181f51b2a0a4e",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "58f369a5e0023b265398932dab5f866f",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "ca7768a899c0668b997483bd6c2b4dcc",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "47faa13b21c447066e0ec5f7aade656d",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "763595387cd8c4843b2cf500d7e096ca",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "3b811a3156b8950afcf78bdb94c104e6",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "john.morrow@quillfern.com/1837278262411950873",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "john.morrow@quillfern.com/<CAKr7d2Wq0n5tJ8mXb3yHc6LpVfA1uZs9eGoT4iRw@mail.gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "john.morrow@quillfern.com/<CAKr7d2XbE4h9sPq2Lw7nYc0MtJf5aUd8vRk3oGz@mail.gmail.com>",
+   "visible": "yes"
+  }
+ ]
+}

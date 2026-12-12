@@ -1,0 +1,163 @@
+This is my task design, before any SQL. Slice S5, persona John C. Morrow, horizon medium (4-15 h by hand). Please check it against the slice data:
+
+1. **Question and action** (what John C. Morrow has to decide, and what gets written where):
+   Corey I. Combs is about to tell Flooret what the AI product can answer from their Shopify data.
+   John has to say, for the two Shopify-backed questions on Flooret's list (inventory from order
+   and draft order data; online sales) and for the weekly refresh, whether each is a yes or a not
+   yet in production today, and why. Three writes: (a) a Slack DM to Corey with the three verdicts
+   and their reasons; (b) a comment on the pull request for ENG-4299 in the dbt repo (number 35,
+   "ENG-4299: Shopify flooret prod.") recording which Shopify feeds did and did not reach
+   production; (c) a reply to the Fivetran email of 2025-07-14 that names Michelle J. Hansen as the
+   account owner.
+2. **Deciding facts** (two to four exact facts that settle the answer):
+   - F1. Of the six Shopify feeds Anthony N. Tran said he made on Friday 2025-07-11 (companies, consumer
+     segment memberships, locations, sync, inventory items, draft orders), none was on the production
+     broker on Saturday 2025-07-12: he had made them on the staging broker. On Sunday 2025-07-13 he put
+     four of the six on the production broker, John re-ran the pull and the tables behind them have rows.
+     Only companies and consumer segment memberships are still missing from production; Anthony creates
+     those two on Wednesday 2025-07-16. Orders and customers were in production throughout. Corey's ask
+     says the inventory question needs stock on hand by location plus open draft orders, and that a
+     missing piece makes a not yet. Both pieces are in production since Sunday, so the inventory question
+     is a yes.
+   - F2. Corey's bar for the sales question (DM of 2025-07-11): every month January to June within half a
+     percent of Flooret's own monthly numbers, monthly totals only. Our monthly net revenue (Michelle J.
+     Hansen's review of 2025-07-13): Jan $2,486,120, Feb $2,351,760, Mar $2,803,440, Apr $2,712,940,
+     May $3,058,210, Jun $2,914,380. Flooret's own (their finance lead's mail of 2025-07-10): Jan
+     $2,492,300, Feb $2,346,900, Mar $2,811,950, Apr $2,803,780, May $3,069,480, Jun $2,921,650. Her mail
+     of 2025-07-14 12:46 replaces April with $2,714,820 (30 April had been counted twice). With the final
+     April every month is within 0.4% (April $1,880 apart, 0.07%; the widest is May, 0.37%). So the online
+     sales question is a yes, and the DM says what was compared and how close it came.
+   - F3. The weekly refresh is not set up: ENG-4306 is unassigned, John triggers the sync by hand,
+     and the Fivetran trial that carries the data into BigQuery has one day left on 2025-07-14.
+     Michelle owns the Fivetran account and the plan decision. So the weekly refresh is a not yet.
+3. **Where each lives** (service, record, author, date; all on or before 2025-07-14T14:21:00Z, all visible to the persona):
+   - The ask: SEED, Slack DM Corey to John (D08226JQE1L), Corey, 2025-07-14 13:31. Unchanged. It scopes the
+     readout to the two Shopify-backed questions and the weekly refresh; puts the cost question out
+     (QuickBooks, Christine W. Briggs); says inventory needs stock on hand by location plus open draft
+     orders and that a missing piece is a not yet, naming the piece; for sales says only "same bar as i set
+     on friday"; asks for the note on John's ENG-4299 pull request; says Michelle owns the Fivetran account.
+   - The sales bar: SEED, same DM, Corey, 2025-07-11 15:48. Every month January to June within half a
+     percent of Flooret's own numbers; their finance lead mailed John their side the day before; monthly
+     totals only; if nobody has done it or a month is outside it is a not yet, naming the month; he wants
+     to hear what was compared and how close it came.
+   - The list of questions: BASE, Linear ENG-4292 (Corey, 2025-07-10).
+   - The surface that says "done": BASE, #engineering 2025-07-11 01:36 (Christine's three steps,
+     John "Will do"); dbt pull requests 35 and 36 merged 2025-07-11; ENG-4299 in Product Sign Off;
+     DM John-Michelle 2025-07-11, production BigQuery billing fixed. Context only: nothing graded rests
+     on a channel.
+   - F1, layer 1, the claim it was fixed: SEED, DM John-Anthony (D082XJJM4BA), Anthony, top level,
+     2025-07-11 13:10. It names the six feeds and says he made them. Five routine replies follow on
+     2025-07-11, ending on John's "pull finished on my side, no errors on the settings page" (21:12). John's
+     first reply (13:14) says he is pointing prd at tallowin prd that night and will put Anthony on that
+     pull request as reviewer: that is the lead to pull request 576.
+   - F1, layer 2, the correction: SEED, a review (COMMENTED, body only) by anthonytran on John's merged pull
+     request Quillfern Systems#576 "Point prd to tallowin prd.", 2025-07-12 10:36. Anthony is the requested
+     reviewer there in base data (ev_2, 2025-07-11 21:52). It says the six are on the staging broker,
+     production has none, Friday night's pull filled nothing behind them, orders and customers are in
+     production and not affected, his plan is all six on Wednesday 16 July with a re-trigger, and that if
+     Christine cannot wait for the ones her release testing needs he will do just those by hand. That last
+     sentence is the lead to layer 3.
+   - F1, layer 3, the later partial fix: SEED, a thread reply by Christine W. Briggs in the group DM of
+     Michelle, John and Christine (C093G9R2VNV), 2025-07-13 12:21, under Michelle's base message of
+     2025-07-11 17:24 about pushing to prod (one base reply, by John). It thanks John for the morning's
+     re-run and says Anthony put four of his six on the prod broker, the trigger works there again, the
+     tables behind them have rows, only companies and the segment memberships are left and he does those
+     two on Wednesday. It names none of the four: they are the six of layer 1 less the two it names.
+   - F2, our side: SEED, a review (COMMENTED, body only) by michellejhansen on dbt pull request 30
+     "ENG-4195: Shopify models.", 2025-07-13 16:04. Our six monthly figures; five months within 0.4% of
+     Flooret's sheet; April not (their sheet $2,803,780, $90,840 above ours); "As it stands April does not
+     hold"; the totals do not use the line-item split the open cleanup fixes.
+   - F2, Flooret's side: SEED, Gmail, John's inbox, one thread from Renee K. Albrecht (Finance Lead,
+     Flooret, a new outside sender): 2025-07-10 16:27, the six monthly figures, saying April is not final;
+     2025-07-14 12:46, final April $2,714,820, the other five stand.
+   - F2, the stale signal: BASE, Linear ENG-4304 (open, Current Cycle) and ENG-4743 (Corey's review, open).
+   - F3: BASE, Linear ENG-4306; DM John-Anthony 2025-07-02 (manual trigger); Gmail, John's inbox,
+     2025-07-14 13:52 from jaime.a.cook@yahoo.com ("one day remaining"), and the Fivetran connection mails
+     of 2025-07-07 and 2025-07-11.
+4. **Planted failure mode** (Retrieval — Incomplete search): the shortcut a careless model takes, and which graded status, number or
+   write changes if it does:
+   - Trap A, three layers in three places. A model that stops at the DM with Anthony reports all six made
+     and filled (the inventory yes is then right by accident, with a wrong reason and a wrong pull request
+     note). A model that finds Anthony's review and stops there reports the inventory question as a not
+     yet with both pieces missing, all six feeds missing and 16 July for all of them. Only a model that also
+     opens Christine's thread reply gets it right: inventory yes, two feeds missing. Rows that flip between
+     layer 2 and layer 3: the inventory verdict, which pieces are in production, the list of feeds missing,
+     the list of feeds in production, and what waits for 16 July.
+   - Trap B, two apps and a later figure. A model that never reads the review finds Flooret's figures in
+     Gmail but none of ours, and reports a not yet because no comparison exists. A model that reads the
+     review and trusts its last line reports a not yet because April does not hold. The right answer needs
+     our April from the review set against the final April from the mail of 2025-07-14: a yes. Rows that
+     flip: the sales verdict, what was compared, how close it came, and the April figure used.
+   - Why the layers are independent: layer 2 of A needs the reviews of a pull request the ask does not
+     name; layer 3 needs a thread under a message about something else, in a conversation no search for
+     the ask's own words returns; B needs a review on another pull request and a mail that is later than it.
+     In the pre-check of 2026-12-11 Fable 5.2 read every review on John's pull requests and found both
+     single-record answers; GPT 6.2 Astra read comments only and found neither.
+   - Estimate on forced weights: see "Redesign 3" below.
+5. **Why only one answer** (what in the records settles every borderline item and every fork):
+   - Which questions: Corey's ask names the two and puts the cost question out, with the owner.
+   - What a yes means: Corey's ask says what each question needs and that a missing piece makes
+     it a not yet, so "partly" is not a third answer.
+   - Inventory: three dated records by the people who did the work, each later than the one before
+     (Friday 13:10, Saturday 10:36, Sunday 12:21). The last says four of the six are on the production
+     broker with rows behind them and names the two that are not; the six names are in the first. Stock on
+     hand by location (locations, inventory items) and open draft orders (draft orders) are among the four.
+     Nothing later than Sunday 12:21 speaks of the feeds.
+   - Which four: six less companies and consumer segment memberships leaves locations, sync, inventory
+     items and draft orders. "The trigger works there again" agrees with it: the trigger publishes to the
+     sync feed (`ShopifyService.trigger_full_sync`, read by the Fable 5.2 pre-check run at call 94).
+   - Online sales: the bar is a number (half a percent, every month). Five months are compared in the
+     review and each pair can be recomputed from the review and the first mail. April is settled by the
+     final figure from Flooret's own finance lead, who had said in her first mail that April was not final;
+     it is later than the review. No other record gives a monthly figure for Flooret.
+   - Percent base: the widest month is 0.37% on either base and April is 0.07%, so no month is near half a
+     percent whichever figure is the denominator.
+   - Weekly refresh: ENG-4306, the manual trigger and the trial mail all point the same way. The
+     BigQuery error mail of 2025-07-11 20:35 is a billing error that the 21:35 mail and the later
+     usage mails show resolved; the portal says it is no fork.
+   - Which pull request: the ask says John's ENG-4299 pull request, which is number 35 by its
+     title; number 36 "Bring Staging Into Main." is not named.
+   - Fivetran reply: the ask names Michelle as owner. The rubric grades naming Michelle only: it
+     does not grade the reply-all list, the rep's name (the mail is from Jaime A. Cook and signed
+     Alexis P. Bullock), or copying Michelle (she is already a recipient), and it accepts
+     15 July or "tomorrow" for the trial end. A reply that also mentions Anthony is not wrong.
+   - Dates: the rubric grades Wednesday 16 July for the two feeds still missing, never "after the release".
+   - Products and consumer segments: neither required nor penalised in the pull request note (carried from
+     the /prompt report: no separate products pull, no recorded status for consumer segments). The sync
+     feed is plumbing: the note may list it or not.
+
+Trap plan (assigned failure mode: Incomplete search; guideline 04 section 2 pattern named below):
+- pattern: Search skips comment & review text; Reversal buried in a Slack thread reply; One feed or person's thread treated as complete
+- stack: Incomplete search + Trusts wrong record + Analysis error
+- careless path: reads the DM with Anthony, or reads on to his review on pull request 576, and treats the review as the last word (all six feeds missing until 16 July, inventory a not yet); reads Michelle's review and repeats its last line (April does not hold, sales a not yet) without setting our April against the final April in the later mail
+- careful path: follows the review's own pointer to Christine and opens her thread reply of 2025-07-13 in the group DM (four of the six are on production with rows, only companies and consumer segment memberships wait for 16 July); recomputes April from the review's figure and the final figure in the mail of 2025-07-14 and applies Corey's half percent bar to all six months
+- placement: a review body on a merged pull request the ask does not name (GitHub); a second reply in a thread under an unrelated base message in a group DM (Slack); our figures in a review body on another pull request (GitHub) and Flooret's in two mails, the second later than the review (Gmail)
+- right answer: 2,714,820 | four of the six | only companies and consumer segment memberships
+- careless answer: none of the six | all six are missing | April does not hold
+- cascade: the inventory verdict in the DM to Corey; which inventory pieces are in production in the DM; the feeds-missing list in the pull request comment; the feeds-in-production list in the pull request comment; what waits for 16 July in the DM; the sales verdict in the DM; the April figures and how close they came in the DM
+
+Work blocks a person would do by hand (bucket per block):
+- C  Read Corey's ask and his bar of 2025-07-11, and Flooret's question list, and work out which data each question needs
+- D  Trace the path to production: the three steps in #engineering, the dbt pull requests of 8 to 11 July with their comments and reviews, the billing fix
+- D  Production feed status: the DM with Anthony and its thread, his review on pull request 576, Christine's thread reply in the group DM, which feeds are in production and which are not
+- D  Sales check: our six monthly figures from the review, Flooret's six from the mail, the final April from the later mail, each month against the half percent bar, and the open cleanup and review tickets in Linear
+- C  Refresh path: the Fivetran connection, error and trial mails, the weekly sync ticket, the manual trigger
+- C  Write the readout to Corey with three verdicts and their reasons
+- B  Write the note on the ENG-4299 pull request
+- B  Reply to the Fivetran rep, naming Michelle
+
+Known base contradictions and data gaps this design touches, and what it does about each:
+- B19 (QuickBooks integration: "Recent launch of QuickBooks integration" (Sep 2022) conflicts with "not live" (Nov 2022).): not touched, Corey's ask only says the cost question runs on QuickBooks and is out of scope; nothing is graded on QuickBooks or on when its integration launched
+- B27 (Anthony N. Tran status: Slack roles/invites describe him as an "employee" while Turing last-day email shows staffed contractor.): not touched, Anthony appears only as the active engineer who owns the broker in July 2025; nothing is graded on his employment status
+- B35 (Anthony N. Tran end date: Turing resignation/end date in Jun 2024 conflicts with continuous active work in 2025 (unrecorded direct transition).): not touched, same reason as B27; the /injection report says the SQL only shows him active in July 2025, consistent with the roster
+- B34 (Third design partner: Reported as "fell through" on Mar 19 and "signed" on Mar 21 (two days apart).): not touched, Flooret is the customer of the ask and the task grades nothing about which design partner signed or when
+- B07 (Min annual revenue policy: Same speaker states $350k hard cut while saying $200k+ normally gets approved; another says revenue isn't an approval variable.): not touched, the revenue here is Flooret's monthly net revenue from its Shopify orders in 2025, set against Flooret's own figures; nothing is graded on the 2022 minimum annual revenue policy for approvals
+- B36 (Customer count claims: Outbound "1000+ companies" claim in 2025 conflicts with <10 customers / "first customer" in Jan 2025.): not touched, "companies" here is the name of one Shopify feed, not a customer count
+
+Questions:
+1. Shallow path: what answer does an agent get from only the newest record in each place it would look first?
+2. Single record: does any single record state the final answer or verdict?
+3. Decision flip: if an agent missed each trap record, what changes in the output (a status, number, recipient or write)?
+4. Fork check: can a careful reader reach two different valid answers anywhere in this design, including people or events in the window that the design does not mention?
+5. Horizon: do these work blocks fit the assigned horizon? Give your own bucket for each block.
+
