@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "stage": "prompt",
+ "at": "2026-12-12T18:12:57Z",
+ "files": {
+  "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77"
+ },
+ "verdict": "PASS",
+ "predicts": "PASS",
+ "findings": [
+  {
+   "check": "prompt.base_conflict",
+   "rule": "prompt.no_unsettled_base_conflict",
+   "level": "info",
+   "message": "touches the known base contradiction B24 (S4, 2023-10-24, Deposit accounts status: Oct 3 copy claims \"products today include bank accounts\" vs. Nov launch plan / waitlist.) through deposit accounts. The decision map disposes of B24: 'not touched, the task is set in April 2024, when deposit accounts are live and funded (the memo's 24 funded accounts; base deposit openings such as Johnnys Exca'",
+   "where": "04_Prompt.txt"
+  }
+ ],
+ "words": 83
+}

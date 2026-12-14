@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "stage": "design",
+ "at": "2026-12-13T13:30:57Z",
+ "files": {
+  "Working_Files/01_Decision_Map.md": "0b58703af88c7f186bcfaadbb8a66599b854636887d62c3ba464b996b4ac93bc"
+ },
+ "verdict": "PASS",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "design.trap_stack",
+   "rule": "design.trap_from_playbook",
+   "level": "info",
+   "message": "this stack is not one of the ten section 2b suggests (they are not exhaustive); check it still reads as one natural ask",
+   "where": "Working_Files/01_Decision_Map.md line 239"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B24 (S4, 2023-10-24, Deposit accounts status: Oct 3 copy claims \"products today include bank accounts\" vs. Nov launch plan / waitlist.) through deposit accounts (also decision-map lines 1 to 5, the Records notes). The decision map disposes of B24: 'not touched, the task is set in April 2024, when deposit accounts are live and funded (the memo's 24 funded accounts; base deposit openings such as Johnnys Exca'",
+   "where": "the assigned storyline"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B06 (S2, 2021-10-19, Charge card launch status: Card called \"launched\" / \"live\" in 2021, then \"planned\" / \"beta\" in 2022 (2022-03-12).) through card + live. The decision map disposes of B06: 'not touched, \"live\" in this task is whether the withdrawals change ENG-3047 reached production in April 2024; the charge card's 2021 and 2022 launch status is n'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B19 (S4, 2023-07-25, QuickBooks integration: \"Recent launch of QuickBooks integration\" (Sep 2022) conflicts with \"not live\" (Nov 2022).) through \"not live\". The decision map disposes of B19: 'not touched, \"not live\" in this task is the withdrawals change ENG-3047; nothing in the task is about the QuickBooks integration or its 2022 launch status'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B27 (S4, 2024-01-29, Anthony N. Tran status: Slack roles/invites describe him as an \"employee\" while Turing last-day email shows staffed contractor.) through Anthony + status. The decision map disposes of B27: 'not touched, Anthony N. Tran appears only as ENG-3047's assignee, as the bulk close's owner who is away the week of 2024-05-27 (his seeded message of 2024-03-21'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.notion_time",
+   "rule": "universe.notion_flat_timestamps",
+   "level": "info",
+   "message": "leans on a Notion record's time or order ('last_edited_time'); Notion created and edited stamps are flat and prove no order. Anchor the timeline in Gmail, Slack, Linear or GitHub (also Working_Files/01_Decision_Map.md line 340, notion.notion_blocks 1a9aa613-2ee8-5970-9166-127750186d37, Working_Files/01_Decision_Map.md line 341, notion.notion_blocks 7469a34a-474c-5243-b1af-a88fce96d7cc, Working_Files/01_Decision_Map.md line 342, notion.notion_blocks 7f5b0ec9-41c5-520d-85f8-8d599f223e26, Working_Files/01_Decision_Map.md line 343, notion.notion_blocks 48275f3b-c59f-5de4-a663-713644d8be90). The decision map disposes of Q1: 'the Notion records are used for their content only (the memo: the shutdown and the 24 Vaya-funded deposit accounts; Corey's who-owns-what page: the owners; the '",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.base_conflict",
+   "rule": "universe.base_contradictions",
+   "level": "info",
+   "message": "touches the known base contradiction B10 (S3, 2022-07-08, Card product type: Same author calls the product a \"revolving card\" and later a \"charge card\".) through \"charge card\" (also Working_Files/01_Decision_Map.md line 345, gdrive.drive_files f_2b557c8b247d29b8eaa5fb). The decision map disposes of B10: 'not touched, \"charge card\" appears only to say what the 2023 sunsetting test page and David's 2024-03-06 note were about (charge card closures, as the base reco'",
+   "where": "the Records notes"
+  },
+  {
+   "check": "design.merged_slack",
+   "rule": "universe.merged_slack_authorship",
+   "level": "info",
+   "message": "is posted under the CEO's Slack user id (UMQQFP6BKKN), which in S1 to S4 also carries messages the CTO and the engineers wrote. Say who wrote this one and what in its context shows it. The decision map disposes of Q6: 'c94704df1547f99baba4a8458d811726 is Corey's: in D03HMBC11DK Michelle posts as U8CZ7843WFX (her messages at 13:27 and 13:29 the same morning), and this reply und'",
+   "where": "Working_Files/01_Decision_Map.md line 321, slack.slack_messages c94704df1547f99baba4a8458d811726"
+  }
+ ],
+ "blocks": 6,
+ "low": 2.5,
+ "high": 5.0,
+ "midpoint": 3.75,
+ "guideline_06_low": 2.5,
+ "guideline_06_high": 5.0,
+ "horizon": "normal",
+ "band": [
+  2,
+  4
+ ],
+ "buckets": "BCBDBB",
+ "window_sweep": 10,
+ "precheck": {
+  "shallow path": [
+   "chat_r8_design_precheck.md"
+  ],
+  "single record": [
+   "chat_r8_design_precheck.md"
+  ],
+  "decision flip": [
+   "chat_r8_design_precheck.md"
+  ],
+  "fork check": [
+   "chat_r8_design_precheck.md"
+  ],
+  "horizon": [
+   "chat_r8_design_precheck.md"
+  ]
+ },
+ "trap": {
+  "assigned": [
+   "Deliverable conflicts evidence"
+  ],
+  "plan": true,
+  "planted": [
+   "Deliverable conflicts evidence",
+   "Trusts wrong record"
+  ],
+  "patterns": {
+   "Deliverable conflicts evidence": [
+    "User's summary/list treated as complete",
+    "Conflicting rules left unreconciled",
+    "Hidden blocker / code against flattering claim",
+    "Next actor & premature send / calendar collision"
+   ]
+  },
+  "cascade": [
+   "the close date in the sheet",
+   "a Vaya notice step in the sheet",
+   "the dates in the DM to Corey",
+   "what the DM says changed (Vaya's notice and month-end rule",
+   "Anthony's week away)"
+  ],
+  "apps": [
+   "Slack",
+   "Drive/Docs/Sheets",
+   "Linear",
+   "Notion"
+  ],
+  "required_apps": [
+   "Slack",
+   "Drive/Docs/Sheets",
+   "Linear",
+   "Notion"
+  ]
+ },
+ "known_issues": {
+  "on_record": 28,
+  "touched": [
+   "B06",
+   "B10",
+   "B19",
+   "B24",
+   "B27",
+   "Q1",
+   "Q6"
+  ],
+  "lines": [
+   "B06",
+   "B10",
+   "B14",
+   "B19",
+   "B24",
+   "B27",
+   "Q1",
+   "Q6"
+  ],
+  "base_records_read": 24
+ }
+}

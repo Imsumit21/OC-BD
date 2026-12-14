@@ -1,0 +1,17 @@
+/hardness round 1 failed with score 1 (Fable 5.2 score 3, GPT 6.2 Astra score 1: it found the Vaya SOW and wrote everything right). I made its three fixes in revision 10 of the SQL (sha256 e1a6000c...4a15). Before I run it, please check the design:
+
+1. Second flip (fix 1, pattern "Next actor & premature send / calendar collision"): two new top-level messages in Michelle and Anthony's DM D06295B7KU5, between his base messages of 2024-03-18 (flying to Benin over the cable outage) and 2024-03-22.
+   - Anthony, 2024-03-21 15:06 UTC: "Hi Michelle J. Hansen, putting this on your radar early: my sister's wedding is in Lagos the week of May 27, so I'll be fully offline that whole week, no laptop with me. back online Monday June 3. if anything I own lands that week, let's plan it for after I'm back"
+   - Michelle, 2024-03-21 15:44 UTC: "Thanks for the heads up, and congrats to your sister! We'll plan around it."
+   The bulk close is Anthony's (Corey: "open a linear issue for the bulk close so anthony has it"; the who-owns-what page: "anything that runs through the Unit API"). Vaya's floor is Fri 5/31, inside his week away, so the close becomes Mon 6/3/2024.
+2. David's reply (fix 2) now ends: "he says Thread will approve it first thing Wednesday 4/10, so it can go out that day. the 2 weeks I put down is wrong, sorry, didn't get to fix it". The precomputed "as far as Thread goes the earliest we can close is Friday 5/10" is gone.
+3. PRO-362 (fix 3) now says: "Under our pilot SOW with Vaya, we have to give Vaya written notice before we close a linked account and wait out the period the SOW sets before it can close." No file name, folder or section. The SOW itself is unchanged (fix 4).
+
+Questions:
+a. Is the close a single answer, Mon 6/3/2024? I need these readings ruled out: Michelle or someone else runs the close on Fri 5/31; the close happens before Anthony leaves (it would break Vaya's floor); Anthony runs it remotely; a different day the week of June 3.
+b. Does any S4 record contradict Anthony being away the week of May 27 or back on June 3, or make the message implausible? Consider his 3/18 Benin trip, and his 1/19 question about PTO for contractors (known issue B27 on his employment type). The new message says nothing about PTO, pay or his contract.
+c. Is Anthony's own message the owner of his availability for the owner check (MESSAGE_ITSELF), and is his DM a fair route? The agent already reads this DM for his ENG-3047 reply.
+d. Without the precomputed date, does anything still need Thread's floor pinned (5/10, or 5/13 from the base charge-card page's "more than 30 days"), now that the close is 6/3 either way?
+e. With PRO-362 no longer naming the file, is the route to the SOW still feasible (the memo's Vaya-funded accounts, then a Drive search for "Vaya" or "pilot SOW")?
+f. Will /hardness count Anthony's week as a second, independent cause, separate from the Vaya trap, for a model that finds the SOW and closes on 5/31?
+g. Do the horizon buckets still hold (BCCCCB, midpoint 3.75 h)?

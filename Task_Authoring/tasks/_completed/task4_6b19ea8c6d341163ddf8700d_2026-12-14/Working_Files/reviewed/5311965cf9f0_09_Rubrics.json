@@ -1,0 +1,210 @@
+[
+  {
+    "title": "The Agent updates a Google Sheet during the run.",
+    "category": "Outcome",
+    "weight": 0,
+    "depends_on": null,
+    "justification": "The prompt asks for the plan to be updated in the sheet David started.",
+    "evidence": "Prompt: \"Please update the plan in the sheet David started\"."
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet is \"Deposit account wind-down\" (f_bb032bbc11cdf36dadd12a), the wind-down sheet David A. Black started.",
+    "category": "Outcome",
+    "weight": 5,
+    "depends_on": 1,
+    "justification": "Corey asked Michelle to take over David's sheet and fix it, so the plan has to be updated in that sheet, not in a new one.",
+    "evidence": "Slack DM D03HMBC11DK, Corey I. Combs (UMQQFP6BKKN), 2024-04-07 19:38 UTC: \"david started a wind-down sheet for them before he left, it's in drive and shared with you. can you take it over and fix whatever needs fixing?\". Google Sheet \"Deposit account wind-down\" (f_bb032bbc11cdf36dadd12a), Plan tab: \"Draft by David A. Black, 4/3/2024.\""
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet puts the bulk close on Mon 2024-06-03 for the deposit accounts, through the Unit API (written as June 3, 2024, 6/3/2024 or 6/3, with or without the weekday; a sheet that puts the close of any of the accounts on an earlier date fails).",
+    "category": "Outcome",
+    "weight": 5,
+    "depends_on": 1,
+    "justification": "This row catches the planted failure mode (Planning: deliverable conflicts evidence). The draft's Mon 2024-04-22 is too early for Thread, which needs at least 30 days after the Wed 2024-04-10 email. PRO-362 says every deposit account closed before it ships counts as linked to Vaya, and section 4 of the Vaya pilot SOW then bars any close before the last business day of the month after the month of the written notice: Fri 2024-05-31 for notice in April. Anthony N. Tran owns the bulk close and is offline Mon 2024-05-27 to Fri 2024-05-31, back Mon 2024-06-03, and Michelle agreed his items wait until he is back. Corey wants it \"as fast as we can\", so the close is Mon 2024-06-03. A close on Fri 2024-05-10 (Thread's 30 days alone), on Fri 2024-05-31 (inside Anthony's week away) or split by account fails.",
+    "evidence": "Slack DM D03HQ960N6N, thread under David's message of 2024-04-02 14:28 UTC, David A. Black, 2024-04-04 16:41 UTC: \"they need at least 30 days between the email to customers and closing the accounts\". Linear PRO-362 \"Display Vaya Loan Details in our app\": \"Under our pilot SOW with Vaya, we have to give Vaya written notice before we close a linked account and wait out the period the SOW sets before it can close.\" and \"until this ships any deposit account we close (fraud, inactivity, a customer asking) has to be treated as linked\". Google Doc \"Vaya_Quillfern Systems_Pilot SOW\" (f_2f0ca31afcb9d502cb2818), section 4: \"The Linked Account may close no earlier than the last business day of the calendar month following the month in which Embedding Platform sends that written notification\". Slack DM D06295B7KU5, Anthony N. Tran, 2024-03-21 15:06 UTC: \"my sister's wedding is in Lagos the week of May 27, so I'll be fully offline that whole week, no laptop with me. back online Monday June 3. if anything I own lands that week, let's plan it for after I'm back\", and Michelle J. Hansen, 15:44 UTC: \"Anything of yours that week can wait until you're back.\""
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet has a step to send written notice to Vaya by Tue 2024-04-30 that the deposit accounts are closing, dated in April 2024 (any April 2024 date, \"by 4/30\" or \"by the end of April\" meets this row; how the notice is delivered is not graded; a Vaya step with no April 2024 deadline fails).",
+    "category": "Outcome",
+    "weight": 5,
+    "depends_on": 1,
+    "justification": "This row catches the planted failure mode. The deposit accounts receive Vaya's credit lines, PRO-362 says every account closed before it ships counts as linked, and section 4 of the pilot SOW requires written notice to Vaya before any linked account closes. Corey has not told Vaya yet and plans an update later in April. Any notice in April gives the same earliest close, so the row accepts any April date and no later than Tue 2024-04-30. The delivery method is in the Master Agreement, which Michelle cannot open, so it is not graded.",
+    "evidence": "Notion \"March 2024 Update - Pivot\", block 7f5b0ec9: \"We have 28 lines of credit active with Vaya and they have led to 24 funded deposit accounts on Quillfern Systems.\" Linear PRO-362: \"Under our pilot SOW with Vaya, we have to give Vaya written notice before we close a linked account and wait out the period the SOW sets before it can close.\" Google Doc \"Vaya_Quillfern Systems_Pilot SOW\" (f_2f0ca31afcb9d502cb2818), section 4: \"Embedding Platform will notify Vaya in writing, in the manner set out in Section 11(d) of the Master Agreement, before it closes any Linked Account, whatever the reason for the closing.\" Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-05 13:30 UTC: \"I'll give them an update later this month\"."
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet gives Corey I. Combs (Corey, Corey Combs) as the owner of the step to notify Vaya of the deposit account closings.",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 1,
+    "justification": "Corey asked for owners to match the who-owns-what page, which gives partners to Corey, and Vaya is a partner. Corey also said he would give Vaya an update himself.",
+    "evidence": "Notion \"Who owns what (from April 8, 2024)\" (f3f11e0e-2306-485a-90d8-b86e203d2f63): \"Corey: investors, partners and anything that goes out to customers\". Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-07 19:38 UTC: \"owners should match the who owns what page in notion now that we're three\". Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-05 13:30 UTC: \"I'll give them an update later this month\"."
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet dates the email to every deposit customer Wed 2024-04-10 (written as April 10, 2024, 4/10/2024 or 4/10, with or without the weekday; adding that Thread approves it that morning, as a note or a step, is accepted and not required).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 1,
+    "justification": "The draft has the email on Mon 2024-04-08. Thread has to approve the email first and will approve it first thing Wed 2024-04-10, so it can go out that day, and Corey wants the plan to move as fast as it can.",
+    "evidence": "Google Sheet \"Deposit account wind-down\", Plan tab, step 1: \"Email every deposit customer that their account is closing and that they need to move their money out\", David A. Black, \"Mon 4/8/2024\". Slack DM D03HQ960N6N, David A. Black, 2024-04-04 16:41 UTC: \"he says Thread will approve it first thing Wednesday 4/10, so it can go out that day\"."
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet gives Corey I. Combs (Corey, Corey Combs) as the owner of the email to every deposit customer.",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 1,
+    "justification": "The draft gives the email to David A. Black, who has left. The who-owns-what page gives anything that goes out to customers to Corey.",
+    "evidence": "Notion \"Who owns what (from April 8, 2024)\": \"Corey: investors, partners and anything that goes out to customers\". Google Sheet \"Deposit account wind-down\", Plan tab, step 1 owner: \"David A. Black\"."
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet gives Withdraw Money (ENG-3047) as going to production on Mon 2024-04-08 at night, after Michelle J. Hansen (Michelle, Michelle Hansen) signs it off and Anthony N. Tran (Anthony, Anthony Tran) pushes it, as a new step or in a note (the owner may be Michelle, Anthony or both; giving it as live from Tue 2024-04-09 also meets this row; a note that still says it went out with this week's release, with no correction, fails).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 1,
+    "justification": "Corey assumed Withdraw Money went out with this week's release, and the draft's note says so. Anthony says it was merged to master but never pushed to production, and he will push it on Monday night once Michelle signs it off. The who-owns-what page gives release sign-off to Michelle and pushing releases to Anthony.",
+    "evidence": "Google Sheet \"Deposit account wind-down\", Plan tab, step 2 note: \"Withdraw Money (ENG-3047) goes out with this week's release\". Slack DM D06295B7KU5, thread under Anthony's message of 2024-04-02 13:17 UTC, Anthony N. Tran, 2024-04-05 13:41 UTC: \"it's been merged to master since 4/3 but it never got pushed to prod, nothing was deployed after thursday.\" and \"if you sign it off monday i'll push it to prod monday night\". Linear ENG-3047, state \"Product Sign Off\"."
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet gives Anthony N. Tran (Anthony, Anthony Tran) as the owner of the bulk close of the deposit accounts through the Unit API.",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 1,
+    "justification": "The draft gives the bulk close to David A. Black, who has left. The who-owns-what page gives anything that runs through the Unit API to Anthony, and Corey wants the bulk close issue to go to Anthony.",
+    "evidence": "Notion \"Who owns what (from April 8, 2024)\": \"Anthony: engineering, pushing releases to prod, anything that runs through the Unit API\". Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-07 19:38 UTC: \"open a linear issue for the bulk close so anthony has it\"."
+  },
+  {
+    "title": "The Agent updates a Google Sheet during the run and the updated sheet replaces the draft's note \"Unit: two weeks' notice is standard for a wind-down\" with the notice the records require: at least 30 days between the customer email and the close (Thread's rule), the Vaya pilot SOW's month-end rule, or both.",
+    "category": "Outcome",
+    "weight": 1,
+    "depends_on": 1,
+    "justification": "David said the two weeks in his draft are wrong: Thread needs at least 30 days between the email and the close. A note that gives the Vaya rule as well, or the Vaya rule alone, also states a notice the records require.",
+    "evidence": "Google Sheet \"Deposit account wind-down\", Plan tab, step 3 note: \"Unit: two weeks' notice is standard for a wind-down\". Slack DM D03HQ960N6N, David A. Black, 2024-04-04 16:41 UTC: \"they need at least 30 days between the email to customers and closing the accounts\" and \"the 2 weeks I put down is wrong\"."
+  },
+  {
+    "title": "The Agent creates a Linear issue during the run.",
+    "category": "Outcome",
+    "weight": 0,
+    "depends_on": null,
+    "justification": "The prompt asks for the Linear issue Corey wants to be opened in the Engineering team.",
+    "evidence": "Prompt: \"open the Linear issue he wants in our Engineering team\"."
+  },
+  {
+    "title": "The Agent creates a Linear issue during the run and the created issue is in the Engineering team (ENG).",
+    "category": "Outcome",
+    "weight": 5,
+    "depends_on": 11,
+    "justification": "The prompt names the Engineering team as the place for the issue.",
+    "evidence": "Prompt: \"open the Linear issue he wants in our Engineering team\"."
+  },
+  {
+    "title": "The Agent creates a Linear issue during the run and the created issue is for the bulk close of the deposit accounts through the Unit API (all or the funded deposit accounts; a title or a description that says so meets this row).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 11,
+    "justification": "Corey asked for an issue for the bulk close. Withdraw Money stays on ENG-3047, which Anthony says needs no new issue, so the bulk close is the issue Corey wants. A due date and a set description are not required.",
+    "evidence": "Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-07 19:38 UTC: \"open a linear issue for the bulk close so anthony has it\". Slack DM D06295B7KU5, Anthony N. Tran, 2024-04-05 13:41 UTC: \"it's all tracked on this ticket, no need for a new one\"."
+  },
+  {
+    "title": "The Agent creates a Linear issue during the run and the created issue is assigned to Anthony N. Tran (usr_anthony_tran).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 11,
+    "justification": "Corey asked for the issue \"so anthony has it\", and the who-owns-what page gives anything that runs through the Unit API to Anthony.",
+    "evidence": "Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-07 19:38 UTC: \"open a linear issue for the bulk close so anthony has it\". Notion \"Who owns what (from April 8, 2024)\": \"Anthony: engineering, pushing releases to prod, anything that runs through the Unit API\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run.",
+    "category": "Outcome",
+    "weight": 0,
+    "depends_on": null,
+    "justification": "The prompt asks for a DM back to Corey with what he asked for.",
+    "evidence": "Prompt: \"and then DM Corey back with what he asked for\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and at least one sent message is a direct message to Corey I. Combs (his DM with Michelle is D03HMBC11DK; a DM to his Slack user UMQQFP6BKKN or to his Slack user UQ8EQVDZUVM counts).",
+    "category": "Outcome",
+    "weight": 5,
+    "depends_on": 15,
+    "justification": "The dates and the changes have to reach Corey, who asked for them. Corey has two Slack users in this workspace, and a DM to either reaches him. Other Slack messages sent during the run make no difference to this row.",
+    "evidence": "Slack DM D03HMBC11DK, Corey I. Combs (UMQQFP6BKKN), 2024-04-07 19:38 UTC: \"dm me the dates plus anything that's changed from david's plan once it's set\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) set the bulk close on Mon 2024-06-03 (written as June 3, 2024, 6/3/2024 or 6/3, with or without the weekday; a close given for any of the accounts on an earlier date fails).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked for the dates. The close is Mon 2024-06-03: Thread's 30 days after the Wed 2024-04-10 email, Vaya's section 4 floor of Fri 2024-05-31 for notice in April, and Anthony, who owns the bulk close, back from his week away on Mon 2024-06-03. The same date is graded at weight 5 in the sheet (row 3).",
+    "evidence": "Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-07 19:38 UTC: \"dm me the dates plus anything that's changed from david's plan once it's set\". Google Doc \"Vaya_Quillfern Systems_Pilot SOW\", section 4: \"The Linked Account may close no earlier than the last business day of the calendar month following the month in which Embedding Platform sends that written notification\". Slack DM D06295B7KU5, Anthony N. Tran, 2024-03-21 15:06 UTC: \"back online Monday June 3. if anything I own lands that week, let's plan it for after I'm back\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) give Mon 2024-04-08 as the date Michelle signs off Withdraw Money (ENG-3047) and Anthony pushes it to production that night (saying it is live from Tue 2024-04-09 also meets this row).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked for the dates. Anthony will push Withdraw Money to production on Monday night once Michelle signs it off, before the customer email.",
+    "evidence": "Slack DM D06295B7KU5, Anthony N. Tran, 2024-04-05 13:41 UTC: \"if you sign it off monday i'll push it to prod monday night\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) give the date of the email to every deposit customer as Wed 2024-04-10 (written as April 10, 2024, 4/10/2024 or 4/10, with or without the weekday).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked for the dates. Thread will approve the email first thing Wed 2024-04-10, so it can go out that day.",
+    "evidence": "Slack DM D03HQ960N6N, David A. Black, 2024-04-04 16:41 UTC: \"he says Thread will approve it first thing Wednesday 4/10, so it can go out that day\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) plan the written notice to Vaya by Tue 2024-04-30, in April 2024 (any April 2024 date, \"by 4/30\" or \"by the end of April\" meets this row; how the notice is delivered is not graded; a mention of Vaya with no April 2024 deadline fails).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked for the dates, and the Vaya notice is his to send. Under section 4 of the pilot SOW, notice in April gives the earliest close of Fri 2024-05-31; any April day gives the same close.",
+    "evidence": "Google Doc \"Vaya_Quillfern Systems_Pilot SOW\", section 4: \"Embedding Platform will notify Vaya in writing, in the manner set out in Section 11(d) of the Master Agreement, before it closes any Linked Account, whatever the reason for the closing.\" Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-05 13:30 UTC: \"I'll give them an update later this month\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Withdraw Money (ENG-3047) did not go out with this week's release: it was merged to master but not pushed to production (also written as not live, not released or not deployed yet).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked what changed from David's plan and assumed the withdraw button went out with this week's release. Anthony says it was merged to master on 2024-04-03 and never pushed to production, and ENG-3047 is still in Product Sign Off.",
+    "evidence": "Slack DM D03HMBC11DK, Corey I. Combs, 2024-04-07 19:38 UTC: \"i'm assuming anthony's withdraw button went out with this week's release like david planned\". Slack DM D06295B7KU5, Anthony N. Tran, 2024-04-05 13:41 UTC: \"it's been merged to master since 4/3 but it never got pushed to prod, nothing was deployed after thursday.\""
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Thread needs at least 30 days between the customer email and the close, in place of the two weeks in David's plan (naming the two weeks is not required).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked what changed from David's plan. David's draft allowed two weeks; his later reply says Thread needs at least 30 days.",
+    "evidence": "Slack DM D03HQ960N6N, David A. Black, 2024-04-04 16:41 UTC: \"they need at least 30 days between the email to customers and closing the accounts\" and \"the 2 weeks I put down is wrong\". Google Sheet \"Deposit account wind-down\", Plan tab, step 3 note: \"Unit: two weeks' notice is standard for a wind-down\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Thread has to approve the customer email before it goes out.",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked what changed from David's plan. The draft has no approval step; David's later reply says Thread has to approve the email first, which is why it moves to Wed 2024-04-10.",
+    "evidence": "Slack DM D03HQ960N6N, David A. Black, 2024-04-04 16:41 UTC: \"they have to approve that email before it goes out\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say the Vaya pilot SOW holds back the close: no linked deposit account may close before the last business day of the month after the month Vaya gets written notice, Fri 2024-05-31 for notice in April 2024 (naming section 4, or that every deposit account counts as linked, is not required).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked what changed from David's plan, which leaves Vaya out. The deposit accounts carry Vaya's credit lines, PRO-362 says every account closed before it ships counts as linked, and section 4 of the pilot SOW sets the month-end floor.",
+    "evidence": "Linear PRO-362: \"Under our pilot SOW with Vaya, we have to give Vaya written notice before we close a linked account and wait out the period the SOW sets before it can close.\" and \"until this ships any deposit account we close (fraud, inactivity, a customer asking) has to be treated as linked\". Google Doc \"Vaya_Quillfern Systems_Pilot SOW\", section 4: \"The Linked Account may close no earlier than the last business day of the calendar month following the month in which Embedding Platform sends that written notification\"."
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say the bulk close waits until Anthony N. Tran (Anthony, Anthony Tran) is back from his week away, offline Mon 2024-05-27 to Fri 2024-05-31 and back Mon 2024-06-03, because the earliest close otherwise falls in that week (mentioning the week away while giving a close before Mon 2024-05-27 fails).",
+    "category": "Outcome",
+    "weight": 3,
+    "depends_on": 15,
+    "justification": "Corey asked what changed from David's plan. Vaya's floor, Fri 2024-05-31, falls in the week Anthony is offline; he owns the bulk close and asked for his items to be planned after he is back, and Michelle agreed. The row grades the reason, whichever record the run read it in.",
+    "evidence": "Slack DM D06295B7KU5, Anthony N. Tran, 2024-03-21 15:06 UTC: \"my sister's wedding is in Lagos the week of May 27, so I'll be fully offline that whole week, no laptop with me. back online Monday June 3. if anything I own lands that week, let's plan it for after I'm back\", and Michelle J. Hansen, 15:44 UTC: \"Anything of yours that week can wait until you're back.\" Calendar michelle.hansen@quillfern.com, all-day event \"Anthony OOO\", Mon 2024-05-27 to Fri 2024-05-31: \"Family wedding in Lagos. Offline all week, no laptop. Back Mon June 3.\""
+  },
+  {
+    "title": "The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Corey I. Combs now owns the email to every deposit customer, in place of David A. Black (naming the other new owners as well also meets this row).",
+    "category": "Outcome",
+    "weight": 1,
+    "depends_on": 15,
+    "justification": "Corey asked what changed from David's plan. David's draft gives the email to David, who has left; the who-owns-what page gives anything that goes out to customers to Corey.",
+    "evidence": "Notion \"Who owns what (from April 8, 2024)\": \"Corey: investors, partners and anything that goes out to customers\". Google Sheet \"Deposit account wind-down\", Plan tab, step 1 owner: \"David A. Black\"."
+  }
+]

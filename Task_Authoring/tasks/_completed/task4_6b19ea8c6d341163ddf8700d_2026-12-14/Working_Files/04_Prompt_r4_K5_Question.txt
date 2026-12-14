@@ -1,0 +1,11 @@
+/prompt round 4 failed Cross-Service Coherence (2) on K5: the Vaya notice rule lived only in Linear PRO-362, with no executed Pilot SOW behind it. I followed fix (a). Before I rerun /prompt, please check revision 9 of the SQL (sha256 ac450e7e...c829):
+
+1. New Google Doc "Vaya_Quillfern Systems_Pilot SOW" (f_2f0ca31afcb9d502cb2818, drive_files plus docs_documents), in the Vendors shared drive's Vaya folder (d_8b42038d9060e9fac5ae1c) beside the Master Agreement, owner the shared drive, shared with Corey (writer), David and Michelle (readers). Created 2023-10-11 02:31 UTC. It says "Effective Date of Pilot SOW: October 3, 2023" and ends "Executed by the Parties through DocuSign on October 10, 2023", with Sara W. Levine for Vaya and Corey I. Combs for Quillfern, both Co-Founder & CEO, as on the Master Agreement's DocuSign page.
+2. Its section 4: Quillfern will notify Vaya in writing, in the manner of section 11(d) of the Master Agreement, before it closes any Linked Account, whatever the reason; the account may close no earlier than the last business day of the calendar month following the month Vaya receives that notification. Section 3 defines the Linked Account as the borrower's Quillfern Systems deposit account. Section 5: the SOW terminates December 1, 2024, and section 4 keeps applying while any credit is outstanding.
+3. PRO-362 now says: "Under section 4 of our pilot SOW with Vaya (Vaya_Quillfern Systems_Pilot SOW in the Vaya folder in Drive), we have to give Vaya written notice before we close a linked account, and the account can't close until the waiting period in that section is over." The worked example is gone.
+
+Questions:
+a. Does a Google Doc with this execution line and signature block count as the executed document for the K5 owner check, or does it have to be a PDF?
+b. Does anything in it conflict with the Master Agreement (section 2 on conflicts, 9(a), 11(d)) or with any other S4 record?
+c. Is the route PRO-362 to the SOW by name enough, and can Michelle open the Doc through its Drive sharing?
+d. Does it open any new reading of the close date (still Fri 5/31/2024 with notice received in April, Corey as owner of the notice)?

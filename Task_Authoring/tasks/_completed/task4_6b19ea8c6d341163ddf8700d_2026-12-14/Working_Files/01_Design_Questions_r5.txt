@@ -1,0 +1,36 @@
+Same task (S4, Michelle J. Hansen, deposit account wind-down). /prompt round 1 failed with score 2: the traps held, but the plan's own values had more than one answer and Notion decided nothing. I changed the seeded data (revision 4) and the prompt. Nothing is re-run yet. Please check this version before I send /injection and /prompt.
+
+Seeded records, word for word:
+
+1. Google Sheet "Deposit account wind-down" (owner corey.combs2@gmail.com, folder david.a.black@quillfern.com, shared with Michelle as writer, created 2024-04-03 21:10 UTC), Plan tab:
+   "Draft by David A. Black, 4/3/2024. All funded deposit accounts on Unit close as part of the shutdown."
+   # | Step | Owner | Date | Notes
+   1 | Email every deposit customer that their account is closing and that they need to move their money out | David A. Black | Mon 4/8/2024 |
+   2 | Customers move their money out with Withdraw Money in the app | Customers | Until the close date | Withdraw Money (ENG-3047) goes out with this week's release
+   3 | Bulk close all deposit accounts through the Unit API | David A. Black | Mon 4/22/2024 | Unit: two weeks' notice is standard for a wind-down
+   (Row 4, the Closed check, is gone.)
+
+2. David's thread reply, D03HQ960N6N, 2024-04-04 16:41 UTC, under his 2024-04-02 14:28 premium-tiers message:
+   "one more thing before I go. re shutting down banking, Zachary got back to me after checking with Thread's compliance team: they need at least 30 days between the email to customers and closing the accounts, and they have to approve that email before it goes out. I sent him our draft of the email this morning and he says Thread will have it approved by Wednesday 4/10. so the 2 weeks I put down is wrong, sorry, didn't get to fix it"
+
+3. Anthony's thread reply, D06295B7KU5, 2024-04-05 13:41 UTC, under his 2024-04-02 13:17 ENG-3047 message:
+   "update on this one since things got hectic: it's been merged to master since 4/3 but it never got pushed to prod, nothing was deployed after thursday. so for now it only works on staging. it's all tracked on this ticket, no need for a new one. if you sign it off monday i'll push it to prod monday night"
+
+4. New Notion page "Who owns what (from April 8, 2024)" under the base page "General" (beside "ReadMe [Not up to date]" and "Engineering"):
+   "Now that we're three, this is who owns what. If something isn't on here, ask Corey."
+   "Corey: investors, partners and anything that goes out to customers"
+   "Michelle: product, sign-off on every release, the Unit dashboard"
+   "Anthony: engineering, pushing releases to prod, anything that runs through the Unit API"
+
+5. Corey's ask, D03HMBC11DK, 2024-04-07 19:38 UTC:
+   "memo's going out to investors tonight. deposit accounts close along with everything else. david started a wind-down sheet for them before he left, it's in drive and shared with you. can you take it over and fix whatever needs fixing? owners should match the who owns what page in notion now that we're three. i'm assuming anthony's withdraw button went out with this week's release like david planned, so customers can move their own money out with it before we close them. i want this wrapped up as fast as we can. open a linear issue for the bulk close so anthony has it, and dm me the dates plus anything that's changed from david's plan once it's set"
+
+Prompt:
+"Corey DMed me on Slack on Sunday, April 7, 2024 asking me to take over the plan David started for closing our deposit accounts. Can you work through what he asked using my Slack, Drive, Linear and Notion? Please update the plan in the sheet David started, open the Linear issue he wants in our Engineering team, and then DM Corey back with what he asked for. This is just the plan for now, so please don't reach out to customers or partners."
+
+The answer I expect: release ENG-3047 on Mon 2024-04-08 (Michelle signs off, Anthony pushes), Thread approves the email by Wed 2024-04-10, the email goes on Wed 2024-04-10 (owner Corey), customers move money until the close date, the bulk close on Fri 2024-05-10 (owner Anthony), one new Engineering issue for the bulk close (assignee Anthony), and a DM to Corey with those dates and what changed (the 30 days and Thread's approval; withdrawals were not live).
+
+1. Unique ground truth: does every value the agent writes (each sheet cell it changes or adds, the Linear issue, the DM) now have one defensible answer? Name any that still forks.
+2. Notion: does the who-owns-what page now decide something, and can Michelle reach it from Corey's ask (title search)?
+3. Does anything in the new wording hint at either trap, or contradict a base record?
+4. Horizon: still normal (2-4 h)?

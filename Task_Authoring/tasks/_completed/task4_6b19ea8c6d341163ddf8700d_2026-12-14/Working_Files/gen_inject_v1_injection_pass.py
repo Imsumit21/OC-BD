@@ -1,0 +1,208 @@
+"""Generate 01_Universe_Inject.sql for task4_6b19ea8c6d341163ddf8700d (deposit account wind-down, S4).
+
+Seeds, per the decision map (revision 3):
+  - the Google Sheet "Deposit account wind-down" (David's draft, created 2024-04-03 21:10 UTC), owned by Corey in the
+    folder "david.a.black@quillfern.com" of his Drive, shared with Michelle as writer: the initial state
+  - David's thread reply to Michelle (D03HQ960N6N, 2024-04-04 16:41 UTC) under his 2024-04-02 premium-tiers message:
+    Thread's 30 days and approval of the customer email, the superseding update
+  - Anthony's thread reply to Michelle (D06295B7KU5, 2024-04-05 13:41 UTC) under his 2024-04-02 ENG-3047 message:
+    merged to master, never pushed to prod
+  - Corey's ask (D03HMBC11DK, 2024-04-07 19:38 UTC), word for word as round 3 of the portal chat checked it
+  - the two base parents gain the thread fields of a one-reply thread (copied from 65f3132a... and 7f22a02c...)
+
+python3 -I gen_inject.py ../01_Universe_Inject.sql
+"""
+import hashlib
+import json
+import random
+import sys
+import uuid
+from datetime import datetime, timezone
+
+random.seed(3047)
+OUT = sys.argv[1]
+TEAM = "TAA29N4F3"
+COREY, DAVID, ANTHONY, MICHELLE = "UMQQFP6BKKN", "UFFHG1MGS6T", "UD74NLH6T40", "U8CZ7843WFX"
+NAMES = {COREY: "Corey I. Combs", DAVID: "David A. Black", ANTHONY: "Anthony N. Tran", MICHELLE: "Michelle J. Hansen"}
+DM_COREY, DM_DAVID, DM_ANTHONY = "D03HMBC11DK", "D03HQ960N6N", "D06295B7KU5"
+
+
+def q(v):
+    if v is None:
+        return "NULL"
+    if v is True:
+        return "TRUE"
+    if v is False:
+        return "FALSE"
+    if isinstance(v, int):
+        return str(v)
+    return "'" + str(v).replace("'", "''") + "'"
+
+
+QUOTE = {"references", "index", "user", "order", "group", "default", "check", "column", "table", "end", "limit"}
+
+
+def insert(table, row):
+    cols = ", ".join(f'"{c}"' if c in QUOTE else c for c in row)
+    return f"INSERT INTO {table} ({cols}) VALUES (\n  " + ",\n  ".join(q(v) for v in row.values()) + "\n);\n"
+
+
+# ------------------------------------------------------------------------------------------- Slack
+def ts_of(utc, micro):
+    d = datetime.strptime(utc, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    return f"{int(d.timestamp())}.{micro}", d.strftime("%Y-%m-%dT%H:%M:%S+00:00")
+
+
+def mid(ch, ts):
+    return hashlib.sha256(f"{ch}|{ts}".encode()).hexdigest()[:32]
+
+
+def block_id():
+    return "".join(random.choice("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789") for _ in range(5))
+
+
+def client_id():
+    return str(uuid.UUID(int=random.getrandbits(128), version=4))        # lower case, as these users' base rows
+
+
+def profile(u):
+    n = NAMES[u]
+    return {"avatar_hash": "<IMAGE_REDACTED>", "display_name": n, "first_name": n, "image_72": "<IMAGE_REDACTED>",
+            "is_restricted": False, "is_ultra_restricted": False, "name": n, "real_name": n, "team": TEAM}
+
+
+def meta(u, text, extra=None):
+    m = {"blocks": [{"block_id": block_id(), "elements": [{"elements": [{"text": text, "type": "text"}],
+                                                          "type": "rich_text_section"}], "type": "rich_text"}],
+         "source_team": TEAM, "team": TEAM, "user_profile": profile(u), "user_team": TEAM}
+    m.update(extra or {})
+    return json.dumps(m, sort_keys=True, ensure_ascii=False)
+
+
+def slack_row(ts, created, ch, u, text, parent=None, parent_ts=None, parent_user=None):
+    return dict(id=mid(ch, ts), ts=ts, channel_id=ch, type="message", user_id=u, text=text,
+                thread_parent_id=parent, thread_ts_legacy=parent_ts, reply_count=0, reply_users_count=0,
+                latest_reply=None, is_activity_message=False, subtype=None, reactions_json="[]", files_json="[]",
+                attachments_json="[]", attachment_text=None, created_at=created, edited_ts=None, edited_user=None,
+                bot_id=None, client_msg_id=client_id(), permalink=None,
+                metadata_json=meta(u, text, {"parent_user_id": parent_user} if parent else None))
+
+
+ASK = ("memo's going out to investors tonight. deposit accounts close along with everything else. david started a "
+       "wind-down sheet for them before he left, it's in drive and shared with you. can you take it over? fix whatever "
+       "needs fixing with the owners, and add anything that's missing. i'm assuming anthony's withdraw button went out "
+       "with this week's release like david planned, so customers can move their own money out before we close them. "
+       "open a linear issue for anything eng has to do and dm me the dates once it's set")
+RELAY = ("one more thing before I go. re shutting down banking, Zachary got back to me after checking with Thread's "
+         "compliance team: they need at least 30 days between the email to customers and closing the accounts, and they "
+         "have to approve that email before it goes out. so the 2 weeks I put down is wrong, sorry, didn't get to fix it")
+STAGING = ("update on this one since things got hectic: it's been merged to master since 4/3 but it never got pushed to "
+           "prod, nothing was deployed after thursday. so for now it only works on staging, and it needs your sign off "
+           "before we push it")
+
+# base parents that gain a one-reply thread: (id, ts, author, base metadata blocks, exactly as in the base row)
+D_PARENT, D_PARENT_TS = "9a143594085c93b852601e8b8d747b29", "1712068115.944529"
+D_PARENT_BLOCKS = [{"block_id": "Be4yc", "elements": [{"elements": [
+    {"text": "After 10 years of back and forth it looks like ", "type": "text"},
+    {"text": "we’re", "type": "text"},
+    {"text": " good to submit our premium banking tiers to thread ", "type": "text"},
+    {"name": "pray", "type": "emoji", "unicode": "1f64f"},
+    {"text": " ", "type": "text"}], "type": "rich_text_section"}], "type": "rich_text"}]
+A_PARENT, A_PARENT_TS = "a1503cc15c0fd2d8d2a4071015a9de85", "1712063873.025679"
+A_PARENT_BLOCKS = [{"block_id": "QUW5N", "elements": [{"elements": [
+    {"text": "Hi Michelle J. Hansen, I've got a dental appointment today and I may miss standup.\nI'm going to wrap up this ", "type": "text"},
+    {"text": "ticket", "type": "link", "url": "https://linear.app/Quillfern%20Systems/issue/ENG-3047/allow-customers-to-withdraw-funds-from-their-deposit-account"},
+    {"text": " today (slightly blocked - need Tara U. Davis to clarify something for me there), and push my first PR to the mobile repo today ( I see i have spike ticket for it, i wanna bootstrap the expo project today and push it in to have a feel, then I'll work on the spike)", "type": "text"}],
+    "type": "rich_text_section"}], "type": "rich_text"}]
+
+relay_ts, relay_created = ts_of("2024-04-04 16:41:27", "306519")
+staging_ts, staging_created = ts_of("2024-04-05 13:41:52", "770483")
+ask_ts, ask_created = ts_of("2024-04-07 19:38:14", "552971")
+RELAY_ROW = slack_row(relay_ts, relay_created, DM_DAVID, DAVID, RELAY, D_PARENT, D_PARENT_TS, DAVID)
+STAGING_ROW = slack_row(staging_ts, staging_created, DM_ANTHONY, ANTHONY, STAGING, A_PARENT, A_PARENT_TS, ANTHONY)
+ASK_ROW = slack_row(ask_ts, ask_created, DM_COREY, COREY, ASK)
+SLACK_ROWS = [RELAY_ROW, STAGING_ROW, ASK_ROW]
+
+
+def parent_update(pid, pts, author, blocks, reply_ts):
+    m = {"blocks": blocks, "is_locked": False, "replies": [{"ts": reply_ts, "user": author}], "reply_users": [author],
+         "source_team": TEAM, "subscribed": False, "team": TEAM, "user_profile": profile(author), "user_team": TEAM}
+    return ("UPDATE slack.slack_messages SET thread_ts_legacy = " + q(pts) + ", reply_count = 1, reply_users_count = 1, "
+            "latest_reply = " + q(reply_ts) + ", metadata_json = " + q(json.dumps(m, sort_keys=True, ensure_ascii=False))
+            + " WHERE id = " + q(pid) + ";\n")
+
+
+# ------------------------------------------------------------------------------------------ Drive / Sheets
+OWNER = "corey.combs2@gmail.com"
+MICHELLE_EMAIL = "michelle.hansen@quillfern.com"
+FOLDER, FOLDER_NAME = "d_567b8c0be973bc0a4d1cf2", "david.a.black@quillfern.com"
+SHEET_ID = "f_" + hashlib.sha256(b"task4 deposit account wind-down").hexdigest()[:22]
+DRIVE_ID = "1" + "".join(random.choice("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_") for _ in range(43))
+TITLE = "Deposit account wind-down"
+CREATED, MODIFIED = "2024-04-03T21:10:38+00:00", "2024-04-03T21:46:05+00:00"
+COLUMNS = 26
+PLAN = [
+    ["Deposit account wind-down", "", "", "", ""],
+    ["Draft by David A. Black, 4/3/2024. All funded deposit accounts on Unit close as part of the shutdown.", "", "", "", ""],
+    ["", "", "", "", ""],
+    ["#", "Step", "Owner", "Date", "Notes"],
+    ["1", "Email every deposit customer that their account is closing and that they need to move their money out", "David A. Black", "Mon 4/8/2024", ""],
+    ["2", "Customers move their money out with Withdraw Money in the app", "Customers", "by Fri 4/19/2024", "Withdraw Money (ENG-3047) goes out with this week's release"],
+    ["3", "Bulk close all deposit accounts through the Unit API", "David A. Black", "Mon 4/22/2024", "Unit: two weeks' notice is standard for a wind-down"],
+    ["4", "Check every account shows Closed in the Unit dashboard", "David A. Black", "Tue 4/23/2024", ""],
+]
+
+
+def csv_rows(grid):
+    def cell(c):
+        return '"' + c.replace('"', '""') + '"' if any(ch in c for ch in ',"\n') else c
+    return "".join(",".join(cell(c) for c in row + [""] * (COLUMNS - len(row))) + "\r\n" for row in grid)
+
+
+shared = json.dumps([MICHELLE_EMAIL])
+roles = json.dumps([{"email": MICHELLE_EMAIL, "role": "writer"}])     # the export's list shape (CLAUDE.md, task2 lesson 2)
+SHEET_FILE = dict(id=SHEET_ID, name=TITLE, mime_type="application/vnd.google-apps.spreadsheet",
+                  parents_json=json.dumps([FOLDER]), owner_email=OWNER, shared_with_emails_json=shared,
+                  shared_roles_json=roles, visibility_role=None, shared_groups_json=None, visibility="private",
+                  owners_json=json.dumps([OWNER]), modified_time=MODIFIED, created_time=CREATED, size=8734,
+                  trashed=False, explicitly_trashed=False, starred=False,
+                  content_path=f"{OWNER}/{FOLDER_NAME}/{TITLE}.xlsx",
+                  web_view_link=f"https://drive.google.com/file/d/{DRIVE_ID}/view", icon_link=None, description=None,
+                  drive_id=DRIVE_ID, shared_drive_id=None, content_text=csv_rows(PLAN))
+BOOK = dict(spreadsheet_id=SHEET_ID, title=TITLE, owner_email=OWNER, shared_with_emails_json=shared,
+            visibility="private", drive_file_id=SHEET_ID, created_time=CREATED, modified_time=MODIFIED)
+TAB = dict(spreadsheet_id=SHEET_ID, sheet_id=0, title="Plan", index=0, row_count=len(PLAN), column_count=COLUMNS,
+           grid_json=json.dumps([row + [""] * (COLUMNS - len(row)) for row in PLAN], ensure_ascii=False))
+
+# ------------------------------------------------------------------------------------------------ SQL
+sql = [
+    "BEGIN;",
+    "",
+    f"DELETE FROM gsheets.sheets_sheets WHERE spreadsheet_id = {q(SHEET_ID)};",
+    f"DELETE FROM gsheets.sheets_spreadsheets WHERE spreadsheet_id = {q(SHEET_ID)};",
+    f"DELETE FROM gdrive.drive_files WHERE id = {q(SHEET_ID)};",
+    "DELETE FROM slack.slack_messages WHERE id IN (" + ", ".join(q(r["id"]) for r in SLACK_ROWS) + ");",
+    "",
+    "-- Google Sheet: David's draft plan, owned by Corey in the folder david.a.black@quillfern.com, shared with Michelle",
+    insert("gdrive.drive_files", SHEET_FILE),
+    insert("gsheets.sheets_spreadsheets", BOOK),
+    insert("gsheets.sheets_sheets", TAB),
+    "-- Slack DM Michelle and David (D03HQ960N6N): David's reply of 2024-04-04 16:41 under his 2024-04-02 14:28 message",
+    insert("slack.slack_messages", RELAY_ROW),
+    parent_update(D_PARENT, D_PARENT_TS, DAVID, D_PARENT_BLOCKS, relay_ts),
+    "-- Slack DM Michelle and Anthony (D06295B7KU5): Anthony's reply of 2024-04-05 13:41 under his 2024-04-02 13:17 message",
+    insert("slack.slack_messages", STAGING_ROW),
+    parent_update(A_PARENT, A_PARENT_TS, ANTHONY, A_PARENT_BLOCKS, staging_ts),
+    "-- Slack DM Michelle and Corey (D03HMBC11DK): Corey's ask, Sunday 2024-04-07 19:38",
+    insert("slack.slack_messages", ASK_ROW),
+    "COMMIT;",
+    "",
+]
+text = "\n".join(sql)
+assert "—" not in text, "em dash in the SQL"
+with open(OUT, "w", encoding="utf-8") as fh:
+    fh.write(text)
+print(f"wrote {OUT}")
+print("sheet", SHEET_ID, "drive", DRIVE_ID)
+for r in SLACK_ROWS:
+    print("slack", r["id"], r["channel_id"], r["created_at"])

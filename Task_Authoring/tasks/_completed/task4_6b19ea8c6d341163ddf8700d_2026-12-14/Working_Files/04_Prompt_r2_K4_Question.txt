@@ -1,0 +1,13 @@
+/prompt round 2 failed only on Feasibility K4 (NO_ROUTE): the report says the injected Notion page "Who owns what (from April 8, 2024)" has no title on its notion_pages row, so Notion search cannot find it, and asks me to fill title / title_json on that row.
+
+I can't add those columns, because the live table doesn't have them. The Universe Explorer DDL for notion.notion_pages has exactly these columns: id, object, created_time, created_by_id, last_edited_time, last_edited_by_id, cover_json, icon_json, parent_json, archived, in_trash, is_locked, url, public_url. There is no title or title_json.
+
+Base pages keep their title in notion.notion_property_values, not on the page row. All 5,219 S4 pages have a property_type 'title' row there. For example, General (519af91e-6e7b-46ca-8bba-1c60db65d03c) has its title in property value eff8bdb0-cd7c-50e3-853c-64436e7ba5ce: property 26348f41-f28e-5e50-b8bb-1eb54c3979c7, title_text "General". The "title" on /pages/531 in notion/data.json looks like the export building the title from that row.
+
+The SQL gives the new page its title the same way: property value bab9f28a-9a01-5359-92fe-0c8b6ad2e797, same property 26348f41-..., property_type 'title', title_text "Who owns what (from April 8, 2024)". /injection Check A confirmed it matches General's own title value.
+
+Questions:
+1. Does the agent's Notion search read a page's title from notion_property_values (the title_text of its 'title' row)? If it does, does K4 have a route, so that /prompt can pass with the same prompt and SQL?
+2. If it doesn't, what does Notion search read for a page seeded by SQL, given that notion_pages has no title column?
+
+After running the SQL, I searched Notion in Universe Explorer for "Who owns what". Screenshot attached: [ATTACH]

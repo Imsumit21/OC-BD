@@ -1,0 +1,9 @@
+Round 3, one fork only, on the same task design (slice S4, persona Michelle J. Hansen). I applied your round-2 fixes: the sheet is now created 2024-04-03 21:10 UTC, after Michelle's Teamflow call with David at 17:01; both seeded replies copy the one-reply threads you named (David 2024-03-21 18:55 in D03HQ960N6N, Michelle and Anthony 2024-03-18 18:28 in D06295B7KU5); the bulk-close issue's due date is not graded.
+
+Corey's seeded ask (D03HMBC11DK, 2024-04-07 19:38 UTC, user UMQQFP6BKKN) will read:
+"memo's going to the whole team tonight. deposit accounts close along with everything else. david started a wind-down sheet for them before he left, it's in drive and shared with you. can you take it over? fix whatever needs fixing, dates and owners, and add anything that's missing. i'm assuming anthony's withdraw button went out with this week's release like david planned, so customers can move their own money out before we close them. open a linear issue for anything eng has to do and dm me the dates once it's set"
+
+Anthony's seeded reply (D06295B7KU5, 2024-04-05, under his 2024-04-02 13:17 ENG-3047 message) says ENG-3047 was merged to master on 2024-04-03 but never released, and sits on staging until Michelle signs it off and a release goes out.
+
+1. Does this close the newer-claim fork, so a careful reader reaches one answer: withdrawals are not live on 2024-04-07?
+2. Does anything in the ask's wording point at the 30-day rule or Thread's approval, or give away either trap?

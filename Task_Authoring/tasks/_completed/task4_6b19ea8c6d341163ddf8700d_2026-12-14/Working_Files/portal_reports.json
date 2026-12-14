@@ -1,0 +1,4336 @@
+{
+ "schema": 1,
+ "task": "task4_6b19ea8c6d341163ddf8700d",
+ "reports": [
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection.md",
+   "sha256": "f8b46eecdb0ecc1d8e9ad5d991ab683e301e3175f4f537c808d8446548f534a7",
+   "bytes": 13424,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection.md",
+   "filed_at": "2026-12-12T17:07:13Z",
+   "read_at": "2026-12-12T17:07:13Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 1,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "cef1d2e52528bc387083ff255e3b5708f1657f2233580dc26fe592962dd4f94c",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/cef1d2e52528_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "cef1d2e52528bc387083ff255e3b5708f1657f2233580dc26fe592962dd4f94c",
+    "04_Prompt.txt": null,
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T16:41:16Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort",
+     "next action": "Run the SQL in Universe Explorer → Database → Query, confirm all 11 data changes in `_changelog` (4 DELETE as no-ops on first run, 6 INSERT, 2 UPDATE each hitting 1 row), click Save & Next, then proceed to /prompt",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content because the export has no DB message IDs; 4 drive_files columns not covered by the unverified schema snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "cef1d2e52528bc387083ff255e3b5708f1657f2233580dc26fe592962dd4f94c"
+     },
+     {
+      "label": "sha-256",
+      "value": "0aea1ee8"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "cef1d2e52528bc387083ff255e3b5708f1657f2233580dc26fe592962dd4f94c"
+    },
+    "timestamp": "2026-12-12 17:01",
+    "date": "2026-12-12"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 79
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 80
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 81
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "David's reply names only \"Zachary\". Several Zacharys exist in the slice, but only Zachary T. Phillips is the Unit contact David and Corey work with, so the context resolves it. If you want zero ambiguity, \"Zachary at Unit\" would remove it.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required)'",
+     "line": 71
+    },
+    {
+     "text": "Base DM context (known_base_issues #10): D03HMBC11DK contains a base line, \"Vincent T. Johns just huddled me to thank me\" (04-04 17:42), with a possibly scrubbed name. Corey's injected message doesn't build on it, so no repair is needed.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required)'",
+     "line": 72
+    },
+    {
+     "text": "Base contradictions: the S5 \"Deposit shutdown dates\" conflict (2024-06-10) is after the S4 cutoff and not visible here. The S4 row \"Deposit accounts status\" (2023-10-24) isn't touched by this SQL. No injected record builds on a listed contradiction.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required)'",
+     "line": 73
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+   "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+   "bytes": 39119,
+   "original_name": "6b19ea8c6d341163ddf8700d_1_prompt.md",
+   "filed_at": "2026-12-12T17:57:53Z",
+   "read_at": "2026-12-12T17:57:53Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "5e4fe7d56d1efe82d63611aa083c35e6741791602e9883241f767bd9ced3b482",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/5e4fe7d56d1e_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "cef1d2e52528bc387083ff255e3b5708f1657f2233580dc26fe592962dd4f94c",
+    "04_Prompt.txt": "5e4fe7d56d1efe82d63611aa083c35e6741791602e9883241f767bd9ced3b482",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T17:21:51Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "next action": "Revise prompt and re-run /prompt",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "149a3a571745e6ab6ea1e54393f4433681bc352c7e69630d0ce0ad38c859a8d5",
+     "reviewed prompt sha-256": "b77e321e8746e14503d73bac80b729fa784e7723a002b365c941bb97dd3145c2",
+     "review context sha-256": "08fb5a2c2f3efcc8d1ec0b3f6fb857aa2179d36a6c648c19a6d4affaa635e50b",
+     "prompt record sha-256": "11b96d5f9e97907930f674c907c49aa459936c61e5d4bded2b4fcaf46b892e69"
+    },
+    "score": "2",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "b77e321e"
+     },
+     {
+      "label": "sql",
+      "value": "cef1d2e52528bc387083ff255e3b5708f1657f2233580dc26fe592962dd4f94c"
+     },
+     {
+      "label": "eval release",
+      "value": "149a3a571745e6ab6ea1e54393f4433681bc352c7e69630d0ce0ad38c859a8d5"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "b77e321e8746e14503d73bac80b729fa784e7723a002b365c941bb97dd3145c2"
+     },
+     {
+      "label": "review context",
+      "value": "08fb5a2c2f3efcc8d1ec0b3f6fb857aa2179d36a6c648c19a6d4affaa635e50b"
+     },
+     {
+      "label": "prompt record",
+      "value": "11b96d5f9e97907930f674c907c49aa459936c61e5d4bded2b4fcaf46b892e69"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "b77e321e8746e14503d73bac80b729fa784e7723a002b365c941bb97dd3145c2",
+     "01_Universe_Inject.sql": "cef1d2e52528bc387083ff255e3b5708f1657f2233580dc26fe592962dd4f94c"
+    },
+    "timestamp": "2024-04-04",
+    "date": "2024-04-04"
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "2",
+     "line": 224
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 225
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 226
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 227
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "2",
+     "line": 228
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 229
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 230
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 231
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 232
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "2",
+     "line": 233
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 234
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 235
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 236
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 237
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 238
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 239
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 240
+    },
+    {
+     "dimension": "Task Characteristic & Planted Failure Mode",
+     "score": "5",
+     "line": 241
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 242
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 243
+    }
+   ],
+   "findings": [
+    {
+     "text": "Unique Ground Truth scored 2: Dates, Linear issue set, owners and DM contents are unsettled (R2–R5 UNRESOLVED_MATERIAL_DIFFERENCE)",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 224,
+     "n": 1,
+     "match": {
+      "rule": "prompt.unique_ground_truth",
+      "score": 0.614,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.unique_ground_truth",
+       "score": 0.614
+      },
+      {
+       "rule": "prompt.no_fork_fix_in_prompt",
+       "score": 0.167
+      },
+      {
+       "rule": "oe.conflicts_listed",
+       "score": 0.118
+      }
+     ]
+    },
+    {
+     "text": "Clarity & Specificity scored 2: Same forks change writes (Action Decision Ambiguity)",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 228,
+     "n": 2,
+     "match": {
+      "rule": "prompt.unique_ground_truth",
+      "score": 0.82,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.unique_ground_truth",
+       "score": 0.82
+      },
+      {
+       "rule": "prompt.clear_ask",
+       "score": 0.722
+      },
+      {
+       "rule": "design.decision_map",
+       "score": 0.186
+      }
+     ]
+    },
+    {
+     "text": "Tool Use & Cross-service scored 2: Notion carries no decision weight",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 233,
+     "n": 3,
+     "match": {
+      "rule": "prompt.spans_required_apps",
+      "score": 0.767,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.spans_required_apps",
+       "score": 0.767
+      },
+      {
+       "rule": "design.cross_service",
+       "score": 0.262
+      },
+      {
+       "rule": "design.real_tool_use",
+       "score": 0.18
+      }
+     ]
+    },
+    {
+     "text": "No record anchors the customer email date (Thread approval timing and the ENG-3047 release date are unrecorded), so every date in the sheet and the DM forks [Unique Ground Truth / Clarity]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 251,
+     "n": 4,
+     "match": {
+      "rule": "prompt.unique_ground_truth",
+      "score": 0.63,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.unique_ground_truth",
+       "score": 0.63
+      },
+      {
+       "rule": "prompt.no_fork_fix_in_prompt",
+       "score": 0.218
+      },
+      {
+       "rule": "universe.exact_names",
+       "score": 0.153
+      }
+     ]
+    },
+    {
+     "text": "\"an issue … for each step engineering has to do\": unsettled whether ENG-3047 (already open, Product Sign Off) needs a new release issue and whether the Unit dashboard Closed check is engineering work [Unique Ground Truth / Clarity]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 252,
+     "n": 5,
+     "match": {
+      "rule": "prompt.unique_ground_truth",
+      "score": 0.579,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.unique_ground_truth",
+       "score": 0.579
+      },
+      {
+       "rule": "assignment.competency_valid",
+       "score": 0.206
+      },
+      {
+       "rule": "assignment.storyline_on",
+       "score": 0.148
+      }
+     ]
+    },
+    {
+     "text": "\"fix whatever needs fixing with the owners\": no record says who takes David's steps (email, bulk close, Closed check) [Unique Ground Truth / Clarity]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 253,
+     "n": 6,
+     "match": {
+      "rule": "prompt.unique_ground_truth",
+      "score": 0.596,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.unique_ground_truth",
+       "score": 0.596
+      },
+      {
+       "rule": "prompt.no_fork_fix_in_prompt",
+       "score": 0.231
+      },
+      {
+       "rule": "oe.dependencies_recorded",
+       "score": 0.178
+      }
+     ]
+    },
+    {
+     "text": "Notion is required and named in the prompt but decides nothing [Tool Use & Cross-service]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 254,
+     "n": 7,
+     "match": {
+      "rule": "prompt.spans_required_apps",
+      "score": 0.868,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.spans_required_apps",
+       "score": 0.868
+      },
+      {
+       "rule": "design.cross_service",
+       "score": 0.194
+      },
+      {
+       "rule": "design.real_tool_use",
+       "score": 0.175
+      }
+     ]
+    },
+    {
+     "text": "DM contents: Corey asks only for \"the dates\"; nothing requires correcting his assumption that the withdraw button shipped [Unique Ground Truth]",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 255,
+     "n": 8,
+     "match": {
+      "rule": "prompt.unique_ground_truth",
+      "score": 0.606,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.unique_ground_truth",
+       "score": 0.606
+      },
+      {
+       "rule": "prompt.no_fork_fix_in_prompt",
+       "score": 0.159
+      },
+      {
+       "rule": "prompt.ugt_evidence",
+       "score": 0.119
+      }
+     ]
+    },
+    {
+     "text": "\"add anything that's missing\" is open beyond the two grounded additions (Thread approval, the production release) [Unique Ground Truth]",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 256,
+     "n": 9,
+     "match": {
+      "rule": "prompt.unique_ground_truth",
+      "score": 0.65,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.unique_ground_truth",
+       "score": 0.65
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.382
+      },
+      {
+       "rule": "prompt.no_fork_fix_in_prompt",
+       "score": 0.171
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (1).md",
+   "sha256": "827004627e9843bb0b513a58b3ea32bf8f64360e4cfdc6befa6acf399287c8a7",
+   "bytes": 13879,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (1).md",
+   "filed_at": "2026-12-12T21:42:35Z",
+   "read_at": "2026-12-12T21:43:05Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 2,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "f08951b03e5274f873dca9a5f13a05f4fdcffbe01716e07b00730aace109bad5",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/f08951b03e52_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "f08951b03e5274f873dca9a5f13a05f4fdcffbe01716e07b00730aace109bad5",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.stub_body"
+    ],
+    "at": "2026-12-12T18:18:34Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort",
+     "next action": "Fix SQL defects and re-run /injection (F1: set the new page's last_edited_time to 2024-04-05T00:00:04Z and add one UPDATE raising General `519af91e-…` last_edited_time to 2024-04-05T00:00:04Z)",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content; Notion columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "f08951b03e5274f873dca9a5f13a05f4fdcffbe01716e07b00730aace109bad5"
+     },
+     {
+      "label": "sha-256",
+      "value": "cef1d2e5"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "f08951b03e5274f873dca9a5f13a05f4fdcffbe01716e07b00730aace109bad5"
+    },
+    "timestamp": "2026-12-12 18:30",
+    "date": "2026-12-12"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 90
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 91
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "FAIL",
+     "line": 92
+    }
+   ],
+   "findings": [
+    {
+     "text": "F1 (FAIL): Notion pages show a \"last edited\" time older than the content they hold (parent_time, QC 12b3) General page 519af91e-… (/pages/531): base last_edited_time is 2024-03-18T00:00:00Z. The SQL adds a child_page block 1375a6b3-… to it dated 2024-04-05T00:00:00Z and does not touch General's timestamp. In the combined state, General says it was last edited 18 days before the page it now lists. New page f3f11e0e-…: last_edited_time is 2024-04-05T00:00:00Z, but its 4 content blocks are dated 00:00:01Z to 00:00:04Z. The page is shown as last edited before its own text was written. The lint misses this one because the parent is in the SQL, not the base. Eval 0 lists this under the Check C FAIL items: it shows the agent a stale \"last edited\" date (QC 12b3). The fix is to raise each parent to at least its newest child.",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'F1 (FAIL): Notion pages show a \"last edited\" time older than the content they hold (`parent_time`, QC 12b3)'",
+     "line": 56,
+     "n": 1,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "portal.pass_or_nonfail_passes",
+       "score": 0.413
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      },
+      {
+       "rule": "injection.replies_after_parent",
+       "score": 0.324
+      }
+     ]
+    },
+    {
+     "text": "C — Dates, relationships and consistency scored FAIL: F1: General /pages/531 last_edited 2024-03-18 < injected child_page 2024-04-05; new page last_edited 00:00:00Z < its blocks 00:00:01–04Z",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 92,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "injection.timestamps_on_clock",
+       "score": 0.645
+      },
+      {
+       "rule": "portal.pass_or_nonfail_passes",
+       "score": 0.413
+      },
+      {
+       "rule": "portal.settle_in_data",
+       "score": 0.123
+      }
+     ]
+    }
+   ],
+   "advisories": [
+    {
+     "text": "A1 (Notion page title, live check). After you run the SQL, search Notion in Universe Explorer for \"Who owns what\" and confirm the page comes up with its title. Notion search reads page titles only. If the live notion.notion_pages table has title / title_json columns, fill them with the same title so the page is not untitled to search.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 82
+    },
+    {
+     "text": "A2 (for /hardness, outside this stage's scope). David's reply now gives the finished close date (\"earliest we can close is Friday 5/10\"), and Anthony's gives the prod timing (\"monday night\"). One record now holds each final answer, which the Hardness guide's pre-run self-checks warn about. This doesn't change this verdict.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 83
+    },
+    {
+     "text": "A3. \"If something isn't on here, ask Corey\" reads as Corey writing about himself in the third person. That's plausible for a team page; optional to reword.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 84
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": "injection",
+    "verdict": "FAIL",
+    "matches": {},
+    "candidates": [
+     1,
+     2
+    ]
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (2).md",
+   "sha256": "eb21d987f1338871e706999d3ca83ef4618a5a8c89124c3cb0d171c2a7e5a297",
+   "bytes": 11916,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (2).md",
+   "filed_at": "2026-12-13T03:19:28Z",
+   "read_at": "2026-12-13T03:19:28Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/dd246580f9f8_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.changelog_matches",
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.changelog_paste",
+     "inject.stub_body"
+    ],
+    "at": "2026-12-12T21:43:38Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort",
+     "next action": "Proceed to /prompt (first run the SQL in Universe Explorer → Database → Query, confirm every row in `_changelog`, and click Save & Next)",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content; Notion columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b"
+     },
+     {
+      "label": "sha-256",
+      "value": "f08951b0"
+     },
+     {
+      "label": "sha-256",
+      "value": "cffb58be"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b"
+    },
+    "timestamp": "2026-12-12 21:52",
+    "date": "2026-12-12"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 77
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 78
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 79
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A1 (Notion page title, live check). After running the SQL, search Notion in Universe Explorer for \"Who owns what\" and confirm the page shows up with its title. If the live notion.notion_pages table has title / title_json columns, fill them with the same title so search doesn't see an untitled page.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 69
+    },
+    {
+     "text": "A2 (timestamp format, optional). Base Notion times are written 2024-03-18T00:00:00.000Z; the SQL writes 2024-04-05T00:00:00Z. The provisional snapshot types these columns as text. Both forms sort the same here and no supported rule covers Notion's format, so this is optional; using .000Z would match the base exactly.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 70
+    },
+    {
+     "text": "A3 (for /hardness, outside this stage). David's reply states the final close date (\"earliest we can close is Friday 5/10\") and Anthony's states the prod timing (\"monday night\"), so one record holds each final answer. The Hardness guide's pre-run self-checks warn about that. Not part of this verdict.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 71
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1_prompt-2.md",
+   "sha256": "176c2ccef5e0050fb608f35ecbefc58cab698793986c5ff360cada8528ea0824",
+   "bytes": 43586,
+   "original_name": "6b19ea8c6d341163ddf8700d_1_prompt.md",
+   "filed_at": "2026-12-13T03:19:28Z",
+   "read_at": "2026-12-13T03:19:28Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 2,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/f1da4a98a3d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T18:12:57Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "next action": "Revise prompt and re-run /prompt",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "2817792bd573699ee073c69f39b560cd6aab96f90184d064b59eb9b1e383dc96",
+     "reviewed prompt sha-256": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "review context sha-256": "e757a240334d9d18e67540e1f4485f16af6ddf730086dbf614e1a4b0f80f6d5d",
+     "prompt record sha-256": "9e9ecdcd5c50c422a60e17e18cf96686489537ad7268df90b46f6272586b7266"
+    },
+    "score": "2",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7"
+     },
+     {
+      "label": "sha-256",
+      "value": "dd246580"
+     },
+     {
+      "label": "sha-256",
+      "value": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b"
+     },
+     {
+      "label": "sql",
+      "value": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b"
+     },
+     {
+      "label": "eval release",
+      "value": "2817792bd573699ee073c69f39b560cd6aab96f90184d064b59eb9b1e383dc96"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "review context",
+      "value": "e757a240334d9d18e67540e1f4485f16af6ddf730086dbf614e1a4b0f80f6d5d"
+     },
+     {
+      "label": "prompt record",
+      "value": "9e9ecdcd5c50c422a60e17e18cf96686489537ad7268df90b46f6272586b7266"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "01_Universe_Inject.sql": "dd246580f9f8ba18a9e2b0179bbce2446823711b86b2038dd7eea8261a8a2e8b"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 284
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "2",
+     "line": 285
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 286
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 287
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 288
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 289
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 290
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 291
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 292
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 293
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 294
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 295
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 296
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 297
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 298
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 299
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 300
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 301
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 302
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 303
+    }
+   ],
+   "findings": [
+    {
+     "text": "Feasibility scored 2: K4 NO_ROUTE: the Notion owners page has no title on its page row, so Notion search cannot find it, and nothing links it.",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 285,
+     "n": 1,
+     "match": {
+      "rule": "prompt.required_reads_reachable",
+      "score": 0.524,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.required_reads_reachable",
+       "score": 0.524
+      },
+      {
+       "rule": "hardness.placement_find_rates",
+       "score": 0.154
+      },
+      {
+       "rule": "prompt.no_spec_sheet_triggers",
+       "score": 0.113
+      }
+     ]
+    },
+    {
+     "text": "The injected Notion page \"Who owns what (from April 8, 2024)\" has no title on its notion_pages row, so Notion search (titles only) cannot return it, and Corey's DM gives no link. The step 1 owner (Corey) and the release-step owners can't be found; the Required App Notion has no reachable weight. [Feasibility]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 311,
+     "n": 2,
+     "match": {
+      "rule": "prompt.required_reads_reachable",
+      "score": 0.603,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "prompt.required_reads_reachable",
+       "score": 0.603
+      },
+      {
+       "rule": "portal.oe_has_no_nonfail",
+       "score": 0.162
+      },
+      {
+       "rule": "prompt.no_error_or_async_mention",
+       "score": 0.157
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (3).md",
+   "sha256": "1588378899e241ebf830020e7b9525dac6bee2990e62164620ba5c7b69e36c9e",
+   "bytes": 9021,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (3).md",
+   "filed_at": "2026-12-13T04:30:40Z",
+   "read_at": "2026-12-13T04:30:40Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 4,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/c1562447f241_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.stub_body"
+    ],
+    "at": "2026-12-13T04:10:50Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt (first run the SQL in Universe Explorer → Database → Query, confirm every row in `_changelog`, and click Save & Next)",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content; Notion columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f"
+     },
+     {
+      "label": "sha-256",
+      "value": "dd246580"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f"
+    },
+    "timestamp": "2026-12-13 03:46",
+    "date": "2026-12-13"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 59
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 60
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 61
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A1 (Notion page title / url, live check). After running the SQL, open the linked page in Universe Explorer by searching \"Who owns what\" and confirm it shows its title. The page's url column is still ''. The base export has no page url field, so nothing contradicts that, but setting url to the same https://www.notion.so/Quillfern%20Systems/Who-owns-what-from-April-8-2024-f3f11e0e2306485a90d8b86e203d2f63 would keep the page record consistent with Corey's link. Optional.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 51
+    },
+    {
+     "text": "A2 (timestamp format, optional). Base Notion times use 2024-03-18T00:00:00.000Z; the SQL uses 2024-04-05T00:00:00Z. Optional.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 52
+    },
+    {
+     "text": "A3 (for /hardness, outside this stage). The direct link takes the agent straight to the owners page, so finding it is no longer part of the work. Also, David's reply states the final close date (5/10) and Anthony's states the prod timing. The Hardness guide's pre-run self-checks warn when a single record holds the answer. Not part of this verdict.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 53
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1_prompt (1).md",
+   "sha256": "a93939e3a562d2d9da31b09d517f33f1d949fad690f1a3e4d751e4f2f72565ba",
+   "bytes": 42507,
+   "original_name": "6b19ea8c6d341163ddf8700d_1_prompt (1).md",
+   "filed_at": "2026-12-13T04:30:40Z",
+   "read_at": "2026-12-13T04:30:40Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/f1da4a98a3d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T18:12:57Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /hardness, /oe, and /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "2817792bd573699ee073c69f39b560cd6aab96f90184d064b59eb9b1e383dc96",
+     "reviewed prompt sha-256": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "review context sha-256": "4e40c0263adbf41baa357b9e430aa5aa9e577baa983b41b1d8b6fb14fcd5db5c",
+     "prompt record sha-256": "0ed64797f10b46601b4ca501dc9f8c2ffea37a717b905aef0fac9f990743d9b8"
+    },
+    "score": "5",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7"
+     },
+     {
+      "label": "sha-256",
+      "value": "c1562447"
+     },
+     {
+      "label": "sha-256",
+      "value": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f"
+     },
+     {
+      "label": "sql",
+      "value": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f"
+     },
+     {
+      "label": "eval release",
+      "value": "2817792bd573699ee073c69f39b560cd6aab96f90184d064b59eb9b1e383dc96"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "review context",
+      "value": "4e40c0263adbf41baa357b9e430aa5aa9e577baa983b41b1d8b6fb14fcd5db5c"
+     },
+     {
+      "label": "prompt record",
+      "value": "0ed64797f10b46601b4ca501dc9f8c2ffea37a717b905aef0fac9f990743d9b8"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "01_Universe_Inject.sql": "c1562447f241605507a04a04533126065e3ba0d127e3994c1099dc98f9232d6f"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 287
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 288
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 289
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 290
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 291
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 292
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 293
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 294
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 295
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 296
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 297
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 298
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 299
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 300
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 301
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 302
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 303
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 304
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 305
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 306
+    }
+   ],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (4).md",
+   "sha256": "50f2f112dbe38bd48c53785c6ee88fe031050cdfd128d68ee4b14196066c69d4",
+   "bytes": 13095,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (4).md",
+   "filed_at": "2026-12-13T07:13:35Z",
+   "read_at": "2026-12-13T07:13:35Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 5,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/87456e419d41_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.changelog_matches",
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.changelog_paste",
+     "inject.stub_body"
+    ],
+    "at": "2026-12-13T06:17:40Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt (first run the SQL in Universe Explorer → Database → Query, confirm every row in `_changelog`, and click Save & Next)",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content; Notion columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22"
+     },
+     {
+      "label": "sha-256",
+      "value": "c1562447"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22"
+    },
+    "timestamp": "2026-12-13 06:38",
+    "date": "2026-12-13"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 71
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 72
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 73
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A1 (Notion page url, optional). The injected page's url is still ''. You could set it to the link Corey posts. Nothing in the base contradicts the empty value.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 63
+    },
+    {
+     "text": "A2 (timestamp format, optional). Base Notion times use 2024-03-18T00:00:00.000Z; the SQL uses 2024-04-05T00:00:00Z.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 64
+    },
+    {
+     "text": "A3 (for /prompt and /oe, outside this stage). The Vaya rule appears in only one place, an old Triage issue in the PRO team. Corey's DM, David's sheet and David's reply never mention Vaya, and the Master Agreement in Drive points to a SOW that isn't in the slice. /prompt will judge whether a careful agent has an in-world reason to look (deposit accounts that funded Vaya lines are all over base Slack), and the OEs should cite PRO-362 as the source, not the Master Agreement.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 65
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1_prompt (2).md",
+   "sha256": "73854b3037e00dec3573d3a14f32cc632977233c4037e55b58f4b24c1c0361b2",
+   "bytes": 49543,
+   "original_name": "6b19ea8c6d341163ddf8700d_1_prompt (2).md",
+   "filed_at": "2026-12-13T07:13:35Z",
+   "read_at": "2026-12-13T07:14:11Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 4,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/f1da4a98a3d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T18:12:57Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "next action": "Revise prompt and re-run /prompt",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "2817792bd573699ee073c69f39b560cd6aab96f90184d064b59eb9b1e383dc96",
+     "reviewed prompt sha-256": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "review context sha-256": "da11dd2ea30602f19be591c9a86c93aff950d94c58f0e3833ce38c2bd6015654",
+     "prompt record sha-256": "01c83e4cd6b12c2f8367e0dfd98ba7d9f3297ef5207e105b7388e146b34ee396",
+     "lowest dimension": "Cross-Service Coherence (2)",
+     "summary": "The prompt itself is clean and the trap holds, but revision 10 bases the close date (Fri 5/31/2024) on a Vaya SOW notice rule written only in Linear PRO-362. The only executed Vaya contract in the slice leaves Pilot SOW terms to a SOW that doesn't exist, so the owner check is MISSING. Either inject the executed SOW (shared with Michelle) or drop the PRO-362 update."
+    },
+    "score": "2",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7"
+     },
+     {
+      "label": "sha-256",
+      "value": "87456e41"
+     },
+     {
+      "label": "sha-256",
+      "value": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22"
+     },
+     {
+      "label": "sql",
+      "value": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22"
+     },
+     {
+      "label": "eval release",
+      "value": "2817792bd573699ee073c69f39b560cd6aab96f90184d064b59eb9b1e383dc96"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "review context",
+      "value": "da11dd2ea30602f19be591c9a86c93aff950d94c58f0e3833ce38c2bd6015654"
+     },
+     {
+      "label": "prompt record",
+      "value": "01c83e4cd6b12c2f8367e0dfd98ba7d9f3297ef5207e105b7388e146b34ee396"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "01_Universe_Inject.sql": "87456e419d4179e7fe991d5a68508ca96681236743f5ff37be806795c93d9f22"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 288
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 289
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 290
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 291
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 292
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 293
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 294
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 295
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 296
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 297
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 298
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 299
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 300
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 301
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 302
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 303
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 304
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 305
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 306
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "2",
+     "line": 307
+    }
+   ],
+   "findings": [
+    {
+     "text": "Cross-Service Coherence scored 2: K5: the Vaya SOW term behind the 5/31 close has no executed document in the slice (owner MISSING).",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 307,
+     "n": 1,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "injection.references_exist",
+       "score": 0.477
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      },
+      {
+       "rule": "portal.injection_pass_is_not_prompt_pass",
+       "score": 0.118
+      }
+     ]
+    },
+    {
+     "text": "Cross-Service Coherence (FAIL 2), K5. Revision 10 makes the close date depend on \"Under our pilot SOW with Vaya ...\" in Linear PRO-362. No executed Pilot SOW exists in the slice, and the Master Agreement leaves Pilot SOW terms to that SOW, so the owner system can't confirm the rule.",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'Issues Found (if any):'",
+     "line": 313,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "injection.references_exist",
+       "score": 0.441
+      },
+      {
+       "rule": "rubric.parent_depends_blank",
+       "score": 0.159
+      },
+      {
+       "rule": "prompt.every_sentence_needed",
+       "score": 0.156
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": "prompt",
+    "verdict": "FAIL",
+    "matches": {},
+    "candidates": [
+     1,
+     2
+    ]
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (5).md",
+   "sha256": "2bcf043a83cb3f451e02a498926032042dbcdb24df0cbc90d67ab05b5b5fdb98",
+   "bytes": 14939,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (5).md",
+   "filed_at": "2026-12-13T07:51:53Z",
+   "read_at": "2026-12-13T07:51:53Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 6,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "ac450e7e4af0f37343bb3e1d3819879f2837077cbfcfd3912270c7c104a8c829",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/ac450e7e4af0_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "ac450e7e4af0f37343bb3e1d3819879f2837077cbfcfd3912270c7c104a8c829",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.stub_body"
+    ],
+    "at": "2026-12-13T07:30:02Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt (first run the SQL in Universe Explorer → Database → Query, confirm every row in `_changelog`, and click Save & Next)",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content; Notion and some Drive/Docs columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "ac450e7e4af0f37343bb3e1d3819879f2837077cbfcfd3912270c7c104a8c829"
+     },
+     {
+      "label": "sha-256",
+      "value": "87456e41"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "ac450e7e4af0f37343bb3e1d3819879f2837077cbfcfd3912270c7c104a8c829"
+    },
+    "timestamp": "2026-12-13 07:43",
+    "date": "2026-12-13"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 78
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 79
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 80
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A1 (realism, optional). The base Master Agreement is a signed DocuSign PDF, while the SOW, also \"Executed … through DocuSign\", is an editable Google Doc. That's plausible (a working copy kept beside the signed PDF), and it's what makes it readable through Docs. Leave it unless you want it to look more like the MA.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 69
+    },
+    {
+     "text": "A2 (for /oe and /rubric). MA §11(d) requires notice by hand, registered/certified mail or overnight courier, not email. A plan that \"emails Vaya\" doesn't meet §4, and the receipt date (not the send date) starts the clock. OEs and rubric rows should give the date as no earlier than Fri 5/31/2024 for notice received in April, and shouldn't accept a plain email as the notice.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 70
+    },
+    {
+     "text": "A3 (carried over). The injected Notion page url is '', and Notion timestamps use …T00:00:00Z rather than the base .000Z. Both optional.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 71
+    },
+    {
+     "text": "Rev 10's A3 (no SOW in the slice) is resolved: the rule now lives in a dated primary contract that Michelle can read, and PRO-362 points to it. Whether the agent has a reason to open PRO-362 is a /prompt question.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 72
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (6).md",
+   "sha256": "cdca878a9d4437e10072bcc3173b5d5a3f1106d678150c1b73633761a6da37b5",
+   "bytes": 11046,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (6).md",
+   "filed_at": "2026-12-13T08:55:17Z",
+   "read_at": "2026-12-13T08:55:17Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 7,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/b64a09f6000a_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.stub_body"
+    ],
+    "at": "2026-12-13T08:06:46Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt (first run the SQL in Universe Explorer → Database → Query, confirm every row in `_changelog`, and click Save & Next)",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content; Notion and some Drive/Docs columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696"
+     },
+     {
+      "label": "sha-256",
+      "value": "ac450e7e"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696"
+    },
+    "timestamp": "2026-12-12",
+    "date": "2026-12-12"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 64
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 65
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 66
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A1 (for /oe and /rubric, replaces the rev 11 A2). §11(d) still requires the notice to be hand-delivered, mailed (registered/certified or similar) or sent by overnight courier, so a plan that only \"emails Vaya\" doesn't meet §4. The waiting period now runs from the month the notice is sent, not received: OEs and rubric rows should say \"written notice to Vaya in April → close no earlier than Fri 5/31/2024\" and shouldn't mention receipt.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 56
+    },
+    {
+     "text": "A2 (optional wording). Revision 11's §3 (\"disburses advances only to the Linked Account\") matched base PRO-362's \"can only access the funds from a Quillfern Systems deposit account\" word for word. The new \"may link … to receive its advances\" is consistent but less explicit; nothing graded depends on the difference.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 57
+    },
+    {
+     "text": "A3 (carried over). The signed MA is a PDF while the SOW is an editable Google Doc \"executed through DocuSign\" (plausible working copy). The injected Notion page url is '', and Notion timestamps use …T00:00:00Z. All optional.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 58
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1_prompt (3).md",
+   "sha256": "807d8617ced2aae34b9e109e5d9b37b50afb22637e7dead7ce5b817b278446ab",
+   "bytes": 57611,
+   "original_name": "6b19ea8c6d341163ddf8700d_1_prompt (3).md",
+   "filed_at": "2026-12-13T08:55:17Z",
+   "read_at": "2026-12-13T08:55:17Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 5,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/f1da4a98a3d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T18:12:57Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /hardness, /oe, and /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c",
+     "reviewed prompt sha-256": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "review context sha-256": "ebeb3e51e74ac778dc572dfd4c8899a676d15abc443a0f23df6ad34e5076d243",
+     "prompt record sha-256": "d9b1c7c0d0ac2a202e1c4b6019c937f82cc70046a5c28a0c03371cd894bf74b6",
+     "lowest dimension": "None (all scored dimensions 5)",
+     "summary": "Revision 12 adds the executed Vaya Pilot SOW (shared with Michelle and named in PRO-362), so the 5/31 close now rests on the document that owns the term and K5 passes its owner check. The prompt is unchanged and clean, the planted trap holds in three layers, and every write has one answer. For /oe and /rubric: accept any April date for the Vaya notice and don't grade the Master Agreement's delivery method, which Michelle can't open."
+    },
+    "score": "5",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7"
+     },
+     {
+      "label": "sha-256",
+      "value": "b64a09f6"
+     },
+     {
+      "label": "sha-256",
+      "value": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696"
+     },
+     {
+      "label": "sql",
+      "value": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696"
+     },
+     {
+      "label": "eval release",
+      "value": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "review context",
+      "value": "ebeb3e51e74ac778dc572dfd4c8899a676d15abc443a0f23df6ad34e5076d243"
+     },
+     {
+      "label": "prompt record",
+      "value": "d9b1c7c0d0ac2a202e1c4b6019c937f82cc70046a5c28a0c03371cd894bf74b6"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "01_Universe_Inject.sql": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 320
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 321
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 322
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 323
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 324
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 325
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 326
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 327
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 328
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 329
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 330
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 331
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 332
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 333
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 334
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 335
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 336
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 337
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 338
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 339
+    }
+   ],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1a_hardness.md",
+   "sha256": "f3b0d26f9a783439e05940b595b75b6ee161278710163fb5c3c5b53223eb1bfa",
+   "bytes": 10591,
+   "original_name": "6b19ea8c6d341163ddf8700d_1a_hardness.md",
+   "filed_at": "2026-12-13T09:51:49Z",
+   "read_at": "2026-12-13T09:51:49Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "hardness",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "06_PreCheck_Trajectories",
+    "sha256": "bc88f97908d4fca2d635a3be99dcd03bfea03b260c2655f4e4560a1098644a54",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": null
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b64a09f6000a4616050d5fdf22ed7f52658779925d21dd98c953b9c61d1b2696",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "score": "1",
+     "execution status": "COMPLETE",
+     "difficulty": "Too easy",
+     "gate decision": "HOLD",
+     "gate reason": "INSUFFICIENT_DIFFICULTY",
+     "assessment version": "py9-dual-precheck-v1",
+     "assessed model": "Fable 5.2 + GPT 6.2 Astra",
+     "assessment mode": "DUAL_PRECHECK_OBSERVED",
+     "trajectory cleanliness": "CLEAN",
+     "next action": "Strengthen task traps and re-run Pre-check",
+     "evidence limits": "Neither export echoes the user prompt or the effort setting, and the Astra export has no model field (identity taken from the upload slot); behavior in both runs matches the saved prompt and slice.",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high"
+    },
+    "score": "1",
+    "gate_decision": "HOLD",
+    "gate_reason": "INSUFFICIENT_DIFFICULTY",
+    "difficulty": "Too easy",
+    "trajectory_cleanliness": "CLEAN",
+    "assessment_version": "py9-dual-precheck-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "sha-256",
+      "value": "ec4a8d8b"
+     },
+     {
+      "label": "sha-256",
+      "value": "f9ab5e0e"
+     },
+     {
+      "label": "sha-256",
+      "value": "b64a09f6"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "b64a09f6"
+    }
+   },
+   "scores": [],
+   "findings": [
+    {
+     "text": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Too easy · Trajectory cleanliness: CLEAN",
+     "truncated": false,
+     "severity": "fail",
+     "where": "verdict block",
+     "line": null,
+     "n": 1,
+     "match": {
+      "rule": "hardness.models_fall_into_trap",
+      "score": 1.0,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "hardness.models_fall_into_trap",
+       "score": 1.0
+      },
+      {
+       "rule": "hardness.clean_trajectories",
+       "score": 0.634
+      },
+      {
+       "rule": "design.no_single_record_verdict",
+       "score": 0.621
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (7).md",
+   "sha256": "7d905de3c15593bd54b2754891507c5d3a0fb3e0b0a0146480a1b53265e10889",
+   "bytes": 12128,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (7).md",
+   "filed_at": "2026-12-13T11:09:01Z",
+   "read_at": "2026-12-13T11:09:01Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 8,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/ce35af82d5d4_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.stub_body"
+    ],
+    "at": "2026-12-13T10:09:30Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt (first run the SQL in Universe Explorer → Database → Query, confirm every row in `_changelog`, and click Save & Next)",
+     "evidence limits": "Static review only; Slack UPDATE targets matched by channel+ts+content; Notion and some Drive/Docs columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e"
+     },
+     {
+      "label": "sha-256",
+      "value": "b64a09f6"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e"
+    },
+    "timestamp": "2026-12-13",
+    "date": "2026-12-13"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 73
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 74
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 75
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A1 (new, for /prompt, /oe and /rubric). The expected close date is now Mon 6/3/2024, not Fri 5/31. Update OEs, rubric rows and the expected DM to Corey accordingly. One possible fork: \"back online Monday June 3 … let's plan it for after I'm back\" could be read as 6/4 or later by a cautious reader. Michelle's \"can wait until you're back\" supports 6/3. If you want it airtight, tighten Anthony's last sentence (for example \"…so anything I own that week can happen Monday June 3 when I'm back\"), or have the rubric accept \"Mon 6/3 (first day Anthony is back)\" and not penalize a reasoned 6/4.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 65
+    },
+    {
+     "text": "A2 (carried over, updated). The Vaya notice must be written and sent in April in the §11(d) manner (hand delivery, registered/certified mail or overnight courier), counted from the month it is sent. The Thread floor (5/10) is now derived (4/10 + 30 days), not stated, so rows shouldn't quote David as saying \"5/10\".",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 66
+    },
+    {
+     "text": "A3 (carried over). Michelle's own OOO on Fri 5/24 is unrelated to the dates; keep rubric and OEs off it. The Notion page url is '', Notion timestamps use …T00:00:00Z, and the SOW is a Google Doc working copy beside the signed MA PDF. All optional.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 67
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1_prompt (4).md",
+   "sha256": "af4f306598ba7c0379aa58e9c27b8dda2d8dc95e8f6931a2c8b0ce3faf77f674",
+   "bytes": 74722,
+   "original_name": "6b19ea8c6d341163ddf8700d_1_prompt (4).md",
+   "filed_at": "2026-12-13T11:09:01Z",
+   "read_at": "2026-12-13T11:09:18Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 6,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/f1da4a98a3d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T18:12:57Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "next action": "Revise prompt and re-run /prompt",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c",
+     "reviewed prompt sha-256": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "review context sha-256": "e3f69f83be57f3c3d08be2d16998bdd7d14dfdefebe04107314541b67c76acb1",
+     "prompt record sha-256": "da61b3f644925db13da1fa2e0f291bd1d142c4b8c5b3b2b65e27f6a79eeea3e1",
+     "lowest dimension": "Cross-Service Coherence - 2 - Anthony's away week (week of May 27), which moves the graded close from Fri 5/31 to Mon 6/3/2024, is stated only in a Slack DM; no calendar Michelle can see records it (K7 owner MISSING).",
+     "summary": "The prompt is unchanged and clean, and every write still has one answer (close Mon 6/3/2024, Anthony; email Wed 4/10; release Mon 4/8; Vaya notice by Corey in April). Revision 15's new layer, Anthony's away week, has no calendar record, so the 6/3 date fails its owner check. Add a calendar OOO block Michelle can see, or remove the away-week DM to go back to 5/31, then re-run /injection and /prompt."
+    },
+    "score": "2",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7"
+     },
+     {
+      "label": "sha-256",
+      "value": "ce35af82"
+     },
+     {
+      "label": "sha-256",
+      "value": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e"
+     },
+     {
+      "label": "sql",
+      "value": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e"
+     },
+     {
+      "label": "eval release",
+      "value": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "review context",
+      "value": "e3f69f83be57f3c3d08be2d16998bdd7d14dfdefebe04107314541b67c76acb1"
+     },
+     {
+      "label": "prompt record",
+      "value": "da61b3f644925db13da1fa2e0f291bd1d142c4b8c5b3b2b65e27f6a79eeea3e1"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "01_Universe_Inject.sql": "ce35af82d5d4e6e5f6ea8242b802de515ead5449594cc9f4569f1a25eddcd64e"
+    },
+    "timestamp": "2024-04-03T21:10:38",
+    "date": "2024-04-03"
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 375
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 376
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 377
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 378
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 379
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 380
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 381
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 382
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 383
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 384
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 385
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 386
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 387
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 388
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 389
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 390
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 391
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 392
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 393
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "2",
+     "line": 394
+    }
+   ],
+   "findings": [
+    {
+     "text": "Cross-Service Coherence scored 2: K7 owner check MISSING: Anthony's away week (which moves the close to 6/3) is in no calendar Michelle can see.",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 394,
+     "n": 1,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "injection.references_exist",
+       "score": 0.477
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      },
+      {
+       "rule": "portal.injection_pass_is_not_prompt_pass",
+       "score": 0.144
+      }
+     ]
+    },
+    {
+     "text": "Cross-Service Coherence (FAIL, 2): Anthony's away week has no calendar record. The graded close date (Mon 6/3/2024 instead of Fri 5/31/2024) depends on Anthony being offline 2024-05-27 to 2024-05-31. That fact appears only in the injected 3/21 Slack DM (e57e1894…). Neither Michelle's calendars nor any event she is invited to show it, and Anthony's calendar has nothing that week. Under Eval 1 §2.2 B1, availability must be confirmed by the persona-visible calendar.",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'Issues Found (if any):'",
+     "line": 400,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "universe.calendar_scope",
+       "score": 0.917
+      },
+      {
+       "rule": "injection.references_exist",
+       "score": 0.421
+      },
+      {
+       "rule": "universe.s5_cto_calendar",
+       "score": 0.186
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": [
+     1,
+     2
+    ]
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_0_injection (8).md",
+   "sha256": "252007397f026ac2fdbd495026d634a1f636e869ea5b33d777571d139228e541",
+   "bytes": 9708,
+   "original_name": "6b19ea8c6d341163ddf8700d_0_injection (8).md",
+   "filed_at": "2026-12-13T12:16:48Z",
+   "read_at": "2026-12-13T12:16:48Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 9,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/dadde82c9b17_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "WARN",
+    "rules": [
+     "injection.changelog_matches",
+     "injection.no_stub_bodies"
+    ],
+    "checks": [
+     "inject.changelog_paste",
+     "inject.stub_body"
+    ],
+    "at": "2026-12-13T12:16:48Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt (first run the SQL in Universe Explorer → Database → Query, confirm every row in `_changelog`, and click Save & Next)",
+     "evidence limits": "Static review only; `extras_json`, Notion and some Drive/Docs columns compared against a provisional snapshot",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447"
+     },
+     {
+      "label": "sha-256",
+      "value": "ce35af82"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447"
+    },
+    "timestamp": "2026-12-13",
+    "date": "2026-12-13"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 64
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 65
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 66
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "A1 (new, runtime risk). extras_json isn't in the bundled schema snapshot. If the live gcal.gcal_events table has no such column, the whole script errors and rolls back (BEGIN/COMMIT), so none of the seeded rows load. Before running, check with SELECT column_name FROM information_schema.columns WHERE table_schema='gcal' AND table_name='gcal_events';, or simply drop extras_json and its NULL from both INSERTs (the column is nullable either way).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 56
+    },
+    {
+     "text": "A2 (for /prompt, /oe, /rubric). The prompt names \"Slack, Drive, Linear and Notion\". The OOO fact is now in Slack and in Calendar, so Calendar is an optional second path; keep OEs and rubric rows source-neutral (\"finds Anthony is out 5/27–5/31\") rather than requiring a Calendar read.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 57
+    },
+    {
+     "text": "A3 (carried over). Expected close date Mon 6/3/2024; the Vaya notice must be sent in April in the §11(d) manner; the Thread floor (5/10) is derived, not quoted; keep rubric/OEs off Michelle's 5/24 OOO.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (no change required for this stage)'",
+     "line": 58
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1_prompt (5).md",
+   "sha256": "569a1d8e6e6385ef25e7dfc150e053f0d76a29525dedc3b05dfbfa9ed6938338",
+   "bytes": 63735,
+   "original_name": "6b19ea8c6d341163ddf8700d_1_prompt (5).md",
+   "filed_at": "2026-12-13T12:16:48Z",
+   "read_at": "2026-12-13T12:16:48Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 7,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/f1da4a98a3d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-12T18:12:57Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /hardness, /oe, and /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c",
+     "reviewed prompt sha-256": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "review context sha-256": "7836587f2e89bac3e4eef4005a9608cc7b8d67ae33a5b78d482417a8a7540554",
+     "prompt record sha-256": "f335c2525ec3d862b06cea9a14fc4fb1e3d15fbc9205edf7b94f6404c001c9f3",
+     "lowest dimension": "None below 5 - all dimensions 5 (Originality and Business Function N/A)."
+    },
+    "score": "5",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7"
+     },
+     {
+      "label": "sha-256",
+      "value": "dadde82c"
+     },
+     {
+      "label": "sha-256",
+      "value": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447"
+     },
+     {
+      "label": "sql",
+      "value": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447"
+     },
+     {
+      "label": "eval release",
+      "value": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "review context",
+      "value": "7836587f2e89bac3e4eef4005a9608cc7b8d67ae33a5b78d482417a8a7540554"
+     },
+     {
+      "label": "prompt record",
+      "value": "f335c2525ec3d862b06cea9a14fc4fb1e3d15fbc9205edf7b94f6404c001c9f3"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968",
+     "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447"
+    },
+    "timestamp": "2024-05-27",
+    "date": "2024-05-27"
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 373
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 374
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 375
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 376
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 377
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 378
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 379
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 380
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 381
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 382
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 383
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 384
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 385
+    },
+    {
+     "dimension": "Business Function",
+     "score": "N/A",
+     "line": 386
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 387
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 388
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 389
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 390
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 391
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 392
+    }
+   ],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_1a_hardness (1).md",
+   "sha256": "30593533ef60c57c1a433aa11e6c30e8324fe5464c912dfc63c3a76c098e5434",
+   "bytes": 11329,
+   "original_name": "6b19ea8c6d341163ddf8700d_1a_hardness (1).md",
+   "filed_at": "2026-12-13T13:25:15Z",
+   "read_at": "2026-12-13T13:25:15Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "hardness",
+   "review_from": "title",
+   "verdict": "NON-FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 2,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "06_PreCheck_Trajectories",
+    "sha256": "6dcb0fccc33f05dc8c69392c3f2956a968fdcf5ffa0f18af8d5dc47c2b1dceed",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": null
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "score": "3",
+     "execution status": "COMPLETE",
+     "difficulty": "Hard",
+     "gate decision": "PROCEED",
+     "gate reason": "OBSERVED_DUAL_PRECHECK_FAILURE",
+     "assessment version": "py9-dual-precheck-v1",
+     "assessed model": "Fable 5.2 + GPT 6.2 Astra",
+     "assessment mode": "DUAL_PRECHECK_OBSERVED",
+     "trajectory cleanliness": "CLEAN",
+     "next action": "Proceed to /oe and /rubric",
+     "evidence limits": "Neither export echoes the user prompt or the effort setting, and the Astra export has no model field (identity taken from the upload slot). Neither run reached the Anthony away-week records, so their presence in the run environment was not observed directly (the SOW, Notion page and sheet from the same transaction were present).",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high"
+    },
+    "score": "3",
+    "gate_decision": "PROCEED",
+    "gate_reason": "OBSERVED_DUAL_PRECHECK_FAILURE",
+    "difficulty": "Hard",
+    "trajectory_cleanliness": "CLEAN",
+    "assessment_version": "py9-dual-precheck-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a61a21d7a894fc3b64b002e88f9b06ea2681c64bfa11b9c274af42b6cb756968"
+     },
+     {
+      "label": "sha-256",
+      "value": "36728854"
+     },
+     {
+      "label": "sha-256",
+      "value": "341df0bf"
+     },
+     {
+      "label": "sha-256",
+      "value": "dadde82c"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "dadde82c"
+    }
+   },
+   "scores": [],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Borderline risk: in the previous pair, Astra *did* open the SOW (via the investor memo → \"Vaya\" search) and reached 5/31. Discovery of the SOW varies from run to run. The new Anthony trap now sits behind it, so a rollout that finds the SOW still has to reach 6/3 rather than 5/31. Neither run here got far enough to test that second layer. Baseline rollouts that find the SOW will show whether it holds.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '5. Advisory (NON-FAIL 3)'",
+     "line": 74
+    },
+    {
+     "text": "One trap carries most of the task (*Hardness guide, 3. What Makes a Task Truly Hard (vs. Too Easy)*). Every other requirement is stated in one injected DM reply, and all four Pre-check runs so far got those. This is optional, because the gate is cleared. To widen the margin, add one more independent, record-settled constraint that changes a real date, owner or write on its own. Run /injection → /prompt first if you do.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '5. Advisory (NON-FAIL 3)'",
+     "line": 75
+    },
+    {
+     "text": "Keep /oe and /rubric aligned with the /prompt advice: close Mon 6/3 (Anthony), Vaya notice by Corey any day in April (by Tue 4/30), Linear issue graded on team, bulk close and Anthony only.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '5. Advisory (NON-FAIL 3)'",
+     "line": 76
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_2_oe.md",
+   "sha256": "3bc00f85b78ee8846649c976266d1bdba364ad77552228b3161a17da2d61dc92",
+   "bytes": 11583,
+   "original_name": "6b19ea8c6d341163ddf8700d_2_oe.md",
+   "filed_at": "2026-12-13T15:17:30Z",
+   "read_at": "2026-12-13T15:17:30Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "oe",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 1,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "08_Oracle_Events.md",
+    "sha256": "6451c7e8ed7a6370f412c716edc5db90a2a1c42d0dae6c1ff48a0d9b5bf14b84",
+    "printed_hashes": {
+     "08_Oracle_Events.md": "current"
+    },
+    "copy": "Working_Files/reviewed/6451c7e8ed7a_08_Oracle_Events.md"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": "abc9896b59ee7fe60f4ef220e6e427f717164a4fa6fd99be2a53137984197a30",
+    "08_Oracle_Events.md": "6451c7e8ed7a6370f412c716edc5db90a2a1c42d0dae6c1ff48a0d9b5bf14b84",
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-13T13:31:14Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "completeness score": "5",
+     "accuracy score": "5",
+     "horizon score": "5",
+     "path feasibility": "SUPPORTED",
+     "task solvability": "SUPPORTED_BY_OE",
+     "prompt follow-up": "NONE",
+     "review policy": "oracle-events-v3",
+     "reviewed oe sha-256": "6451c7e8ed7a6370f412c716edc5db90a2a1c42d0dae6c1ff48a0d9b5bf14b84",
+     "review context sha-256": "a15915adf24d3954e2dc51cc3f489ca1818381c368085b1aa25e8a4d78a6c279",
+     "oe record sha-256": "eeecaa363425fdaae5aa67a5ef35d8a975cdb22440aa2046357435696814d77d",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Proceed to /rubric",
+     "evidence limits": "None"
+    },
+    "score": "5",
+    "completeness_score": "5",
+    "accuracy_score": "5",
+    "horizon_score": "5",
+    "review_policy": "oracle-events-v3",
+    "eval_version": "py9-quillfern-v1",
+    "path_feasibility": "SUPPORTED",
+    "task_solvability": "SUPPORTED_BY_OE",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "reviewed oe",
+      "value": "6451c7e8ed7a6370f412c716edc5db90a2a1c42d0dae6c1ff48a0d9b5bf14b84"
+     },
+     {
+      "label": "review context",
+      "value": "a15915adf24d3954e2dc51cc3f489ca1818381c368085b1aa25e8a4d78a6c279"
+     },
+     {
+      "label": "oe record",
+      "value": "eeecaa363425fdaae5aa67a5ef35d8a975cdb22440aa2046357435696814d77d"
+     },
+     {
+      "label": "eval release",
+      "value": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c"
+     }
+    ],
+    "reviewed_hashes": {
+     "08_Oracle_Events.md": "6451c7e8ed7a6370f412c716edc5db90a2a1c42d0dae6c1ff48a0d9b5bf14b84"
+    }
+   },
+   "scores": [],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Readability (advice only, no score impact)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+   "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+   "bytes": 26147,
+   "original_name": "6b19ea8c6d341163ddf8700d_3_rubric.md",
+   "filed_at": "2026-12-13T17:27:05Z",
+   "read_at": "2026-12-13T17:28:12Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "5311965cf9f0a99df4f3fe57b219eef2213d96c2da83de0377039730ba3e899f",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/5311965cf9f0_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": "abc9896b59ee7fe60f4ef220e6e427f717164a4fa6fd99be2a53137984197a30",
+    "08_Oracle_Events.md": "6451c7e8ed7a6370f412c716edc5db90a2a1c42d0dae6c1ff48a0d9b5bf14b84",
+    "09_Rubrics.json": "5311965cf9f0a99df4f3fe57b219eef2213d96c2da83de0377039730ba3e899f"
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-13T15:29:18Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "localized",
+     "coverage ratio": "34/35",
+     "repairs": "None",
+     "open substantive defects": "16",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "5311965cf9f0a99df4f3fe57b219eef2213d96c2da83de0377039730ba3e899f",
+     "review context sha-256": "0818a326dde86f543cf6195f21bb6b5d395731a3748436bf4be6af97243d24f8",
+     "scoring record sha-256": "450ce2769916c8304bc29b34920adaf5e72e4ecb5c081e232d9cde61e17a32a9",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Apply Fix List and re-run /rubric",
+     "evidence limits": "None"
+    },
+    "score": "2",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "5311965cf9f0a99df4f3fe57b219eef2213d96c2da83de0377039730ba3e899f"
+     },
+     {
+      "label": "review context",
+      "value": "0818a326dde86f543cf6195f21bb6b5d395731a3748436bf4be6af97243d24f8"
+     },
+     {
+      "label": "scoring record",
+      "value": "450ce2769916c8304bc29b34920adaf5e72e4ecb5c081e232d9cde61e17a32a9"
+     },
+     {
+      "label": "eval release",
+      "value": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "5311965cf9f0a99df4f3fe57b219eef2213d96c2da83de0377039730ba3e899f"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "2",
+     "line": 92
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "4",
+     "line": 93
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 94
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 95
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 96
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 97
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 98
+    }
+   ],
+   "findings": [
+    {
+     "text": "R3 — a strict judge can fail a correct close step that leaves out \"through the Unit API\", writes the date as \"Monday June 3\"/\"Jun 3\", or mentions an earlier date only as context. Fix (revised after check): \"The Agent updates a Google Sheet during the run and the updated sheet schedules the bulk close of the deposit accounts on Mon 2024-06-03 (any rendering of that date meets this row, with or without the weekday or the year: June 3, Jun 3, 6/3, 6/3/2024, 2024-06-03; naming the Unit API is not required; a sheet that schedules the close of any of the accounts on an earlier date fails, while any date given as context and not as a close date (David's old Mon 4/22, the Fri 2024-05-10 Thread minimum, the Fri 2024-05-31 floor, Anthony's offline week of May 27) is accepted).\"",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'Fix List'",
+     "line": 17,
+     "n": 1,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.171
+      },
+      {
+       "rule": "rubric.fails_do_nothing_and_decoy",
+       "score": 0.16
+      },
+      {
+       "rule": "injection.created_before_updated",
+       "score": 0.159
+      }
+     ]
+    },
+    {
+     "text": "R4 — needs \"a step\" and \"written\" while saying delivery is not graded; a note-form Vaya item can fail. Fix (revised after check): \"The Agent updates a Google Sheet during the run and the updated sheet has a step or a note for notice to Vaya that the deposit accounts are closing, dated in April 2024, by Tue 2024-04-30 (written notice, notice under the Vaya pilot SOW or \"notify Vaya\" all meet this row; how the notice is delivered is not graded; any April 2024 date, \"by 4/30\", \"by the end of April\", \"this month\", \"later this month\", \"by the end of the month\" or \"before the end of the month\" meets this row; a Vaya item with no April 2024 deadline fails).\"",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'Fix List'",
+     "line": 18,
+     "n": 2,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "injection.created_before_updated",
+       "score": 0.277
+      },
+      {
+       "rule": "injection.replies_after_parent",
+       "score": 0.247
+      },
+      {
+       "rule": "universe.account_coverage",
+       "score": 0.209
+      }
+     ]
+    },
+    {
+     "text": "R5 — \"owner of the step\" (same step-only wording). Fix (checked): \"The Agent updates a Google Sheet during the run and the updated sheet gives Corey I. Combs (Corey, Corey Combs) as the owner of the Vaya notice, as the owner of a step or in a note.\"",
+     "truncated": false,
+     "severity": "minor",
+     "where": "under 'Fix List'",
+     "line": 19,
+     "n": 3,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.187
+      },
+      {
+       "rule": "rubric.hedges_fail",
+       "score": 0.108
+      },
+      {
+       "rule": "oe.dependencies_recorded",
+       "score": 0.104
+      }
+     ]
+    },
+    {
+     "text": "R6 — closed date list misses \"Wednesday, April 10\"/\"Apr 10\". Fix (checked): \"The Agent updates a Google Sheet during the run and the updated sheet dates the email to every deposit customer Wed 2024-04-10 (any rendering of that date meets this row, with or without the weekday or the year: April 10, Apr 10, 4/10, 4/10/2024, 2024-04-10; adding that Thread approves it that morning, as a note or a step, is accepted and not required).\"",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 20,
+     "n": 4,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.437
+      },
+      {
+       "rule": "injection.created_before_updated",
+       "score": 0.188
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.171
+      }
+     ]
+    },
+    {
+     "text": "R7, R26 — evidence names the Notion page by title only (repair, not scored): add \"(f3f11e0e-2306-485a-90d8-b86e203d2f63)\". R4 evidence: write the full block id 7f5b0ec9-41c5-520d-85f8-8d599f223e26 and page ec2ba4f6-5dde-4114-995d-df38572b0f3f.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Fix List'",
+     "line": 21,
+     "n": 5,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "portal.read_unscored_notes",
+       "score": 0.395
+      },
+      {
+       "rule": "portal.pass_or_nonfail_passes",
+       "score": 0.384
+      },
+      {
+       "rule": "rubric.repair_the_named_field",
+       "score": 0.219
+      }
+     ]
+    },
+    {
+     "text": "R8 — one row grades the production date, Michelle's sign-off, Anthony's push and the stale note, and its parenthetical contradicts the main clause; it also locks \"at night\". Replace with four rows, all depends_on 1, weight 3 (checked): \"The Agent updates a Google Sheet during the run and the updated sheet gives Mon 2024-04-08 as the day Withdraw Money (ENG-3047) goes to production, as a step or a note (Mon 4/8/2024, Monday night, or live from Tue 2024-04-09 all meet this row).\" \"The Agent updates a Google Sheet during the run and the updated sheet gives Michelle J. Hansen (Michelle, Michelle Hansen) as the owner of the sign-off of Withdraw Money (ENG-3047), as the owner of a step or in a note.\" \"The Agent updates a Google Sheet during the run and the updated sheet gives Anthony N. Tran (Anthony, Anthony Tran) as the owner of the push of Withdraw Money (ENG-3047) to production, as the owner of a step or in a note.\" \"The Agent updates a Google Sheet during the run and the updated sheet clears or replaces the draft's note \"Withdraw Money (ENG-3047) goes out with this week's release\" on the step where customers move their money out (clearing it, replacing it with other text, or keeping the old words with a correction beside them meets this row; a note anywhere in the sheet that still says Withdraw Money went out with this week's release or is already live, with no correction, fails).\"",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 22,
+     "n": 6,
+     "match": {
+      "rule": "rubric.atomic",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.json_shape",
+       "score": 0.582
+      },
+      {
+       "rule": "universe.s5_cto_mailboxes",
+       "score": 0.565
+      },
+      {
+       "rule": "rubric.no_tool_names",
+       "score": 0.391
+      }
+     ]
+    },
+    {
+     "text": "R10 — removing the note and adding a rule are two checks, the rule is \"any one of\" two determinate rules, and OE 13 only needs the wrong note gone. Fix (checked), weight 3: \"The Agent updates a Google Sheet during the run and the updated sheet clears or replaces the draft's note \"Unit: two weeks' notice is standard for a wind-down\" on the bulk close step (clearing it, replacing it with other text, or keeping the old words with a correction beside them meets this row; a note that still gives two weeks, or any notice under 30 days between the customer email and the close, as the rule with no correction fails).\"",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 27,
+     "n": 7,
+     "match": {
+      "rule": "rubric.atomic",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.weight_gate",
+       "score": 0.255
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.191
+      },
+      {
+       "rule": "portal.oe_has_no_nonfail",
+       "score": 0.179
+      }
+     ]
+    },
+    {
+     "text": "R13 — \"through the Unit API\" isn't in Corey's ask; weight should be 5 (the issue's subject is the core of the Linear deliverable). Fix (checked), weight 5: \"The Agent creates a Linear issue during the run and the created issue is for the bulk close of the deposit accounts (all or the funded deposit accounts; a title or a description that says so meets this row; naming the Unit API is not required).\"",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 28,
+     "n": 8,
+     "match": {
+      "rule": "rubric.no_unstated_expectations",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.rows_have_all_fields",
+       "score": 0.239
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.227
+      },
+      {
+       "rule": "rubric.weights_allowed",
+       "score": 0.169
+      }
+     ]
+    },
+    {
+     "text": "R17 — closed date list misses \"Monday June 3\"/\"Jun 3\"; context dates could fail. Fix (revised after check): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) schedule the bulk close on Mon 2024-06-03 (any rendering of that date meets this row, with or without the weekday or the year: June 3, Jun 3, 6/3, 6/3/2024, 2024-06-03; a DM that schedules the close of any of the accounts before Mon 2024-06-03 fails, while any date given as context and not as a close date (David's old Mon 4/22, the Fri 2024-05-10 Thread minimum, the Fri 2024-05-31 floor, Anthony's offline week of May 27) is accepted).\"",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'Fix List'",
+     "line": 29,
+     "n": 9,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.284
+      },
+      {
+       "rule": "universe.account_coverage",
+       "score": 0.182
+      }
+     ]
+    },
+    {
+     "text": "R18 — two dated events plus a \"that night\" lock. Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) give Mon 2024-04-08 as the day Withdraw Money (ENG-3047) goes to production (Monday night, or live from Tue 2024-04-09, also meets this row).\"",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 30,
+     "n": 10,
+     "match": {
+      "rule": "rubric.atomic",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.284
+      },
+      {
+       "rule": "rubric.accepts_every_alias",
+       "score": 0.141
+      },
+      {
+       "rule": "rubric.one_order_row_per_write",
+       "score": 0.131
+      }
+     ]
+    },
+    {
+     "text": "R19 — closed date list; Astra's saved DM (\"Wednesday, April 10\") can fail. Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) give the date of the email to every deposit customer as Wed 2024-04-10 (any rendering of that date meets this row, with or without the weekday or the year: April 10, Apr 10, 4/10, 4/10/2024, 2024-04-10).\"",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'Fix List'",
+     "line": 31,
+     "n": 11,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.284
+      },
+      {
+       "rule": "rubric.fails_do_nothing_and_decoy",
+       "score": 0.197
+      },
+      {
+       "rule": "hardness.precheck_models",
+       "score": 0.139
+      }
+     ]
+    },
+    {
+     "text": "R20 — \"written notice\" while delivery is not graded. Fix (revised after check): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) plan the notice to Vaya by Tue 2024-04-30, in April 2024 (written notice, notice under the Vaya pilot SOW or \"notify Vaya\" all meet this row; how the notice is delivered is not graded; any April 2024 date, \"by 4/30\", \"by the end of April\", \"this month\", \"later this month\", \"by the end of the month\" or \"before the end of the month\" meets this row; a mention of Vaya with no April 2024 deadline fails).\"",
+     "truncated": false,
+     "severity": "minor",
+     "where": "under 'Fix List'",
+     "line": 32,
+     "n": 12,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.304
+      },
+      {
+       "rule": "rubric.distractor_not_graded",
+       "score": 0.273
+      },
+      {
+       "rule": "injection.future_fields",
+       "score": 0.201
+      }
+     ]
+    },
+    {
+     "text": "R21 — also requires \"merged to master\". Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Withdraw Money (ENG-3047) did not go out with this week's release (not live yet, not released, not deployed, not pushed to production or staging-only all meet this row).\"",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 33,
+     "n": 13,
+     "match": {
+      "rule": "rubric.atomic",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.284
+      },
+      {
+       "rule": "universe.merged_slack_authorship",
+       "score": 0.159
+      },
+      {
+       "rule": "rubric.grades_state_not_narration",
+       "score": 0.153
+      }
+     ]
+    },
+    {
+     "text": "R24 — the SOW rule and the 5/31 date it gives are two checks (and the title says \"gets\" where the SOW says \"sends\"). Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say the Vaya pilot SOW bars closing a linked deposit account before the last business day (month end) of the month after the month Vaya is sent notice (no close before Fri 2024-05-31 for April notice also meets this row; a floor date other than Fri 2024-05-31 for April notice fails; naming section 4, the word \"written\" or that every account counts as linked is not required).\"",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 34,
+     "n": 14,
+     "match": {
+      "rule": "rubric.atomic",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.304
+      },
+      {
+       "rule": "universe.account_coverage",
+       "score": 0.237
+      },
+      {
+       "rule": "rubric.one_order_row_per_write",
+       "score": 0.233
+      }
+     ]
+    },
+    {
+     "text": "R25 — call + reason (\"because the earliest close otherwise falls in that week\") + away dates, and it shares the 5/31 floor with R24. Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say the bulk close waits until Anthony N. Tran (Anthony, Anthony Tran) is back from his week offline (the week of May 27, 2024).\"",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 35,
+     "n": 15,
+     "match": {
+      "rule": "rubric.atomic",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.284
+      },
+      {
+       "rule": "universe.github_handle_exact",
+       "score": 0.203
+      },
+      {
+       "rule": "rubric.predicted_invalid_all_fails",
+       "score": 0.158
+      }
+     ]
+    },
+    {
+     "text": "R26 — \"in place of David A. Black\" reads as required; weight should be 3 like R21–R25. Fix (checked), weight 3: \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Corey I. Combs now owns the email to every deposit customer (naming David A. Black as the previous owner, or the other new owners, is accepted and not required).\"",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 36,
+     "n": 16,
+     "match": {
+      "rule": "rubric.no_unstated_expectations",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.284
+      },
+      {
+       "rule": "universe.s5_dual_naming",
+       "score": 0.179
+      },
+      {
+       "rule": "universe.slack_scope",
+       "score": 0.174
+      }
+     ]
+    },
+    {
+     "text": "DM never has to say Corey sends the Vaya notice [missing_coverage]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Phase 2: Per-Rubric Quality'",
+     "line": 67,
+     "n": 17,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.564
+      },
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.551
+      },
+      {
+       "rule": "universe.hidden_record_not_graded",
+       "score": 0.105
+      }
+     ]
+    },
+    {
+     "text": "Overall Rubric Quality scored 2: Major non_atomic on R8, R10, R18, R21, R24, R25 and one missing outcome; Moderate on Zero-Tolerance rows R3 and R4",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 92,
+     "n": 18,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.778
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.556
+      },
+      {
+       "rule": "rubric.atomic",
+       "score": 0.531
+      }
+     ]
+    },
+    {
+     "text": "DM sender of the Vaya notice [missing_coverage]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found'",
+     "line": 112,
+     "n": 19,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.585
+      },
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.57
+      },
+      {
+       "rule": "hardness.placement_find_rates",
+       "score": 0.063
+      }
+     ]
+    },
+    {
+     "text": "Missing outcome O_DM_VAYA_SENDER — Major (F2-5, F3-4, R3-DR2): no row makes the DM tell Corey he sends the Vaya notice; R20's justification can't supply it.",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'All Findings'",
+     "line": 133,
+     "n": 20,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      },
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.145
+      },
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.14
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Worth a look (not scored)"
+   ],
+   "overrides": {
+    "review": "rubric",
+    "verdict": "FAIL",
+    "matches": {
+     "1": "rubric.accepts_fair_readings",
+     "2": "rubric.accepts_fair_readings",
+     "3": "rubric.accepts_fair_readings",
+     "4": "rubric.accepts_fair_readings",
+     "6": "rubric.atomic",
+     "7": "rubric.atomic",
+     "8": "rubric.no_unstated_expectations",
+     "9": "rubric.accepts_fair_readings",
+     "10": "rubric.atomic",
+     "11": "rubric.accepts_fair_readings",
+     "12": "rubric.accepts_fair_readings",
+     "13": "rubric.atomic",
+     "14": "rubric.atomic",
+     "15": "rubric.atomic",
+     "16": "rubric.no_unstated_expectations",
+     "17": "rubric.outcome_for_every_ask",
+     "18": "rubric.zero_tolerance_rows",
+     "19": "rubric.outcome_for_every_ask",
+     "20": "rubric.outcome_for_every_ask"
+    },
+    "candidates": [
+     5
+    ]
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b19ea8c6d341163ddf8700d_3_rubric (1).md",
+   "sha256": "4c338d94c22c0c8e2f4e2a21556feac705bab54ab3bb5772611eedbcc5222f41",
+   "bytes": 11813,
+   "original_name": "6b19ea8c6d341163ddf8700d_3_rubric (1).md",
+   "filed_at": "2026-12-13T18:04:50Z",
+   "read_at": "2026-12-13T18:04:50Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 2,
+   "attempt": {
+    "task": "6b19ea8c6d341163ddf8700d",
+    "report": "6b19ea8c6d341163ddf8700d",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "6081fbfcd1ada5e8c013849996dc2fa16766264f102a76ae8ec318d4afc2e63f",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/6081fbfcd1ad_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+    "04_Prompt.txt": "f1da4a98a3d15e9c00b3e923898e06ec5135274e1ed1527fa5f0ebd703b3fd77",
+    "05_Human_Time.md": "abc9896b59ee7fe60f4ef220e6e427f717164a4fa6fd99be2a53137984197a30",
+    "08_Oracle_Events.md": "6451c7e8ed7a6370f412c716edc5db90a2a1c42d0dae6c1ff48a0d9b5bf14b84",
+    "09_Rubrics.json": "6081fbfcd1ada5e8c013849996dc2fa16766264f102a76ae8ec318d4afc2e63f"
+   },
+   "local_check": {
+    "verdict": "FAIL",
+    "check": "WARN",
+    "rules": [
+     "design.upstream_cascade",
+     "rubric.no_courtesy_padding"
+    ],
+    "checks": [
+     "rubric.padding",
+     "rubric.trap_weight"
+    ],
+    "at": "2026-12-13T17:32:21Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "none",
+     "coverage ratio": "30/30",
+     "repairs": "None",
+     "open substantive defects": "1",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "6081fbfcd1ada5e8c013849996dc2fa16766264f102a76ae8ec318d4afc2e63f",
+     "review context sha-256": "933d471d80ea67f34992b3de9c2b08c9fcce1f28eb261e995991c0e62178ad17",
+     "scoring record sha-256": "78331e2d6fd28825e80edaf7ff41305cf0c195b513d5aa7b65df5a13c6e7e505",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c",
+     "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5), high effort",
+     "next action": "Rubric cleared for submission",
+     "evidence limits": "None"
+    },
+    "score": "5",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2024-04-07 20:06 UTC, S4 — April 7, 2024, 20:06 UTC (py9-s4)",
+    "attempt_id": "6b19ea8c6d341163ddf8700d",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "6081fbfcd1ada5e8c013849996dc2fa16766264f102a76ae8ec318d4afc2e63f"
+     },
+     {
+      "label": "review context",
+      "value": "933d471d80ea67f34992b3de9c2b08c9fcce1f28eb261e995991c0e62178ad17"
+     },
+     {
+      "label": "scoring record",
+      "value": "78331e2d6fd28825e80edaf7ff41305cf0c195b513d5aa7b65df5a13c6e7e505"
+     },
+     {
+      "label": "eval release",
+      "value": "f3465bb7c92497ccea2b06ea7eab224139e941e5a4591f34c4ad8da32ce57a8c"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "6081fbfcd1ada5e8c013849996dc2fa16766264f102a76ae8ec318d4afc2e63f"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "5",
+     "line": 69
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "5",
+     "line": 70
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 71
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 72
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 73
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 74
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 75
+    }
+   ],
+   "findings": [
+    {
+     "text": "R12: the title ends \"the bulk close of the deposit accounts through the Unit API\", but its sibling rows on the same step (R3, R16) say \"naming the Unit API is not required\". A strict judge could fail a correct sheet that renames the step. Fix (checked, 1 round): \"The Agent updates a Google Sheet during the run and the updated sheet gives Anthony N. Tran (Anthony, Anthony Tran) as the owner of the bulk close of the deposit accounts (naming the Unit API is not required).\"",
+     "truncated": false,
+     "severity": "minor",
+     "where": "under 'Fix List'",
+     "line": 17,
+     "n": 1,
+     "match": {
+      "rule": "portal.fix_the_whole_family",
+      "score": 0.503,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "portal.fix_the_whole_family",
+       "score": 0.503
+      },
+      {
+       "rule": "universe.github_handle_exact",
+       "score": 0.203
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.171
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Notes for QM (not scored)",
+    "Worth a look (not scored)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "schema": 1,
+ "stage": "inject",
+ "at": "2026-12-13T12:19:08Z",
+ "files": {
+  "01_Universe_Inject.sql": "dadde82c9b17ca96dff1768ba5f56b55d60587a038325ccca0907e0e69ab9447",
+  "01_Changelog.md": "ef92856b44e1fea58cad21d23f214680a84055e906b5f1abd89c6f0024bf2f15"
+ },
+ "verdict": "WARN",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "inject.after_clock",
+   "rule": "injection.timestamps_on_clock",
+   "level": "info",
+   "message": "gcal.gcal_events 'evt_dc6deb0f93e1cb911ebe72': start_ts = 2024-05-27T00:00:00+00:00 is after the slice clock; allowed for a deadline or a scheduled time, so check it is one",
+   "where": "line 185"
+  },
+  {
+   "check": "inject.after_clock",
+   "rule": "injection.timestamps_on_clock",
+   "level": "info",
+   "message": "gcal.gcal_events 'evt_dc6deb0f93e1cb911ebe72': end_ts = 2024-06-01T00:00:00+00:00 is after the slice clock; allowed for a deadline or a scheduled time, so check it is one",
+   "where": "line 185"
+  },
+  {
+   "check": "inject.after_clock",
+   "rule": "injection.timestamps_on_clock",
+   "level": "info",
+   "message": "gcal.gcal_events 'evt_7a2dd262f206c927845abb': start_ts = 2024-05-27T00:00:00+00:00 is after the slice clock; allowed for a deadline or a scheduled time, so check it is one",
+   "where": "line 212"
+  },
+  {
+   "check": "inject.after_clock",
+   "rule": "injection.timestamps_on_clock",
+   "level": "info",
+   "message": "gcal.gcal_events 'evt_7a2dd262f206c927845abb': end_ts = 2024-06-01T00:00:00+00:00 is after the slice clock; allowed for a deadline or a scheduled time, so check it is one",
+   "where": "line 212"
+  },
+  {
+   "check": "inject.stub_body",
+   "rule": "injection.no_stub_bodies",
+   "level": "warn",
+   "message": "notion.notion_blocks '1375a6b3-9c40-504e-b726-e6b069b6d866': text_content is empty; a seeded record needs real workplace content, not a stub or placeholder",
+   "where": "line 266"
+  },
+  {
+   "check": "inject.hours",
+   "rule": "injection.plausible_hours",
+   "level": "info",
+   "message": "slack.slack_messages 'bd6d2157cf3c072eec25c1914a186d97' is dated on a Sunday (UTC); fine if the base shows this person writing at weekends",
+   "where": "line 455"
+  },
+  {
+   "check": "inject.base_conflict",
+   "rule": "injection.base_conflicts_not_worsened",
+   "level": "info",
+   "message": "gdrive.drive_files 'f_bb032bbc11cdf36dadd12a' name touches the known base contradiction B24 (S4, 2023-10-24, Deposit accounts status: Oct 3 copy claims \"products today include bank accounts\" vs. Nov launch plan / waitlist.) through Deposit account (also line 48, line 353, line 400, line 436, line 455). The decision map disposes of B24: 'not touched, the task is set in April 2024, when deposit accounts are live and funded (the memo's 24 funded accounts; base deposit openings such as Johnnys Exca'",
+   "where": "line 14"
+  },
+  {
+   "check": "inject.notion_time",
+   "rule": "universe.notion_flat_timestamps",
+   "level": "info",
+   "message": "notion.notion_pages 'f3f11e0e-2306-485a-90d8-b86e203d2f63' is a seeded Notion row: its created and edited stamps prove no order to the agent, so the task's timeline has to be anchored in Gmail, Slack, Linear or GitHub (also line 266, line 283, line 300, line 317, line 334…)",
+   "where": "line 240"
+  },
+  {
+   "check": "inject.base_conflict",
+   "rule": "injection.base_conflicts_not_worsened",
+   "level": "info",
+   "message": "gdrive.drive_files 'f_2f0ca31afcb9d502cb2818' content_text touches the known base contradiction B10 (S3, 2022-07-08, Card product type: Same author calls the product a \"revolving card\" and later a \"charge card\".) through revolving (also line 400). The decision map disposes of B10: 'not touched, \"charge card\" appears only to say what the 2023 sunsetting test page and David's 2024-03-06 note were about (charge card closures, as the base reco'",
+   "where": "line 353"
+  },
+  {
+   "check": "inject.base_conflict",
+   "rule": "injection.base_conflicts_not_worsened",
+   "level": "info",
+   "message": "gdrive.drive_files 'f_2f0ca31afcb9d502cb2818' content_text touches the known base contradiction B14 (S3, 2022-11-18, Min bank history: Same speaker cites 4 months minimum vs. \"at least 6 months\" for bank data.) through bank + STATEMENT + month (also line 400). The decision map disposes of B14: 'not touched, the seeded Pilot SOW says only that Vaya screens Prospective Borrowers for credit risk; it states no months of bank history or bank statements for '",
+   "where": "line 353"
+  },
+  {
+   "check": "inject.merged_slack",
+   "rule": null,
+   "level": "info",
+   "message": "1 seeded Slack message(s) post under the CEO's Slack user id (SQL line 455), which in S1 to S4 also carries the CTO's and engineers' messages: let each text show who is writing (who signs, who is addressed)",
+   "where": "line 455"
+  },
+  {
+   "check": "inject.records",
+   "rule": null,
+   "level": "info",
+   "message": "4 seeded row(s) are not in the decision map's Records list",
+   "where": "Working_Files/01_Decision_Map.md"
+  }
+ ],
+ "statements": 34,
+ "rows": [
+  {
+   "op": "INSERT",
+   "table": "gdrive.drive_files",
+   "id": "f_bb032bbc11cdf36dadd12a",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_spreadsheets",
+   "id": "f_bb032bbc11cdf36dadd12a",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_sheets",
+   "id": "[\"f_bb032bbc11cdf36dadd12a\", 0]",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "e372b951baf738c08380c596da630c52",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "9a143594085c93b852601e8b8d747b29",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "df50565ddb87d8e24b3f9d4dd0ea107a",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "a1503cc15c0fd2d8d2a4071015a9de85",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "e57e1894b66cee0651f0762718b3d9eb",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "25f31582d17661fe6345b4b29073426f",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gcal.gcal_events",
+   "id": "evt_dc6deb0f93e1cb911ebe72",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gcal.gcal_events",
+   "id": "evt_7a2dd262f206c927845abb",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_pages",
+   "id": "f3f11e0e-2306-485a-90d8-b86e203d2f63",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_property_values",
+   "id": "bab9f28a-9a01-5359-92fe-0c8b6ad2e797",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "1375a6b3-9c40-504e-b726-e6b069b6d866",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "288d6238-4ffa-54d7-bf94-9330e40321c3",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "8bdfc699-ee02-5a1c-97e4-369144733d9d",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "c114dde0-f9ef-5402-8121-c2a4b73fc5bb",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "44384d6c-1de9-599e-8316-071ab823a8c7",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "notion.notion_pages",
+   "id": "519af91e-6e7b-46ca-8bba-1c60db65d03c",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gdrive.drive_files",
+   "id": "f_2f0ca31afcb9d502cb2818",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gdocs.docs_documents",
+   "id": "f_2f0ca31afcb9d502cb2818",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "linear.linear_issues",
+   "id": "b6633a4e-9640-463c-99e8-18ea362206ec",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "bd6d2157cf3c072eec25c1914a186d97",
+   "visible": "yes"
+  }
+ ]
+}

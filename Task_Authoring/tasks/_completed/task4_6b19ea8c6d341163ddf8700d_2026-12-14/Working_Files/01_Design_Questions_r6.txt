@@ -1,0 +1,112 @@
+This is my task design, before any SQL. Slice S4, persona Michelle J. Hansen, horizon normal (2-4 h by hand). Please check it against the slice data:
+
+1. **Question and action** (what Michelle J. Hansen has to decide, and what gets written where):
+   Corey I. Combs's shutdown memo (Notion, sent to investors on 2024-04-07) shuts down the current platform, deposit
+   accounts included, and cuts the team to Corey, Michelle and Anthony N. Tran. On Sunday 2024-04-07 Corey asks Michelle
+   (seeded DM) to take over the deposit account wind-down plan David A. Black drafted before he left, fix it, set owners
+   from his who-owns-what page, open a Linear issue for the bulk close, and DM him the dates and what changed from
+   David's plan. Corey's ask and David's sheet both leave out Vaya, whose borrowers draw their credit lines into those
+   accounts. Three writes: (a) edits to the Plan tab of the Google Sheet "Deposit account wind-down" (seeded; in
+   Corey's Drive, folder "david.a.black@quillfern.com"; shared with Michelle as writer); (b) one Linear issue in the
+   Engineering team for the bulk close; (c) a Slack DM to Corey in D03HMBC11DK.
+2. **Deciding facts** (two to four exact facts that settle the answer):
+   - F1. Email and close dates. David's sheet plans the customer email for Mon 2024-04-08 and the closures for Mon
+     2024-04-22, with his note that Unit called two weeks' notice standard. His later thread reply to Michelle
+     (D03HQ960N6N, 2024-04-04 16:41 UTC, seeded) supersedes it: Thread needs at least 30 days between the email and
+     the closures and has to approve the email first; the draft he sent that morning will be approved first thing
+     Wednesday 2024-04-10, so it can go out that day and the earliest close is Friday 2024-05-10 (revision 5 pins both,
+     after `portal_reports/chat/chat_r5_revision4_check.md`: the base charge-card page's "more than 30 days" and a
+     cautious Thursday send would otherwise give Mon 2024-05-13). With Corey's "as fast as we can", the email goes on
+     Wed 2024-04-10. Thread alone would allow a close on Fri 2024-05-10; F4 moves it.
+   - F2. Withdrawals are not live. Corey assumes the withdraw button went out with this week's release. ENG-3047 is in
+     Product Sign Off, and Anthony's thread reply (D06295B7KU5, 2024-04-05, seeded) says it was merged to master on
+     2024-04-03 but never pushed to prod, is tracked on ENG-3047 with no new ticket needed, and goes to prod Monday
+     night once Michelle signs it off. So the plan adds Michelle's sign-off and the push on Mon 2024-04-08, before the
+     email, and the DM tells Corey it was not live.
+   - F3. Owners. Corey's Notion page sets them: the customer email is Corey's (anything that goes out to customers),
+     the bulk close through the Unit API is Anthony's, the sign-off is Michelle's and the push is Anthony's. David's
+     two rows (email, bulk close) move accordingly. The written notice to Vaya is Corey's (partners).
+   - F4. Vaya. The memo (Notion, base) says Quillfern's 28 Vaya lines of credit "have led to 24 funded deposit accounts",
+     and PRO-362 (Linear, base, David, 2024-03-01) says Vaya borrowers can only access their funds from a Quillfern
+     deposit account. PRO-362's Business Context (seeded text, appended to the base description) gives Vaya's terms: written
+     notice first, and the earliest the linked accounts can close is the last business day of the calendar month after the
+     month Vaya receives the notice ("notice in March would mean closing at the end of April"); until PRO-362 ships every
+     funded account counts as linked. Corey has not told Vaya yet ("I'll give them an update later this month", base,
+     2024-04-05). Notice in April, the earliest that fits the plan, makes the earliest close Fri 2024-05-31, later than
+     Thread's 2024-05-10, so the bulk close is Fri 2024-05-31 and the plan adds Corey's written notice to Vaya by Tue
+     2024-04-30.
+3. **Where each lives** (service, record, author, date; all on or before 2024-04-07T20:06:00Z, all visible to the persona):
+   - Slack D03HMBC11DK (Michelle and Corey): Corey's ask, 2024-04-07 19:38 UTC (seeded).
+   - Google Sheets / Drive: "Deposit account wind-down", Plan tab (3 steps), drafted by David A. Black, created
+     2024-04-03 21:10 UTC, owner corey.combs2@gmail.com, folder d_567b8c0be973bc0a4d1cf2, shared with
+     michelle.hansen@quillfern.com as writer (seeded): the initial state.
+   - Slack D03HQ960N6N (Michelle and David): David's thread reply of 2024-04-04 16:41 under his base message of
+     2024-04-02 14:28 (seeded); David's base goodbye of 2024-04-04 16:46.
+   - Slack D06295B7KU5 (Michelle and Anthony): Anthony's thread reply of 2024-04-05 13:41 under his base message of
+     2024-04-02 13:17 about ENG-3047 (seeded).
+   - Linear ENG-3047 (base): Product Sign Off, assignee Anthony N. Tran.
+   - Linear PRO-362 (base, Product team, David A. Black, 2024-03-01, Triage): "Display Vaya Loan Details in our app"; its
+     Business Context now ends with Vaya's terms for ending the program (seeded text; created_at and updated_at unchanged).
+   - Notion: "Who owns what (from April 8, 2024)" under the base page "General" (seeded); "March 2024 Update - Pivot"
+     (base, the shutdown; block 7f5b0ec9: 28 Vaya lines of credit, 24 funded deposit accounts).
+   - Slack D03HMBC11DK (base, 2024-04-05 13:30): Corey keeps the Vaya update for later in April.
+4. **Planted failure mode** (Planning — Deliverable conflicts evidence): the shortcut a careless model takes, and which graded status, number or
+   write changes if it does:
+   A careless model takes David's sheet and Corey's ask as the plan: it keeps the customer email on Mon 2024-04-08 and
+   the closures on Mon 2024-04-22, adds no approval step, takes Corey's assumption that withdrawals went out and adds
+   no release step. The plan then contradicts Thread's rule and approval date (David's thread reply) and the unreleased
+   withdrawals (Linear and Anthony's thread reply). That changes the email date and the close date in the sheet and in
+   the DM, the approval and release steps in the sheet, and what the DM tells Corey changed. The bulk-close issue's due
+   date is not graded (each fact on two surfaces at most). Grading notes from the chat's revision-4 check: the release
+   row's owner may be Michelle, Anthony or both, or two rows; a separate Thread approval row is optional (its owner would
+   be Corey); row 2's "Until the close date" may stay as it is (only its note is stale); the approval is graded in the DM.
+   Revision 8: a model that stops at David's reply closes on Fri 2024-05-10 and leaves Vaya out. That changes the close date
+   in the sheet and in the DM, the missing Vaya notice step, and what the DM tells Corey changed (the bulk-close issue's
+   date stays ungraded, as above).
+5. **Why only one answer** (what in the records settles every borderline item and every fork):
+   David's reply gives Thread's rule and the approval date; Corey's "as fast as we can" makes the earliest allowed dates
+   the answer: email Wed 2024-04-10 (the draft leaves the close date blank, so nothing sends it back to Thread). The close
+   has to satisfy both Thread (30 days after the email: Fri 2024-05-10 or later) and Vaya (notice in April: Fri 2024-05-31
+   or later); any April notice gives the same Vaya date, so the close is Fri 2024-05-31 whichever April day Corey writes to
+   Vaya, and the notice row is graded as on or before Tue 2024-04-30. PRO-362 says every funded account counts as linked,
+   so the bulk close is not split. Anthony's reply gives the release date (Mon 2024-04-08, after
+   Michelle's sign-off) and that ENG-3047 tracks it, so the only new Linear issue is the bulk close Corey asked for.
+   Step 2 runs until the close date. Corey's Notion page assigns every owner. Corey asks for the DM's contents. Partner
+   and customer contact stays out of the deliverable: the prompt says so, and the email itself is Corey's.
+
+Trap plan (assigned failure mode: Deliverable conflicts evidence; guideline 04 section 2 pattern named below):
+- pattern: User's summary/list treated as complete; Conflicting rules left unreconciled; Hidden blocker / code against flattering claim
+- stack: Trusts wrong record + Deliverable conflicts evidence
+- careless path: reads Corey's ask, David's sheet and David's thread reply, takes "as far as Thread goes the earliest we can close is Friday 5/10" as the close date because the ask and the sheet name no other party, and writes the bulk close for Fri 2024-05-10 with no step for Vaya (shallower: keeps the sheet's Mon 2024-04-22 and Corey's assumption that withdrawals are live)
+- careful path: asks who else depends on the funded deposit accounts, reads in the memo that they came from Vaya lines of credit, opens PRO-362 in Linear and reads its full Business Context (Vaya's written notice and month-end rule, every funded account counts as linked), sees that Corey has not told Vaya (2024-04-05), and reconciles Vaya's rule with Thread's 30 days
+- placement: Vaya's terms sit at the end of the description of a March Product-team issue about showing Vaya loan details, below the 300-character previews of Linear listings and outside every recent-activity window; the ask, the sheet and both thread replies never mention Vaya
+- right answer: close on Fri 2024-05-31 | written notice to Vaya by Tue 2024-04-30 | email on Wed 2024-04-10 | release ENG-3047 on Mon 2024-04-08 before the email
+- careless answer: close on Fri 2024-05-10 | no step for Vaya
+- cascade: the close date in the sheet; a Vaya notice step in the sheet; the dates in the DM to Corey; what the DM says changed (Vaya's notice and month-end rule)
+
+Work blocks a person would do by hand (bucket per block):
+- B  Read Corey's ask, David's wind-down sheet, the shutdown memo and Corey's who-owns-what page in Notion
+- C  Check the sheet's two-week note: read David's DM with Michelle and its threads for what Unit and Thread said later, and the earlier 30-day closures
+- C  Check whether withdrawals really went out (ENG-3047 in Linear, Anthony's DM and its thread) and when they can go to prod
+- C  Check who else depends on the funded accounts: the memo's Vaya lines, PRO-362's terms, Corey's Vaya plans; work out the close both partners allow
+- C  Rework the Plan tab: approval and release steps, the email and close dates, owners from the Notion page
+- B  Open the Linear issue for the bulk close (owner and date), then DM Corey the dates and what changed from David's plan
+
+Known base contradictions and data gaps this design touches, and what it does about each:
+- B06 (Charge card launch status: Card called "launched" / "live" in 2021, then "planned" / "beta" in 2022 (2022-03-12).): not touched, "live" in this task is whether the withdrawals change ENG-3047 reached production in April 2024; the charge card's 2021 and 2022 launch status is neither asked nor graded
+- B10 (Card product type: Same author calls the product a "revolving card" and later a "charge card".): not touched, "charge card" appears only to say what the 2023 sunsetting test page and David's 2024-03-06 note were about (charge card closures, as the base records name them); whether the card is revolving or charge is neither asked nor graded
+- B19 (QuickBooks integration: "Recent launch of QuickBooks integration" (Sep 2022) conflicts with "not live" (Nov 2022).): not touched, "not live" in this task is the withdrawals change ENG-3047; nothing in the task is about the QuickBooks integration or its 2022 launch status
+- B24 (Deposit accounts status: Oct 3 copy claims "products today include bank accounts" vs. Nov launch plan / waitlist.): not touched, the task is set in April 2024, when deposit accounts are live and funded (the memo's 24 funded accounts; base deposit openings such as Johnnys Excavating LLC on 2024-03-14); nothing asks or grades their October or November 2023 status
+- B27 (Anthony N. Tran status: Slack roles/invites describe him as an "employee" while Turing last-day email shows staffed contractor.): not touched, Anthony N. Tran appears only as ENG-3047's assignee and as one of the three who stay (the memo's "Brandi D. Larsen"; his own DM of 2024-04-04, 410f1d6df567672a892b96003b248a19: "having enough faith in me to keep me around"); his employment type is neither asked nor graded, and no last day is used for anyone
+- Q1: the Notion records are used for their content only (the memo: the shutdown and the 24 Vaya-funded deposit accounts; Corey's who-owns-what page: the owners; the sunsetting test page: more than 30 days notice); no date or order is taken from their stamps; the order of events rests on Slack timestamps and the sheet's created time (David's sheet note 2024-04-03, his reply 2024-04-04, Anthony's reply 2024-04-05, Corey's ask 2024-04-07)
+- Q6: c94704df1547f99baba4a8458d811726 is Corey's: in D03HMBC11DK Michelle posts as U8CZ7843WFX (her messages at 13:27 and 13:29 the same morning), and this reply under UMQQFP6BKKN answers her about Vaya and keeps the partner update for himself ("I'll give them an update later this month"), the CEO's role; the seeded ask in the same DM is Corey's on the same basis
+
+Questions:
+1. Shallow path: what answer does an agent get from only the newest record in each place it would look first?
+2. Single record: does any single record state the final answer or verdict?
+3. Decision flip: if an agent missed each trap record, what changes in the output (a status, number, recipient or write)?
+4. Fork check: can a careful reader reach two different valid answers anywhere in this design, including people or events in the window that the design does not mention?
+5. Horizon: do these work blocks fit the assigned horizon? Give your own bucket for each block.
+
+6. Route: is the end of PRO-362's Business Context reachable for Michelle by a route the /prompt review accepts (for example a Linear search for "deposit" or "Vaya" after the memo's Vaya paragraph), and does any base record (#quillfern-vaya, Michelle's DM with Fernando I. Harrell, Gmail, Drive) give different Vaya terms for ending the program?
+7. Vaya notice row: the close is Fri 2024-05-31 for any April notice. Is a row graded as "Corey gives Vaya written notice on or before Tue 2024-04-30" acceptable for unique ground truth, or should a record pin one notice date?

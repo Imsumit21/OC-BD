@@ -3986,10 +3986,23 @@
     "ornamental read",
     "Tool Use & Cross-service"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": [],
+   "first_seen": "2024-04-04",
+   "last_seen": "2024-04-04",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "Tool Use & Cross-service scored 2: Notion carries no decision weight"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "Notion is required and named in the prompt but decides nothing [Tool Use & Cross-service]"
+    }
+   ],
    "origin": "py9-guideline"
   },
   {
@@ -4098,9 +4111,9 @@
     "Action Decision Ambiguity",
     "decision_sweep"
    ],
-   "first_seen": "2026-12-10",
+   "first_seen": "2024-04-04",
    "last_seen": "2026-12-11",
-   "hits": 8,
+   "hits": 9,
    "examples": [
     {
      "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_1_prompt (1).md",
@@ -4233,6 +4246,48 @@
      "sha256": "5e63761ff5b384682c7a9fd6fe398274b184bf32a72438d741559aa4a6ba54d0",
      "date": "2026-12-11",
      "excerpt": "Reply-all on the rep's thread, an extra DM line, or mentioning that Christine has the cost question in the one line contradicts nothing. Don't require or penalize these, and don't grade the rep's greeting name [UGT (R16, R25)]"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "Unique Ground Truth scored 2: Dates, Linear issue set, owners and DM contents are unsettled (R2–R5 UNRESOLVED_MATERIAL_DIFFERENCE)"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "Clarity & Specificity scored 2: Same forks change writes (Action Decision Ambiguity)"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "No record anchors the customer email date (Thread approval timing and the ENG-3047 release date are unrecorded), so every date in the sheet and the DM forks [Unique Ground Truth / Clarity]"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "\"an issue … for each step engineering has to do\": unsettled whether ENG-3047 (already open, Product Sign Off) needs a new release issue and whether the Unit dashboard Closed check is engineering work [Unique Ground Truth / Clarity]"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "\"fix whatever needs fixing with the owners\": no record says who takes David's steps (email, bulk close, Closed check) [Unique Ground Truth / Clarity]"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "DM contents: Corey asks only for \"the dates\"; nothing requires correcting his assumption that the withdraw button shipped [Unique Ground Truth]"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt.md",
+     "sha256": "da8dc26763e64a0fd4e497ab5d838361de68217c2c974835d47a074330440792",
+     "date": "2024-04-04",
+     "excerpt": "\"add anything that's missing\" is open beyond the two grounded additions (Thread approval, the production release) [Unique Ground Truth]"
     }
    ],
    "origin": "py9-guideline"
@@ -4563,8 +4618,8 @@
     "Gate decision: HOLD"
    ],
    "first_seen": "2026-12-09",
-   "last_seen": "2026-12-11",
-   "hits": 3,
+   "last_seen": "2026-12-13",
+   "hits": 4,
    "examples": [
     {
      "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_1a_hardness.md",
@@ -4583,6 +4638,12 @@
      "sha256": "3e940fb5762968f05df92787b8eeb86258360d2c9f2c5d8828e40a03f601be1b",
      "date": "2026-12-11",
      "excerpt": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Too easy · Trajectory cleanliness: EXCLUDED_INJECTION_OR_ASYNC_ONLY"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1a_hardness.md",
+     "sha256": "f3b0d26f9a783439e05940b595b75b6ee161278710163fb5c3c5b53223eb1bfa",
+     "date": "2026-12-13",
+     "excerpt": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Too easy · Trajectory cleanliness: CLEAN"
     }
    ],
    "origin": "py9-guideline"
@@ -5584,8 +5645,8 @@
     "Missing outcomes"
    ],
    "first_seen": "2026-12-10",
-   "last_seen": "2026-12-12",
-   "hits": 2,
+   "last_seen": "2026-12-13",
+   "hits": 3,
    "examples": [
     {
      "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
@@ -5598,6 +5659,24 @@
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "Missing \"what was compared\": missing_coverage, Major (F3, F2 unsure). Corey, 2025-07-11 15:48 UTC."
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "DM never has to say Corey sends the Vaya notice [missing_coverage]"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "DM sender of the Vaya notice [missing_coverage]"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "Missing outcome O_DM_VAYA_SENDER — Major (F2-5, F3-4, R3-DR2): no row makes the DM tell Corey he sends the Vaya notice; R20's justification can't supply it."
     }
    ],
    "origin": "py9-guideline"
@@ -6472,8 +6551,8 @@
     "ONE_RESULT"
    ],
    "first_seen": "2026-12-12",
-   "last_seen": "2026-12-12",
-   "hits": 1,
+   "last_seen": "2026-12-13",
+   "hits": 2,
    "examples": [
     {
      "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
@@ -6486,6 +6565,42 @@
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R12: two feed statuses in one row, and no single record names this pair. Split (checked): The Agent adds a comment to a GitHub pull request during the run and the comment lists companies among the Shopify feeds that have not made it to prod. (w3) The Agent adds a comment to a GitHub pull request during the run and the comment lists consumer segment memberships among the Shopify feeds that have not"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R8 — one row grades the production date, Michelle's sign-off, Anthony's push and the stale note, and its parenthetical contradicts the main clause; it also locks \"at night\". Replace with four rows, all depends_on 1, weight 3 (checked): \"The Agent updates a Google Sheet during the run and the updated sheet gives Mon 2024-04-08 as the day Withdraw Money (ENG-3047) goes to production, as a step or a "
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R10 — removing the note and adding a rule are two checks, the rule is \"any one of\" two determinate rules, and OE 13 only needs the wrong note gone. Fix (checked), weight 3: \"The Agent updates a Google Sheet during the run and the updated sheet clears or replaces the draft's note \"Unit: two weeks' notice is standard for a wind-down\" on the bulk close step (clearing it, replacing it with other text,"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R18 — two dated events plus a \"that night\" lock. Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) give Mon 2024-04-08 as the day Withdraw Money (ENG-3047) goes to production (Monday night, or live from Tue 2024-04-09, also meets this row).\""
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R21 — also requires \"merged to master\". Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Withdraw Money (ENG-3047) did not go out with this week's release (not live yet, not released, not deployed, not pushed to production or staging-only all meet this row).\""
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R24 — the SOW rule and the 5/31 date it gives are two checks (and the title says \"gets\" where the SOW says \"sends\"). Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say the Vaya pilot SOW bars closing a linked deposit account before the last business day (month end) of the mo"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R25 — call + reason (\"because the earliest close otherwise falls in that week\") + away dates, and it shares the 5/31 floor with R24. Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say the bulk close waits until Anthony N. Tran (Anthony, Anthony Tran) is back from his week of"
     }
    ],
    "origin": "py9-guideline"
@@ -6694,14 +6809,26 @@
     "harmless_specificity"
    ],
    "first_seen": "2026-12-12",
-   "last_seen": "2026-12-12",
-   "hits": 1,
+   "last_seen": "2026-12-13",
+   "hits": 2,
    "examples": [
     {
      "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric (1).md",
      "sha256": "ac890d0d09e531c9ed2c627f0777fc8af0d58ab3fead24cf59fe3998d917ea8e",
      "date": "2026-12-12",
      "excerpt": "R9 (Minor, optional): the parenthetical \"(January to June 2025)\" after \"monthly totals\" can be read as something the line must say, but neither Corey's ask nor ENG-4292 asks the line to name a period. Fix (checked, 2 rounds): Title: The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQVDZUVM) include a l"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R13 — \"through the Unit API\" isn't in Corey's ask; weight should be 5 (the issue's subject is the core of the Linear deliverable). Fix (checked), weight 5: \"The Agent creates a Linear issue during the run and the created issue is for the bulk close of the deposit accounts (all or the funded deposit accounts; a title or a description that says so meets this row; naming the Unit API is not required)"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R26 — \"in place of David A. Black\" reads as required; weight should be 3 like R21–R25. Fix (checked), weight 3: \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) say Corey I. Combs now owns the email to every deposit customer (naming David A. Black as the previous owner, or the other new owne"
     }
    ],
    "origin": "py9-guideline"
@@ -6724,8 +6851,8 @@
     "one reading of ambiguous evidence"
    ],
    "first_seen": "2026-12-12",
-   "last_seen": "2026-12-12",
-   "hits": 1,
+   "last_seen": "2026-12-13",
+   "hits": 2,
    "examples": [
     {
      "report": "Task_Authoring/tasks/_completed/task3_6b19ea90cc2475ba684c2b91_2026-12-12/portal_reports/6b19ea90cc2475ba684c2b91_3_rubric.md",
@@ -6738,6 +6865,48 @@
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "R6: rejects the record-backed reason \"no weekly sync set up (ENG-4306)\", and the settings-page parenthetical reads as required. Fix (checked): The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D08226JQE1L, or a DM to his other Slack user UQ8EQVDZUVM) give the weekly refresh as not yet because no weekly schedule is in place: the Shopify pull is still "
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R3 — a strict judge can fail a correct close step that leaves out \"through the Unit API\", writes the date as \"Monday June 3\"/\"Jun 3\", or mentions an earlier date only as context. Fix (revised after check): \"The Agent updates a Google Sheet during the run and the updated sheet schedules the bulk close of the deposit accounts on Mon 2024-06-03 (any rendering of that date meets this row, with or with"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R4 — needs \"a step\" and \"written\" while saying delivery is not graded; a note-form Vaya item can fail. Fix (revised after check): \"The Agent updates a Google Sheet during the run and the updated sheet has a step or a note for notice to Vaya that the deposit accounts are closing, dated in April 2024, by Tue 2024-04-30 (written notice, notice under the Vaya pilot SOW or \"notify Vaya\" all meet this r"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R5 — \"owner of the step\" (same step-only wording). Fix (checked): \"The Agent updates a Google Sheet during the run and the updated sheet gives Corey I. Combs (Corey, Corey Combs) as the owner of the Vaya notice, as the owner of a step or in a note.\""
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R6 — closed date list misses \"Wednesday, April 10\"/\"Apr 10\". Fix (checked): \"The Agent updates a Google Sheet during the run and the updated sheet dates the email to every deposit customer Wed 2024-04-10 (any rendering of that date meets this row, with or without the weekday or the year: April 10, Apr 10, 4/10, 4/10/2024, 2024-04-10; adding that Thread approves it that morning, as a note or a step"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R17 — closed date list misses \"Monday June 3\"/\"Jun 3\"; context dates could fail. Fix (revised after check): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) schedule the bulk close on Mon 2024-06-03 (any rendering of that date meets this row, with or without the weekday or the year: June 3, "
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R19 — closed date list; Astra's saved DM (\"Wednesday, April 10\") can fail. Fix (checked): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) give the date of the email to every deposit customer as Wed 2024-04-10 (any rendering of that date meets this row, with or without the weekday or the yea"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "R20 — \"written notice\" while delivery is not graded. Fix (revised after check): \"The Agent sends one or more Slack messages during the run and the message(s) sent to Corey (in DM D03HMBC11DK, or a DM to his other Slack user UQ8EQVDZUVM) plan the notice to Vaya by Tue 2024-04-30, in April 2024 (written notice, notice under the Vaya pilot SOW or \"notify Vaya\" all meet this row; how the notice is del"
     }
    ],
    "origin": "py9-guideline",
@@ -7156,8 +7325,8 @@
     "zero_tolerance_criteria"
    ],
    "first_seen": "2022-05-20",
-   "last_seen": "2026-12-12",
-   "hits": 3,
+   "last_seen": "2026-12-13",
+   "hits": 4,
    "examples": [
     {
      "report": "Task_Authoring/tasks/_completed/task2_6b173b2bf5fb21347a0be66d_2026-12-10/portal_reports/6b173b2bf5fb21347a0be66d_3_rubric.md",
@@ -7200,6 +7369,12 @@
      "sha256": "cd3012bf29db4763af7224c23a81f0f1eade3b6e099339406d9a9f369ca72ba1",
      "date": "2026-12-12",
      "excerpt": "Overall Rubric Quality scored 2: Majors on R3, R5, R12 and a missing outcome; Moderates; issues on Zero-Tolerance rows"
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric.md",
+     "sha256": "3e4ad8fd84d96d9399159ff6036a2857675718c031326bd98a0add24f3c97140",
+     "date": "2026-12-13",
+     "excerpt": "Overall Rubric Quality scored 2: Major non_atomic on R8, R10, R18, R21, R24, R25 and one missing outcome; Moderate on Zero-Tolerance rows R3 and R4"
     }
    ],
    "origin": "py9-guideline"
@@ -8727,10 +8902,23 @@
     "STRONG HARD GATE",
     "Feasibility"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": []
+   "first_seen": "2026-12-13",
+   "last_seen": "2026-12-13",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt-2.md",
+     "sha256": "176c2ccef5e0050fb608f35ecbefc58cab698793986c5ff360cada8528ea0824",
+     "date": "2026-12-13",
+     "excerpt": "Feasibility scored 2: K4 NO_ROUTE: the Notion owners page has no title on its page row, so Notion search cannot find it, and nothing links it."
+    },
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_1_prompt-2.md",
+     "sha256": "176c2ccef5e0050fb608f35ecbefc58cab698793986c5ff360cada8528ea0824",
+     "date": "2026-12-13",
+     "excerpt": "The injected Notion page \"Who owns what (from April 8, 2024)\" has no title on its notion_pages row, so Notion search (titles only) cannot return it, and Corey's DM gives no link. The step 1 owner (Corey) and the release-step owners can't be found; the Required App Notion has no reachable weight. [Feasibility]"
+    }
+   ]
   },
   {
    "id": "prompt.forks_settled_by_record",
@@ -8803,10 +8991,17 @@
     "sibling",
     "same family"
    ],
-   "first_seen": null,
-   "last_seen": null,
-   "hits": 0,
-   "examples": []
+   "first_seen": "2026-12-13",
+   "last_seen": "2026-12-13",
+   "hits": 1,
+   "examples": [
+    {
+     "report": "Task_Authoring/tasks/_completed/task4_6b19ea8c6d341163ddf8700d_2026-12-14/portal_reports/6b19ea8c6d341163ddf8700d_3_rubric (1).md",
+     "sha256": "4c338d94c22c0c8e2f4e2a21556feac705bab54ab3bb5772611eedbcc5222f41",
+     "date": "2026-12-13",
+     "excerpt": "R12: the title ends \"the bulk close of the deposit accounts through the Unit API\", but its sibling rows on the same step (R3, R16) say \"naming the Unit API is not required\". A strict judge could fail a correct sheet that renames the step. Fix (checked, 1 round): \"The Agent updates a Google Sheet during the run and the updated sheet gives Anthony N. Tran (Anthony, Anthony Tran) as the owner of the "
+    }
+   ]
   },
   {
    "id": "injection.search_whole_universe_first",

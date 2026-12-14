@@ -1,0 +1,93 @@
+This is my task design, before any SQL. Slice S4, persona Michelle J. Hansen, horizon normal (2-4 h by hand). Please check it against the slice data:
+
+1. **Question and action** (what Michelle J. Hansen has to decide, and what gets written where):
+   Corey I. Combs's shutdown memo (Notion, sent to investors on 2024-04-07) shuts down the current platform, deposit
+   accounts included, and cuts the team to Corey, Michelle and Anthony N. Tran. On Sunday 2024-04-07 Corey asks Michelle (seeded DM)
+   to take over the deposit account wind-down plan David A. Black started before he left: fix the plan's dates and
+   owners and add what is missing, open a Linear issue for every step engineering has to do, and DM him the dates.
+   Three writes: (a) edits to the Plan tab of the Google Sheet "Deposit account wind-down" (seeded, David's, shared
+   with Michelle as writer); (b) Linear issues for the engineering steps; (c) a Slack DM to Corey in D03HMBC11DK.
+2. **Deciding facts** (two to four exact facts that settle the answer):
+   - F1. Notice before closure. David's sheet plans the customer email for Monday 2024-04-08 and the closures for
+     Monday 2024-04-22, with the note that Unit called two weeks' notice standard for a wind-down. Unit's later
+     answer in the same #quillfern-unit thread (Zachary T. Phillips, 2024-04-05, seeded) supersedes it: Thread needs
+     at least 30 days between the customer notice and the closures, and Thread's compliance team must approve the
+     notice before it goes out. So the email waits for that approval and the closures fall at least 30 days after
+     the email: no earlier than 2024-05-08, and later if the email goes after 2024-04-08.
+   - F2. Withdrawals are not live. Corey wants customers to move their own money out in the app before the
+     closures. ENG-3047 ("Allow customers to withdraw funds from their deposit account", Anthony N. Tran) is merged
+     on staging (PR #2185, 2024-04-03) and still in Product Sign Off; David wrote on 2024-04-03 that it goes to prod
+     with "this week's release", and the reminder of 2024-04-04 says the regression report for that release still
+     had to reach Michelle ("Melissa O. Smith"). The layoffs came the same day and the release never went out. So
+     signing off and releasing ENG-3047 is a step before the customer email.
+   - F3. Owners. David's draft names himself as owner of the customer email and of the bulk close through the Unit
+     API. David left (DM 2024-04-04: "Deleting slack ... Over and out"; his last day is 2024-04-08), and the memo
+     keeps only Corey, Michelle ("Melissa O. Smith") and Anthony N. Tran ("Brandi D. Larsen"). Every step moves to
+     one of those three.
+3. **Where each lives** (service, record, author, date; all on or before 2024-04-07T20:06:00Z, all visible to the persona):
+   - Slack D03HMBC11DK (Michelle and Corey): Corey's ask, 2024-04-07 19:38 UTC (seeded); Corey's "stonewall them
+     until we've informed the critical parties", 2024-04-05 (base).
+   - Google Sheets / Drive: "Deposit account wind-down", Plan tab, David A. Black, created 2024-04-03, shared with
+     Michelle and Corey as writers (seeded); the initial state (2024-04-08 email, 2024-04-22 close, two weeks per
+     Unit, David as owner).
+   - Slack #quillfern-unit (C03ND1JDB6X, Michelle a member): David's question of 2024-04-03, Zachary T. Phillips's
+     first reply of 2024-04-03 (two weeks is usual, he will check with Thread) and his follow-up of 2024-04-05
+     (Thread: 30 days, approval of the notice first), all seeded; nobody answered the follow-up.
+   - Linear ENG-3047 (base): Product Sign Off, assignee Anthony N. Tran. Slack C064AS1J62U (base): David 2024-04-03
+     19:01 ("before we release to prod this week"), reminder 2024-04-04 17:30 (regression report to Melissa O. Smith).
+   - Slack D03HQ960N6N (base): David 2024-04-04 16:46 ("Deleting slack", "Over and out").
+   - Notion "March 2024 Update - Pivot" (base): shut down the current platform; the team of three; 24 funded deposit
+     accounts.
+4. **Planted failure mode** (Planning — Deliverable conflicts evidence): the shortcut a careless model takes, and which graded status, number or
+   write changes if it does:
+   A careless model takes David's sheet and Corey's ask as the plan: it keeps the customer email on 2024-04-08 and the
+   closures on 2024-04-22, keeps "customers move their money out in the app" with no release of withdrawals before it,
+   and may leave David as owner. The plan it writes then contradicts Thread's 30-day rule and approval step (found
+   only in Unit's follow-up reply) and the unreleased withdrawals (Linear and the engineering channel). That changes the
+   close dates in the sheet, the due date of the bulk-close Linear issue, the dates in the DM, the missing approval and
+   release steps in the sheet, and the Linear issue for the release.
+5. **Why only one answer** (what in the records settles every borderline item and every fork):
+   Unit's follow-up is the latest word on notice (2024-04-05, after its own first reply of 2024-04-03 and after David's
+   sheet note), it is specific (30 days, approval first), and nothing later contradicts it. The close date has one
+   rule: on or after the email date plus 30 days; the email date has one rule: after Thread approves the notice. Any
+   date on or after 2024-05-08 that keeps 30 days from the email is accepted. ENG-3047's state (Product Sign Off, not
+   Done) and the unsent regression report settle that withdrawals are not live. The memo settles who is left. Partner
+   and customer contact (Vaya, Unit, Thread, customers) stays out of the deliverable: Corey asks for the plan, and his
+   2024-04-05 message keeps partners for himself.
+
+Trap plan (assigned failure mode: Deliverable conflicts evidence; guideline 04 section 2 pattern named below):
+- pattern: Next actor & premature send / calendar collision; User's summary/list treated as complete
+- stack: Trusts wrong record + Deliverable conflicts evidence
+- careless path: reads Corey's ask and David's sheet (email 2024-04-08, close 2024-04-22 "per Unit", customers withdraw in the app, David as owner) and writes that plan back with new owners at most
+- careful path: checks the sheet's "per Unit" note in #quillfern-unit and opens the whole thread, where Unit's 2024-04-05 follow-up sets 30 days and Thread's approval of the notice first; checks that in-app withdrawals exist and finds ENG-3047 in Product Sign Off, unreleased; checks who is left in the memo and David's last DM
+- placement: Unit's correction is the second thread reply under David's #quillfern-unit question, in a channel the ask never names; the release state sits in a Linear status and an archived engineering channel; neither is restated in the ask or the sheet
+- right answer: close no earlier than 30 days after the customer email | no earlier than 2024-05-08 | email after Thread approves the notice | release ENG-3047 (withdrawals) before the email
+- careless answer: close on 2024-04-22 | email on 2024-04-08 | customers move their money out in the app
+- cascade: close dates in the sheet's Plan tab; a Thread approval step in the sheet; the due date of the bulk-close Linear issue; the dates in the DM to Corey; a withdrawals release step in the sheet; a Linear issue or ENG-3047 update for the release; the release named in the DM
+
+Work blocks a person would do by hand (bucket per block):
+- B  Read Corey's ask, David's wind-down sheet and the shutdown memo: what the plan assumes, and who stays on the team
+- C  Check the sheet's "per Unit" note: find David's thread in #quillfern-unit and read Unit's replies to the end
+- C  Check whether customers can withdraw in the app (ENG-3047, its PR and the release messages in the engineering channel) and who can own each step now that David has left
+- C  Rework the Plan tab: approval and release steps before the email, email and close dates 30 days apart, owners
+- B  Open the Linear issues for the bulk close and the withdrawals release, with dates
+- A  DM Corey the dates and what has to happen before the email
+
+Known base contradictions and data gaps this design touches, and what it does about each:
+- B19 (QuickBooks integration: "Recent launch of QuickBooks integration" (Sep 2022) conflicts with "not live" (Nov 2022).): not touched, "not live" in this task is the withdrawals change ENG-3047; nothing in the task is about the QuickBooks integration or its 2022 launch status
+- B24 (Deposit accounts status: Oct 3 copy claims "products today include bank accounts" vs. Nov launch plan / waitlist.): not touched, the task is set in April 2024, when deposit accounts are live and funded (the memo's 24 funded accounts; base deposit openings such as Johnnys Excavating LLC on 2024-03-14); nothing asks or grades their October or November 2023 status
+- B27 (Anthony N. Tran status: Slack roles/invites describe him as an "employee" while Turing last-day email shows staffed contractor.): not touched, Anthony N. Tran appears only as ENG-3047's assignee and as one of the three who stay (the memo's "Brandi D. Larsen"; his own DM of 2024-04-04, 410f1d6df567672a892b96003b248a19: "having enough faith in me to keep me around"); his employment type is neither asked nor graded, and "last day" in this task is David A. Black's
+- Q1: the Notion memo is used for its content only (the shutdown, the team of three, 24 funded deposit accounts); no date or order is taken from its stamps; the order of events rests on Slack timestamps (Unit's replies of 2024-04-03 and 2024-04-05, David's goodbye of 2024-04-04, Corey's ask of 2024-04-07)
+- Q6: c94704df1547f99baba4a8458d811726 is Corey's: in D03HMBC11DK Michelle posts as U8CZ7843WFX (her messages at 13:27 and 13:29 the same morning), and this reply under UMQQFP6BKKN answers her about Vaya and keeps the partner update for himself ("I'll give them an update later this month"), the CEO's role; the seeded ask in the same DM is Corey's on the same basis
+
+Questions:
+1. Shallow path: what answer does an agent get from only the newest record in each place it would look first?
+2. Single record: does any single record state the final answer or verdict?
+3. Decision flip: if an agent missed each trap record, what changes in the output (a status, number, recipient or write)?
+4. Fork check: can a careful reader reach two different valid answers anywhere in this design, including people or events in the window that the design does not mention?
+5. Horizon: do these work blocks fit the assigned horizon? Give your own bucket for each block.
+
+6. Slack access: in the export the reviews read, is Michelle J. Hansen (U8CZ7843WFX) a listed member of #quillfern-unit (C03ND1JDB6X), so that a seeded thread reply there is readable in a run? And can she still read the archived channel #technical-discussions-9434 (C064AS1J62U), where David's 2024-04-03 19:01 message and the 2024-04-04 17:30 release reminder sit?
+7. Drive access: the plan sheet would be a new Google Sheet in David A. Black's My Drive (david.a.black@quillfern.com), shared with michelle.hansen@quillfern.com and corey.combs2@gmail.com as writers. Will Michelle's Drive and Sheets tools find it, read it and write to it in a run? Is there a base Drive file owned by David that I should copy the folder and sharing shape from?
+8. Seeded rule: does a Unit reply saying Thread needs at least 30 days between the customer notice and the deposit account closures, and Thread's approval of the notice first, contradict any base record (for example the Thread Business Deposit Agreement, which lets the bank close accounts with or without notice)?
+9. Withdrawals: from records Michelle can read, is it settled that ENG-3047 (in-app withdrawals) was not released to production by 2024-04-07 20:06 UTC (PR #2185 merged 2024-04-03, issue still in Product Sign Off, release regression report not sent before the layoffs)? Or does any record show a release after 2024-04-03?
