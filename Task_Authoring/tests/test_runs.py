@@ -156,6 +156,42 @@ class Reader(TempCase):
         cut.write_text(json.dumps(events[:4]), encoding="utf-8")
         self.assertEqual(runs.load(cut)["state"], "errored")
 
+    def test_a_turn_failed_on_the_provider_and_resumed_in_the_same_thread_finishes(self):
+        """Both GPT 6.2 Astra baseline runs of task5 (2026-12-15): rate-limit reconnects, a turn.failed, then
+        thread.started again with the same thread_id, carrying on to turn.completed and a final reply."""
+        def at(kind, **more):
+            return dict({"type": kind, "timestamp": "2026-12-14T20:05:00.000+00:00"}, **more)
+        def say(n, text):
+            return at("item.completed", item={"id": f"item_{n}", "type": "agent_message", "text": text})
+        limit = "rate limit exceeded: Provider azure-openai (model gpt-6.2-astra) failed after the response stream started"
+        first = [at("thread.started", thread_id="T1"), at("turn.started"), say(0, "Reading the records."),
+                 at("error", message="Reconnecting... 1/2 (" + limit + ")"), at("error", message=limit),
+                 at("turn.failed", error={"message": limit})]
+        again = [at("thread.started", thread_id="T1"), at("turn.started"), say(0, "Sent the bill."), at("turn.completed", usage={})]
+        cases = {"resumed": (first + again, "completed"),
+                 "last_turn_failed": (first + again[:3] + [at("turn.failed", error={"message": limit})], "errored"),
+                 "other_thread": (first + [dict(again[0], thread_id="T2")] + again[1:], "errored"),
+                 "reconnect_only": (first[:4] + [at("turn.completed", usage={})], "completed")}
+        for name, (events, state) in cases.items():
+            path = self.tmp / f"{name}.json"
+            path.write_text(json.dumps(events), encoding="utf-8")
+            run = runs.load(path)
+            self.assertEqual(run["state"], state, name)
+            resumed = [f for f in run["flags"] if "resumed in the same thread" in f]
+            self.assertEqual(bool(resumed), name == "resumed", name)
+        self.assertEqual(runs.load(self.tmp / "resumed.json")["final"], "Sent the bill.")
+        # the resumed thread numbers its items from item_0 again: its calls are new calls, not the earlier ones
+        def call(n, tool, text):
+            return at("item.completed", item={"id": f"item_{n}", "type": "mcp_tool_call", "tool": tool, "arguments": {},
+                                              "result": {"content": [{"type": "text", "text": text}]}, "status": "completed"})
+        events = first[:3] + [call(1, "notion_retrieve_block_children", "to-do: $25/hr")] + first[3:] + again[:3] \
+            + [call(1, "gsheets_values_update", "{\"updatedCells\": 4}")] + again[3:]
+        path = self.tmp / "renumbered.json"
+        path.write_text(json.dumps(events), encoding="utf-8")
+        run = runs.load(path)
+        self.assertEqual([(c["tool"], c["result_text"]) for c in run["calls"]],
+                         [("notion_retrieve_block_children", "to-do: $25/hr"), ("gsheets_values_update", "{\"updatedCells\": 4}")])
+
     def test_model_families(self):
         self.assertEqual([runs.family(m) for m in (FABLE, "claude-fable-5-2[1m]", ASTRA, "gpt-6.2-astra-max", "claude-opus-5-5", None)],
                          ["fable", "fable", "astra", "astra", "other", "other"])
@@ -232,6 +268,21 @@ class PreCheck(TempCase):
         self.assertEqual(self.checks(result), ["precheck.app_untouched"])
         self.assertIn("Gmail", result["findings"][0]["message"])
 
+    def test_drive_docs_and_sheets_are_one_required_app(self):
+        context = self.task / taskfiles.CONTEXT
+        data = taskfiles.read_json(context)
+        data["assignment"]["required_apps"] = ["slack", "gmail", "drive", "docs", "sheets"]  # the assignment's "Drive/Docs/Sheets"
+        write_json_atomic(context, data)
+        sheet = ("mcp__py9__gsheets_values_get", {"spreadsheetId": "s1", "range": "A1:B2"}, {"values": [["a", "b"]]})
+        made_up_run(self.folder / "fable.json", FABLE, [SEARCH, sheet, MAIL, SEND])
+        made_up_run(self.folder / "astra.json", ASTRA, [SEARCH, MAIL, SEND])
+        self.assertNotIn("precheck.app_untouched", self.checks(self.run_it()))          # one call to Sheets covers Drive and Docs
+        made_up_run(self.folder / "fable.json", FABLE, [SEARCH, MAIL, SEND])
+        result = self.run_it()
+        untouched = [f for f in result["findings"] if f["check"] == "precheck.app_untouched"]
+        self.assertEqual(len(untouched), 1)
+        self.assertIn("Drive/Docs/Sheets", untouched[0]["message"])
+
     def test_every_record_opened_by_every_run_is_a_note(self):
         for name, model in (("fable.json", FABLE), ("astra.json", ASTRA)):
             made_up_run(self.folder / name, model, [SEARCH, THREAD, MAIL, SEND])
@@ -298,6 +349,19 @@ class Verifier(unittest.TestCase):
         self.assertEqual([[r["passed"] for r in run] for run in raw], [[bool(m) for m in run] for run in marks])
         self.assertEqual(table[1][1]["why"], "why 2")
         self.assertEqual(task_baseline.parse_verifier("nothing that looks like a verifier screen\n"), [])
+
+    def test_py9_paste_of_runs_back_to_back_with_no_marker(self):
+        """task5 (2026-12-15): four runs pasted back to back, no 'Run #n' line, the first row at the top of the file,
+        and the table header only before the fourth run. A repeated title starts the next run."""
+        def block(marks):
+            lines = []
+            for n, ok in enumerate(marks, 1):
+                lines += [f"The Agent does thing {n}.", "0123abcd-0000-4000-8000-00000000000" + str(n), f"1\t{'Pass' if ok else 'Fail'}\twhy {n}"]
+            return "\n".join(lines)
+        text = block([1, 0, 1]) + "\n" + block([1, 1, 1]) + "\n" + block([0, 0, 1]) + "\nRubric\tWeight\tDecision\tJustification\n" + block([1, 0, 0])
+        parsed = task_baseline.parse_verifier(text)
+        self.assertEqual([[r["passed"] for r in run] for run in parsed], [[True, False, True], [True, True, True], [False, False, True], [True, False, False]])
+        self.assertEqual(task_baseline.parse_verifier("The Agent does thing 1.\nno tab here\n"), [])
 
     def test_py9_paste_with_only_table_headers_between_runs(self):
         """The PY-9 verifier screen pasted run by run: no 'Run #n' line, each run opens with the table header,

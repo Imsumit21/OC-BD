@@ -364,7 +364,7 @@ def facts(label, context, ref, task_dir, references_dir=REFERENCES):
     for event in events:
         action = re.split(r"\bExpected\b", event["text"], maxsplit=1)[0]
         expected = " ".join(t for _, t in event["expected"])
-        is_write = bool(oe_check.WRITE_VERBS.search(action))
+        is_write = bool(oe_check.WRITE_VERBS.search(event["action"]))
         if is_write:
             writes.append(event["n"])
         lines += [f"## OE {event['n']}" + (" — a write" if is_write else " — a finding"), "", f"- Step: {action.strip()[:300]}",
@@ -397,7 +397,7 @@ def run(label, facts_only=False, tasks_dir=TASKS, references_dir=REFERENCES, lea
     oe_path = task_dir / oe_check.OE_FILE
     events = oe_check.parse_oes(oe_path.read_text(encoding="utf-8", errors="replace"))[0] if oe_path.is_file() else []
     for event in events:
-        event["write"] = bool(oe_check.WRITE_VERBS.search(re.split(r"\bExpected\b", event["text"], maxsplit=1)[0]))
+        event["write"] = bool(oe_check.WRITE_VERBS.search(event["action"]))
     findings, summary = check(text, context, ref, taskfiles.checks_registry(learnings_dir), reference.tool_names(references_dir), previous, events)
     if summary.get("rows"):
         findings += known_issue_findings(text, task_dir, context, taskfiles.checks_registry(learnings_dir), references_dir)

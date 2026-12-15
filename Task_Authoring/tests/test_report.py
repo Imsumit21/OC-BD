@@ -55,6 +55,13 @@ class Fixtures(unittest.TestCase):
         self.assertTrue(got["findings"][1]["text"].endswith("while only one is accepted."))   # wrapped line joined
         self.assertEqual(got["notes"], [])
 
+    def test_review_date_ignores_a_finding_line(self):
+        text = ("## RUBRIC EVALUATION REPORT\n\n1. **R7.** New title: \"The Agent creates a Google Sheet during the run and "
+                "the created sheet labels the amount owed for 2021-03-22\"\n\nReviewed at 2026-12-15 09:00 UTC\n\n"
+                "### FINAL VERDICT: FAIL\n")
+        got = report.parse(text.encode("utf-8"), "x_3_rubric.md")
+        self.assertEqual(got["details"].get("date"), "2026-12-15")
+
     def test_pass_screen_text(self):
         got = read("report_rubric_nonfail_MADE_UP.txt")
         self.assertEqual((got["review"]["value"], got["review"]["from"]), ("rubric", "pass-screen line"))

@@ -143,6 +143,22 @@ class Checks(TempCase):
         self.assertEqual(len(missing), 1)
         self.assertIn("Gmail", missing[0]["message"])
 
+    def test_a_write_is_read_from_the_step_line_only(self):
+        text = ("OE 1 Read the close-out request in Gmail.\nGmail (thread \"close-out\"; James's reply of 2021-03-24)\nExpected: found\nTime: Bucket A\n\n"
+                "OE 2 Reply to the email with the bill.\nGmail (reply in the thread)\nExpected: sent\nTime: Bucket A\n")
+        events = oe_check.parse_oes(text)[0]
+        self.assertEqual([bool(oe_check.WRITE_VERBS.search(e["action"])) for e in events], [False, True])
+        self.assertEqual(self.found(text)[1]["writes"], 1)
+
+    def test_drive_docs_and_sheets_are_one_required_app(self):
+        self.context["assignment"]["required_apps"] = ["drive", "docs", "sheets"]       # the assignment's "Drive/Docs/Sheets"
+        sheets_only = oes(("Read the tab in Google Sheets", "found", "Time: Bucket A"))
+        self.assertNotIn("oe.required_app", {f["check"] for f in self.found(sheets_only)[0]})
+        only_slack = oes(("Search Slack for the thread", "found", "Time: Bucket A"))
+        missing = [f for f in self.found(only_slack)[0] if f["check"] == "oe.required_app"]
+        self.assertEqual(len(missing), 1)
+        self.assertIn("Drive/Docs/Sheets", missing[0]["message"])
+
     def test_cited_records_are_checked_against_the_slice_and_the_persona(self):
         unknown = "0" * 32
         text = oes((f"Read Slack message {unknown} and Gmail", "x", "Time: Bucket A"), (f"Read Slack message {EXEC_MSG}", "x", "Time: Bucket A"),

@@ -111,7 +111,7 @@ HEDGE = re.compile(r"\b(either(?: is fine| one| way)?|whichever|or equivalent|or
 HIDDEN_TOOLS = ("gmail_insert_email", "gmail_delete_message", "gmail_delete_thread", "gmail_batch_delete_messages", "gmail_list_sent_mail",
                 "github_ci_report")
 WRITE_VERBS = re.compile(r"\b(sends?|posts?|creates?|updates?|edits?|replies|reply|shares?|adds?|writes?|files?|opens? (?:a|an)|comments?|"
-                         r"moves?|closes?|assigns?|renames?|uploads?|appends?|drafts?)\b", re.I)
+                         r"moves?|closes?|assigns?|renames?|uploads?|appends?|drafts?)\b(?!-)", re.I)   # "close-out" is a noun, not a write
 RETRY_WORDS = re.compile(r"\b(retr(?:y|ies|ied)|time(?:s|d)? ?out|timeouts?|fall(?:s)? ?back|fallback|again after|second attempt|async|submit|"
                          r"polls?|waits? (?:for|until)|check(?:s)? (?:the )?status)\b", re.I)
 RX_RECORD_ID = re.compile(r"(?<![0-9a-f])[0-9a-f]{32}(?![0-9a-f])|\bf_[0-9a-f]{22}\b|\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
@@ -141,6 +141,7 @@ def parse_oes(text):
         current["body"].append(line.strip())
     for event in events:
         event["text"] = " ".join(part for part in event["body"] if part)
+        event["action"] = event["body"][0]                    # the step line alone: the location line below it names replies and posts it only reads
     return events, problems
 
 
@@ -260,7 +261,7 @@ def check(oe_text, time_text, context, ref, registry, piece=None, persona=None, 
         for key, app in ref["apps"].items():
             if key not in slice_apps and re.search(rf"\b{re.escape(app['name'])}\b|\b{re.escape(key)}_", text, re.I):
                 add("oe.service", f"names {app['name']}, which does not exist at {assigned['slice']}", where)
-        action = re.split(r"\bExpected\b", text, maxsplit=1)[0]
+        action = event["action"]
         verbs = {m.group(1).lower().rstrip("s") for m in WRITE_VERBS.finditer(action)}
         event["write"] = bool(verbs)
         if len(verbs & {"send", "post", "create", "update", "reply", "share", "file", "comment"}) >= 2 and re.search(r"\b(?:and|then|\+)\b", action):
@@ -286,10 +287,15 @@ def check(oe_text, time_text, context, ref, registry, piece=None, persona=None, 
                     add("oe.date_after_clock", f"cites {stamp}, after the slice clock {clock:%Y-%m-%d %H:%M} UTC; expected values lie on or before it "
                         "(a deadline may be later)", where, info=True)
     everything = " ".join(e["text"] for e in events)
+    # The assignment's "Drive/Docs/Sheets" is one required app that the context splits into three keys: any one of them on the
+    # path covers it (/prompt and /oe on task5 counted it covered by Sheets alone).
+    families = {}
     for key in assigned["required_apps"]:
-        app = ref["apps"][key]
-        if not re.search(rf"\b{re.escape(app['name'])}\b|\b{re.escape(key)}\b", everything, re.I):
-            add("oe.required_app", f"no Oracle Event names {app['name']}, a required app; every required app must appear on the path", OE_FILE)
+        families.setdefault(hardness.FAMILY.get(key, key), []).append(key)
+    for label, keys in families.items():
+        if not any(re.search(rf"\b{re.escape(ref['apps'][k]['name'])}\b|\b{re.escape(k)}\b", everything, re.I) for k in keys):
+            names = ref["apps"][keys[0]]["name"] if len(keys) == 1 else f"{', '.join(ref['apps'][k]['name'] for k in keys)} (the assignment's {label})"
+            add("oe.required_app", f"no Oracle Event names {names}, a required app; every required app must appear on the path", OE_FILE)
     if {"Error Recovery", "Async Tool Calls"} & set(assigned["task_characteristic"]) and not RETRY_WORDS.search(everything):
         add("oe.error_or_async", "the assignment carries Error Recovery or Async Tool Calls, but no Oracle Event describes the retry, fallback "
             "or wait-and-resume step", OE_FILE)
@@ -400,8 +406,7 @@ def known_issue_findings(oe_text, task_dir, context, registry, references_dir=RE
     for event in parse_oes(oe_text)[0]:
         where = f"OE {event['n']}, line {event['line']}"
         placed += [(where, hit) for hit in known_issues.scan_text(event["text"], slice_name, catalogue, kinds=kinds)]
-        action = re.split(r"\bExpected\b", event["text"], maxsplit=1)[0]
-        timed = known_issues.write_time(event["text"]) if WRITE_VERBS.search(action) else None
+        timed = known_issues.write_time(event["text"]) if WRITE_VERBS.search(event["action"]) else None
         if timed and timed[1]:
             placed.append((where, known_issues._hit("write_time", "Q2", f"states when the agent's own write happens ('{timed[0]}'); a write made "
                                                     "during a run carries wall-clock time, so no step and no rubric row can rest on it", strict=True)))

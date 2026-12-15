@@ -80,6 +80,17 @@ def clean_title(text):
 def parse_verifier(text):
     """-> [[{"title", "passed", "why"}], ...], one list per run, in the order pasted."""
     runs_, current, last_text = [], None, None
+
+    def into(title):
+        """The run a graded row belongs to. A paste with no run marker before its first row opens a run there, and a
+        title already graded in the current run starts the next one: the PY-9 screen copied four runs back to back
+        with one table header, before the fourth only (task5, 2026-12-15)."""
+        nonlocal current
+        if current is None or any(clean_title(r["title"]) == clean_title(title) for r in current):
+            current = []
+            runs_.append(current)
+        return current
+
     for line in text.replace("\r\n", "\n").split("\n"):
         if RX_RUN.match(line):
             current = []
@@ -92,16 +103,14 @@ def parse_verifier(text):
                 runs_.append(current)
             last_text = None
             continue
-        if current is None:
-            continue
         raw = RX_RAW_ROW.match(line)
         if raw and last_text:                                  # the raw paste: title line, id line, then "weight<TAB>Pass<TAB>why"
-            current.append({"title": last_text, "passed": raw.group(2).lower() == "pass", "why": (raw.group(3) or "").strip()})
+            into(last_text).append({"title": last_text, "passed": raw.group(2).lower() == "pass", "why": (raw.group(3) or "").strip()})
             last_text = None
             continue
         row = RX_ROW.match(line)
-        if row and row.group(1).strip() and row.group(1).strip().lower() not in ("rubric", "rubric\tweight"):
-            current.append({"title": row.group(1).strip(), "passed": row.group(2).lower() == "pass", "why": (row.group(3) or "").strip()})
+        if row and current is not None and row.group(1).strip() and row.group(1).strip().lower() not in ("rubric", "rubric\tweight"):
+            into(row.group(1).strip()).append({"title": row.group(1).strip(), "passed": row.group(2).lower() == "pass", "why": (row.group(3) or "").strip()})
             continue
         plain = line.strip()
         if plain and current and "\t" not in plain and not RX_UUID.match(plain) and not re.match(r"^\d+/\d+", plain) \

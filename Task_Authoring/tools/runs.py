@@ -264,10 +264,18 @@ def _items(events, run):
     """The thread/turn/item event export: thread.started, turn.started, item.started and item.completed (items of
     type mcp_tool_call, command_execution, agent_message), turn.completed, agentenv.usage. Seen first on a PY-9
     pre-check run on 2026-12-09 (task2). It names no model; the run is left unattributed for the user to confirm.
+
+    A turn can fail on the provider ("rate limit exceeded ... retry the request") and the harness then starts the
+    same thread again (thread.started with the same thread_id), which carries on with what was already done. Both
+    GPT 6.2 Astra baseline runs of task5 (2026-12-15) did that and ended on turn.completed with a final reply; the
+    verifier graded them. Such a run counts as finished, with a flag saying so; a run whose last turn failed, or
+    whose failed turn was not resumed in the same thread, has not finished. An "error" event on its own is a
+    reconnect notice, not a failed turn.
     -> run"""
     run["format"] = "thread/turn/item events"
     calls, by_id, texts = [], {}, []
-    turns_done = turns_failed = 0
+    turns_done = turns_failed = resumed = notices = 0
+    last_turn, threads, failure, segment = None, set(), None, 0
     for event in events:
         if not isinstance(event, dict):
             continue
@@ -275,10 +283,21 @@ def _items(events, run):
         if stamp:
             run["started"] = run["started"] or stamp
             run["ended"] = stamp
-        if kind == "turn.completed":
+        if kind == "thread.started":
+            if last_turn == "failed" and event.get("thread_id") in threads:
+                resumed += 1
+            threads.add(event.get("thread_id"))
+            segment += 1                                       # a resumed thread numbers its items from item_0 again
+        elif kind == "turn.completed":
             turns_done += 1
-        elif kind in ("turn.failed", "error"):
+            last_turn = "completed"
+        elif kind == "turn.failed":
             turns_failed += 1
+            last_turn = "failed"
+            error = event.get("error")
+            failure = failure or str((error.get("message") if isinstance(error, dict) else error) or event.get("message") or "")
+        elif kind == "error":
+            notices += 1
         elif kind == "agentenv.usage" and isinstance(event.get("model_requests"), int):
             run["turns"] = event["model_requests"]
         for key in ("model", "model_name"):
@@ -294,12 +313,12 @@ def _items(events, run):
             continue
         if what not in ("mcp_tool_call", "command_execution"):
             continue
-        call = by_id.get(item.get("id"))
+        call = by_id.get((segment, item.get("id")))
         if call is None:
             name = str(item.get("tool")) if what == "mcp_tool_call" else "command_execution"
             arguments = item.get("arguments") if what == "mcp_tool_call" else {"command": item.get("command")}
             call = {"name": name, "input": arguments, "result_text": None, "error": False, "main": True, "at": stamp}
-            by_id[item.get("id")] = call
+            by_id[(segment, item.get("id"))] = call
             calls.append(call)
         if kind != "item.completed":
             continue
@@ -319,10 +338,13 @@ def _items(events, run):
     run["models_seen"] = [run["model"]] if run["model"] else []
     if not run["model"]:
         run["flags"].append("the file names no model; confirm which pre-check run this is")
-    if turns_failed or not turns_done:
+    if not turns_done or last_turn != "completed" or resumed < turns_failed:
         run.update(state="errored", reason="the file has no turn.completed event, or a turn failed: the run did not finish")
     else:
         run["state"] = "completed"
+        if turns_failed:
+            run["flags"].append(f"{turns_failed} turn(s) failed on the provider ({failure[:110]}) and the run resumed in the same thread each time "
+                                f"before it finished ({notices} reconnect notice(s)): confirm in the portal that it counts as a completed rollout")
     return _finish(run, calls, texts)
 
 

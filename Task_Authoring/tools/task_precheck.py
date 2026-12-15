@@ -139,7 +139,7 @@ def findings_for(analysed, wanted, context, ref, registry, expect=None):
             add("precheck.tainted", f"{len(a['server_errors'])} call(s) hit a server error although the task has no Error Recovery: {a['server_errors'][0]}. "
                 "A run decided by the environment is not evidence of difficulty; reset and run it again", a["file"])
         for flag in a["flags"]:
-            if re.search(r"fallback|no result|more than one model", flag):
+            if re.search(r"fallback|no result|more than one model|resumed in the same thread", flag):
                 add("precheck.tainted", flag, a["file"])
         if a["denials"]:
             add("precheck.tainted", f"{len(a['denials'])} call(s) were refused access: {a['denials'][0]}. Check with /create-scenario whether the persona can read that "
@@ -148,6 +148,13 @@ def findings_for(analysed, wanted, context, ref, registry, expect=None):
             add("precheck.error_never_fired", "Error Recovery is assigned but no call in this run met a transient error", a["file"])
     if usable:
         never = set.intersection(*[set(a["required_untouched"]) for a in usable])
+        # "Drive/Docs/Sheets" is one required app: a call to any of its services covers the others
+        family = {ref["apps"][k]["server"] for k in assigned["required_apps"] if k in hardness.FAMILY}
+        if family and family <= never:
+            names = ", ".join(ref["apps"][k]["name"] for k in assigned["required_apps"] if k in hardness.FAMILY)
+            add("precheck.app_untouched", f"no run made a single call to {names} (the assignment's Drive/Docs/Sheets), a required app: "
+                "the task may not need it")
+        never -= family
         for server in sorted(never):
             name = next(app["name"] for app in ref["apps"].values() if app["server"] == server)
             add("precheck.app_untouched", f"no run made a single call to {name}, a required app: the task may not need it")

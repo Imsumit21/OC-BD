@@ -70,7 +70,9 @@ RX_FILE_HASH = re.compile(r"(?i)(01_Universe_Inject\.sql|04_Prompt\.txt|08_Oracl
                           r"sha-?256\W{0,6}?([0-9a-f]{8,64})")
 RX_CLOCK = re.compile(r"(?m)^[\W|]*Clock\W{1,5}(\S[^|\n]*)")
 RX_TIME = re.compile(r"\b(20\d\d-\d\d-\d\d)(?:[T ]\d\d:\d\d(?::\d\d)?)?")
-RX_WHEN = re.compile(r"\b(reviewed|review time|review date|timestamp|generated|completed|created|finished|run at)\b", re.I)
+# The review time is a label at the start of its line ("Reviewed at …", "Timestamp: …"), never a word inside a
+# finding: a rubric title's "the created sheet" next to a record date is not when the review ran.
+RX_WHEN = re.compile(r"^[\W|]*(reviewed|review time|review date|timestamp|generated|completed|created|finished|run at)\b", re.I)
 RX_FIELD = re.compile(r"^\s*(?:[-*]\s+)?\**([A-Z][A-Za-z0-9 /@-]{1,40}?)\**\s*:\s*(\S.*?)\s*$")
 RX_SEVERITY = re.compile(r"\b(major|moderate|minor|advisory|critical|blocker|blocking|non-fail|fail)\b", re.I)
 RX_TAGGED = re.compile(r"^\W*\[?(major|moderate|minor|advisory|critical|blocker|non-fail|fail)\]?\s*[:—–-]\s+(\S.{7,})$", re.I)
