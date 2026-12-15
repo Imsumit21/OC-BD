@@ -1,0 +1,271 @@
+BEGIN;
+
+DELETE FROM gmail.gmail_messages WHERE id IN ('corey.combs2@gmail.com/<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>', 'corey.combs2@gmail.com/<CAFxrhqtW8mL=dianawells@gmail.com>', 'corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>');
+DELETE FROM gmail.gmail_threads WHERE id IN ('corey.combs2@gmail.com/1695118641856704998', 'corey.combs2@gmail.com/1697222220579455004');
+DELETE FROM gsheets.sheets_sheets WHERE spreadsheet_id = 'f_7c2e91d04b5a38f6e1d0a4';
+DELETE FROM gsheets.sheets_spreadsheets WHERE spreadsheet_id = 'f_7c2e91d04b5a38f6e1d0a4';
+DELETE FROM gdrive.drive_files WHERE id = 'f_7c2e91d04b5a38f6e1d0a4';
+DELETE FROM notion.notion_blocks WHERE id IN ('3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19', '5b2d7f40-8c1e-5a93-b6d4-2e9f0c7a1d58', '7a4c1e93-2d6b-5f18-8c3a-0e9b5d7f2a46');
+
+INSERT INTO gmail.gmail_threads (id, user_email, snippet, history_id) VALUES ('corey.combs2@gmail.com/1695118641856704998', 'corey.combs2@gmail.com', 'Hi Corey I. Combs, It went fine overall, Kendell did good work for us. Only thing, Monday and Tuesda', NULL);
+INSERT INTO gmail.gmail_threads (id, user_email, snippet, history_id) VALUES ('corey.combs2@gmail.com/1697222220579455004', 'corey.combs2@gmail.com', 'Hi Corey I. Combs, We''re closing out Midland School on this month''s requisition. I never received a ', NULL);
+INSERT INTO gmail.gmail_messages (id, thread_id, user_email, label_ids_json, trash_removed_labels_json, snippet, history_id, internal_date, date, size_estimate, subject, from_email, from_name, to_json, cc_json, bcc_json, reply_to_json, body_text, body_html, headers_json, payload_json, in_reply_to, "references", mbox_from, date_parsed_source, attachments_meta_json) VALUES (
+  'corey.combs2@gmail.com/<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>',
+  'corey.combs2@gmail.com/1695118641856704998',
+  'corey.combs2@gmail.com',
+  '["SENT", "Label_88dbc2afc1"]',
+  NULL,
+  'Hi James W. Calhoun, Now that the painting job has wrapped up, I''d love two minutes of honest feedba',
+  NULL,
+  1616591112000,
+  '2021-03-24 13:05:12+00',
+  2670,
+  'Quick feedback?',
+  'corey.combs2@gmail.com',
+  'Corey I. Combs',
+  '[{"email": "james.calhoun@yahoo.com", "name": "James W. Calhoun"}]',
+  '[]',
+  '[]',
+  '[]',
+  'Hi James W. Calhoun,
+
+Now that the painting job has wrapped up, I''d love two minutes of honest feedback. How did it go on your end, and is there anything we could have done better?
+
+Thanks,
+Corey I. Combs
+
+Corey I. Combs
+Co-founder & CEO @ Quillfern Systems
+100-332-6886',
+  '',
+  '[{"name": "X-GM-THRID", "value": "1695118641856704998"}, {"name": "Return-Path", "value": "<corey.combs2@gmail.com>"}, {"name": "Received", "value": "from [214.55.98.99] ([213.41.184.91]) by smtp.gmail.com with ESMTPSA id k17sm1180644otp.31.2021.03.24.06.05.18 (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128); Wed, 24 Mar 2021 06:05:19 -0700 (PDT)"}, {"name": "Date", "value": "Wed, 24 Mar 2021 07:05:12 -0600"}, {"name": "From", "value": "Corey I. Combs <corey.combs2@gmail.com>"}, {"name": "To", "value": "James W. Calhoun <james.calhoun@yahoo.com>"}, {"name": "Message-ID", "value": "<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>"}, {"name": "Subject", "value": "Quick feedback?"}, {"name": "X-Readdle-Message-ID", "value": "e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark"}, {"name": "MIME-Version", "value": "1.0"}, {"name": "Content-Type", "value": "multipart/alternative; boundary=\"605b4818_2eb141f2_1c3e\""}]',
+  NULL,
+  NULL,
+  NULL,
+  '1695118649197261552@xxx Wed Mar 24 13:05:19 +0000 2021',
+  '2021-03-24T07:05:12-06:00',
+  '[]'
+);
+INSERT INTO gmail.gmail_messages (id, thread_id, user_email, label_ids_json, trash_removed_labels_json, snippet, history_id, internal_date, date, size_estimate, subject, from_email, from_name, to_json, cc_json, bcc_json, reply_to_json, body_text, body_html, headers_json, payload_json, in_reply_to, "references", mbox_from, date_parsed_source, attachments_meta_json) VALUES (
+  'corey.combs2@gmail.com/<CAFxrhqtW8mL=dianawells@gmail.com>',
+  'corey.combs2@gmail.com/1695118641856704998',
+  'corey.combs2@gmail.com',
+  '["IMPORTANT", "CATEGORY_PERSONAL", "Label_88dbc2afc1"]',
+  NULL,
+  'Hi Corey I. Combs, It went fine overall, Kendell did good work for us. Only thing, Monday and Tuesda',
+  NULL,
+  1616607750000,
+  '2021-03-24 17:42:30+00',
+  3219,
+  'Re: Quick feedback?',
+  'james.calhoun@yahoo.com',
+  'James W. Calhoun',
+  '[{"email": "corey.combs2@gmail.com", "name": "Corey I. Combs"}]',
+  '[]',
+  '[]',
+  '[]',
+  'Hi Corey I. Combs,
+
+It went fine overall, Kendell did good work for us. Only thing, Monday and Tuesday he left at 2:30 to get his ride back to Brooklyn. Otherwise no complaints, thanks for sticking with us on this one.
+
+
+On Wed, Mar 24, 2021 at 9:05 AM Corey I. Combs <corey.combs2@gmail.com> wrote:
+
+> Hi James W. Calhoun,
+>
+> Now that the painting job has wrapped up, I''d love two minutes of honest feedback. How did it go on your end, and is there anything we could have done better?
+>
+> Thanks,
+> Corey I. Combs
+>
+> Corey I. Combs
+> Co-founder & CEO @ Quillfern Systems
+> 100-332-6886
+
+*Joshua E. Lin - President*
+
+*VICTOR ZUCCHI & SON, INC*
+*865 Shannon Street*
+
+*General Contractor for*
+*St. Louis the Baptist Cathedral*
+*Paterson, NJ*
+
+
+Phone - 311-343-2674
+Facsimile - 607-433-4683
+Web - www.vzsconstruction.com',
+  '',
+  '[{"name": "X-GM-THRID", "value": "1695118641856704998"}, {"name": "Delivered-To", "value": "corey.combs2@gmail.com"}, {"name": "Received", "value": "by 36.163.130.100 with SMTP id t22csp1209553ltj; Wed, 24 Mar 2021 10:42:43 -0700 (PDT)"}, {"name": "Return-Path", "value": "<james.calhoun@yahoo.com>"}, {"name": "MIME-Version", "value": "1.0"}, {"name": "References", "value": "<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>"}, {"name": "In-Reply-To", "value": "<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>"}, {"name": "From", "value": "James W. Calhoun <james.calhoun@yahoo.com>"}, {"name": "Date", "value": "Wed, 24 Mar 2021 13:42:30 -0400"}, {"name": "Message-ID", "value": "<CAFxrhqtW8mL=dianawells@gmail.com>"}, {"name": "Subject", "value": "Re: Quick feedback?"}, {"name": "To", "value": "Corey I. Combs <corey.combs2@gmail.com>"}, {"name": "Content-Type", "value": "multipart/alternative; boundary=\"0000000000004f1d3a05be3c11c8\""}]',
+  NULL,
+  '<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>',
+  '<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>',
+  '1695136101695639582@xxx Wed Mar 24 17:42:43 +0000 2021',
+  '2021-03-24T13:42:30-04:00',
+  '[]'
+);
+INSERT INTO gmail.gmail_messages (id, thread_id, user_email, label_ids_json, trash_removed_labels_json, snippet, history_id, internal_date, date, size_estimate, subject, from_email, from_name, to_json, cc_json, bcc_json, reply_to_json, body_text, body_html, headers_json, payload_json, in_reply_to, "references", mbox_from, date_parsed_source, attachments_meta_json) VALUES (
+  'corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>',
+  'corey.combs2@gmail.com/1697222220579455004',
+  'corey.combs2@gmail.com',
+  '["IMPORTANT", "CATEGORY_PERSONAL", "Label_b19fb8d1b3", "Label_88dbc2afc1"]',
+  NULL,
+  'Hi Corey I. Combs, We''re closing out Midland School on this month''s requisition. I never received a ',
+  NULL,
+  1618597241000,
+  '2021-04-16 18:20:41+00',
+  2968,
+  'Midland School close-out',
+  'james.calhoun@yahoo.com',
+  'James W. Calhoun',
+  '[{"email": "corey.combs2@gmail.com", "name": "Corey I. Combs"}]',
+  '[]',
+  '[]',
+  '[]',
+  'Hi Corey I. Combs,
+
+We''re closing out Midland School on this month''s requisition. I never received a bill for Kendell''s last two days there (3/22 and 3/23). Can you send that over, along with a statement for the job: everything you billed us on Midland, what we''ve paid and what''s still open? I need it by Wednesday to get it in.
+
+Thanks
+
+*Joshua E. Lin - President*
+
+*VICTOR ZUCCHI & SON, INC*
+*865 Shannon Street*
+
+*General Contractor for*
+*St. Louis the Baptist Cathedral*
+*Paterson, NJ*
+
+
+Phone - 311-343-2674
+Facsimile - 607-433-4683
+Web - www.vzsconstruction.com',
+  '',
+  '[{"name": "X-GM-THRID", "value": "1697222220579455004"}, {"name": "Delivered-To", "value": "corey.combs2@gmail.com"}, {"name": "Received", "value": "by 36.163.130.100 with SMTP id t22csp1209553ltj; Fri, 16 Apr 2021 11:20:54 -0700 (PDT)"}, {"name": "Return-Path", "value": "<james.calhoun@yahoo.com>"}, {"name": "MIME-Version", "value": "1.0"}, {"name": "From", "value": "James W. Calhoun <james.calhoun@yahoo.com>"}, {"name": "Date", "value": "Fri, 16 Apr 2021 14:20:41 -0400"}, {"name": "Message-ID", "value": "<CAFxrhquB2Pn=carlosmeyer@gmail.com>"}, {"name": "Subject", "value": "Midland School close-out"}, {"name": "To", "value": "Corey I. Combs <corey.combs2@gmail.com>"}, {"name": "Content-Type", "value": "multipart/alternative; boundary=\"0000000000004f1d3a05be3c11c8\""}]',
+  NULL,
+  NULL,
+  NULL,
+  '1697222234210383649@xxx Fri Apr 16 18:20:54 +0000 2021',
+  '2021-04-16T14:20:41-04:00',
+  '[]'
+);
+
+INSERT INTO gdrive.drive_files (id, name, mime_type, parents_json, owner_email, shared_with_emails_json, shared_roles_json, visibility_role, shared_groups_json, visibility, owners_json, modified_time, created_time, size, trashed, explicitly_trashed, starred, content_path, web_view_link, icon_link, description, drive_id, shared_drive_id, content_text) VALUES (
+  'f_7c2e91d04b5a38f6e1d0a4',
+  'Victor Zucchi & Son - QuickBooks',
+  'application/vnd.google-apps.spreadsheet',
+  '["d_2dab4da18afd5ea50cab92"]',
+  'Resource: 8241939656576368197',
+  '["corey.combs2@gmail.com", "michelle.hansen@hotmail.com"]',
+  '[{"email": "corey.combs2@gmail.com", "role": "writer"}, {"email": "michelle.hansen@hotmail.com", "role": "writer"}]',
+  NULL,
+  NULL,
+  'private',
+  '["Resource: 8241939656576368197"]',
+  '2021-04-16T19:06:40+00:00',
+  '2021-04-16T19:02:11+00:00',
+  10218,
+  FALSE,
+  FALSE,
+  FALSE,
+  'Resource: 8241939656576368197/Archive/01 Demand Side/Victor Zucchi & Sons/Victor Zucchi & Son - QuickBooks.xlsx',
+  'https://drive.google.com/file/d/1Vz7QkLm4TnR8xWcJ2pYbH6sDfG9aE3uK/view',
+  NULL,
+  NULL,
+  '1Vz7QkLm4TnR8xWcJ2pYbH6sDfG9aE3uK',
+  '8241939656576368197',
+  'Quillfern Systems,,,,,,,
+Transaction List by Customer,,,,,,,
+"March 1 - April 16, 2021",,,,,,,
+,,,,,,,
+,Date,Transaction Type,Num,Memo/Description,Due Date,Amount,Open Balance
+Victor Zucchi & Son,,,,,,,
+,03/15/2021,Invoice,1121,"Midland School - painting, 3/10 to 3/12",04/14/2021,847,847
+,03/22/2021,Invoice,1124,"Midland School - painting, 3/15 to 3/19",04/21/2021,1381.8,0
+,03/29/2021,Payment,,Payment - Invoice 1124,,-1381.8,0
+,04/01/2021,Invoice,1127,Midland School - travel,05/01/2021,2113,0
+,04/08/2021,Payment,,Payment - Invoice 1127,,-2113,0
+Total for Victor Zucchi & Son,,,,,,847,847'
+);
+
+INSERT INTO gsheets.sheets_spreadsheets (spreadsheet_id, title, owner_email, shared_with_emails_json, visibility, drive_file_id, created_time, modified_time) VALUES (
+  'f_7c2e91d04b5a38f6e1d0a4',
+  'Victor Zucchi & Son - QuickBooks',
+  'Resource: 8241939656576368197',
+  '["corey.combs2@gmail.com", "michelle.hansen@hotmail.com"]',
+  'domain',
+  'f_7c2e91d04b5a38f6e1d0a4',
+  '2021-04-16T19:02:11+00:00',
+  '2021-04-16T19:06:40+00:00'
+);
+INSERT INTO gsheets.sheets_sheets (spreadsheet_id, sheet_id, title, "index", row_count, column_count, grid_json) VALUES (
+  'f_7c2e91d04b5a38f6e1d0a4',
+  0,
+  'Transaction List by Customer',
+  0,
+  12,
+  8,
+  '[["Quillfern Systems", "", "", "", "", "", "", ""], ["Transaction List by Customer", "", "", "", "", "", "", ""], ["March 1 - April 16, 2021", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", ""], ["", "Date", "Transaction Type", "Num", "Memo/Description", "Due Date", "Amount", "Open Balance"], ["Victor Zucchi & Son", "", "", "", "", "", "", ""], ["", "03/15/2021", "Invoice", 1121, "Midland School - painting, 3/10 to 3/12", "04/14/2021", 847, 847], ["", "03/22/2021", "Invoice", 1124, "Midland School - painting, 3/15 to 3/19", "04/21/2021", 1381.8, 0], ["", "03/29/2021", "Payment", "", "Payment - Invoice 1124", "", -1381.8, 0], ["", "04/01/2021", "Invoice", 1127, "Midland School - travel", "05/01/2021", 2113, 0], ["", "04/08/2021", "Payment", "", "Payment - Invoice 1127", "", -2113, 0], ["Total for Victor Zucchi & Son", "", "", "", "", "", 847, 847]]'
+);
+INSERT INTO gsheets.sheets_sheets (spreadsheet_id, sheet_id, title, "index", row_count, column_count, grid_json) VALUES (
+  'f_7c2e91d04b5a38f6e1d0a4',
+  1,
+  'Sales by Customer Detail',
+  1,
+  11,
+  8,
+  '[["Quillfern Systems", "", "", "", "", "", "", ""], ["Sales by Customer Detail", "", "", "", "", "", "", ""], ["March 1 - April 16, 2021", "", "", "", "", "", "", ""], ["", "", "", "", "", "", "", ""], ["", "Type", "Date", "Num", "Memo/Description", "Qty", "Sales Price", "Amount"], ["Victor Zucchi & Son", "", "", "", "", "", "", ""], ["", "Invoice", "03/15/2021", 1121, "Painter (Timothy K. Chase) - Midland School, 3/10 to 3/12", 24.2, 35, 847], ["", "Invoice", "03/22/2021", 1124, "Painter (Timothy K. Chase) - Midland School, 3/15 to 3/19", 39.48, 35, 1381.8], ["", "Invoice", "04/01/2021", 1127, "Travel - Brooklyn to Midland School round trips, 3/10, 3/11, 3/12, 3/15, 3/16, 3/17, 3/18, 3/19, 3/22, 3/23", 10, 211.3, 2113], ["Total for Victor Zucchi & Son", "", "", "", "", "", "", 4341.8], ["TOTAL", "", "", "", "", "", "", 4341.8]]'
+);
+
+INSERT INTO notion.notion_blocks (id, object, parent_json, type, created_time, created_by_id, last_edited_time, last_edited_by_id, has_children, archived, in_trash, content_json, text_content, position) VALUES (
+  '3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19',
+  'block',
+  '{"page_id": "dddc0f25-8ae5-4723-bdde-f18e396365e2", "type": "page_id"}',
+  'bulleted_list_item',
+  '2020-10-30T00:01:04Z',
+  'da1ca67b-6e6a-4458-b8ff-fdc389a3c992',
+  '2020-10-30T00:01:04Z',
+  'da1ca67b-6e6a-4458-b8ff-fdc389a3c992',
+  FALSE,
+  FALSE,
+  FALSE,
+  '{"color": "default", "rich_text": [{"annotations": {"bold": false, "code": false, "color": "default", "italic": false, "strikethrough": false, "underline": false}, "href": null, "plain_text": "To-Do Meeting 3/29/2021", "text": {"content": "To-Do Meeting 3/29/2021", "link": null}, "type": "text"}]}',
+  'To-Do Meeting 3/29/2021',
+  64.5
+);
+INSERT INTO notion.notion_blocks (id, object, parent_json, type, created_time, created_by_id, last_edited_time, last_edited_by_id, has_children, archived, in_trash, content_json, text_content, position) VALUES (
+  '5b2d7f40-8c1e-5a93-b6d4-2e9f0c7a1d58',
+  'block',
+  '{"page_id": "dddc0f25-8ae5-4723-bdde-f18e396365e2", "type": "page_id"}',
+  'to_do',
+  '2020-10-30T00:01:04Z',
+  'da1ca67b-6e6a-4458-b8ff-fdc389a3c992',
+  '2020-10-30T00:01:04Z',
+  'da1ca67b-6e6a-4458-b8ff-fdc389a3c992',
+  FALSE,
+  FALSE,
+  FALSE,
+  '{"checked": true, "color": "default", "rich_text": [{"annotations": {"bold": false, "code": false, "color": "default", "italic": false, "strikethrough": false, "underline": false}, "href": null, "plain_text": "Confirm Jennifer S. Shaffer for Whalen next week @david_black", "text": {"content": "Confirm Jennifer S. Shaffer for Whalen next week @david_black", "link": null}, "type": "text"}]}',
+  'Confirm Jennifer S. Shaffer for Whalen next week @david_black',
+  64.6
+);
+INSERT INTO notion.notion_blocks (id, object, parent_json, type, created_time, created_by_id, last_edited_time, last_edited_by_id, has_children, archived, in_trash, content_json, text_content, position) VALUES (
+  '7a4c1e93-2d6b-5f18-8c3a-0e9b5d7f2a46',
+  'block',
+  '{"page_id": "dddc0f25-8ae5-4723-bdde-f18e396365e2", "type": "page_id"}',
+  'to_do',
+  '2020-10-30T00:01:04Z',
+  'da1ca67b-6e6a-4458-b8ff-fdc389a3c992',
+  '2020-10-30T00:01:04Z',
+  'da1ca67b-6e6a-4458-b8ff-fdc389a3c992',
+  FALSE,
+  FALSE,
+  FALSE,
+  '{"checked": false, "color": "default", "rich_text": [{"annotations": {"bold": false, "code": false, "color": "default", "italic": false, "strikethrough": false, "underline": false}, "href": null, "plain_text": "Kendell''s 3/22 and 3/23 still haven''t been paid. His timesheet hours at $25/hr @corey_combs", "text": {"content": "Kendell''s 3/22 and 3/23 still haven''t been paid. His timesheet hours at $25/hr @corey_combs", "link": null}, "type": "text"}]}',
+  'Kendell''s 3/22 and 3/23 still haven''t been paid. His timesheet hours at $25/hr @corey_combs',
+  64.7
+);
+UPDATE notion.notion_pages SET last_edited_time = '2020-12-01T00:00:00Z' WHERE id = 'dddc0f25-8ae5-4723-bdde-f18e396365e2';
+
+COMMIT;

@@ -1,0 +1,218 @@
+{
+ "schema": 1,
+ "written_by": "Task_Authoring/tools/task_new.py",
+ "written_at": "2026-12-14T07:26:50Z",
+ "label": "task5_6b1f8e9628b847119721b0d7",
+ "task_dir": "Task_Authoring/tasks/task5_6b1f8e9628b847119721b0d7",
+ "status": "ready",
+ "assignment_file": {
+  "path": "00_Assignment.md",
+  "sha256": "57c746da98bbef3a598bfde4a92c7bd2de7653e4417780e03c91651abefad791"
+ },
+ "assignment": {
+  "slice": "S1",
+  "clock_utc": "2021-04-18T01:55:00Z",
+  "universe_id": "py9-s1",
+  "storyline": {
+   "id": "S1-31",
+   "title": "Invoice and payroll math: lunches, breaks, rounding, and portal-vs-Airtable disagreements"
+  },
+  "persona": {
+   "name": "Corey I. Combs",
+   "role": "Founder-CEO",
+   "email": "corey.combs2@gmail.com",
+   "seat": {
+    "name": "Corey I. Combs",
+    "role": "Founder-CEO",
+    "email": "corey.combs2@gmail.com",
+    "accounts": [
+     "slack",
+     "gmail",
+     "linear",
+     "calendar",
+     "drive",
+     "notion"
+    ]
+   }
+  },
+  "competency": [
+   "Finance"
+  ],
+  "task_type": [
+   "Contradictions"
+  ],
+  "horizon": "normal",
+  "horizon_hours": [
+   2,
+   4
+  ],
+  "task_characteristic": [
+   "Multi-Source"
+  ],
+  "failure_modes": [
+   {
+    "category": "Conflict Resolution",
+    "subtype": "Fails to list contradiction"
+   }
+  ],
+  "required_apps": [
+   "gmail",
+   "drive",
+   "docs",
+   "sheets",
+   "notion"
+  ],
+  "attempt_id": "6b1f8e9628b847119721b0d7"
+ },
+ "reference": {
+  "slice": "S1",
+  "universe_id": "py9-s1",
+  "clock_utc": "2021-04-18T01:55:00Z",
+  "weekday": "Sunday",
+  "apps": [
+   {
+    "key": "contacts",
+    "name": "Contacts",
+    "acl": "unscoped",
+    "server": "contacts"
+   },
+   {
+    "key": "docs",
+    "name": "Google Docs",
+    "acl": "scoped",
+    "server": "gdocs"
+   },
+   {
+    "key": "drive",
+    "name": "Google Drive",
+    "acl": "scoped",
+    "server": "gdrive"
+   },
+   {
+    "key": "github",
+    "name": "GitHub",
+    "acl": "unscoped",
+    "server": "github"
+   },
+   {
+    "key": "gmail",
+    "name": "Gmail",
+    "acl": "scoped",
+    "server": "gmail"
+   },
+   {
+    "key": "notion",
+    "name": "Notion",
+    "acl": "unscoped",
+    "server": "notion"
+   },
+   {
+    "key": "sheets",
+    "name": "Google Sheets",
+    "acl": "scoped",
+    "server": "gsheets"
+   },
+   {
+    "key": "slack",
+    "name": "Slack",
+    "acl": "scoped",
+    "server": "slack"
+   }
+  ],
+  "seats": [
+   "Corey I. Combs",
+   "Betty R. Hamilton",
+   "David A. Black",
+   "Amanda N. Frazier",
+   "Megan A. Martin",
+   "Anthony U. Stephens"
+  ],
+  "sources": [
+   "Docs/text/03_universe_overview.txt:25",
+   "universe/quillfern_universe_overview.html:1055"
+  ]
+ },
+ "slice_data": {
+  "folder": "universe_export/py9-s1",
+  "downloaded": true,
+  "search_db": "universe_export/py9-s1/search.sqlite",
+  "cutoff": "2021-04-18 01:55:00+00",
+  "universe": "py9-s1"
+ },
+ "findings": [
+  {
+   "level": "info",
+   "check": "assignment.storyline",
+   "rule": null,
+   "field": "storyline",
+   "message": "the storyline is recorded but not checked: the references hold no storyline catalogue to check it against."
+  }
+ ],
+ "raw": {
+  "slice": [
+   "S1"
+  ],
+  "clock": [
+   "2021-04-18 01:55 UTC"
+  ],
+  "universe_id": [
+   "py9-s1"
+  ],
+  "slice_line": [
+   "S1 · 2021-04-18 01:55 UTC (py9-s1)"
+  ],
+  "storyline_id": [
+   "S1-31"
+  ],
+  "storyline_title": [
+   "Invoice and payroll math: lunches, breaks, rounding, and portal-vs-Airtable disagreements"
+  ],
+  "storyline": [
+   "S1-31 — Invoice and payroll math: lunches, breaks, rounding, and portal-vs-Airtable disagreements"
+  ],
+  "persona_name": [
+   "Corey I. Combs"
+  ],
+  "persona_role": [
+   "Founder-CEO"
+  ],
+  "persona_email": [
+   "corey.combs2@gmail.com"
+  ],
+  "competency_task": [
+   "Finance · Contradictions"
+  ],
+  "horizon": [
+   "normal"
+  ],
+  "failure_mode": [
+   "Conflict Resolution — Fails to list contradiction"
+  ],
+  "task_characteristic": [
+   "Multi-Source"
+  ],
+  "required_apps": [
+   "Gmail, Drive/Docs/Sheets, Notion"
+  ],
+  "attempt_id": [
+   "6b1f8e9628b847119721b0d7"
+  ],
+  "competency": [
+   "Finance"
+  ],
+  "task_type": [
+   "Contradictions"
+  ]
+ },
+ "unparsed": [],
+ "context_lines": {
+  "slice_description": "The company exits W-2 staffing and starts testing emergency trades",
+  "horizon_legend": "normal 2–4 h · medium 4–15 h · long 20–50 h of manual human effort (no AI)"
+ },
+ "human_written": [
+  "04_Prompt.txt",
+  "05_Human_Time.md",
+  "08_Oracle_Events.md",
+  "09_Rubrics.json"
+ ]
+}

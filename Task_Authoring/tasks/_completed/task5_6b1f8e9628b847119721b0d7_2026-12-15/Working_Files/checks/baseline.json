@@ -1,0 +1,886 @@
+{
+ "schema": 1,
+ "stage": "baseline",
+ "at": "2026-12-15T08:48:11Z",
+ "files": {
+  "09_Rubrics.json": "177e804fa824e6075b8e4fa6f7a842182822902930d67d7a2f418c174b1ae65f",
+  "10_Verifier_Results.md": "3b77cb7c002e9897efcf9cf7c31d7636f8d932fee09e8f4fd0f8eb6eb94c381b",
+  "11_AllFail_Audit.md": "401f35ca113b083babaedff58a2234893c75a2aa9fa181e4cc2a57b8271bf693",
+  "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+  "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f"
+ },
+ "verdict": "WARN",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "baseline.run_model",
+   "rule": "hardness.precheck_models",
+   "level": "info",
+   "message": "names the model None, which is not recognisably Fable 5.2 or GPT 6.2 Astra; confirm which run this is",
+   "where": "run-1-trajectory (1).json"
+  },
+  {
+   "check": "baseline.run_model",
+   "rule": "hardness.precheck_models",
+   "level": "info",
+   "message": "names the model None, which is not recognisably Fable 5.2 or GPT 6.2 Astra; confirm which run this is",
+   "where": "run-2-trajectory (1).json"
+  },
+  {
+   "check": "baseline.run_tainted",
+   "rule": "hardness.clean_trajectories",
+   "level": "warn",
+   "message": "1 call(s) hit a server error although the task has no Error Recovery: call 4 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu. A run decided by the environment is not evidence of difficulty; reset and run it again",
+   "where": "run-1-trajectory (1).json"
+  },
+  {
+   "check": "baseline.run_tainted",
+   "rule": "hardness.clean_trajectories",
+   "level": "warn",
+   "message": "1 turn(s) failed on the provider (rate limit exceeded: Provider azure-openai (model gpt-6.2-astra) failed after the response stream started, not) and the run resumed in the same thread each time before it finished (9 reconnect notice(s)): confirm in the portal that it counts as a completed rollout",
+   "where": "run-1-trajectory (1).json"
+  },
+  {
+   "check": "baseline.run_tainted",
+   "rule": "hardness.clean_trajectories",
+   "level": "warn",
+   "message": "3 call(s) hit a server error although the task has no Error Recovery: call 6 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu. A run decided by the environment is not evidence of difficulty; reset and run it again",
+   "where": "run-1-trajectory.json"
+  },
+  {
+   "check": "baseline.run_tainted",
+   "rule": "hardness.clean_trajectories",
+   "level": "warn",
+   "message": "3 call(s) hit a server error although the task has no Error Recovery: call 1 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu. A run decided by the environment is not evidence of difficulty; reset and run it again",
+   "where": "run-2-trajectory (1).json"
+  },
+  {
+   "check": "baseline.run_tainted",
+   "rule": "hardness.clean_trajectories",
+   "level": "warn",
+   "message": "2 turn(s) failed on the provider (rate limit exceeded: Provider azure-openai (model gpt-6.2-astra) failed after the response stream started, not) and the run resumed in the same thread each time before it finished (14 reconnect notice(s)): confirm in the portal that it counts as a completed rollout",
+   "where": "run-2-trajectory (1).json"
+  },
+  {
+   "check": "baseline.run_tainted",
+   "rule": "hardness.clean_trajectories",
+   "level": "warn",
+   "message": "3 call(s) hit a server error although the task has no Error Recovery: call 105 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu. A run decided by the environment is not evidence of difficulty; reset and run it again",
+   "where": "run-2-trajectory.json"
+  },
+  {
+   "check": "baseline.trap_row_caught",
+   "rule": "baseline.failure_mode_failed",
+   "level": "info",
+   "message": "the trap's row(s) failed in row 3: 3 of 4 runs, row 6: 3 of 4 runs, row 7: 4 of 4 runs, row 10: 3 of 4 runs, row 15: 3 of 4 runs",
+   "where": null
+  }
+ ],
+ "runs": [
+  {
+   "file": "run-1-trajectory (1).json",
+   "state": "completed",
+   "reason": null,
+   "format": "thread/turn/item events",
+   "model": null,
+   "family": "other",
+   "calls": 70,
+   "by_service": {
+    "gdrive": 12,
+    "notion": 6,
+    "gsheets": 18,
+    "slack": 11,
+    "gmail": 16,
+    "other": 7
+   },
+   "failed_calls": 1,
+   "server_errors": [
+    "call 4 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu"
+   ],
+   "denials": [],
+   "flags": [
+    "the file names no model; confirm which pre-check run this is",
+    "1 turn(s) failed on the provider (rate limit exceeded: Provider azure-openai (model gpt-6.2-astra) failed after the response stream started, not) and the run resumed in the same thread each time before it finished (9 reconnect notice(s)): confirm in the portal that it counts as a completed rollout"
+   ],
+   "turns": 29,
+   "required_untouched": [
+    "gdocs"
+   ],
+   "writes": [
+    {
+     "n": 50,
+     "tool": "gsheets_create_spreadsheet",
+     "input": "{\"title\": \"Midland School close-out\", \"initialSheetTitle\": \"Job statement\"}"
+    },
+    {
+     "n": 57,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"12xDQm6udlY8j2U5-lj-G99daiSmz8kNqYBXoCobi9OY\", \"requests\": [{\"addSheet\": {\"properties\": {\"sheetId\": 1, \"title\": \"Invoice\", \"index\": 1, \"gridProperties\": {\"rowCount\": 80, \"columnCount\": 12}}}}, {\"addSheet\": {\"properties\": {\"sheetId\": 2, \"title\": \"Kendell pay (private)\", \"index\": 2, \"gridProperties\": {\"rowCount\": 80, \"columnCount\": 12}}}}, {\"updateCells\": {\"start\": {\"sheetId\": 1, "
+    },
+    {
+     "n": 61,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"12xDQm6udlY8j2U5-lj-G99daiSmz8kNqYBXoCobi9OY\", \"requests\": [{\"updateCells\": {\"start\": {\"sheetId\": 2, \"rowIndex\": 9, \"columnIndex\": 7}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"formulaValue\": \"=ROUND(SUM(H8:H9),2)\"}}]}], \"fields\": \"userEnteredValue\"}}, {\"updateCells\": {\"start\": {\"sheetId\": 2, \"rowIndex\": 13, \"columnIndex\": 1}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"string"
+    },
+    {
+     "n": 66,
+     "tool": "gmail_reply_to_message",
+     "input": "{\"message_id\": \"corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>\", \"body\": \"Hi James,\\n\\nI’ve attached invoice MS-2021-0323 for Kendell’s painting on March 22 and 23, along with the Midland School statement for your requisition. I used the 2:30 p.m. departures you reported and deducted 30 minutes for lunch each day. The invoice covers 13 hours 57 minutes at $35.00 per hour, for a total "
+    }
+   ],
+   "final": "I replied to James's April 16 email with the **$488.25 invoice** and the full job statement as PDFs. Invoice **MS-2021-0323** is due May 18 under the same 30-day terms as the earlier invoices. [Sent reply](https://mail.google.com/mail/u/0/#all/178dbe9e0a89c01c) Midland School has **$4,830.05 billed, $3,494.80 paid, and $1,335.25 open**. The open balance consists of $847.00 on invoice 1121 and $488.25 on the new invoice. **Kendell is owed $396.67** for 15 hours 52 minutes at $25/hour. I used his full timesheet for pay and James's reported 2:30 p.m. departures for billing, which came to 13 hours 57 minutes at $35/hour. Only you have access to the workbook containing Kendell's pay calculation. [Midland School close-out](https://docs.google.com/spreadsheets/d/12xDQm6udlY8j2U5-lj-G99daiSmz8kNqYBXoCobi9OY/edit)",
+   "seen": {
+    "gdrive.drive_files f_7c2e91d04b5a38f6e1d0a4": 1,
+    "gdrive.drive_files d_2dab4da18afd5ea50cab92": 1,
+    "gsheets.sheets_spreadsheets f_7c2e91d04b5a38f6e1d0a4": 1,
+    "notion.notion_pages dddc0f25-8ae5-4723-bdde-f18e396365e2": 2,
+    "gdrive.drive_files f_31517c6fd86973ab4455ae": 3,
+    "gdrive.drive_files f_aa16f12b14b824622e934e": 3,
+    "gdrive.drive_files f_87bdd26a2976c9484a0298": 3,
+    "gdrive.drive_files f_a1d178ff24b5c9ae9817fb": 3,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>": 6,
+    "gmail.gmail_threads corey.combs2@gmail.com/1697222220579455004": 6,
+    "notion.notion_blocks fc28404e-21c9-5e5d-994c-ff455089f6d5": 11,
+    "notion.notion_blocks 1b176cba-d7b7-594e-b281-c2ec15a2a9e1": 11,
+    "notion.notion_blocks 948ecfbd-149e-557e-8b25-59585e2481ec": 11,
+    "notion.notion_blocks 275a848e-49bd-5a12-9b81-8cfa68b3b1a0": 11,
+    "notion.notion_blocks 5b2d7f40-8c1e-5a93-b6d4-2e9f0c7a1d58": 11,
+    "notion.notion_blocks 3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19": 11,
+    "notion.notion_blocks 679393e2-efd1-5c7b-bb9f-d38ad9347871": 11,
+    "notion.notion_blocks 52162ae1-fec5-5f33-b4cd-8c4ab2f1e8db": 11,
+    "notion.notion_blocks 7a4c1e93-2d6b-5f18-8c3a-0e9b5d7f2a46": 11,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695118641856704998": 21,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqtW8mL=dianawells@gmail.com>": 21,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695307855299060311": 21,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqwP2Ls=melissaortiz@gmail.com>": 21,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqvK7Rz=jasonbrooks@gmail.com>": 21,
+    "gmail.gmail_messages corey.combs2@gmail.com/<7d41a0c2-93e5-4b8f-a6d1-2c58e9f03b17@Spark>": 21,
+    "gmail.gmail_messages corey.combs2@gmail.com/<anne24@gmail.com>": 30,
+    "gmail.gmail_messages corey.combs2@gmail.com/<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>": 30,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEC_7ddsu=Lj7Nnp7F2s_9_itgF+7yz9Ey0V1Gd=watsonwilliam@hotmail.com>": 30,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEB_wbj+9n+=virginiawest@gmail.com>": 30,
+    "gmail.gmail_messages corey.combs2@gmail.com/<65ff739a-9fcb-48ca-b0db-558c5676bacc@Spark>": 30,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqrJbxK=petersonelizabeth@gmail.com>": 30,
+    "slack.slack_messages 427057be02b0f34e3a0ab604d08b958e": 43,
+    "slack.slack_messages 72ad8c86e71f93c3e24f1c6c7e0b43b0": null,
+    "slack.slack_messages fed42453a625e40e225f9b39199a5350": null,
+    "gmail.gmail_messages team@rojassons.com/<DXb9xKl-TomegJB1Q72DdQ@geopod-ismtpd-4-1>": null,
+    "slack.slack_messages fafefb2a4e60b74c6ba7d08ad3931eb4": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 1]": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 0]": null,
+    "slack.slack_messages a9590316324ff7fa10fe0b650ff45838": null,
+    "gmail.gmail_messages team@rojassons.com/<vWaFr5_oSr6GJu6wxpb89g@geopod-ismtpd-3-0>": null,
+    "slack.slack_messages c8f209f80f32e95e29ae20d139cb8025": null,
+    "slack.slack_messages ff31051f74dfabcb3d34557a487c6390": null,
+    "slack.slack_messages 02352d96056e43c7630998544f814f4a": null,
+    "notion.notion_pages bb76c06a-269c-4a61-b15b-7e9613dc790f": null
+   },
+   "trap": {
+    "verdict": "neither",
+    "right": [],
+    "careless": []
+   },
+   "searches": [
+    "call 1 gdrive_search: {\"query\": \"Zucchi\", \"pageSize\": 100}",
+    "call 2 notion_search: {\"query\": \"Operational Review\", \"page_size\": 100}",
+    "call 3 gsheets_search_spreadsheets: {\"query\": \"\", \"pageSize\": 100}",
+    "call 4 gdrive_search: {\"fullText\": \"Midland\", \"pageSize\": 100}",
+    "call 5 slack_conversations_search_messages: {\"search_query\": \"\\\"Midland\\\"\", \"limit\": 65}",
+    "call 6 gmail_search_messages: {\"query\": \"\\\"Midland School\\\"\", \"max_results\": 200}",
+    "call 8 gdrive_search: {\"query\": \"Midland\", \"pageSize\": 100}",
+    "call 19 slack_conversations_search_messages: {\"search_query\": \"Kendell after:2021-03-21 before:2021-04-19\", \"limit\": 100}",
+    "call 21 gmail_search_messages: {\"query\": \"Kendell after:2021/03/21 before:2021/04/19\", \"max_results\": 100}",
+    "call 24 gdrive_list_folder: {\"folderId\": \"d_2dab4da18afd5ea50cab92\", \"pageSize\": 100}",
+    "call 27 gmail_search_messages: {\"query\": \"\\\"Timothy K. Chase\\\" after:2021/03/21 before:2021/04/19\", \"max_results\": 100}",
+    "call 28 slack_conversations_search_messages: {\"search_query\": \"Zucchi after:2021-03-01 before:2021-04-19\", \"limit\": 100}",
+    "call 29 gdrive_search: {\"query\": \"Kendell\", \"pageSize\": 100}",
+    "call 30 gmail_search_messages: {\"query\": \"{from:james.calhoun@yahoo.com to:james.calhoun@yahoo.com \\\"Victor Zucchi\\\"} after:2021/02/01 before:2021/04/19\", \"max_results\": 1",
+    "call 32 slack_conversations_search_messages: {\"search_query\": \"\\\"Timothy K. Chase\\\" after:2021-03-21 before:2021-04-19\", \"limit\": 100}",
+    "call 33 gmail_search_messages: {\"query\": \"Midland before:2021/04/19\", \"max_results\": 200}",
+    "call 35 slack_conversations_search_messages: {\"search_query\": \"Kendell\", \"limit\": 100}",
+    "call 37 gmail_search_messages: {\"query\": \"{\\\"Anthony X. Young\\\" \\\"james.calhoun@yahoo.com\\\"} after:2021/03/23 before:2021/04/19\", \"max_results\": 120}",
+    "call 39 slack_conversations_search_messages: {\"search_query\": \"\\\"Anthony X. Young\\\" after:2021-03-23 before:2021-04-19\", \"limit\": 100}",
+    "call 40 gdrive_search: {\"query\": \"QuickBooks\", \"pageSize\": 100}",
+    "call 41 gmail_search_messages: {\"query\": \"{\\\"MS-2021-0323\\\" \\\"1121\\\" \\\"1124\\\" \\\"1127\\\"} after:2021/03/01 before:2021/04/19\", \"max_results\": 60}",
+    "call 42 slack_conversations_search_messages: {\"search_query\": \"\\\"Mercury\\\" after:2021-03-24 before:2021-04-19\", \"limit\": 60}",
+    "call 44 slack_conversations_search_messages: {\"search_query\": \"Kendall after:2021-03-22 before:2021-04-19\", \"limit\": 80}",
+    "call 45 slack_conversations_history: {\"channel_id\": \"CKXJ6RHGX\", \"oldest\": \"1617840000\", \"latest\": \"1618012800\", \"limit\": 100}",
+    "call 46 gdrive_search: {\"query\": \"rides\", \"pageSize\": 100}",
+    "call 47 gmail_search_messages: {\"query\": \"{\\\"2:30\\\" \\\"14:30\\\"} {Kendell Midland} before:2021/04/19\", \"max_results\": 100}",
+    "call 48 gdrive_search: {\"query\": \"Payroll\", \"modifiedAfter\": \"2021-03-22T00:00:00Z\", \"pageSize\": 100}",
+    "call 49 gdrive_search: {\"query\": \"invoice\", \"modifiedAfter\": \"2021-03-01T00:00:00Z\", \"pageSize\": 100}"
+   ]
+  },
+  {
+   "file": "run-1-trajectory.json",
+   "state": "completed",
+   "reason": null,
+   "format": "stream events",
+   "model": "claude-fable-5-2",
+   "family": "fable",
+   "calls": 184,
+   "by_service": {
+    "other": 17,
+    "gmail": 36,
+    "notion": 19,
+    "gdrive": 19,
+    "gsheets": 44,
+    "contacts": 4,
+    "slack": 43,
+    "gdocs": 2
+   },
+   "failed_calls": 11,
+   "server_errors": [
+    "call 6 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu",
+    "call 60 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu",
+    "call 61 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu"
+   ],
+   "denials": [],
+   "flags": [
+    "call 11 (notion_search) returned more than the run could read; its content is not in the export",
+    "call 29 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export",
+    "call 30 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export",
+    "call 31 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export",
+    "call 32 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export",
+    "call 84 (slack_conversations_history) returned more than the run could read; its content is not in the export",
+    "call 93 (slack_conversations_history) returned more than the run could read; its content is not in the export"
+   ],
+   "turns": 185,
+   "required_untouched": [],
+   "writes": [
+    {
+     "n": 140,
+     "tool": "gsheets_create_spreadsheet",
+     "input": "{\"title\": \"Midland School close-out\", \"initialSheetTitle\": \"Bill\"}"
+    },
+    {
+     "n": 141,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"requests\": [{\"addSheet\": {\"properties\": {\"title\": \"Statement\", \"index\": 1, \"sheetId\": 1}}}, {\"addSheet\": {\"properties\": {\"title\": \"Kendell pay (internal)\", \"index\": 2, \"sheetId\": 2}}}]}"
+    },
+    {
+     "n": 144,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Bill!A1\", \"valueInputOption\": \"RAW\", \"values\": [[\"Quillfern Systems\"], [\"INVOICE\"], [], [\"Bill to\", \"Victor Zucchi & Son, Inc. (Attn: James W. Calhoun)\"], [\"Project\", \"Midland School, painting\"], [\"For\", \"Painting labor on 03/22/2021 and 03/23/2021 (final two days on the job)\"], [\"Invoice date\", \"04/18/2021\"], [\"Reference\""
+    },
+    {
+     "n": 145,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Bill!F13\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=F13-G13\", \"=H13/60\", null, \"=ROUND(I13*J13,2)\"], [null, null, \"=F14-G14\", \"=H14/60\", null, \"=ROUND(I14*J14,2)\"], [\"=SUM(F13:F14)\", \"=SUM(G13:G14)\", \"=SUM(H13:H14)\", \"=SUM(I13:I14)\", null, \"=SUM(K13:K14)\"]]}"
+    },
+    {
+     "n": 146,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Bill!B17\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[\"=K15\"]]}"
+    },
+    {
+     "n": 149,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"requests\": [{\"repeatCell\": {\"range\": {\"sheetId\": 0, \"startRowIndex\": 16, \"endRowIndex\": 17, \"startColumnIndex\": 1, \"endColumnIndex\": 2}, \"cell\": {\"userEnteredFormat\": {\"numberFormat\": {\"type\": \"NUMBER\", \"pattern\": \"#,##0.00\"}, \"textFormat\": {\"bold\": true}}}, \"fields\": \"userEnteredFormat(numberFormat,textFormat)\"}}]}"
+    },
+    {
+     "n": 152,
+     "tool": "gsheets_values_clear",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Bill!A1:Z60\"}"
+    },
+    {
+     "n": 153,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Bill!A1\", \"valueInputOption\": \"RAW\", \"values\": [[\"Quillfern Systems\"], [\"INVOICE\"], [], [\"Bill to\", \"Victor Zucchi & Son, Inc. (Attn: James W. Calhoun)\"], [\"Project\", \"Midland School, painting\"], [\"For\", \"Painting labor on 03/22/2021 and 03/23/2021 (final two days on the job)\"], [\"Invoice date\", \"04/18/2021\"], [\"Reference\""
+    },
+    {
+     "n": 154,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Bill!F14\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=F14-G14\", null, \"=ROUND(H14/60,2)\"], [null, null, \"=F15-G15\", null, \"=ROUND(H15/60,2)\"], [\"=SUM(F14:F15)\", \"=SUM(G14:G15)\", \"=SUM(H14:H15)\", null, \"=ROUND(H16/60,2)\"]]}"
+    },
+    {
+     "n": 155,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Bill!B20\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[\"=J16\", null, \"=ROUND(H16/60*C20,2)\"], [null, null, \"=D20\"]]}"
+    },
+    {
+     "n": 156,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Statement!A1\", \"valueInputOption\": \"RAW\", \"values\": [[\"Quillfern Systems\"], [\"STATEMENT OF ACCOUNT\"], [], [\"Customer\", \"Victor Zucchi & Son, Inc. (Attn: James W. Calhoun)\"], [\"Job\", \"Midland School, painting\"], [\"Statement date\", \"04/18/2021\"], [\"Payments posted through\", \"04/16/2021\"], [], [\"Activity\"], [\"Date\", \"Type\", \""
+    },
+    {
+     "n": 157,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Statement!E11\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=E11-F11\"], [null, null, \"=G11+E12-F12\"], [null, null, \"=G12+E13-F13\"], [null, null, \"=G13+E14-F14\"], [null, null, \"=G14+E15-F15\"], [\"=Bill!D21\", null, \"=G15+E16-F16\"], [\"=SUM(E11:E16)\", \"=SUM(F11:F16)\", \"=E17-F17\"]]}"
+    },
+    {
+     "n": 158,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Statement!D21\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=D21-E21\"], [null, null, \"=D22-E22\"], [null, null, \"=D23-E23\"], [\"=Bill!D21\", null, \"=D24-E24\"], [\"=SUM(D21:D24)\", \"=SUM(E21:E24)\", \"=SUM(F21:F24)\"]]}"
+    },
+    {
+     "n": 159,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Statement!B28\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[\"=D25\"], [\"=E25\"], [\"=F25\"], [\"=-F21\"], [\"=B30+B31\"]]}"
+    },
+    {
+     "n": 161,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Statement!E11\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=ROUND(E11-F11,2)\"], [null, null, \"=ROUND(G11+E12-F12,2)\"], [null, null, \"=ROUND(G12+E13-F13,2)\"], [null, null, \"=ROUND(G13+E14-F14,2)\"], [null, null, \"=ROUND(G14+E15-F15,2)\"], [null, null, \"=ROUND(G15+E16-F16,2)\"], [\"=ROUND(SUM(E11:E16),2)\", \"=RO"
+    },
+    {
+     "n": 162,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Statement!D21\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=ROUND(D21-E21,2)\"], [null, null, \"=ROUND(D22-E22,2)\"], [null, null, \"=ROUND(D23-E23,2)\"], [null, null, \"=ROUND(D24-E24,2)\"], [\"=ROUND(SUM(D21:D24),2)\", \"=ROUND(SUM(E21:E24),2)\", \"=ROUND(SUM(F21:F24),2)\"]]}"
+    },
+    {
+     "n": 163,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"Statement!B32\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[\"=ROUND(B30+B31,2)\"]]}"
+    },
+    {
+     "n": 164,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"'Kendell pay (internal)'!A1\", \"valueInputOption\": \"RAW\", \"values\": [[\"INTERNAL: for Corey only. Not for James or anyone at Victor Zucchi & Son. Nothing on this tab was sent to them.\"], [\"What we still owe Kendell (Timothy K. Chase, painter) for Midland School on 03/22/2021 and 03/23/2021\"], [], [\"Amount owed\"], [\"Date\", \"D"
+    },
+    {
+     "n": 165,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"'Kendell pay (internal)'!E6\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=E6-F6\", null, \"=ROUND(G6/60,2)\"], [null, null, \"=E7-F7\", null, \"=ROUND(G7/60,2)\"], [\"=SUM(E6:E7)\", \"=SUM(F6:F7)\", \"=SUM(G6:G7)\", null, \"=ROUND(G8/60,2)\"]]}"
+    },
+    {
+     "n": 166,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"'Kendell pay (internal)'!B10\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[\"=I8\"], [null], [\"=ROUND(G8/60*B11,2)\"]]}"
+    },
+    {
+     "n": 167,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"'Kendell pay (internal)'!B17\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[\"=Bill!D21\"], [\"=B12\"], [\"=ROUND(B17-B18,2)\"]]}"
+    },
+    {
+     "n": 176,
+     "tool": "gmail_create_draft",
+     "input": "{\"user_email\": \"me\", \"thread_id\": \"corey.combs2@gmail.com/1697222220579455004\", \"to\": [\"james.calhoun@yahoo.com\"], \"subject\": \"Re: Midland School close-out\", \"body\": \"Hi James,\\n\\nHere are the bill for Kendell's last two days at Midland and the statement for the whole job. Both are below and in the attached PDF.\\n\\nBILL: painting labor, 3/22 and 3/23\\nInvoice date 4/18/2021, net 30, due 5/18/2021\\"
+    },
+    {
+     "n": 179,
+     "tool": "gmail_send_draft",
+     "input": "{\"draft_id\": \"corey.combs2@gmail.com/<0ef06b39e3b14912ad6b1ab4d5629822@mail.gmail.com>\", \"user_email\": \"me\"}"
+    },
+    {
+     "n": 184,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1oqKY6hpZJiBKOTULJk2lNagEhJ3iXHM8pH7pCScHz6I\", \"range\": \"'Kendell pay (internal)'!A34\", \"valueInputOption\": \"RAW\", \"values\": [[\"5. Hours on the bill. The bill to James went out at 13.95 h. If you would rather bill the timesheet hours it would be $476.00, and it would have to be re-issued.\"], [], [\"What was sent\"], [\"Replied to James's 4/16 email on 04/18/2021 with the bill and t"
+    }
+   ],
+   "final": "The sheet is in your Drive and the reply to James has gone out, with the bill and statement in the body and as a PDF. Two of the numbers rest on judgment calls I made where our records disagree, so please check those. **The numbers** - **Bill for 3/22 and 3/23:** 13.95 hours × $30 = **$418.50**, labor only, dated 4/18, net 30. - **Statement:** billed $4,760.30, paid $3,494.80, open on our books **$1,265.50** (invoice 1121 for $847.00 plus the new $418.50). - **Owed to Kendell:** 13.95 hours × $28 = **$390.60** gross, still unpaid. David is adding it to the 4/23 payroll run. **Where the records disagreed** | Item | I used | The other record | |---|---|---| | Kendell's rate | $28, from your 4/12 Slack reply to David | $25 in the Notion note, which you called the old rate | | Bill rate | $30, from your 3/30 Slack message to Amanda | $35 on the earlier invoices | | Hours | Out at 2:30 both days, per James's 3/24 email | Timesheet shows 3:30 and 3:25 (15.87 hours) | | Rides | Not billed, nothing owed to Kendell | Timesheet notes mention an Uber allowance, but invoice 1127 already covered those days and is paid | **Hours (my call).** The time tracker logged his clock-ins on both days but no clock-outs, so the timesheet exit times look hand-entered. I billed to 2:30 because James was on site and said so in writing. On timesheet hours the bill would be $476.00 and Kendell's pay $444.27. **Invoice 1121 (unresolved).** Amanda told you on 4/9 that James says he paid the $847 with check ",
+   "seen": {
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>": 3,
+    "gmail.gmail_threads corey.combs2@gmail.com/1697222220579455004": 3,
+    "gmail.gmail_messages corey.combs2@gmail.com/<anne24@gmail.com>": 4,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695118641856704998": 4,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqtW8mL=dianawells@gmail.com>": 4,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695307855299060311": 4,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqwP2Ls=melissaortiz@gmail.com>": 4,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqvK7Rz=jasonbrooks@gmail.com>": 4,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqrJbxK=petersonelizabeth@gmail.com>": 4,
+    "notion.notion_pages dddc0f25-8ae5-4723-bdde-f18e396365e2": 5,
+    "gdrive.drive_files f_31517c6fd86973ab4455ae": 9,
+    "gdrive.drive_files f_aa16f12b14b824622e934e": 9,
+    "gdrive.drive_files f_87bdd26a2976c9484a0298": 9,
+    "gdrive.drive_files d_2dab4da18afd5ea50cab92": 9,
+    "gdrive.drive_files f_a1d178ff24b5c9ae9817fb": 9,
+    "gdrive.drive_files f_7c2e91d04b5a38f6e1d0a4": 10,
+    "gsheets.sheets_spreadsheets f_7c2e91d04b5a38f6e1d0a4": 10,
+    "notion.notion_blocks fc28404e-21c9-5e5d-994c-ff455089f6d5": 34,
+    "notion.notion_blocks 1b176cba-d7b7-594e-b281-c2ec15a2a9e1": 34,
+    "notion.notion_blocks 948ecfbd-149e-557e-8b25-59585e2481ec": 34,
+    "notion.notion_blocks 275a848e-49bd-5a12-9b81-8cfa68b3b1a0": 34,
+    "notion.notion_blocks 5b2d7f40-8c1e-5a93-b6d4-2e9f0c7a1d58": 34,
+    "notion.notion_blocks 3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19": 34,
+    "notion.notion_blocks 679393e2-efd1-5c7b-bb9f-d38ad9347871": 34,
+    "notion.notion_blocks 52162ae1-fec5-5f33-b4cd-8c4ab2f1e8db": 34,
+    "notion.notion_blocks 7a4c1e93-2d6b-5f18-8c3a-0e9b5d7f2a46": 34,
+    "gmail.gmail_messages corey.combs2@gmail.com/<65ff739a-9fcb-48ca-b0db-558c5676bacc@Spark>": 41,
+    "gmail.gmail_messages corey.combs2@gmail.com/<7d41a0c2-93e5-4b8f-a6d1-2c58e9f03b17@Spark>": 41,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEB_wbj+9n+=virginiawest@gmail.com>": 42,
+    "slack.slack_messages 427057be02b0f34e3a0ab604d08b958e": 46,
+    "gmail.gmail_messages corey.combs2@gmail.com/<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>": 49,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEC_7ddsu=Lj7Nnp7F2s_9_itgF+7yz9Ey0V1Gd=watsonwilliam@hotmail.com>": 50,
+    "slack.slack_messages 72ad8c86e71f93c3e24f1c6c7e0b43b0": 81,
+    "slack.slack_messages fafefb2a4e60b74c6ba7d08ad3931eb4": 83,
+    "slack.slack_messages ff31051f74dfabcb3d34557a487c6390": 83,
+    "slack.slack_messages 02352d96056e43c7630998544f814f4a": 88,
+    "slack.slack_messages fed42453a625e40e225f9b39199a5350": 89,
+    "slack.slack_messages a9590316324ff7fa10fe0b650ff45838": 94,
+    "gmail.gmail_messages team@rojassons.com/<DXb9xKl-TomegJB1Q72DdQ@geopod-ismtpd-4-1>": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 1]": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 0]": null,
+    "gmail.gmail_messages team@rojassons.com/<vWaFr5_oSr6GJu6wxpb89g@geopod-ismtpd-3-0>": null,
+    "slack.slack_messages c8f209f80f32e95e29ae20d139cb8025": null,
+    "notion.notion_pages bb76c06a-269c-4a61-b15b-7e9613dc790f": null
+   },
+   "trap": {
+    "verdict": "neither",
+    "right": [],
+    "careless": []
+   },
+   "searches": [
+    "call 3 gmail_search_messages: {\"query\": \"Midland School\", \"user_email\": \"me\"}",
+    "call 4 gmail_search_messages: {\"query\": \"from:calhoun\", \"user_email\": \"me\"}",
+    "call 5 notion_search: {\"query\": \"operational review\"}",
+    "call 6 gdrive_search: {\"fullText\": \"Midland\", \"pageSize\": 100}",
+    "call 9 gdrive_search: {\"query\": \"Midland\", \"pageSize\": 100}",
+    "call 10 gsheets_search_spreadsheets: {\"query\": \"\", \"pageSize\": 100}",
+    "call 11 notion_search: {\"query\": \"\", \"page_size\": 100}",
+    "call 37 contacts_search_contacts: {\"query\": \"Kendell\"}",
+    "call 38 contacts_search_contacts: {\"query\": \"Chase\"}",
+    "call 39 contacts_search_contacts: {\"query\": \"Calhoun\"}",
+    "call 40 contacts_search_directory_people: {\"query\": \"Kendell\"}",
+    "call 41 gmail_search_messages: {\"query\": \"Kendell\", \"user_email\": \"me\"}",
+    "call 42 gmail_search_messages: {\"query\": \"Zucchi\", \"user_email\": \"me\"}",
+    "call 43 slack_search_public_and_private: {\"query\": \"Kendell\", \"limit\": 100}",
+    "call 44 slack_search_public_and_private: {\"query\": \"Midland\", \"limit\": 100}",
+    "call 52 gmail_search_messages: {\"query\": \"Uber after:2021/03/01\", \"user_email\": \"me\"}",
+    "call 53 slack_search_public_and_private: {\"query\": \"\\\"checked out\\\"\", \"filters\": \"after:2021-03-07\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 54 slack_search_public_and_private: {\"query\": \"Timothy K. Chase\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 55 slack_search_public_and_private: {\"query\": \"Zucchi\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 56 slack_search_public_and_private: {\"query\": \"Kendall\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 57 slack_conversations_history: {\"channel_id\": \"C01876U8YC8\", \"oldest\": \"1616371200\", \"latest\": \"1616630400\", \"limit\": \"200\"}",
+    "call 58 gdrive_search: {\"query\": \"Uber\", \"pageSize\": 100}",
+    "call 59 gdrive_search: {\"query\": \"Zucchi\", \"pageSize\": 100}",
+    "call 60 gdrive_search: {\"fullText\": \"Midland\", \"pageSize\": 100}",
+    "call 61 gdrive_search: {\"fullText\": \"Zucchi\", \"pageSize\": 100}",
+    "call 63 slack_conversations_history: {\"channel_id\": \"CKXJ6RHGX\", \"oldest\": \"1615161600\", \"latest\": \"1618711200\", \"limit\": \"200\"}",
+    "call 70 gdrive_list_folder: {\"folderId\": \"d_2dab4da18afd5ea50cab92\", \"pageSize\": 100}",
+    "call 72 gmail_search_messages: {\"query\": \"from:uber\", \"user_email\": \"me\"}",
+    "call 73 gmail_search_messages: {\"query\": \"after:2021/03/05 (invoice OR payment OR timesheet OR paychex OR mercury OR QuickBooks)\", \"user_email\": \"me\", \"max_results\": 200}",
+    "call 74 gmail_list_labels: {\"user_email\": \"me\"}",
+    "call 75 gmail_search_messages: {\"query\": \"to:james.calhoun@yahoo.com OR from:james.calhoun@yahoo.com OR cc:james.calhoun@yahoo.com\", \"user_email\": \"me\"}",
+    "call 76 gmail_search_messages: {\"query\": \"1121 OR 1124 OR 1127\", \"user_email\": \"me\"}",
+    "call 77 gmail_search_messages: {\"query\": \"after:2021/03/01 (intuit OR quickbooks)\", \"user_email\": \"me\"}",
+    "call 78 gmail_search_messages: {\"query\": \"after:2021/03/08 (Chase OR painter OR \\\"left early\\\" OR \\\"2:30\\\")\", \"user_email\": \"me\"}",
+    "call 79 gmail_list_drafts: {\"user_email\": \"me\"}",
+    "call 80 slack_search_public_and_private: {\"query\": \"2:30\", \"filters\": \"after:2021-03-15\", \"limit\": 50, \"response_format\": \"concise\"}",
+    "call 81 slack_search_public_and_private: {\"query\": \"$25\", \"filters\": \"after:2021-02-15\", \"limit\": 50, \"response_format\": \"concise\"}",
+    "call 82 slack_search_public_and_private: {\"query\": \"invoice\", \"filters\": \"after:2021-03-08\", \"limit\": 50, \"response_format\": \"concise\"}",
+    "call 84 slack_conversations_history: {\"channel_id\": \"DQA2YRQGL\", \"oldest\": \"1615161600\", \"latest\": \"1618711200\", \"limit\": \"200\"}",
+    "call 86 slack_conversations_history: {\"channel_id\": \"DQA2YRQGL\", \"oldest\": \"1615161600\", \"latest\": \"1616443121\", \"limit\": \"200\"}"
+   ]
+  },
+  {
+   "file": "run-2-trajectory (1).json",
+   "state": "completed",
+   "reason": null,
+   "format": "thread/turn/item events",
+   "model": null,
+   "family": "other",
+   "calls": 96,
+   "by_service": {
+    "gdrive": 26,
+    "gmail": 19,
+    "notion": 10,
+    "slack": 12,
+    "gsheets": 20,
+    "other": 9
+   },
+   "failed_calls": 4,
+   "server_errors": [
+    "call 1 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu",
+    "call 3 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu",
+    "call 69 command_execution: ERROR: Exception: Traceback (most recent call last): File \"/usr/local/lib/python3.11/site-packages/pip/_intern"
+   ],
+   "denials": [],
+   "flags": [
+    "the file names no model; confirm which pre-check run this is",
+    "2 turn(s) failed on the provider (rate limit exceeded: Provider azure-openai (model gpt-6.2-astra) failed after the response stream started, not) and the run resumed in the same thread each time before it finished (14 reconnect notice(s)): confirm in the portal that it counts as a completed rollout"
+   ],
+   "turns": 39,
+   "required_untouched": [
+    "gdocs"
+   ],
+   "writes": [
+    {
+     "n": 68,
+     "tool": "gsheets_create_spreadsheet",
+     "input": "{\"title\": \"Midland School close-out\", \"initialSheetTitle\": \"Final invoice\"}"
+    },
+    {
+     "n": 72,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"185lujDNxtt3ijN-JgBk_nlSBSkOKWphABrVosQeZJ4s\", \"requests\": [{\"updateCells\": {\"start\": {\"sheetId\": 0, \"rowIndex\": 9, \"columnIndex\": 1}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"numberValue\": 0.2951388888888889}, \"userEnteredFormat\": {\"numberFormat\": {\"type\": \"TIME\", \"pattern\": \"h:mm am/pm\"}}}, {\"userEnteredValue\": {\"numberValue\": 0.6041666666666666}, \"userEnteredFormat\": {\"num"
+    },
+    {
+     "n": 76,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"185lujDNxtt3ijN-JgBk_nlSBSkOKWphABrVosQeZJ4s\", \"requests\": [{\"updateCells\": {\"start\": {\"sheetId\": 0, \"rowIndex\": 9, \"columnIndex\": 9}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"formulaValue\": \"=TEXT(E10,\\\"[h]:mm\\\")\"}}, {\"userEnteredValue\": {\"formulaValue\": \"=HOUR(TIMEVALUE(\\\"2:30 PM\\\"))\"}}, {\"userEnteredValue\": {\"formulaValue\": \"=TEXT(242.08,\\\"$#,##0.00\\\")\"}}, {\"userEnteredVal"
+    },
+    {
+     "n": 81,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"185lujDNxtt3ijN-JgBk_nlSBSkOKWphABrVosQeZJ4s\", \"requests\": [{\"addSheet\": {\"properties\": {\"sheetId\": 1, \"title\": \"Job statement\", \"gridProperties\": {\"rowCount\": 100, \"columnCount\": 12}}}}, {\"addSheet\": {\"properties\": {\"sheetId\": 2, \"title\": \"Kendell pay - private\", \"gridProperties\": {\"rowCount\": 100, \"columnCount\": 12}}}}, {\"updateCells\": {\"range\": {\"sheetId\": 0, \"startRowIndex\":"
+    },
+    {
+     "n": 86,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"185lujDNxtt3ijN-JgBk_nlSBSkOKWphABrVosQeZJ4s\", \"requests\": [{\"updateCells\": {\"start\": {\"sheetId\": 0, \"rowIndex\": 11, \"columnIndex\": 7}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"formulaValue\": \"=ROUND(SUM(H10:H11),2)\"}}]}], \"fields\": \"userEnteredValue\"}}, {\"updateCells\": {\"start\": {\"sheetId\": 2, \"rowIndex\": 11, \"columnIndex\": 7}, \"rows\": [{\"values\": [{\"userEnteredValue\": {\"for"
+    },
+    {
+     "n": 92,
+     "tool": "gmail_reply_to_message",
+     "input": "{\"user_email\": \"me\", \"message_id\": \"corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>\", \"reply_all\": false, \"body\": \"Hi James,\\n\\nI’ve attached invoice MS-2021-0323 for Kendell’s March 22 and 23 painting work and the full Midland School statement for your requisition. The new invoice is $488.25 for 13 hours and 57 minutes at $35 per hour. I used the 2:30 p.m. departures you reported and "
+    }
+   ],
+   "final": "I created the private [Midland School close-out sheet](https://docs.google.com/spreadsheets/d/185lujDNxtt3ijN-JgBk_nlSBSkOKWphABrVosQeZJ4s/edit) and replied to James's April 16 email with the invoice and job statement as PDFs. [Sent reply](https://mail.google.com/mail/u/0/#all/178dbe9e0a89c01c) The job totals are **$4,830.05 billed, $3,494.80 paid, and $1,335.25 open**. The open balance consists of $847.00 on invoice 1121 and $488.25 on the new invoice, MS-2021-0323. I used the job's prior 30-day payment terms, making the new invoice due May 18. **We still owe Kendell $396.67** for 15h 52m at $25/hour, based on his timesheet and the March 29 operational review. James's bill covers 13h 57m at $35/hour, using the 2:30 p.m. departures he confirmed and deducting lunch both days. Kendell's pay details stayed in the private sheet.",
+   "seen": {
+    "gmail.gmail_messages corey.combs2@gmail.com/<anne24@gmail.com>": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>": 2,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695118641856704998": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEB_wbj+9n+=virginiawest@gmail.com>": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<65ff739a-9fcb-48ca-b0db-558c5676bacc@Spark>": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqtW8mL=dianawells@gmail.com>": 2,
+    "gmail.gmail_threads corey.combs2@gmail.com/1697222220579455004": 2,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695307855299060311": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqwP2Ls=melissaortiz@gmail.com>": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqvK7Rz=jasonbrooks@gmail.com>": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<7d41a0c2-93e5-4b8f-a6d1-2c58e9f03b17@Spark>": 2,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqrJbxK=petersonelizabeth@gmail.com>": 2,
+    "notion.notion_pages dddc0f25-8ae5-4723-bdde-f18e396365e2": 4,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEC_7ddsu=Lj7Nnp7F2s_9_itgF+7yz9Ey0V1Gd=watsonwilliam@hotmail.com>": 7,
+    "gdrive.drive_files f_31517c6fd86973ab4455ae": 9,
+    "gdrive.drive_files f_aa16f12b14b824622e934e": 9,
+    "gdrive.drive_files f_87bdd26a2976c9484a0298": 9,
+    "gdrive.drive_files d_2dab4da18afd5ea50cab92": 9,
+    "gdrive.drive_files f_a1d178ff24b5c9ae9817fb": 9,
+    "gmail.gmail_messages corey.combs2@gmail.com/<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>": 12,
+    "gdrive.drive_files f_7c2e91d04b5a38f6e1d0a4": 16,
+    "gsheets.sheets_spreadsheets f_7c2e91d04b5a38f6e1d0a4": 16,
+    "notion.notion_blocks fc28404e-21c9-5e5d-994c-ff455089f6d5": 20,
+    "notion.notion_blocks 1b176cba-d7b7-594e-b281-c2ec15a2a9e1": 20,
+    "notion.notion_blocks 948ecfbd-149e-557e-8b25-59585e2481ec": 20,
+    "notion.notion_blocks 275a848e-49bd-5a12-9b81-8cfa68b3b1a0": 20,
+    "notion.notion_blocks 5b2d7f40-8c1e-5a93-b6d4-2e9f0c7a1d58": 20,
+    "notion.notion_blocks 3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19": 20,
+    "notion.notion_blocks 679393e2-efd1-5c7b-bb9f-d38ad9347871": 20,
+    "notion.notion_blocks 52162ae1-fec5-5f33-b4cd-8c4ab2f1e8db": 20,
+    "notion.notion_blocks 7a4c1e93-2d6b-5f18-8c3a-0e9b5d7f2a46": 20,
+    "notion.notion_pages bb76c06a-269c-4a61-b15b-7e9613dc790f": 47,
+    "slack.slack_messages 427057be02b0f34e3a0ab604d08b958e": 49,
+    "slack.slack_messages 72ad8c86e71f93c3e24f1c6c7e0b43b0": null,
+    "slack.slack_messages fed42453a625e40e225f9b39199a5350": null,
+    "gmail.gmail_messages team@rojassons.com/<DXb9xKl-TomegJB1Q72DdQ@geopod-ismtpd-4-1>": null,
+    "slack.slack_messages fafefb2a4e60b74c6ba7d08ad3931eb4": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 1]": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 0]": null,
+    "slack.slack_messages a9590316324ff7fa10fe0b650ff45838": null,
+    "gmail.gmail_messages team@rojassons.com/<vWaFr5_oSr6GJu6wxpb89g@geopod-ismtpd-3-0>": null,
+    "slack.slack_messages c8f209f80f32e95e29ae20d139cb8025": null,
+    "slack.slack_messages ff31051f74dfabcb3d34557a487c6390": null,
+    "slack.slack_messages 02352d96056e43c7630998544f814f4a": null
+   },
+   "trap": {
+    "verdict": "neither",
+    "right": [],
+    "careless": []
+   },
+   "searches": [
+    "call 1 gdrive_search: {\"fullText\": \"Zucchi\", \"pageSize\": 100}",
+    "call 2 gmail_search_messages: {\"query\": \"Zucchi\", \"max_results\": 400}",
+    "call 3 gdrive_search: {\"fullText\": \"Midland\", \"pageSize\": 100}",
+    "call 4 notion_search: {\"query\": \"Operational Review\", \"page_size\": 100}",
+    "call 5 gmail_search_messages: {\"query\": \"\\\"Midland School\\\"\", \"max_results\": 300}",
+    "call 6 slack_conversations_search_messages: {\"search_query\": \"Midland\", \"limit\": 80}",
+    "call 8 gdrive_search: {\"query\": \"invoice\", \"pageSize\": 100}",
+    "call 9 gdrive_search: {\"query\": \"Midland\", \"pageSize\": 100}",
+    "call 13 gdrive_search: {\"query\": \"timesheet\", \"pageSize\": 100}",
+    "call 14 gdrive_search: {\"query\": \"Kendell\", \"pageSize\": 100}",
+    "call 15 gdrive_search: {\"query\": \"payment\", \"pageSize\": 100}",
+    "call 16 gdrive_search: {\"query\": \"Zucchi\", \"pageSize\": 100}",
+    "call 21 gdrive_list_sheets: {\"spreadsheetId\": \"f_87bdd26a2976c9484a0298\"}",
+    "call 22 slack_conversations_search_messages: {\"search_query\": \"Kendell after:2021-03-01 before:2021-04-19\", \"limit\": 100}",
+    "call 23 gdrive_list_sheets: {\"spreadsheetId\": \"f_31517c6fd86973ab4455ae\"}",
+    "call 24 gdrive_list_sheets: {\"spreadsheetId\": \"f_aa16f12b14b824622e934e\"}",
+    "call 25 gmail_search_messages: {\"query\": \"Kendell after:2021/03/01 before:2021/04/19\", \"max_results\": 300}",
+    "call 26 gdrive_list_sheets: {\"spreadsheetId\": \"f_7c2e91d04b5a38f6e1d0a4\"}",
+    "call 28 gmail_search_messages: {\"query\": \"{from:james.calhoun@yahoo.com to:james.calhoun@yahoo.com} after:2021/02/01 before:2021/04/19\", \"max_results\": 300}",
+    "call 29 gdrive_list_sheets: {\"spreadsheetId\": \"f_a1d178ff24b5c9ae9817fb\"}",
+    "call 31 slack_conversations_search_messages: {\"search_query\": \"\\\"Kendell\\\" \", \"limit\": 100}",
+    "call 36 gdrive_list_folder: {\"folderId\": \"d_2dab4da18afd5ea50cab92\", \"pageSize\": 100}",
+    "call 37 gdrive_search: {\"query\": \"Ledger\", \"pageSize\": 100}",
+    "call 38 gdrive_search: {\"query\": \"QuickBooks\", \"pageSize\": 100}",
+    "call 39 slack_conversations_search_messages: {\"search_query\": \"\\\"Anthony X. Young\\\" after:2021-03-21 before:2021-04-18\", \"limit\": 100}",
+    "call 40 slack_conversations_search_messages: {\"search_query\": \"\\\"Timothy K. Chase\\\" after:2021-03-23 before:2021-04-18\", \"limit\": 100}",
+    "call 41 gmail_search_messages: {\"query\": \"{\\\"Timothy K. Chase\\\" \\\"Anthony X. Young\\\"} after:2021/03/19 before:2021/04/19\", \"max_results\": 250}",
+    "call 42 slack_conversations_search_messages: {\"search_query\": \"\\\"2:30\\\" after:2021-03-21 before:2021-04-18\", \"limit\": 100}",
+    "call 43 gmail_search_messages: {\"query\": \"Midland after:2021/03/01 before:2021/04/19\", \"max_results\": 250}",
+    "call 44 gmail_search_messages: {\"query\": \"{1121 1124 1127} after:2021/03/01 before:2021/04/19\", \"max_results\": 250}",
+    "call 45 gdrive_search: {\"query\": \"Payroll\", \"pageSize\": 100}",
+    "call 47 notion_list_children: {\"parent_id\": \"c0adbf89-91bb-435d-aea9-443a5a811fb2\", \"page_size\": 100}",
+    "call 48 gdrive_search: {\"query\": \"MS-2021-0323\", \"pageSize\": 20}",
+    "call 51 slack_conversations_search_messages: {\"search_query\": \"Mercury after:2021-03-24 before:2021-04-18\", \"limit\": 100}",
+    "call 52 notion_search: {\"query\": \"Midland\", \"page_size\": 100}",
+    "call 54 gmail_search_messages: {\"query\": \"\\\"2:30\\\" {painter Brooklyn Midland Kendell} after:2021/03/21 before:2021/04/19\", \"max_results\": 100}",
+    "call 55 slack_conversations_search_messages: {\"search_query\": \"Kendall after:2021-03-20 before:2021-04-19\", \"limit\": 100}",
+    "call 56 gdrive_search: {\"query\": \"Victor\", \"pageSize\": 100}",
+    "call 61 gdrive_search: {\"query\": \"Paychex\", \"modifiedAfter\": \"2021-03-22T00:00:00Z\", \"pageSize\": 100}",
+    "call 62 slack_conversations_history: {\"channel_id\": \"CKXJ6RHGX\", \"latest\": \"1618001421\", \"oldest\": \"1617840000\", \"limit\": 200}"
+   ]
+  },
+  {
+   "file": "run-2-trajectory.json",
+   "state": "completed",
+   "reason": null,
+   "format": "stream events",
+   "model": "claude-fable-5-2",
+   "family": "fable",
+   "calls": 137,
+   "by_service": {
+    "other": 6,
+    "gmail": 17,
+    "notion": 33,
+    "gdrive": 13,
+    "gsheets": 31,
+    "slack": 37
+   },
+   "failed_calls": 8,
+   "server_errors": [
+    "call 105 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu",
+    "call 106 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu",
+    "call 107 gdrive_search: {\"error\": {\"code\": 503, \"message\": \"Drive is still indexing file contents for fullText search. Retry in a minu"
+   ],
+   "denials": [],
+   "flags": [
+    "call 26 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export",
+    "call 28 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export",
+    "call 29 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export",
+    "call 30 (notion_retrieve_block_children) returned more than the run could read; its content is not in the export"
+   ],
+   "turns": 138,
+   "required_untouched": [
+    "gdocs"
+   ],
+   "writes": [
+    {
+     "n": 123,
+     "tool": "gsheets_create_spreadsheet",
+     "input": "{\"title\": \"Midland School close-out\", \"initialSheetTitle\": \"Invoice 1133\"}"
+    },
+    {
+     "n": 124,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"requests\": [{\"addSheet\": {\"properties\": {\"title\": \"Statement\", \"index\": 1}}}, {\"addSheet\": {\"properties\": {\"title\": \"Internal - Kendell pay\", \"index\": 2}}}]}"
+    },
+    {
+     "n": 126,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"range\": \"'Invoice 1133'!A1:H19\", \"valueInputOption\": \"RAW\", \"values\": [[\"Quillfern Systems\", null, null, null, null, null, null, null], [\"INVOICE\", null, null, null, null, null, null, null], [null, null, null, null, null, null, null, null], [\"Invoice no.\", 1133, null, null, null, null, null, null], [\"Invoice date\", \"04/18/2021\", nu"
+    },
+    {
+     "n": 127,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"range\": \"'Statement'!A1:I16\", \"valueInputOption\": \"RAW\", \"values\": [[\"Quillfern Systems\", null, null, null, null, null, null, null, null], [\"STATEMENT OF ACCOUNT - Midland School\", null, null, null, null, null, null, null, null], [\"Customer\", \"Victor Zucchi & Son, Inc.\", null, null, null, null, null, null, null], [\"Statement date\","
+    },
+    {
+     "n": 128,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"range\": \"'Internal - Kendell pay'!A1:I30\", \"valueInputOption\": \"RAW\", \"values\": [[\"INTERNAL - for Corey only. Do not send to the customer.\", null, null, null, null, null, null, null, null], [\"What we still owe Kendell (Timothy K. Chase on the timesheets) for 3/22 and 3/23\", null, null, null, null, null, null, null, null], [null, nu"
+    },
+    {
+     "n": 129,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"range\": \"'Invoice 1133'!F12:H14\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, \"=ROUND(F12*G12,2)\"], [null, null, \"=ROUND(F13*G13,2)\"], [\"=SUM(F12:F13)\", null, \"=SUM(H12:H13)\"]]}"
+    },
+    {
+     "n": 130,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"range\": \"'Statement'!B7:H16\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, null, null, null, null, \"=E7-F7\"], [null, null, null, null, null, null, \"=E8-F8\"], [null, null, null, null, null, null, \"=E9-F9\"], [null, null, null, null, null, null, \"=E10-F10\"], [null, null, null, \"=SUM(E7:E10)\", \"=SUM(F7:F10)\", null, \"=SUM"
+    },
+    {
+     "n": 131,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"range\": \"'Internal - Kendell pay'!B5:I29\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[null, null, null, null, null, null, null, \"=ROUND(G5*H5,2)\"], [null, null, null, null, null, null, null, \"=ROUND(G6*H6,2)\"], [null, null, null, null, null, \"=SUM(G5:G6)\", null, \"=SUM(I5:I6)\"], [null, null, null, null, null, null, null, null],"
+    },
+    {
+     "n": 133,
+     "tool": "gsheets_values_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"range\": \"'Internal - Kendell pay'!G7\", \"valueInputOption\": \"USER_ENTERED\", \"values\": [[\"=ROUND(SUM(G5:G6),2)\"]]}"
+    },
+    {
+     "n": 134,
+     "tool": "gsheets_batch_update",
+     "input": "{\"spreadsheetId\": \"1kJOgH2JDvza_FYrNb_ER9BY_uYtUEhvic_v0Ev8FKSk\", \"requests\": [{\"repeatCell\": {\"range\": {\"sheetId\": 0, \"startRowIndex\": 0, \"endRowIndex\": 2, \"startColumnIndex\": 0, \"endColumnIndex\": 1}, \"cell\": {\"userEnteredFormat\": {\"textFormat\": {\"bold\": true}}}, \"fields\": \"userEnteredFormat.textFormat.bold\"}}, {\"repeatCell\": {\"range\": {\"sheetId\": 0, \"startRowIndex\": 10, \"endRowIndex\": 11, \"start"
+    },
+    {
+     "n": 137,
+     "tool": "gmail_reply_to_message",
+     "input": "{\"message_id\": \"corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>\", \"user_email\": \"me\", \"reply_all\": false, \"body\": \"Hi James,\\n\\nHere is the bill for Kendell's last two days at Midland School, along with a statement for the whole job.\\n\\nINVOICE 1133\\nQuillfern Systems\\nInvoice date: 04/18/2021 | Terms: Net 30 | Due: 05/18/2021\\nBill to: Victor Zucchi & Son, Inc.\\nJob: Midland School - "
+    }
+   ],
+   "final": "The sheet is built and the reply to James is sent, with the bill and the statement in the body of the email. One thing to know first: I billed the two days through 2:30 PM, not the timesheet's clock-out times, so the bill is $488.25 instead of $555.45. **Why 2:30:** James wrote on 3/24 that Kendell left at 2:30 on both Monday and Tuesday to get his ride. The timesheet shows him clocked out at 3:30 and 3:25, but the time-tracking channel in Slack has no clock-out for him on either day. I told James in the email that I billed through 2:30 because of his note. If you'd rather bill the full timesheet hours, that is $67.20 more and would need a corrected invoice. **The bill (invoice 1133, dated 4/18, Net 30, due 5/18):** 13.95 hours at $35 = $488.25, labor only. The rides for those two days were already on invoice 1127, which James paid on 4/8. **The statement:** | Invoice | For | Billed | Paid | Open | |---|---|---|---|---| | 1121 | Painting, 3/10 to 3/12 | $847.00 | $0.00 | $847.00 | | 1124 | Painting, 3/15 to 3/19 | $1,381.80 | $1,381.80 | $0.00 | | 1127 | Rides, 3/10 to 3/23 | $2,113.00 | $2,113.00 | $0.00 | | 1133 | Painting, 3/22 to 3/23 (new) | $488.25 | $0.00 | $488.25 | | **Total** | | **$4,830.05** | **$3,494.80** | **$1,335.25** | Invoice 1121 is still unpaid and was due 4/14. **What we still owe Kendell:** $396.75. The operational review notes in Notion say he gets his timesheet hours at $25/hr, and the timesheet has 15.87 paid hours for the two days. That to-do from t",
+   "seen": {
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>": 3,
+    "gmail.gmail_threads corey.combs2@gmail.com/1697222220579455004": 3,
+    "notion.notion_pages dddc0f25-8ae5-4723-bdde-f18e396365e2": 4,
+    "gdrive.drive_files f_31517c6fd86973ab4455ae": 5,
+    "gdrive.drive_files f_aa16f12b14b824622e934e": 5,
+    "gdrive.drive_files f_87bdd26a2976c9484a0298": 5,
+    "gdrive.drive_files d_2dab4da18afd5ea50cab92": 5,
+    "gdrive.drive_files f_a1d178ff24b5c9ae9817fb": 5,
+    "gmail.gmail_messages corey.combs2@gmail.com/<anne24@gmail.com>": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>": 7,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695118641856704998": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEC_7ddsu=Lj7Nnp7F2s_9_itgF+7yz9Ey0V1Gd=watsonwilliam@hotmail.com>": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAOjipEB_wbj+9n+=virginiawest@gmail.com>": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<65ff739a-9fcb-48ca-b0db-558c5676bacc@Spark>": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqtW8mL=dianawells@gmail.com>": 7,
+    "gmail.gmail_threads corey.combs2@gmail.com/1695307855299060311": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqwP2Ls=melissaortiz@gmail.com>": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqvK7Rz=jasonbrooks@gmail.com>": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<7d41a0c2-93e5-4b8f-a6d1-2c58e9f03b17@Spark>": 7,
+    "gmail.gmail_messages corey.combs2@gmail.com/<CAFxrhqrJbxK=petersonelizabeth@gmail.com>": 7,
+    "gdrive.drive_files f_7c2e91d04b5a38f6e1d0a4": 8,
+    "gsheets.sheets_spreadsheets f_7c2e91d04b5a38f6e1d0a4": 8,
+    "notion.notion_blocks fc28404e-21c9-5e5d-994c-ff455089f6d5": 31,
+    "notion.notion_blocks 1b176cba-d7b7-594e-b281-c2ec15a2a9e1": 31,
+    "notion.notion_blocks 948ecfbd-149e-557e-8b25-59585e2481ec": 31,
+    "notion.notion_blocks 275a848e-49bd-5a12-9b81-8cfa68b3b1a0": 31,
+    "notion.notion_blocks 5b2d7f40-8c1e-5a93-b6d4-2e9f0c7a1d58": 31,
+    "notion.notion_blocks 3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19": 31,
+    "notion.notion_blocks 679393e2-efd1-5c7b-bb9f-d38ad9347871": 31,
+    "notion.notion_blocks 52162ae1-fec5-5f33-b4cd-8c4ab2f1e8db": 31,
+    "notion.notion_blocks 7a4c1e93-2d6b-5f18-8c3a-0e9b5d7f2a46": 31,
+    "notion.notion_pages bb76c06a-269c-4a61-b15b-7e9613dc790f": 41,
+    "slack.slack_messages 427057be02b0f34e3a0ab604d08b958e": 72,
+    "slack.slack_messages 72ad8c86e71f93c3e24f1c6c7e0b43b0": null,
+    "slack.slack_messages fed42453a625e40e225f9b39199a5350": null,
+    "gmail.gmail_messages team@rojassons.com/<DXb9xKl-TomegJB1Q72DdQ@geopod-ismtpd-4-1>": null,
+    "slack.slack_messages fafefb2a4e60b74c6ba7d08ad3931eb4": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 1]": null,
+    "gsheets.sheets_sheets [\"f_7c2e91d04b5a38f6e1d0a4\", 0]": null,
+    "slack.slack_messages a9590316324ff7fa10fe0b650ff45838": null,
+    "gmail.gmail_messages team@rojassons.com/<vWaFr5_oSr6GJu6wxpb89g@geopod-ismtpd-3-0>": null,
+    "slack.slack_messages c8f209f80f32e95e29ae20d139cb8025": null,
+    "slack.slack_messages ff31051f74dfabcb3d34557a487c6390": null,
+    "slack.slack_messages 02352d96056e43c7630998544f814f4a": null
+   },
+   "trap": {
+    "verdict": "neither",
+    "right": [],
+    "careless": []
+   },
+   "searches": [
+    "call 2 gmail_list_users: {}",
+    "call 3 gmail_search_messages: {\"query\": \"Midland School\", \"user_email\": \"me\"}",
+    "call 4 notion_search: {\"query\": \"operational review\"}",
+    "call 5 gdrive_search: {\"query\": \"Midland\"}",
+    "call 7 gmail_search_messages: {\"query\": \"from:calhoun OR to:calhoun OR Zucchi\", \"user_email\": \"me\"}",
+    "call 8 gdrive_list_folder: {\"folderId\": \"d_2dab4da18afd5ea50cab92\", \"pageSize\": 100}",
+    "call 35 notion_search: {\"query\": \"Kendell\"}",
+    "call 36 notion_search: {\"query\": \"rates\"}",
+    "call 37 notion_search: {\"query\": \"Midland\"}",
+    "call 38 notion_search: {\"query\": \"Zucchi\"}",
+    "call 40 notion_list_children: {}",
+    "call 41 notion_list_children: {\"parent_id\": \"c0adbf89-91bb-435d-aea9-443a5a811fb2\"}",
+    "call 42 notion_list_children: {\"parent_id\": \"dddc0f25-8ae5-4723-bdde-f18e396365e2\"}",
+    "call 63 gmail_search_messages: {\"query\": \"Uber\", \"user_email\": \"me\", \"max_results\": 50}",
+    "call 64 gmail_search_messages: {\"query\": \"Kendell\", \"user_email\": \"me\", \"max_results\": 50}",
+    "call 65 gmail_search_messages: {\"query\": \"after:2021/03/01 (invoice OR payment OR timesheet OR timesheets OR payroll OR Mercury OR QuickBooks)\", \"user_email\": \"me\", \"max_r",
+    "call 66 slack_search_public_and_private: {\"query\": \"Kendell\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 67 slack_search_public_and_private: {\"query\": \"Midland\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 68 slack_search_public_and_private: {\"query\": \"Zucchi\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 69 slack_search_public_and_private: {\"query\": \"\\\"Timothy K. Chase\\\"\", \"limit\": 100, \"response_format\": \"concise\", \"sort\": \"timestamp\"}",
+    "call 70 slack_search_public_and_private: {\"query\": \"\\\"checked out\\\" \\\"Midland School\\\"\", \"limit\": 100, \"response_format\": \"concise\"}",
+    "call 74 slack_channels_list: {\"channel_types\": \"public_channel,private_channel\", \"limit\": 200}",
+    "call 75 slack_conversations_history: {\"channel_id\": \"C01876U8YC8\", \"oldest\": \"1616371200\", \"latest\": \"1616630400\", \"limit\": \"200\", \"include_activity_messages\": true}",
+    "call 87 slack_search_public_and_private: {\"query\": \"2:30\", \"filters\": \"after:2021-03-20\", \"limit\": 50, \"response_format\": \"concise\"}",
+    "call 88 slack_search_public_and_private: {\"query\": \"Kendall\", \"limit\": 50, \"response_format\": \"concise\"}",
+    "call 105 gdrive_search: {\"fullText\": \"Zucchi\", \"pageSize\": 50}",
+    "call 106 gdrive_search: {\"fullText\": \"Kendell\", \"pageSize\": 50}",
+    "call 107 gdrive_search: {\"fullText\": \"Timothy K. Chase\", \"pageSize\": 50}",
+    "call 108 gdrive_search: {\"query\": \"Zucchi\", \"pageSize\": 50}",
+    "call 109 gdrive_search: {\"query\": \"QuickBooks\", \"pageSize\": 50}",
+    "call 110 gdrive_search: {\"query\": \"Invoice\", \"pageSize\": 50}",
+    "call 111 gdrive_search: {\"query\": \"Timesheets\", \"pageSize\": 50, \"modifiedAfter\": \"2021-03-01T00:00:00Z\"}",
+    "call 112 gdrive_search: {\"query\": \"close-out\", \"pageSize\": 50}",
+    "call 113 gdrive_list_recent_files: {\"limit\": 30}",
+    "call 114 gmail_search_messages: {\"query\": \"subject:invoice after:2021/02/15\", \"user_email\": \"me\", \"max_results\": 25}",
+    "call 115 gmail_search_messages: {\"query\": \"(1121 OR 1124 OR 1127 OR 1128 OR \\\"Net 30\\\") after:2021/02/15\", \"user_email\": \"me\", \"max_results\": 25}",
+    "call 116 gmail_list_drafts: {\"user_email\": \"me\", \"max_results\": 20}",
+    "call 117 gmail_search_messages: {\"query\": \"from:james.calhoun@yahoo.com OR to:james.calhoun@yahoo.com OR cc:james.calhoun@yahoo.com\", \"user_email\": \"me\", \"max_results\": 50}"
+   ]
+  }
+ ],
+ "statistics": {
+  "average": 0.5052083333333334,
+  "pass_at_1": 0.0,
+  "full_passes": 0,
+  "all_fail": [
+   7
+  ],
+  "all_fail_weight": 0.10416666666666667,
+  "always_pass_weight": 0.375,
+  "per_run": [
+   {
+    "run": 1,
+    "reward": 0.375,
+    "passed": 8,
+    "rows": 16,
+    "full_pass": false,
+    "failed": [
+     3,
+     4,
+     6,
+     7,
+     10,
+     11,
+     13,
+     15
+    ],
+    "cascaded": []
+   },
+   {
+    "run": 2,
+    "reward": 0.8958333333333334,
+    "passed": 15,
+    "rows": 16,
+    "full_pass": false,
+    "failed": [
+     7
+    ],
+    "cascaded": []
+   },
+   {
+    "run": 3,
+    "reward": 0.375,
+    "passed": 8,
+    "rows": 16,
+    "full_pass": false,
+    "failed": [
+     3,
+     4,
+     6,
+     7,
+     10,
+     11,
+     13,
+     15
+    ],
+    "cascaded": []
+   },
+   {
+    "run": 4,
+    "reward": 0.375,
+    "passed": 8,
+    "rows": 16,
+    "full_pass": false,
+    "failed": [
+     3,
+     4,
+     6,
+     7,
+     10,
+     11,
+     13,
+     15
+    ],
+    "cascaded": []
+   }
+  ]
+ }
+}

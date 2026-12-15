@@ -1,0 +1,174 @@
+{
+ "schema": 1,
+ "stage": "inject",
+ "at": "2026-12-14T13:42:35Z",
+ "files": {
+  "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+  "01_Changelog.md": "9657194e17f3da0da5af70ab4b1825e0ef16814c4561518bb141d7bbd93ec941"
+ },
+ "verdict": "PASS",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "inject.notion_time",
+   "rule": "universe.notion_flat_timestamps",
+   "level": "info",
+   "message": "notion.notion_blocks '3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19' is a seeded Notion row: its created and edited stamps prove no order to the agent, so the task's timeline has to be anchored in Gmail, Slack, Linear or GitHub (also line 419, line 435, line 451)",
+   "where": "line 403"
+  },
+  {
+   "check": "inject.merged_slack",
+   "rule": null,
+   "level": "info",
+   "message": "3 seeded Slack message(s) post under the CEO's Slack user id (SQL line 453, 531, 583), which in S1 to S4 also carries the CTO's and engineers' messages: let each text show who is writing (who signs, who is addressed)",
+   "where": "line 453"
+  }
+ ],
+ "statements": 33,
+ "rows": [
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1695118641856704998",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1697222220579455004",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<e3b9c1d4-5f7a-4c2e-9b18-6a0d2f4e8c31@Spark>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<CAFxrhqtW8mL=dianawells@gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<CAFxrhquB2Pn=carlosmeyer@gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_threads",
+   "id": "corey.combs2@gmail.com/1695307855299060311",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<7d41a0c2-93e5-4b8f-a6d1-2c58e9f03b17@Spark>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<CAFxrhqvK7Rz=jasonbrooks@gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gmail.gmail_messages",
+   "id": "corey.combs2@gmail.com/<CAFxrhqwP2Ls=melissaortiz@gmail.com>",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gdrive.drive_files",
+   "id": "f_7c2e91d04b5a38f6e1d0a4",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_spreadsheets",
+   "id": "f_7c2e91d04b5a38f6e1d0a4",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_sheets",
+   "id": "[\"f_7c2e91d04b5a38f6e1d0a4\", 0]",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "gsheets.sheets_sheets",
+   "id": "[\"f_7c2e91d04b5a38f6e1d0a4\", 1]",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "3e8f2a61-5b7d-5c04-9a1e-6d2f0b7c4e19",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "5b2d7f40-8c1e-5a93-b6d4-2e9f0c7a1d58",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "notion.notion_blocks",
+   "id": "7a4c1e93-2d6b-5f18-8c3a-0e9b5d7f2a46",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "notion.notion_pages",
+   "id": "dddc0f25-8ae5-4723-bdde-f18e396365e2",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "02352d96056e43c7630998544f814f4a",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "a9590316324ff7fa10fe0b650ff45838",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "fed42453a625e40e225f9b39199a5350",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "c8f209f80f32e95e29ae20d139cb8025",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "72ad8c86e71f93c3e24f1c6c7e0b43b0",
+   "visible": "yes"
+  },
+  {
+   "op": "INSERT",
+   "table": "slack.slack_messages",
+   "id": "ff31051f74dfabcb3d34557a487c6390",
+   "visible": "yes"
+  },
+  {
+   "op": "UPDATE",
+   "table": "slack.slack_messages",
+   "id": "fafefb2a4e60b74c6ba7d08ad3931eb4",
+   "visible": "yes"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+Error Injection / Async Wait configuration, exactly as set in the task builder.
+Leave this line only if the task has neither characteristic.

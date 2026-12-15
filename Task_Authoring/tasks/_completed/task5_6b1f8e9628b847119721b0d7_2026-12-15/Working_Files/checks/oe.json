@@ -1,0 +1,41 @@
+{
+ "schema": 1,
+ "stage": "oe",
+ "at": "2026-12-14T20:43:24Z",
+ "files": {
+  "08_Oracle_Events.md": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731",
+  "05_Human_Time.md": "f8183be89a5cdd4a15c413c471f6529265fb3295761bf701a1917a0156aacb02"
+ },
+ "verdict": "PASS",
+ "predicts": "PASS",
+ "findings": [
+  {
+   "check": "oe.date_after_clock",
+   "rule": "oe.values_verified",
+   "level": "info",
+   "message": "cites 2021-04-21, after the slice clock 2021-04-18 01:55 UTC; expected values lie on or before it (a deadline may be later)",
+   "where": "OE 1, line 1"
+  }
+ ],
+ "summary": {
+  "events": 11,
+  "writes": 2,
+  "work_blocks": 6,
+  "low": 2.25,
+  "high": 4.5,
+  "midpoint": 3.375,
+  "guideline_06_low": 2.25,
+  "guideline_06_high": 4.5,
+  "stated": [
+   2.25,
+   4.5
+  ],
+  "stated_low": 2.25,
+  "stated_high": 4.5,
+  "horizon": "normal",
+  "band": [
+   2,
+   4
+  ]
+ }
+}

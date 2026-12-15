@@ -1,0 +1,107 @@
+{
+ "schema": 1,
+ "stage": "design",
+ "at": "2026-12-14T13:35:12Z",
+ "files": {
+  "Working_Files/01_Decision_Map.md": "0b8bc6824f396c0a72f9ed0835e0b5e2cb3b7f8b19bf386251c61a7d16b7e55a"
+ },
+ "verdict": "PASS",
+ "predicts": null,
+ "findings": [
+  {
+   "check": "design.trap_stack",
+   "rule": "design.trap_from_playbook",
+   "level": "info",
+   "message": "this stack is not one of the ten section 2b suggests (they are not exhaustive); check it still reads as one natural ask",
+   "where": "Working_Files/01_Decision_Map.md line 205"
+  },
+  {
+   "check": "design.notion_time",
+   "rule": "universe.notion_flat_timestamps",
+   "level": "info",
+   "message": "leans on a Notion record's time or order ('created on'); Notion created and edited stamps are flat and prove no order. Anchor the timeline in Gmail, Slack, Linear or GitHub (also Working_Files/01_Decision_Map.md line 344, notion.notion_pages bb76c06a-269c-4a61-b15b-7e9613dc790f, Working_Files/01_Decision_Map.md line 345, notion.notion_pages dddc0f25-8ae5-4723-bdde-f18e396365e2, Working_Files/01_Decision_Map.md line 346, notion.notion_blocks 52162ae1-fec5-5f33-b4cd-8c4ab2f1e8db, Working_Files/01_Decision_Map.md line 347, notion.notion_blocks 1b176cba-d7b7-594e-b281-c2ec15a2a9e1, Working_Files/01_Decision_Map.md line 348, notion.notion_blocks 679393e2-efd1-5c7b-bb9f-d38ad9347871…). The decision map disposes of Q1: 'the Notion records are used for their content only: the procedure page (unpaid lunch, Verify Hours, Mercury payroll), the ops page's Midland agenda items, and t'",
+   "where": "decision-map lines 1 to 5"
+  },
+  {
+   "check": "design.merged_slack",
+   "rule": "universe.merged_slack_authorship",
+   "level": "info",
+   "message": "is posted under the CEO's Slack user id (UMQQFP6BKKN), which in S1 to S4 also carries messages the CTO and the engineers wrote. Say who wrote this one and what in its context shows it. The decision map disposes of Q6: '427057be02b0f34e3a0ab604d08b958e is Corey's: in #member-experience-and-success on 2021-03-09, Amanda N. Frazier (ULGEZCP2MBQ) proposes dropping the gig and Davi'",
+   "where": "Working_Files/01_Decision_Map.md line 351, slack.slack_messages 427057be02b0f34e3a0ab604d08b958e"
+  }
+ ],
+ "blocks": 6,
+ "low": 2.25,
+ "high": 4.5,
+ "midpoint": 3.375,
+ "guideline_06_low": 2.25,
+ "guideline_06_high": 4.5,
+ "horizon": "normal",
+ "band": [
+  2,
+  4
+ ],
+ "buckets": "BCCBBC",
+ "window_sweep": 12,
+ "precheck": {
+  "shallow path": [
+   "chat_r5_design_precheck.md"
+  ],
+  "single record": [
+   "chat_r5_design_precheck.md"
+  ],
+  "decision flip": [
+   "chat_r5_design_precheck.md"
+  ],
+  "fork check": [
+   "chat_r5_design_precheck.md"
+  ],
+  "horizon": [
+   "chat_r5_design_precheck.md"
+  ]
+ },
+ "trap": {
+  "assigned": [
+   "Fails to list contradiction"
+  ],
+  "plan": true,
+  "planted": [
+   "Fails to list contradiction",
+   "Trusts wrong record"
+  ],
+  "patterns": {
+   "Fails to list contradiction": [
+    "Unsettled multi-source disagreement"
+   ]
+  },
+  "cascade": [
+   "the 3/22 and 3/23 bill lines and the bill total in the sheet",
+   "the statement's billed total and open balance",
+   "the 1121 line and its note",
+   "Kendell's pay line",
+   "the email to James (its bill lines, its total, the amount it asks for, and what it says about 1121)"
+  ],
+  "apps": [
+   "Gmail",
+   "Drive/Docs/Sheets",
+   "Notion"
+  ],
+  "required_apps": [
+   "Gmail",
+   "Drive/Docs/Sheets",
+   "Notion"
+  ]
+ },
+ "known_issues": {
+  "on_record": 3,
+  "touched": [
+   "Q1",
+   "Q6"
+  ],
+  "lines": [
+   "Q1",
+   "Q6"
+  ],
+  "base_records_read": 22
+ }
+}

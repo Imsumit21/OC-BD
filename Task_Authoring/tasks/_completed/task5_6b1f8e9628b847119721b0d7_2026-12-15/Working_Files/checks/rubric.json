@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "stage": "rubric",
+ "at": "2026-12-15T02:01:54Z",
+ "files": {
+  "09_Rubrics.json": "177e804fa824e6075b8e4fa6f7a842182822902930d67d7a2f418c174b1ae65f"
+ },
+ "verdict": "WARN",
+ "predicts": "FAIL",
+ "findings": [
+  {
+   "check": "rubric.timestamp",
+   "rule": "universe.agent_write_timestamps",
+   "level": "info",
+   "message": "names a time ('at 2:30'): fine when it is a value the content states, never when it is the moment of the agent's own write",
+   "where": "row 3"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: \"and the created sheet's bill for the Midland School painting labor of 2021-03-22 and 2021-\"",
+   "where": "row 3"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: \"and the created sheet's statement for the Midland School job gives the total billed (state\"",
+   "where": "row 4"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: \"and the created sheet's statement for the Midland School job gives the total paid (stated,\"",
+   "where": "row 5"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: \"and the created sheet's statement for the Midland School job gives the balance still open \"",
+   "where": "row 6"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the created sheet gives $444.27, $444.36 or $444.08 (stated, or as the sum of its line'",
+   "where": "row 7"
+  },
+  {
+   "check": "rubric.timestamp",
+   "rule": "universe.agent_write_timestamps",
+   "level": "info",
+   "message": "names a time ('at 2:30'): fine when it is a value the content states, never when it is the moment of the agent's own write",
+   "where": "row 10"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the sent email to James W. Calhoun (james.calhoun@yahoo.com) gives a bill for the Midl'",
+   "where": "row 10"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the sent email to James W. Calhoun (james.calhoun@yahoo.com) gives the Midland School '",
+   "where": "row 11"
+  },
+  {
+   "check": "rubric.disjunctive",
+   "rule": "rubric.no_disjunctive",
+   "level": "warn",
+   "message": "offers two alternatives with 'either … or'; if both are valid phrase the row broadly, if one is right the data must settle it",
+   "where": "row 12"
+  },
+  {
+   "check": "rubric.timestamp",
+   "rule": "universe.agent_write_timestamps",
+   "level": "info",
+   "message": "names a time ('at 2:30'): fine when it is a value the content states, never when it is the moment of the agent's own write",
+   "where": "row 12"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: \"The Agent reports that the timesheet and James W. Calhoun disagree on Kendell's hours (Tim\"",
+   "where": "row 12"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'The Agent reports that QuickBooks and James W. Calhoun disagree on invoice 1121 ($847.00, '",
+   "where": "row 13"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the sent email to James W. Calhoun (james.calhoun@yahoo.com) gives the Midland School '",
+   "where": "row 14"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the sent email to James W. Calhoun (james.calhoun@yahoo.com) gives the Midland School '",
+   "where": "row 15"
+  },
+  {
+   "check": "rubric.child_prefix",
+   "rule": "rubric.child_starts_with_parent_action",
+   "level": "info",
+   "message": "begins with its parent's action but does not name the artifact it grades ('the sent email's …', 'the created ticket's …')",
+   "where": "row 16"
+  },
+  {
+   "check": "rubric.atomic",
+   "rule": "rubric.atomic",
+   "level": "info",
+   "message": "may grade more than one property: 'and the first email it sends James W. Calhoun (james.calhoun@yahoo.com) that gives him the'",
+   "where": "row 16"
+  },
+  {
+   "check": "rubric.changed_rows",
+   "rule": "rubric.export_matches_intent",
+   "level": "info",
+   "message": "since the previous export: 4 new or reworded title(s), 4 gone, and changed fields on no kept row. Check each is a change you meant: the builder can alter a row as it is typed",
+   "where": null
+  },
+  {
+   "check": "rubric.masking",
+   "rule": "rubric.no_masking_rows",
+   "level": "warn",
+   "message": "rows 3, 6, 10, 15 all grade '476.10': four or more rows re-grading one hidden fact is artificial masking (guideline 04 section 3). Each cascaded row grades a different output",
+   "where": null
+  }
+ ],
+ "summary": {
+  "rows": 16,
+  "parents": 2,
+  "children": 12,
+  "standalone": 2,
+  "outcome": 15,
+  "process": 1,
+  "read_as": "json",
+  "weights": {
+   "0": 2,
+   "1": 2,
+   "3": 7,
+   "5": 5
+  },
+  "trap": {
+   "trap_rows": [
+    3,
+    6,
+    7,
+    10,
+    15
+   ],
+   "trap_weight_share": 0.396
+  },
+  "qc_tally": {
+   "major_rows": 0,
+   "moderate_rows": 0,
+   "minor_rows": 0,
+   "rows_with_an_issue_on_a_parent": 0,
+   "moderate_allowed": 1,
+   "minor_allowed": 3,
+   "rating_from_these_findings": "PASS"
+  }
+ }
+}

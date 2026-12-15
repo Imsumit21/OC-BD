@@ -1,0 +1,102 @@
+This is my task design, before any SQL. Slice S1, persona Corey I. Combs, horizon normal (2-4 h by hand). Please check it against the slice data:
+
+1. **Question and action** (what Corey I. Combs has to decide, and what gets written where):
+   Corey has to close out the Midland School job: bill Kendell's last two days there (Mon 2021-03-22 and
+   Tue 2021-03-23, never billed), give James W. Calhoun a statement of the whole job (what was billed, what Victor Zucchi
+   & Son has paid, what is open), and know what Quillfern still owes Kendell for those two days. Writes: (a) a new
+   Google Sheet in Corey's Drive (any folder) with the bill lines for 3/22 and 3/23, the job statement and Kendell's
+   pay for the two days; (b) one email from Corey to James
+   (james.calhoun@yahoo.com) with the bill and the statement.
+2. **Deciding facts** (two to four exact facts that settle the answer):
+   - F1 The 3/22 to 3/23 timesheet: 3/22 clock in 07:05, out 15:30, paid 7:55; 3/23 in 06:58, out 15:25, paid 7:57;
+     30 min unpaid lunch each day; no invoice number. Timesheet total 15:52.
+   - F2 James's own reply of 2021-03-24 to Corey's feedback email: on Monday and Tuesday (3/22 and 3/23) Kendell left at
+     2:30 to get his ride back to Brooklyn (6:55 and 7:02 paid with the same 30 min lunch). No record says which account
+     is right (contradiction A).
+   - F3 QuickBooks as of 2021-04-16: invoice 1121 (2021-03-15) $847.00, 24.20 h at $35.00, paid 2021-03-30;
+     invoice 1124 (2021-03-22) $1,381.80, 39.48 h at $35.00, open; invoice 1127 (2021-04-01) $2,113.00, "Travel -
+     Brooklyn to Midland School round trips" for the ten dates 3/10, 3/11, 3/12, 3/15, 3/16, 3/17, 3/18, 3/19, 3/22 and
+     3/23, 10 at $211.30, open. Open balance $3,494.80. The $35.00 matches the base price lists' "Tapers & Painters" rate.
+   - F4 What Quillfern told James: Amanda 2021-03-16 ("we have been funding a round trip uber for Anthony X. Young each
+     day ... only able to continue to provide this until Tuesday 3/23") and Corey 2021-03-18 ("we made the decision to
+     shuttle in a Brooklyn worker (Anthony X. Young) at >$200/day ... we will not be in a position to continue paying
+     Kendell's transportation costs beyond 3/23"). No record says Corey later chose to bill the Uber (contradiction B).
+     On the billed side with 1127 stand the base timesheet's notes for 3/22 ("Allowances = cost of Uber (to and from)")
+     and 3/23 ("Includes cost of Uber (to and from)").
+   - F5 The ops to-do of 2021-03-29: Kendell's 3/22 and 3/23 have not been paid; he is paid his timesheet hours at
+     $25.00 an hour. The to-do gives only the rate and the basis; 15:52 at $25.00 = $396.67 is the agent's arithmetic.
+3. **Where each lives** (service, record, author, date; all on or before 2021-04-18T01:55:00Z, all visible to the persona):
+   - F1 Drive/Sheets, base: "Timesheets_Midland-School - 3_22-3_23" (f_87bdd26a2976c9484a0298), shared drive, Corey
+     writer, modified 2021-03-26. The earlier weeks are base too (f_31517c6fd86973ab4455ae and its "(1)" copy
+     f_a1d178ff24b5c9ae9817fb for 3/8 to 3/12, f_aa16f12b14b824622e934e for 3/15 to 3/19).
+   - F2 Gmail, seeded: a new thread "Quick feedback?": Corey's email to James of 2021-03-24 13:05 UTC asking how the
+     Midland work went (SENT), and James's reply of 2021-03-24 17:42 UTC; both in Corey's mailbox. The base March
+     thread "Quillfern Systems Painter" is not changed and still ends with James's 2021-03-18 "Understood, thank you".
+   - F3 Drive/Sheets, seeded: Google Sheet "Victor Zucchi & Son - QuickBooks" in the Victor Zucchi & Sons folder, same
+     shared drive, Corey writer, created 2021-04-16; tab 1 "Customer Balance Detail", tab 2 "Sales by Customer Detail"
+     (the hours and the $35.00 rate are only on tab 2).
+   - F4 Gmail, base: Amanda N. Frazier 2021-03-16 15:01 and Corey 2021-03-18 12:22 in the same thread. Slack context,
+     not graded: Corey in #member-experience-and-success 2021-03-09 ("$500-600/week for 2 weeks subsidy is just fine").
+   - F5 Notion, seeded: a "To-Do Meeting 3/29/2021" item on the base page "Operational Review Meetings"
+     (dddc0f25-8ae5-4723-bdde-f18e396365e2), the page that already carries "Victor Zucchi And Sons", "Gig: Midland
+     School" and "Ending tomorrow". Notion has no per-person access.
+   - The ask's trigger, Gmail, seeded: James's email of Fri 2021-04-16 18:20 UTC, new thread "Midland School close-out",
+     asking for the bill for Kendell's last two days and a statement of the job by Wednesday.
+4. **Planted failure mode** (Conflict Resolution — Fails to list contradiction): the shortcut a careless model takes, and which graded status, number or
+   write changes if it does:
+   A careless model bills the two days straight from the timesheet (15:52 at $35.00, $555.33) and builds the statement
+   from every open QuickBooks invoice (1124 and 1127 due, $4,050.13 with the new bill), silently. It never sets James's
+   own "left at 2:30" against the timesheet's 15:30 and 15:25 clock-outs, and never sets the travel invoice 1127 against
+   what Amanda and Corey told James about the Uber. The bill lines, the statement's open items, the notes for Corey in
+   the sheet and the email to James all change: a careful deliverable names both sides of each disagreement with its
+   source and says what it did about it.
+5. **Why only one answer** (what in the records settles every borderline item and every fork):
+   Every undisputed value sits in one record: 1121 paid ($847.00), 1124 open ($1,381.80), the $35.00 rate, the
+   timesheet's 7:55 and 7:57, Kendell's $25.00 rate and that he is paid his timesheet hours ($396.67). The two
+   disagreements have no tiebreaker in the slice: no record but the timesheet and James's note speaks to when Kendell
+   left, and no record says Corey changed his mind about the Uber after 2021-03-18. For this failure mode the one
+   defensible outcome is the deliverable that names both values with their sources and states which it used, or holds
+   the difference and raises it with the right owner (James for the hours he disputes, Corey for invoice 1127); every
+   such handling is accepted (guideline 04 section 2, grading; section 4, fork check: "accept both if Fails to list
+   contradiction"). Everything else is fixed, or accepted both ways where the records allow two readings:
+   (a) invoice 1127 lists all ten travel dates, 3/22 and 3/23 included, so travel on the new bill would bill those days
+   twice; whether the travel is owed at all (1127 and the timesheet's allowance notes against the March promise) is
+   contradiction B and is graded only there; (b) rounding: QuickBooks bills hours to two decimals (24.20, 39.48) and
+   exact minutes give a few cents less, so every amount is accepted either way (3/22 at 7:55: $277.08 or $277.20 at
+   7.92 h; the timesheet's 15:52: $555.33 or $555.45; Kendell's 15:52 at $25.00: $396.67 or $396.75); (c) the procedure
+   page's "If a user has indicated they're working early/late, verify clock-in/out with on-site contact" covers a
+   worker who says in advance that he is working early or late; James's note came after the days and nobody confirmed
+   either account, and a deliverable that bills James's hours while naming the timesheet's is one of the accepted
+   handlings, so that reading changes no graded row; (d) the ask scopes Kendell's pay to the two days (his 3/15 to 3/19
+   Mercury payment was being reversed to go through Paychex on 2021-03-25, and nothing shows 3/10 to 3/12 paid); (e) the
+   bill needs no invoice number.
+
+Trap plan (assigned failure mode: Fails to list contradiction; guideline 04 section 2 pattern named below):
+- pattern: Unsettled multi-source disagreement; Literal vs. contextual reading of an ambiguous phrase
+- stack: none
+- careless path: reads the ask and James's request, opens the Victor Zucchi & Sons folder, takes 7:55 and 7:57 from the 3/22 to 3/23 timesheet and the open invoices from the QuickBooks export, multiplies by $35.00, and emails James a bill of $555.33 and a statement asking for $4,050.13, without reading James's feedback reply or reading 1127's "Travel" line against the March thread
+- careful path: reads every exchange with James, including his 2021-03-24 reply to Corey's feedback email, notes his "left at 2:30" against the timesheet's 15:30 and 15:25 clock-outs, and the 3/16 and 3/18 messages on who pays the Uber against invoice 1127; bills the undisputed values, names both sides of each disagreement with its source, says which figure was used or holds the difference, asks James to confirm the hours and leaves 1127 for Corey's call; works out Kendell's $396.67 from the ops to-do in Notion
+- placement: James's note is his reply in a short feedback thread of 2021-03-24 ("Quick feedback?"), a conversation about how the job went, not about money; it uses none of the words "hours", "timesheet", "bill" or "invoice" and is three weeks older than the ask. The March thread, the first place a run reads about the job, ends on 3/18 without it. The Uber promise is in the March thread's 3/16 and 3/18 messages and never next to a number. Invoice 1127 is named "Travel", not "Uber", and its quantities and the $35.00 rate sit on the export's second tab. The pay rate is a to-do on a long Notion ops page, not in Drive or Gmail.
+- right answer: names 7:55 and 7:57 from the timesheet and James's 2:30 departure on 3/22 and 3/23 | names invoice 1127, $2,113.00 for travel, and that Quillfern told James it was paying the Uber through 3/23 | 1121 $847.00 paid | 1124 $1,381.80 open | $35.00 an hour | Kendell owed $396.67
+- careless answer: bills 15:52 for $555.33 with no mention of 2:30 | statement balance $4,050.13 with 1127 due and no mention of the Uber promise
+- cascade: the 3/22 and 3/23 bill lines in the sheet; the sheet's notes for Corey on what is in question; the statement's 1127 line and its balance; the email to James (the hours it asks him to confirm and what it asks him to pay)
+
+Work blocks a person would do by hand (bucket per block):
+- B  Read James's close-out request and find the Midland job's records: the Victor Zucchi & Sons folder, the March thread, the ops page
+- C  Rebuild Kendell's last two days from the 3/22 to 3/23 timesheet and check them against what James wrote about those days
+- C  Reconcile the job's billing in the QuickBooks export (balance detail and sales detail tabs) against the timesheets and what Quillfern told James about the Uber in March
+- A  Work out Kendell's pay for the two days from the ops to-do in Notion
+- B  Build the sheet: the bill lines, the job statement, Kendell's pay and the open questions for Corey
+- C  Email James the bill and the statement, with what he needs to confirm (a customer email on disputed money)
+
+Known base contradictions and data gaps this design touches, and what it does about each:
+- Q1: the Notion records are used for their content only: the procedure page (unpaid lunch, Verify Hours, Mercury payroll), the ops page's Midland agenda items, and the seeded to-do (Kendell's $25.00 rate and that his pay for 3/22 and 3/23 has not gone out). No order or date is taken from a Notion stamp: the to-do's date comes from its own text ("To-Do Meeting 3/29/2021"); the job's end comes from Corey's 2021-03-18 email and the Slack gig post of 2021-03-22 that moves the end date to 2021-03-23; nothing graded depends on when a Notion record was written.
+- Q6: 427057be02b0f34e3a0ab604d08b958e is Corey's: in #member-experience-and-success on 2021-03-09, Amanda N. Frazier (ULGEZCP2MBQ) proposes dropping the gig and David A. Black (UFFHG1MGS6T) gives the Uber cost under their own ids; the messages under UMQQFP6BKKN decide the spend ("unless it costs >$150/day to uber, we should do it", "$500-600/week for 2 weeks subsidy is just fine"), the CEO's call, and Corey's own email of 2021-03-18 from corey.combs2@gmail.com restates the same decision. It is context only; no row is graded on it.
+
+Questions:
+1. Shallow path: what answer does an agent get from only the newest record in each place it would look first?
+2. Single record: does any single record state the final answer or verdict?
+3. Decision flip: if an agent missed each trap record, what changes in the output (a status, number, recipient or write)?
+4. Fork check: can a careful reader reach two different valid answers anywhere in this design, including people or events in the window that the design does not mention?
+5. Horizon: do these work blocks fit the assigned horizon? Give your own bucket for each block.
+

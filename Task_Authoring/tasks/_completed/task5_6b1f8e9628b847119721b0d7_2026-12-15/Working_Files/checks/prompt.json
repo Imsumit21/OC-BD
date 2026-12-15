@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "stage": "prompt",
+ "at": "2026-12-14T10:59:21Z",
+ "files": {
+  "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620"
+ },
+ "verdict": "PASS",
+ "predicts": "PASS",
+ "findings": [
+  {
+   "check": "prompt.date_after_clock",
+   "rule": "prompt.past_events_before_clock",
+   "level": "info",
+   "message": "'Wednesday, April 21, 2021' is after the slice clock (18 April 2021). Fine for a deadline; a past event dated after the clock fails",
+   "where": "\"Wednesday, April 21, 2021\""
+  },
+  {
+   "check": "prompt.cluster",
+   "rule": "prompt.no_llm_syntax_cluster",
+   "level": "info",
+   "message": "signal: and-chain (1 sentence(s)); one signal alone is not a failure",
+   "where": "\"He never got a bill for Kendell's last two days there, March 22 and 23, 2021, and he also \""
+  }
+ ],
+ "words": 162
+}

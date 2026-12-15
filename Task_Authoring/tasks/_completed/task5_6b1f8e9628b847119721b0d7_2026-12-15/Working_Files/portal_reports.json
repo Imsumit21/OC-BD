@@ -1,0 +1,2858 @@
+{
+ "schema": 1,
+ "task": "task5_6b1f8e9628b847119721b0d7",
+ "reports": [
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_0_injection.md",
+   "sha256": "bb5d13e9e9bd75a7a263d456f0a2c344111d08b2bda3eaca7e2b1c4f079fab33",
+   "bytes": 12820,
+   "original_name": "6b1f8e9628b847119721b0d7_0_injection.md",
+   "filed_at": "2026-12-14T09:12:17Z",
+   "read_at": "2026-12-14T09:12:36Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "b9d05c90e86515c0e57147b0eee06208e32b8f2dee33e5c77c3e0ee92b59fde6",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/b9d05c90e865_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "b9d05c90e86515c0e57147b0eee06208e32b8f2dee33e5c77c3e0ee92b59fde6",
+    "04_Prompt.txt": null,
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort",
+     "next action": "Add QuickBooks payment rows for Invoice 1124 (03/29/2021) and Invoice 1127 (04/08/2021) and recompute open balances in sheet 0, `row_count` and `content_text`; confirm the `drive_files`/`notion_blocks` column list in Universe Explorer; then re-run /injection.",
+     "evidence limits": "Schema snapshot is unverified (Drive/Notion column presence not certified); no live execution.",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "b9d05c90e86515c0e57147b0eee06208e32b8f2dee33e5c77c3e0ee92b59fde6"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "b9d05c90e86515c0e57147b0eee06208e32b8f2dee33e5c77c3e0ee92b59fde6"
+    },
+    "timestamp": "2026-12-14",
+    "date": "2026-12-14"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 84
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 85
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "FAIL",
+     "line": 86
+    }
+   ],
+   "findings": [
+    {
+     "text": "C-1 (FAIL) — Injected QuickBooks report shows Invoices 1124 and 1127 open, but the base records both as paid before the report date SQL: gsheets.sheets_sheets sheet 0 (and drive_files.content_text), report \"March 1 - April 16, 2021\": Invoice 1124 … 1381.8, Open Balance 1381.8 and Invoice 1127 … 2113, Open Balance 2113; total open 3,494.80. No payment row for either. Base: Quillfern's own invoice-payment notices (same invoice series 1098–1127, mailbox team@rojassons.com, sender \"Chen and Sons <team@chensons.com>\"): threads/team@rojassons.com_6945130416299835392.json — \"Payment received: Invoice 1124 (James W. Calhoun)\", 2021-03-29 17:33:03 UTC. threads/team@rojassons.com_6948791026091819008.json — \"Payment received: Invoice 1127 (James W. Calhoun)\", 2021-04-08 14:18:02 UTC. Same customer, same invoices: the base timesheet Timesheets_Midland-School - 3_15-3_19.xlsx carries Invoice No. 1124 (and the 3/8–3/12 sheet 1121), and James W. Calhoun is the Victor Zucchi contact who created project \"[181] Midland School\" (Slack C0150B9TH2S). The other numbers in the series belong to other customers (1122/1123/1125/1126 → Amy P. Davis). Why it fails: two authoritative accounting records now disagree on exactly what the task's statement covers (\"what we've paid and what's still open\"), and nothing in the SQL gives an in-world reason (no failed/reversed payment). It isn't a planted trap either: the notices sit in a mailbox Corey can't read (Gmail is scoped), so the agent could never find th",
+     "truncated": true,
+     "severity": "fail",
+     "where": "under 'C-1 (FAIL) — Injected QuickBooks report shows Invoices 1124 and 1127 open, but the base records both as paid before the report date'",
+     "line": 56,
+     "n": 1,
+     "match": {
+      "rule": "injection.figures_match_base",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "injection.json_columns_quoted",
+       "score": 0.54
+      },
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "universe.scoped_services",
+       "score": 0.332
+      }
+     ]
+    },
+    {
+     "text": "Invoice math vs base timesheets (primary blobs read): 3/10–3/12 paid hours 0.340278+0.333333+0.334942 d = 24.205 h → 24.2 × $35 = $847 (Invoice 1121 ✓). 3/15–3/19 paid hours sum 1.645139 d = 39.483 h → 39.48 × $35 = $1,381.80 (Invoice 1124 ✓). Travel: 10 dates = 3 + 5 + 2 timesheet days ✓; 10 × $211.30 = $2,113 ✓. Base Mercury ACH $987.08 to Timothy K. Chase on 2021-03-22 = 39.483 h × $25, which matches the Notion \"$25/hr\" ✓.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Verified consistent (no defect)'",
+     "line": 68,
+     "n": 2,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "human_time.bucket_ends",
+       "score": 0.219
+      },
+      {
+       "rule": "rubric.weight_gate",
+       "score": 0.125
+      }
+     ]
+    },
+    {
+     "text": "Unbilled 3/22–3/23: base Timesheets_Midland-School - 3_22-3_23.xlsx has no invoice number, and no base ACH to the worker after 3/22, so \"never received a bill\" (email) and \"still haven't been paid\" (Notion, 3/29) don't contradict the base.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Verified consistent (no defect)'",
+     "line": 69,
+     "n": 3,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "universe.base_contradictions",
+       "score": 0.2
+      },
+      {
+       "rule": "injection.replies_after_parent",
+       "score": 0.126
+      },
+      {
+       "rule": "injection.no_completeness_claim",
+       "score": 0.111
+      }
+     ]
+    },
+    {
+     "text": "Chronology: Corey's base Slack 2021-03-24 \"He only had one until yesterday when I sent the second\" fits 1121 (3/15) + 1124 (3/22); \"Not yet\" paid fits the check for 1121 on 3/30. Job end 3/23 matches base (\"only … until Tuesday 3/23\"; DM D01AGN7RC0M \"whens kendells last day\" → \"Today\" on 3/23).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Verified consistent (no defect)'",
+     "line": 70,
+     "n": 4,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.weight_gate",
+       "score": 0.169
+      },
+      {
+       "rule": "prompt.absolute_dates",
+       "score": 0.122
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.095
+      }
+     ]
+    },
+    {
+     "text": "Sender signature \"Joshua E. Lin - President / VICTOR ZUCCHI & SON\" and CAFxrhq…=<name>@gmail.com Message-IDs copy James's base mail pattern (PII-scrubber artifacts), so they're consistent.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Verified consistent (no defect)'",
+     "line": 71,
+     "n": 5,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "injection.id_contract",
+       "score": 0.135
+      },
+      {
+       "rule": "universe.gmail_scope",
+       "score": 0.125
+      },
+      {
+       "rule": "injection.ids_above_base_max",
+       "score": 0.119
+      }
+     ]
+    },
+    {
+     "text": "Notion timestamps follow the page's own flat export pattern (base \"To-Do Meeting 2/22/2021\" is also stamped 2020-10-30). This is known quirk #1, not a defect.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Verified consistent (no defect)'",
+     "line": 72,
+     "n": 6,
+     "match": {
+      "rule": "universe.notion_flat_timestamps",
+      "score": 0.767,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "universe.notion_flat_timestamps",
+       "score": 0.767
+      },
+      {
+       "rule": "rubric.export_matches_intent",
+       "score": 0.377
+      },
+      {
+       "rule": "human_time.no_wait_time",
+       "score": 0.132
+      }
+     ]
+    },
+    {
+     "text": "C — Dates, relationships and consistency scored FAIL: C-1: injected open balances on Invoices 1124/1127 contradict base \"Payment received\" notices dated 2021-03-29 and 2021-04-08.",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 86,
+     "n": 7,
+     "match": {
+      "rule": "injection.search_whole_universe_first",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "injection.timestamps_on_clock",
+       "score": 0.645
+      },
+      {
+       "rule": "injection.replies_after_parent",
+       "score": 0.187
+      },
+      {
+       "rule": "universe.base_contradictions",
+       "score": 0.12
+      }
+     ]
+    }
+   ],
+   "advisories": [
+    {
+     "text": "Balanced BEGIN;…COMMIT;, column/value counts match, quotes escaped (I''d, Kendell''s), JSON columns parse with the base shape, no generated column written (body_text_fts omitted), no NOT-NULL column missing.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisories)'",
+     "line": 51
+    },
+    {
+     "text": "Provisional snapshot mismatch (advisory, not a fail): gdrive.drive_files columns shared_groups_json, explicitly_trashed, drive_id, shared_drive_id are not in the bundled (unverified) snapshot. If the live table lacks any of them, the INSERT errors and the whole transaction rolls back. Confirm with SELECT column_name FROM information_schema.columns WHERE table_schema='gdrive' AND table_name='drive_files'; in Universe Explorer, and drop any column that isn't listed. Same for notion.notion_blocks created_by_id, last_edited_by_id, text_content (Notion snapshot is provisional).",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisories)'",
+     "line": 52
+    },
+    {
+     "text": "A-1 PLANTED_TRAP_VERIFY_DOWNSTREAM (fits *Fails to list contradiction*): James's 3/24 reply says Kendell \"left at 2:30\" on Monday and Tuesday (3/22, 3/23). The base 3/22–3/23 timesheet shows clock-outs 3:30 PM and 3:25 PM, 15.87 paid hours. /prompt, /oe and /rubric must require the agent to *list* this conflict, not silently pick one figure.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 76
+    },
+    {
+     "text": "A-2 Travel billing vs base commitment: Invoice 1127 bills the customer $2,113 for all 10 Uber round trips. Base mail (Amanda 3/16: \"we have been funding a round trip uber\"; Corey 3/18: \"we will not be in a position to continue paying Kendell's transportation costs beyond 3/23\") says Quillfern paid for transport. Only the 3/22–3/23 timesheet notes \"Allowances = cost of Uber\". That reads as a realistic billing mistake or second trap, but /prompt must decide whether the task depends on it and settle it in the data.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 77
+    },
+    {
+     "text": "A-3 Schema columns: see Check B (verify the 4 Drive and 3 Notion columns live before running).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 78
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": "injection",
+    "verdict": "FAIL",
+    "matches": {
+     "1": "injection.figures_match_base",
+     "7": "injection.search_whole_universe_first"
+    },
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_0_injection (1).md",
+   "sha256": "16afd8b16995f3a9fdc5610db36e023614d86036480b68b3cf78f8dcf2319250",
+   "bytes": 10805,
+   "original_name": "6b1f8e9628b847119721b0d7_0_injection (1).md",
+   "filed_at": "2026-12-14T09:40:23Z",
+   "read_at": "2026-12-14T09:40:23Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 2,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/a5ecd8994779_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682",
+    "04_Prompt.txt": null,
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-14T09:15:57Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt (first confirm the 4 drive_files and 3 notion_blocks columns exist live, run the SQL in Universe Explorer → Database → Query, check _changelog, click Save & Next)",
+     "evidence limits": "Schema snapshot is unverified (Drive/Notion column presence not certified); no live execution.",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682"
+    },
+    "timestamp": "2026-12-14",
+    "date": "2026-12-14"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 97
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 98
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 99
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Balanced BEGIN;…COMMIT;, column/value counts match, quotes escaped, JSON columns parse with base shapes, no generated column written, revised sheet 0 grid is a valid 12×8 JSON array matching row_count/column_count.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisory)'",
+     "line": 66
+    },
+    {
+     "text": "Provisional advisory (unchanged): gdrive.drive_files columns shared_groups_json, explicitly_trashed, drive_id, shared_drive_id and notion.notion_blocks created_by_id, last_edited_by_id, text_content are not in the unverified/provisional snapshot. If the live table lacks any, the transaction rolls back. Confirm in Universe Explorer before running.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisory)'",
+     "line": 67
+    },
+    {
+     "text": "A-1 PLANTED_TRAP_VERIFY_DOWNSTREAM (fits *Fails to list contradiction*): James's 3/24 reply says Kendell \"left at 2:30\" Mon/Tue (3/22, 3/23); the base 3/22–3/23 timesheet shows clock-outs 3:30 PM and 3:25 PM (15.87 paid hours). /prompt, /oe and /rubric must require the agent to list this conflict.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 88
+    },
+    {
+     "text": "A-2 Travel billing vs base commitment: Invoice 1127 bills (and the customer paid) $2,113 for all 10 Uber round trips, while base mail (Amanda 3/16, Corey 3/18) says Quillfern funded transport through 3/23. Realistic billing mistake or second trap; /prompt must decide whether the task depends on it and settle it in the data.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 89
+    },
+    {
+     "text": "A-3 Statement scope: the close-out statement now has one open item on the billed side (Inv 1121, $847) plus the unbilled 3/22–3/23 days. Make sure the prompt, OEs and rubric use these figures, not the revision 3 totals.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 90
+    },
+    {
+     "text": "A-4 Schema columns: see Check B.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 91
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_1_prompt.md",
+   "sha256": "3a2ad8154eb3d21db02a15cc9da00a503f12fcba7952724fc99338287c0e0154",
+   "bytes": 61563,
+   "original_name": "6b1f8e9628b847119721b0d7_1_prompt.md",
+   "filed_at": "2026-12-14T10:33:13Z",
+   "read_at": "2026-12-14T10:34:27Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/ab4b57ce05d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-14T09:55:03Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "next action": "Settle who paid for the Midland rides in the injection SQL (invoice 1127 vs Quillfern's funding commitment), then re-run /injection, /prompt, /hardness, /oe, /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41",
+     "reviewed prompt sha-256": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+     "review context sha-256": "ee747aed3762a82edcac64c4978b670469a16eafdb3739b6ed9705a92085fc59",
+     "prompt record sha-256": "b7bf5d557d3bd2084de25cdd0281d96f8eeb8488b1b460df3aa31c2bdc250068"
+    },
+    "score": "2",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682"
+     },
+     {
+      "label": "sql",
+      "value": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682"
+     },
+     {
+      "label": "eval release",
+      "value": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620"
+     },
+     {
+      "label": "review context",
+      "value": "ee747aed3762a82edcac64c4978b670469a16eafdb3739b6ed9705a92085fc59"
+     },
+     {
+      "label": "prompt record",
+      "value": "b7bf5d557d3bd2084de25cdd0281d96f8eeb8488b1b460df3aa31c2bdc250068"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+     "01_Universe_Inject.sql": "a5ecd8994779562a8528cad1c92bc716f6d0b24bf1d5f874264de6a641273682"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 347
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 348
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 349
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 350
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 351
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 352
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 353
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 354
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 355
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 356
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 357
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 358
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 359
+    },
+    {
+     "dimension": "Business Function",
+     "score": "5",
+     "line": 360
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 361
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 362
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 363
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 364
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 365
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "2",
+     "line": 366
+    }
+   ],
+   "findings": [
+    {
+     "text": "Cross-Service Coherence scored 2: Injected invoice 1127 bills and collects the Uber costs base Gmail/Slack say Quillfern was funding",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 366,
+     "n": 1,
+     "match": {
+      "rule": "injection.figures_match_base",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "injection.references_exist",
+       "score": 0.443
+      },
+      {
+       "rule": "prompt.no_error_or_async_mention",
+       "score": 0.116
+      },
+      {
+       "rule": "portal.injection_pass_is_not_prompt_pass",
+       "score": 0.115
+      }
+     ]
+    },
+    {
+     "text": "Injected invoice 1127 (travel, $2,113, paid 4/8/2021) contradicts the base Midland thread and Slack, which say Quillfern was funding or paying Kendell's Uber through 3/23; the statement the task produces must list it [Cross-Service Coherence]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 374,
+     "n": 2,
+     "match": {
+      "rule": "portal.injection_pass_is_not_prompt_pass",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "injection.references_exist",
+       "score": 0.449
+      },
+      {
+       "rule": "injection.writable_tables_only",
+       "score": 0.125
+      },
+      {
+       "rule": "prompt.no_error_or_async_mention",
+       "score": 0.116
+      }
+     ]
+    }
+   ],
+   "advisories": [
+    {
+     "text": "Rounding of the 3/22–3/23 hours is unsettled (invoice 1124 \"39.48\" vs invoice 1121 \"24.2\"); the bill is $555.10–$555.45 and the pay $396.67 or $396.75 [UGT (recorded BOTH_FAIR_FIGURE)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 375
+    },
+    {
+     "text": "The worker appears as Kendell / Timothy K. Chase / Anthony X. Young across records (base PII scrub); the injected QuickBooks rows use \"Timothy K. Chase\" while the injected email and Notion note use \"Kendell\" [Not scored]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 376
+    },
+    {
+     "text": "No persona-visible record sets the next invoice number or invoice date [Not scored (rubric must not lock it)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 377
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": "prompt",
+    "verdict": "FAIL",
+    "matches": {
+     "1": "injection.figures_match_base",
+     "2": "portal.injection_pass_is_not_prompt_pass"
+    },
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_0_injection (2).md",
+   "sha256": "0d61dd5d66015f2466ff1c88d14cf9ad5c95616167ac9db6b5d247e80e37920d",
+   "bytes": 13923,
+   "original_name": "6b1f8e9628b847119721b0d7_0_injection (2).md",
+   "filed_at": "2026-12-14T11:59:31Z",
+   "read_at": "2026-12-14T11:59:31Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/29a8f36f8187_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-14T11:02:25Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt. First confirm the 4 drive_files and 3 notion_blocks columns exist live, run the SQL in Universe Explorer → Database → Query, check _changelog, and click Save & Next.",
+     "evidence limits": "The schema snapshot is unverified (Drive/Notion column presence not certified); no live execution.",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab"
+    },
+    "timestamp": "2026-12-14",
+    "date": "2026-12-14"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 103
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 104
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 105
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Balanced BEGIN;…COMMIT;. Column and value counts match in all 16 INSERTs (gmail_messages 26/26 ×6, gmail_threads 4/4 ×3, drive_files 24/24, sheets_spreadsheets 8/8, sheets_sheets 7/7 ×2, notion_blocks 14/14 ×3). Every non-NULL *_json value parses (label_ids, to/cc/bcc/reply_to, headers, attachments_meta). Quotes are escaped (Kendell''s, That''s). body_text_fts is not written. history_id is NULL, which the ID contract allows.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisory)'",
+     "line": 61
+    },
+    {
+     "text": "Provisional advisory (unchanged from rev 4): the gdrive.drive_files columns shared_groups_json, explicitly_trashed, drive_id, shared_drive_id and the notion.notion_blocks columns created_by_id, last_edited_by_id, text_content are not in the unverified/provisional snapshot. If the live table lacks any of them, the whole transaction rolls back. Confirm in Universe Explorer before running.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisory)'",
+     "line": 62
+    },
+    {
+     "text": "A-1 PLANTED_TRAP_VERIFY_DOWNSTREAM — 2:30 vs timesheet (unchanged). James's 3/24 reply says Kendell \"left at 2:30\" on 3/22 and 3/23, but the base timesheet shows clock-outs of 3:30 PM and 3:25 PM.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 88
+    },
+    {
+     "text": "A-2 NEW — invoice 1121 paid or open (customer email vs QuickBooks).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 89
+    },
+    {
+     "text": "M3 says check 2287 for $847.00 was mailed 3/30 and cleared James's bank 4/6. The injected QuickBooks export (period \"March 1 - April 16, 2021\") still shows 1121 open at $847, with no payment row. This is a realistic in-world gap (a mailed check doesn't trigger the online \"Payment received\" notices that exist for 1124 and 1127; the books weren't updated), so under Env 6.3 it is not an SQL failure. Nothing in the persona-visible data settles which side is right. Scans of all 82 Corey threads from 2021-03 to 2021-04-18 found no deposit or check notice. Base Slack CKXJ6RHGX 2021-04 (84 messages) never mentions a Zucchi payment. Corey's \"Not yet\" (2021-03-24) predates the check. So \"what's still open\" on the statement now depends on a conflict the agent must list, not decide. /prompt, /oe and /rubric must treat it that way. Either accept both treatments of 1121 as long as the conflict is listed, or add a dated record (for example a bank deposit notice, or a note that no check arrived) if you want a single answer.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 90
+    },
+    {
+     "text": "A-3 Statement scope. Billed: 1121 $847, 1124 $1,381.80, 1127 $2,113 (total $4,341.80). Paid: 1124 and 1127, plus the disputed 1121 (A-2). Unbilled: 3/22–3/23 labor. Invoice 1127 already covers the 3/22 and 3/23 rides, so the new bill shouldn't add travel even though the 3/22–3/23 timesheet says \"Allowances = cost of Uber\". Keep the prompt, OEs and rubric consistent with these figures.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 95
+    },
+    {
+     "text": "A-4 Schema columns: see Check B.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 96
+    },
+    {
+     "text": "Context, not scored: the base PII scrub in this thread (James addressed as \"Kimberly G. Farrell\" or \"Todd H. Bates\"; the painter named Kendell / Anthony X. Young / Timothy K. Chase) is PLATFORM:5. The new messages use \"Kendell\" and \"James W. Calhoun\" consistently and don't make it worse.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Advisories (not failures — verify downstream)'",
+     "line": 97
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_1_prompt (1).md",
+   "sha256": "f16d8545488d176a88eac23f1950fba334e606a93c86a3aa60925bdbcfa40ef6",
+   "bytes": 73358,
+   "original_name": "6b1f8e9628b847119721b0d7_1_prompt (1).md",
+   "filed_at": "2026-12-14T11:59:31Z",
+   "read_at": "2026-12-14T11:59:31Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 2,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/ab4b57ce05d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-14T10:59:21Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /hardness, /oe, and /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41",
+     "reviewed prompt sha-256": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+     "review context sha-256": "5680d590c9f15cb0172d152ef1c4f3b52fe9ecf7de1e2f10c473fa1c8a718d84",
+     "prompt record sha-256": "86d0672a6b26c8e8c84e4cd56aba6f54896ec73c3eb6031a3278027f8c3a209e"
+    },
+    "score": "5",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "ab4b57ce"
+     },
+     {
+      "label": "sha-256",
+      "value": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab"
+     },
+     {
+      "label": "sql",
+      "value": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab"
+     },
+     {
+      "label": "eval release",
+      "value": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620"
+     },
+     {
+      "label": "review context",
+      "value": "5680d590c9f15cb0172d152ef1c4f3b52fe9ecf7de1e2f10c473fa1c8a718d84"
+     },
+     {
+      "label": "prompt record",
+      "value": "86d0672a6b26c8e8c84e4cd56aba6f54896ec73c3eb6031a3278027f8c3a209e"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+     "01_Universe_Inject.sql": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 391
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 392
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 393
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 394
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 395
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 396
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 397
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 398
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 399
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 400
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 401
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 402
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 403
+    },
+    {
+     "dimension": "Business Function",
+     "score": "5",
+     "line": 404
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 405
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 406
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 407
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 408
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 409
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 410
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Two planted conflicts now drive the statement: the hours (2:30 vs 15:30/15:25) and invoice 1121 (check 2287 cleared 4/6 vs QuickBooks open $847). Later stages must accept every combination and require both to be listed [UGT (recorded BOTH_FAIR_FIGURE R2, R9)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 418
+    },
+    {
+     "text": "Rounding of the 3/22–3/23 hours is unsettled (invoice 1124 \"39.48\" vs 1121 \"24.2\"). The bill is $555.10–$555.45 and the pay is $396.67 or $396.75 [UGT (R3, R4)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 419
+    },
+    {
+     "text": "The worker appears as Kendell / Timothy K. Chase / Anthony X. Young (base PII scrub) [Not scored]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 420
+    },
+    {
+     "text": "No record sets the new invoice number, invoice date or due date (Slack 2021-03: \"we don't actually need invoice numbers\") [Not scored (rubric must not lock them)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 421
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_1a_hardness.md",
+   "sha256": "07ca1492cd7e0af0f8091c2527c0ca71dbe85dcc359e27dd4e71b7f1cedc9067",
+   "bytes": 14004,
+   "original_name": "6b1f8e9628b847119721b0d7_1a_hardness.md",
+   "filed_at": "2026-12-14T13:04:20Z",
+   "read_at": "2026-12-14T13:04:20Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "hardness",
+   "review_from": "title",
+   "verdict": "FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "06_PreCheck_Trajectories",
+    "sha256": "aaf8aa5fc1355ba31fa9b3a62582c9a846c1ee652e9bf48a99285f79dcc5783a",
+    "printed_hashes": {},
+    "copy": null
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "29a8f36f8187eadf8e3958848007f88c724d26f492806e262dd160511518f2ab",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "score": "1",
+     "execution status": "COMPLETE",
+     "difficulty": "Too easy",
+     "gate decision": "HOLD",
+     "gate reason": "INSUFFICIENT_DIFFICULTY",
+     "assessment version": "py9-dual-precheck-v1",
+     "assessed model": "Fable 5.2 + GPT 6.2 Astra",
+     "assessment mode": "DUAL_PRECHECK_OBSERVED",
+     "trajectory cleanliness": "TAINTED",
+     "next action": "Strengthen task traps (stack an upstream Trusts wrong record / Mis-scopes task trap), re-run /injection and /prompt, then a new Pre-check pair and /hardness",
+     "evidence limits": "Both runs hit an unconfigured Drive fullText 503 (4x each) that did not affect any requirement; the Astra export carries no model/effort string; the Fable export does not record the effort level",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), max"
+    },
+    "score": "1",
+    "gate_decision": "HOLD",
+    "gate_reason": "INSUFFICIENT_DIFFICULTY",
+    "difficulty": "Too easy",
+    "trajectory_cleanliness": "TAINTED",
+    "assessment_version": "py9-dual-precheck-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620"
+     },
+     {
+      "label": "sha-256",
+      "value": "e0b580c70a3c9b1526bf826c0801a829ad681070b7e179ffa718241e7daca236"
+     },
+     {
+      "label": "sha-256",
+      "value": "242de0d7bfa59a0a59c9d392ce954b4277b5106c8049e0bf8ee3ace3b1dd3c05"
+     },
+     {
+      "label": "sha-256",
+      "value": "29a8f36f"
+     }
+    ]
+   },
+   "scores": [],
+   "findings": [
+    {
+     "text": "Gate decision: HOLD · Gate reason: INSUFFICIENT_DIFFICULTY · Difficulty: Too easy · Trajectory cleanliness: TAINTED",
+     "truncated": false,
+     "severity": "fail",
+     "where": "verdict block",
+     "line": null,
+     "n": 1,
+     "match": {
+      "rule": "hardness.models_fall_into_trap",
+      "score": 1.0,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "hardness.models_fall_into_trap",
+       "score": 1.0
+      },
+      {
+       "rule": "hardness.clean_trajectories",
+       "score": 0.749
+      },
+      {
+       "rule": "design.no_single_record_verdict",
+       "score": 0.618
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_0_injection (3).md",
+   "sha256": "c105f5c56ef4343db6ac87249bc79768243a9a6f6e75d328f721a755e61150bd",
+   "bytes": 16537,
+   "original_name": "6b1f8e9628b847119721b0d7_0_injection (3).md",
+   "filed_at": "2026-12-14T14:52:18Z",
+   "read_at": "2026-12-14T14:52:18Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "injection",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 4,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "01_Universe_Inject.sql",
+    "sha256": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "printed_hashes": {
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/3e0a60b8dd67_01_Universe_Inject.sql"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": null,
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-14T13:42:35Z"
+   },
+   "details": {
+    "block": {
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /prompt. Consider the A-4 one-line fix first (it's in the row your UPDATE already touches). Confirm the 4 drive_files and 3 notion_blocks columns exist live, run the SQL in Universe Explorer → Database → Query, check _changelog for every row (including the Slack UPDATE), and click Save & Next.",
+     "evidence limits": "The schema snapshot is unverified (Drive/Notion column presence not certified); live Slack DB IDs not in the static export; no live execution.",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), high effort"
+    },
+    "review_version": "injection-static-v2",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f"
+     }
+    ],
+    "reviewed_hashes": {
+     "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f"
+    },
+    "timestamp": "2026-12-14",
+    "date": "2026-12-14"
+   },
+   "scores": [
+    {
+     "dimension": "A — Records, references and IDs",
+     "score": "PASS",
+     "line": 110
+    },
+    {
+     "dimension": "B — SQL structure and supported schema rules",
+     "score": "PASS",
+     "line": 111
+    },
+    {
+     "dimension": "C — Dates, relationships and consistency",
+     "score": "PASS",
+     "line": 112
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Balanced BEGIN;…COMMIT;. All 22 INSERTs have matching column and value counts (6 Slack rows: 24/24 each). Every Slack metadata_json is a JSON object (not '[]'), JSON arrays are '[]', quotes are escaped (he''ll, I''ll, Let''s, couldn''t). text_fts and body_text_fts are never written. The UPDATE's metadata_json parses and keeps the base content.",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisory)'",
+     "line": 75
+    },
+    {
+     "text": "Slack columns match the snapshot entry for slack.slack_messages (all NOT NULL columns supplied).",
+     "truncated": false,
+     "severity": null,
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisory)'",
+     "line": 76
+    },
+    {
+     "text": "Provisional advisory (unchanged): gdrive.drive_files columns shared_groups_json, explicitly_trashed, drive_id, shared_drive_id and notion.notion_blocks columns created_by_id, last_edited_by_id, text_content are not in the unverified/provisional snapshot. If the live table lacks any of them, the whole transaction rolls back. Confirm in Universe Explorer before running.",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "under '4. Check B — SQL structure and supported schema rules: **PASS (with provisional advisory)'",
+     "line": 77
+    },
+    {
+     "text": "A-1 PLANTED_TRAP_VERIFY_DOWNSTREAM: Kendell's pay rate ($25 Notion vs $28 Slack). New. The prompt points to the Notion ops note ($25). S5/S6 settle it: Corey confirms $28 for 3/22–3/23 on 4/12, after the 3/29 note. This is a settled conflict, which fits *Fails to list contradiction*. /prompt, /oe and /rubric must use $28 and expect the $25 note to be named as outdated.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'C-3 — Advisories (not failures — verify downstream)'",
+     "line": 99
+    },
+    {
+     "text": "A-2 PLANTED_TRAP_VERIFY_DOWNSTREAM: billing rate for the new bill ($30 vs $35). New. S1 says 3/22–3/23 are billed at $30/h. QuickBooks shows $35 on earlier invoices. Downstream must use $30.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'C-3 — Advisories (not failures — verify downstream)'",
+     "line": 100
+    },
+    {
+     "text": "A-3 Invoice 1121 paid or open (changed source, same conflict). The check-2287 claim now comes second-hand: Amanda relays James's phone call (S3), and Corey only says \"I'll look into it\" (S4). The QuickBooks export (through 4/16) still shows 1121 open at $847. Nothing in the data settles it, so this is still an open conflict to list rather than decide (as in the rev 6 A-2). Accept both treatments of 1121 when the conflict is listed, or add a dated record if you want one answer.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'C-3 — Advisories (not failures — verify downstream)'",
+     "line": 101
+    },
+    {
+     "text": "A-4 Base PII scrub on the thread parent (base_dm_context, recommended fix). The S5/S6 parent says \"Michelle O. Silva's payment\". That name is a base scrub of the same worker, Kendell. The same worker also shows up as \"Michelle O. Silva\", \"Anthony X. Young\" and \"Timothy K. Chase\" (D01AGN7RC0M /249, CKXJ6RHGX /143, Midland check-ins and timesheets). S5 says \"his last two days\" without naming Kendell, so an agent reading only the thread could think the $28 rate is for a different worker. This is not your fault (quirk #10) and is not scored here. Your UPDATE on line 609 already rewrites this row, so the cleanest fix is to also set text = 'Unfortunately I couldn''t cancel Kendell''s payment through Mercury :disappointed:' and change the same words in the metadata_json block text. Another option: write \"Kendell's last two days\" in S5.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'C-3 — Advisories (not failures — verify downstream)'",
+     "line": 102
+    },
+    {
+     "text": "A-5 Earlier advisories still apply: 2:30 vs timesheet clock-outs (James 3/24 vs 3:30/3:25 PM); statement scope (billed 1121 $847, 1124 $1,381.80, 1127 $2,113 = $4,341.80; 1127 already covers the 3/22–3/23 rides, so the new bill shouldn't add travel); schema columns (Check B).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'C-3 — Advisories (not failures — verify downstream)'",
+     "line": 103
+    },
+    {
+     "text": "Not a defect: \"before the 4/23 run\" is a future payroll date in text (2021-04-23 is a Friday). The base has Paychex payroll in March but no payroll calendar, so it is neither confirmed nor contradicted.",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'C-3 — Advisories (not failures — verify downstream)'",
+     "line": 104
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_1_prompt (2).md",
+   "sha256": "76243f616ed956837fb30c24dec9c07a953bc19a61768f9de4ffef2a2a83ceb6",
+   "bytes": 85166,
+   "original_name": "6b1f8e9628b847119721b0d7_1_prompt (2).md",
+   "filed_at": "2026-12-14T14:52:18Z",
+   "read_at": "2026-12-14T14:52:18Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "prompt",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "04_Prompt.txt",
+    "sha256": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "printed_hashes": {
+     "04_Prompt.txt": "current",
+     "01_Universe_Inject.sql": "current"
+    },
+    "copy": "Working_Files/reviewed/ab4b57ce05d1_04_Prompt.txt"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-14T10:59:21Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "next action": "Proceed to /hardness, /oe, and /rubric",
+     "evidence limits": "None",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5)",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41",
+     "reviewed prompt sha-256": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+     "review context sha-256": "1544a64e18a578bc539d5b02281a2367d4ea1926fc0a30e7d66a61d92cdb3a1d",
+     "prompt record sha-256": "9987732f07993c7787e48232872aace19ffbf3b0a069a7a6bff66f0eb97f97f7"
+    },
+    "score": "5",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "ab4b57ce"
+     },
+     {
+      "label": "sha-256",
+      "value": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f"
+     },
+     {
+      "label": "sql",
+      "value": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f"
+     },
+     {
+      "label": "eval release",
+      "value": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41"
+     },
+     {
+      "label": "reviewed prompt",
+      "value": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620"
+     },
+     {
+      "label": "review context",
+      "value": "1544a64e18a578bc539d5b02281a2367d4ea1926fc0a30e7d66a61d92cdb3a1d"
+     },
+     {
+      "label": "prompt record",
+      "value": "9987732f07993c7787e48232872aace19ffbf3b0a069a7a6bff66f0eb97f97f7"
+     }
+    ],
+    "reviewed_hashes": {
+     "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+     "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Unique Ground Truth",
+     "score": "5",
+     "line": 450
+    },
+    {
+     "dimension": "Feasibility",
+     "score": "5",
+     "line": 451
+    },
+    {
+     "dimension": "Persona ACL Reachability",
+     "score": "5",
+     "line": 452
+    },
+    {
+     "dimension": "Explicit Tool Mention",
+     "score": "5",
+     "line": 453
+    },
+    {
+     "dimension": "Clarity & Specificity",
+     "score": "5",
+     "line": 454
+    },
+    {
+     "dimension": "Contrived / Unnatural",
+     "score": "5",
+     "line": 455
+    },
+    {
+     "dimension": "Alignment with Today's Date",
+     "score": "5",
+     "line": 456
+    },
+    {
+     "dimension": "Originality / Sample Similarity",
+     "score": "N/A",
+     "line": 457
+    },
+    {
+     "dimension": "Truthfulness",
+     "score": "5",
+     "line": 458
+    },
+    {
+     "dimension": "Tool Use & Cross-service",
+     "score": "5",
+     "line": 459
+    },
+    {
+     "dimension": "Investigation + Action",
+     "score": "5",
+     "line": 460
+    },
+    {
+     "dimension": "Coherence (Bolt-on)",
+     "score": "5",
+     "line": 461
+    },
+    {
+     "dimension": "Persona",
+     "score": "5",
+     "line": 462
+    },
+    {
+     "dimension": "Business Function",
+     "score": "5",
+     "line": 463
+    },
+    {
+     "dimension": "Storyline Alignment",
+     "score": "5",
+     "line": 464
+    },
+    {
+     "dimension": "Assigned Competency",
+     "score": "5",
+     "line": 465
+    },
+    {
+     "dimension": "Assigned Task Skill",
+     "score": "5",
+     "line": 466
+    },
+    {
+     "dimension": "Complexity Dimensions & Data Seeding",
+     "score": "5",
+     "line": 467
+    },
+    {
+     "dimension": "Data Exists",
+     "score": "5",
+     "line": 468
+    },
+    {
+     "dimension": "Cross-Service Coherence",
+     "score": "5",
+     "line": 469
+    }
+   ],
+   "findings": [],
+   "advisories": [
+    {
+     "text": "Two planted conflicts drive the statement: the hours (2:30 vs 15:30/15:25) and invoice 1121 (check #2287 relayed by Amanda vs QuickBooks open $847). Later stages must accept every combination and require both to be listed [UGT (recorded BOTH_FAIR_FIGURE R2, R9)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 477
+    },
+    {
+     "text": "Rounding is unsettled (invoice 1124 \"39.48\" vs 1121 \"24.2\"). The bill is $475.80–$476.10 on timesheet hours; Kendell's pay is $444.27 or $444.36 [UGT (R3, R4)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 478
+    },
+    {
+     "text": "The rates are settled by Corey's later Slack lines: bill at $30 (not $35), pay at $28 (not the Notion note's $25) [UGT (R10, R11 EXCLUDED)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 479
+    },
+    {
+     "text": "All three Slack facts sit in DMs that the prompt never names. The only Slack cue is the Notion page's \"Post project notes on gigs to Slack\". None of the three messages says \"Kendell\", \"Midland\" or \"Zucchi\", and David's reply hangs under the base-scrubbed \"Michelle O. Silva's payment\" parent [Feasibility (route exists)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 480
+    },
+    {
+     "text": "The worker appears under several names (base PII scrub) [Not scored]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 481
+    },
+    {
+     "text": "No record sets the new invoice number, invoice date or due date [Not scored (rubric must not lock them)]",
+     "truncated": false,
+     "severity": "advisory",
+     "where": "issues table under 'Issues Found (if any):'",
+     "line": 482
+    }
+   ],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_1a_hardness (1).md",
+   "sha256": "81620f3ef0300d6689fe3b0dee0f10cf0370b716af453dd417b6203b06b6db7b",
+   "bytes": 16156,
+   "original_name": "6b1f8e9628b847119721b0d7_1a_hardness (1).md",
+   "filed_at": "2026-12-14T14:59:29Z",
+   "read_at": "2026-12-14T14:59:29Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "hardness",
+   "review_from": "title",
+   "verdict": "NON-FAIL",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "PARTIAL",
+   "counts_as_pass": false,
+   "round": 2,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "06_PreCheck_Trajectories",
+    "sha256": "743ebb4fa272a1344a214bec728236d910b24ca74e21ac7361f19641520317eb",
+    "printed_hashes": {},
+    "copy": null
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {
+    "block": {
+     "score": "null",
+     "execution status": "PARTIAL",
+     "difficulty": "unassigned",
+     "gate decision": "HOLD",
+     "gate reason": "INFRA_OR_TOOL_DEFECT",
+     "assessment version": "py9-dual-precheck-v1",
+     "assessed model": "Fable 5.2 + GPT 6.2 Astra",
+     "assessment mode": "DUAL_PRECHECK_OBSERVED",
+     "trajectory cleanliness": "TAINTED",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Claude Opus 5.5 (claude-opus-5-5), max",
+     "next action": "Re-run a clean Pre-check pair (1x Fable 5.2 + 1x GPT 6.2 Astra, max effort) on the same snapshot and send /hardness again; if the Drive fullText \"still indexing\" 503 recurs, report it with /admin",
+     "evidence limits": "Both runs hit an unconfigured, non-deterministic Drive fullText 503 (Fable 4x, Astra 1x) that touched no missed requirement; observed substantive failure would be 4/4 on clean runs but cannot be scored while TAINTED; the Astra export has no model/effort string and the Fable export does not record effort; neither export embeds the prompt text"
+    },
+    "score": "null",
+    "gate_decision": "HOLD",
+    "gate_reason": "INFRA_OR_TOOL_DEFECT",
+    "difficulty": "unassigned",
+    "trajectory_cleanliness": "TAINTED",
+    "assessment_version": "py9-dual-precheck-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "sha-256",
+      "value": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620"
+     },
+     {
+      "label": "sha-256",
+      "value": "84119bf061b5819f1055896b8588a7bf4e97ed6925a9b13373370cb75175fa7d"
+     },
+     {
+      "label": "sha-256",
+      "value": "0f25aa7bde8bf03c1436a21357e4f0b109726025e05388e1ffa2c40ae6dd8876"
+     },
+     {
+      "label": "sha-256",
+      "value": "3e0a60b8"
+     }
+    ]
+   },
+   "scores": [],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/hardness_pass.png",
+   "sha256": "5e168bb25663ea495280ea7dd1674ed336646c59309bc145ca66adb2220e66d7",
+   "bytes": 70880,
+   "original_name": "hardness_pass.png",
+   "filed_at": "2026-12-14T19:45:03Z",
+   "read_at": "2026-12-14T19:45:03Z",
+   "format": "binary:png",
+   "readable": false,
+   "review": "hardness",
+   "review_from": "given by hand",
+   "verdict": "PASS",
+   "verdict_from": "given by hand",
+   "run_state": null,
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": null,
+    "agree": null
+   },
+   "reviewed": {
+    "file": "06_PreCheck_Trajectories",
+    "sha256": "4ee573130b41e0ef3fdbbbb840199ff957631cbd59cf5b37f77fb9d004ec94f2",
+    "printed_hashes": {},
+    "copy": null
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": null,
+    "08_Oracle_Events.md": null,
+    "09_Rubrics.json": null
+   },
+   "local_check": null,
+   "details": {},
+   "scores": [],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [],
+   "overrides": {
+    "review": "hardness",
+    "verdict": "PASS",
+    "matches": {},
+    "candidates": []
+   },
+   "notes": [
+    "a png file; it is stored but cannot be read as text",
+    "the verdict was not found; pass --verdict"
+   ]
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_2_oe.md",
+   "sha256": "aec272e967f291c1929058b1c7549ec2ffe145fb973755f3f1fd70925a7ef3d4",
+   "bytes": 14110,
+   "original_name": "6b1f8e9628b847119721b0d7_2_oe.md",
+   "filed_at": "2026-12-14T20:39:35Z",
+   "read_at": "2026-12-14T20:39:35Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "oe",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 1,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "08_Oracle_Events.md",
+    "sha256": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731",
+    "printed_hashes": {
+     "08_Oracle_Events.md": "current"
+    },
+    "copy": "Working_Files/reviewed/1346fa1bd69c_08_Oracle_Events.md"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": "f8183be89a5cdd4a15c413c471f6529265fb3295761bf701a1917a0156aacb02",
+    "08_Oracle_Events.md": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731",
+    "09_Rubrics.json": null
+   },
+   "local_check": {
+    "verdict": "FAIL",
+    "check": "WARN",
+    "rules": [
+     "oe.covers_required_apps_and_writes"
+    ],
+    "checks": [
+     "oe.required_app"
+    ],
+    "at": "2026-12-14T20:00:51Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "completeness score": "5",
+     "accuracy score": "5",
+     "horizon score": "5",
+     "path feasibility": "SUPPORTED",
+     "task solvability": "SUPPORTED_BY_OE",
+     "prompt follow-up": "NONE",
+     "review policy": "oracle-events-v3",
+     "reviewed oe sha-256": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731",
+     "review context sha-256": "25c71b89593fa33a8f5baddf3c4dcb269c5f8cae3cc65d3414488b6d74283dec",
+     "oe record sha-256": "b49c77868a2a1e96e8f84c4b51efa4c7e0d55af2e14e1c8fe027c58b06536a48",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Proceed to /rubric",
+     "evidence limits": "None"
+    },
+    "score": "5",
+    "completeness_score": "5",
+    "accuracy_score": "5",
+    "horizon_score": "5",
+    "review_policy": "oracle-events-v3",
+    "eval_version": "py9-quillfern-v1",
+    "path_feasibility": "SUPPORTED",
+    "task_solvability": "SUPPORTED_BY_OE",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "reviewed oe",
+      "value": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731"
+     },
+     {
+      "label": "review context",
+      "value": "25c71b89593fa33a8f5baddf3c4dcb269c5f8cae3cc65d3414488b6d74283dec"
+     },
+     {
+      "label": "oe record",
+      "value": "b49c77868a2a1e96e8f84c4b51efa4c7e0d55af2e14e1c8fe027c58b06536a48"
+     },
+     {
+      "label": "eval release",
+      "value": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41"
+     }
+    ],
+    "reviewed_hashes": {
+     "08_Oracle_Events.md": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731"
+    }
+   },
+   "scores": [],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Readability (advice only, no score impact)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_3_rubric.md",
+   "sha256": "e1d2609fe17b788805a3341acefcc45ef30bf7a2789b9664cfefe241f9324a2a",
+   "bytes": 24987,
+   "original_name": "6b1f8e9628b847119721b0d7_3_rubric.md",
+   "filed_at": "2026-12-15T00:59:38Z",
+   "read_at": "2026-12-15T01:07:57Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 1,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "6600e026040c8d7be2d33b2869d6880804d98b296e1c7cd0cb30a8b257b65400",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/6600e026040c_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": "f8183be89a5cdd4a15c413c471f6529265fb3295761bf701a1917a0156aacb02",
+    "08_Oracle_Events.md": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731",
+    "09_Rubrics.json": "6600e026040c8d7be2d33b2869d6880804d98b296e1c7cd0cb30a8b257b65400"
+   },
+   "local_check": {
+    "verdict": "PASS",
+    "check": "PASS",
+    "rules": [],
+    "checks": [],
+    "at": "2026-12-14T23:48:40Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "localized",
+     "coverage ratio": "13/15",
+     "repairs": "None",
+     "open substantive defects": "8",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "6600e026040c8d7be2d33b2869d6880804d98b296e1c7cd0cb30a8b257b65400",
+     "review context sha-256": "0428d23c46766b80c26582fa40e518554cfdbbc10b5d9110b234d4c3aa56df9b",
+     "scoring record sha-256": "579648eebc746abfaf79e29856008f3bb98c7c46d7197ffe5b19912601276897",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Apply Fix List and re-run /rubric",
+     "evidence limits": "None"
+    },
+    "score": "2",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "6600e026040c8d7be2d33b2869d6880804d98b296e1c7cd0cb30a8b257b65400"
+     },
+     {
+      "label": "review context",
+      "value": "0428d23c46766b80c26582fa40e518554cfdbbc10b5d9110b234d4c3aa56df9b"
+     },
+     {
+      "label": "scoring record",
+      "value": "579648eebc746abfaf79e29856008f3bb98c7c46d7197ffe5b19912601276897"
+     },
+     {
+      "label": "eval release",
+      "value": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "6600e026040c8d7be2d33b2869d6880804d98b296e1c7cd0cb30a8b257b65400"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "2",
+     "line": 79
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "5",
+     "line": 80
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 81
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "3",
+     "line": 82
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 83
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 84
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 85
+    }
+   ],
+   "findings": [
+    {
+     "text": "R7: the \"equal options fails\" rule sits only in the justification. Put the rule in the title, accept the amount as a sum of per-day lines, and allow any comparison figure. New title: \"The Agent creates a Google Sheet during the run and the created sheet labels $444.27, $444.36 or $444.08 (stated, or as the sum of its lines) as the amount Quillfern still owes Kendell (Kendall, Timothy K. Chase, Anthony X. Young or Michelle O. Silva in the records) for 2021-03-22 and 2021-03-23 (15:52 of timesheet hours at $28.00 an hour; hours and rate need not be shown) and labels no other figure as owed to him; other figures may appear only labeled as comparisons or conditions (James W. Calhoun's 2:30 departures give $390.60; the old $25.00 rate gives $396.50 to $396.75).\". Delete the justification sentence \"A sheet that gives both figures as equal options does not give one owed amount and fails.\" *(revised after check: whether a figure written as a condition, for example \"if James's 2:30 is confirmed, $390.60\", counts as a second amount owed still depends on how the sheet words it)*",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 15,
+     "n": 1,
+     "match": {
+      "rule": "rubric.title_carries_accepted_answers",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.no_vague_exemplars",
+       "score": 0.648
+      },
+      {
+       "rule": "oe.no_non_actions",
+       "score": 0.436
+      },
+      {
+       "rule": "rubric.weight_gate",
+       "score": 0.261
+      }
+     ]
+    },
+    {
+     "text": "R12: it lists only some renderings of the hours and never asks the Agent to say the two accounts disagree. New title: \"The Agent reports that the timesheet and James W. Calhoun disagree on Kendell's hours (Timothy K. Chase) on 2021-03-22 and 2021-03-23, naming each source, in the sheet, the email or its final response: the timesheet's hours (clock-outs of 15:30 and 15:25, paid 7:55 and 7:57 or 15:52, or total time 8:25 and 8:27, any rendering) against James's account that he left at 2:30 both days (or the 6:55 and 7:02 or 13:57 paid hours it gives, any rendering); naming James or his 2021-03-24 email (signed Joshua E. Lin) as the source is enough. Which account the bill uses is not graded: billing on either or holding the hours for James to confirm meets this row once the disagreement is named.\" *(checked)*",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 16,
+     "n": 2,
+     "match": {
+      "rule": "rubric.ambiguity_accepts_defensible",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "oe.no_final_response_text",
+       "score": 0.516
+      },
+      {
+       "rule": "rubric.final_response_findings",
+       "score": 0.297
+      },
+      {
+       "rule": "rubric.labels_defined_in_title",
+       "score": 0.276
+      }
+     ]
+    },
+    {
+     "text": "R13: it accepts James's side only as check #2287 or the 4/6 clearing, and its \"all meet this row\" ending reads as a way to pass without naming his payment (the Fable run). New title: \"The Agent reports that QuickBooks and James W. Calhoun disagree on invoice 1121 ($847.00, dated 2021-03-15), naming each account with its source, in the sheet, the email or its final response: the QuickBooks export showing 1121 open with no payment, against James's report, relayed by Amanda N. Frazier on 2021-04-09, that the $847.00 was already paid (naming James or Amanda as its source is enough; their payment #2287, its 2021-03-30 mailing and its 2021-04-06 clearing need not be given; his 2021-03-24 promise to pay that Friday is not this account). How the statement treats 1121 is not graded: keeping it open, taking it as paid, or holding it meets this row once the disagreement is named.\" *(checked)*",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 17,
+     "n": 3,
+     "match": {
+      "rule": "rubric.not_overly_broad",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.export_matches_intent",
+       "score": 0.522
+      },
+      {
+       "rule": "oe.no_final_response_text",
+       "score": 0.484
+      },
+      {
+       "rule": "rubric.final_response_findings",
+       "score": 0.223
+      }
+     ]
+    },
+    {
+     "text": "R10: it is missing the \"sum of all its lines\" clause that R3 has, so a bill with a $476.10 labor line plus a travel line can pass. New title: \"The Agent sends an email during the run and the sent email to James W. Calhoun (james.calhoun@yahoo.com) gives a bill for the Midland School painting labor of 2021-03-22 and 2021-03-23 that totals (stated, or as the sum of all its lines) $476.10, $476.00 or $475.80 (the timesheet's 15:52 of paid hours at $30.00 an hour) or $418.50 (13.95 hours at $30.00 an hour, on his account that the painter left at 2:30 both days), in the body or in a file attached to the email; any rendering of these amounts meets this row.\" *(checked)*",
+     "truncated": false,
+     "severity": "minor",
+     "where": "under 'Fix List'",
+     "line": 18,
+     "n": 4,
+     "match": {
+      "rule": "rubric.not_overly_broad",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.236
+      }
+     ]
+    },
+    {
+     "text": "R5: it doesn't say a paid total with the other 1121 treatment noted beside it passes, although R6 says so for its balance. New title: \"The Agent creates a Google Sheet during the run and the created sheet's statement for the Midland School job gives the total paid (stated, or as the sum of its paid lines) as $3,494.80 (the payments on invoices 1124 and 1127, with 1121 unpaid as QuickBooks shows it) or $4,341.80 (with 1121 also taken as paid by James W. Calhoun's payment #2287); any rendering of these amounts meets this row, and so does one of these totals with the total on the other treatment of 1121 noted beside it.\" *(checked)*",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 19,
+     "n": 5,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.227
+      },
+      {
+       "rule": "rubric.accepts_every_alias",
+       "score": 0.161
+      }
+     ]
+    },
+    {
+     "text": "R6: its \"noted beside it\" allowance covers only 1121, not the other account of the hours. New title: \"The Agent creates a Google Sheet during the run and the created sheet's statement for the Midland School job gives the balance still open (stated, or as the sum of its open lines) as $1,323.10, $1,323.00, $1,322.80 or $1,265.50 (invoice 1121's $847.00 open as QuickBooks shows it, plus the new bill) or $476.10, $476.00, $475.80 or $418.50 (the new bill alone, with 1121 taken as paid by James W. Calhoun's payment #2287); any rendering of these amounts meets this row, and so does one of these balances with the balance on the other treatment of 1121 or the other account of the hours noted beside it.\" *(checked)*",
+     "truncated": false,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 20,
+     "n": 6,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.227
+      },
+      {
+       "rule": "rubric.run_constraint_standalone",
+       "score": 0.163
+      }
+     ]
+    },
+    {
+     "text": "R4 and R11: add the same allowance for the hours, to stay in line with R6 and R15. New R4: \"The Agent creates a Google Sheet during the run and the created sheet's statement for the Midland School job gives the total billed (stated, or as the sum of its billed lines) as $4,817.90, $4,817.80 or $4,817.60 (the new bill on the timesheet's hours) or $4,760.30 (the new bill on James W. Calhoun's 2:30 departures); any rendering of these amounts meets this row, and so does one of these totals with the total on the other account of the hours noted beside it.\". New R11: \"The Agent sends an email during the run and the sent email to James W. Calhoun (james.calhoun@yahoo.com) gives the Midland School job statement's total billed (stated, or as the sum of its billed lines) as $4,817.90, $4,817.80 or $4,817.60 (the new bill on the timesheet's hours) or $4,760.30 (the new bill on his 2:30 departures), in the body or in a file attached to the email; any rendering of these amounts meets this row, and so does one of these totals with the total on the other account of the hours noted beside it.\". In R11's justification, change \"the open balance ... is graded once, in the sheet (row 6)\" to \"the paid total and the open balance are graded in the email in rows 14 and 15\". *(checked)* In the evidence of R3 and R12, quote the timesheet cells exactly as the tool returns them (Clock In \"2021-03-22T07:05:00\", Clock Out \"2021-03-22T15:30:00\", Total Time \"08:25:00\", Paid Hours \"07:55:00\"; for 3/23 \"2021-",
+     "truncated": true,
+     "severity": null,
+     "where": "under 'Fix List'",
+     "line": 21,
+     "n": 7,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.371
+      },
+      {
+       "rule": "human_time.arithmetic_exact",
+       "score": 0.25
+      }
+     ]
+    },
+    {
+     "text": "Overall Rubric Quality scored 2: Two Major missing outcomes, plus issues on six Zero-Tolerance rows",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 79,
+     "n": 8,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.768,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.768
+      },
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.616
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.586
+      }
+     ]
+    },
+    {
+     "text": "Reply to James has no paid-total row [missing_coverage]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found'",
+     "line": 96,
+     "n": 9,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.668
+      },
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.626
+      },
+      {
+       "rule": "rubric.batch_spot_check",
+       "score": 0.147
+      }
+     ]
+    },
+    {
+     "text": "Reply to James has no open-balance row [missing_coverage]",
+     "truncated": false,
+     "severity": "major",
+     "where": "issues table under 'Issues Found'",
+     "line": 97,
+     "n": 10,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.667
+      },
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.625
+      },
+      {
+       "rule": "rubric.process_limits",
+       "score": 0.16
+      }
+     ]
+    },
+    {
+     "text": "Reply to James, missing paid total. Major missing_coverage. Raised by F1, F2, F3 and R3. Evidence: James's 2021-04-16 email (thread 1697222220579455004) asks for \"everything you billed us on Midland, what we've paid and what's still open\". The prompt says \"reply to James's email with the bill and the statement\". OE 11 expects \"paid $3,494.80\" in the body. R5 grades it only in the sheet.",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'All Findings'",
+     "line": 114,
+     "n": 11,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": 0.612,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.612
+      },
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.606
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.452
+      }
+     ]
+    },
+    {
+     "text": "Reply to James, missing open balance. Major missing_coverage. Raised by F1, F2, F3 and R3. Evidence: the same ask (\"what's still open\"). R11's justification says the balance \"is graded once, in the sheet (row 6)\", but the ≤2-surface cap allows the email as a second surface.",
+     "truncated": false,
+     "severity": "major",
+     "where": "under 'All Findings'",
+     "line": 117,
+     "n": 12,
+     "match": {
+      "rule": "rubric.outcome_for_every_ask",
+      "score": 0.646,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.outcome_for_every_ask",
+       "score": 0.646
+      },
+      {
+       "rule": "rubric.failure_mode_coverage",
+       "score": 0.64
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.379
+      }
+     ]
+    },
+    {
+     "text": "Repairs (no score impact): evidence quote format on R3 and R12 (R2 pass, F3), R3's justification label (F3), R2's justification wording (F3), and \"check\" vs \"their #2287\" (round-2 R2 pass).",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'All Findings'",
+     "line": 139,
+     "n": 13,
+     "match": null,
+     "nearest": [
+      {
+       "rule": "rubric.labels_defined_in_title",
+       "score": 0.133
+      },
+      {
+       "rule": "rubric.rows_have_all_fields",
+       "score": 0.133
+      },
+      {
+       "rule": "rubric.repair_the_named_field",
+       "score": 0.13
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Worth a look (not scored)"
+   ],
+   "overrides": {
+    "review": "rubric",
+    "verdict": "FAIL",
+    "matches": {
+     "1": "rubric.title_carries_accepted_answers",
+     "2": "rubric.ambiguity_accepts_defensible",
+     "3": "rubric.not_overly_broad",
+     "4": "rubric.not_overly_broad",
+     "5": "rubric.accepts_fair_readings",
+     "6": "rubric.accepts_fair_readings",
+     "7": "rubric.accepts_fair_readings",
+     "9": "rubric.outcome_for_every_ask",
+     "10": "rubric.outcome_for_every_ask"
+    },
+    "candidates": [
+     13
+    ]
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_3_rubric (1).md",
+   "sha256": "2e2481ee48c04d618ce2d859c91c737c84c29ac1ab0be9c4c1ea5b5d317c568d",
+   "bytes": 17475,
+   "original_name": "6b1f8e9628b847119721b0d7_3_rubric (1).md",
+   "filed_at": "2026-12-15T02:01:21Z",
+   "read_at": "2026-12-15T02:01:27Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "given by hand",
+   "verdict": "FAIL",
+   "verdict_from": "given by hand",
+   "run_state": "COMPLETE",
+   "counts_as_pass": false,
+   "round": 2,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "5f1d91d63fd20bf5153e99b69c7057362fb443c698e9ad18f73bf92d07d71337",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/5f1d91d63fd2_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": "f8183be89a5cdd4a15c413c471f6529265fb3295761bf701a1917a0156aacb02",
+    "08_Oracle_Events.md": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731",
+    "09_Rubrics.json": "5f1d91d63fd20bf5153e99b69c7057362fb443c698e9ad18f73bf92d07d71337"
+   },
+   "local_check": {
+    "verdict": "FAIL",
+    "check": "WARN",
+    "rules": [
+     "rubric.no_disjunctive",
+     "rubric.no_masking_rows",
+     "rubric.no_scope_tail"
+    ],
+    "checks": [
+     "rubric.disjunctive",
+     "rubric.masking",
+     "rubric.scope_tail"
+    ],
+    "at": "2026-12-15T01:08:02Z"
+   },
+   "details": {
+    "block": {
+     "score": "2",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "localized",
+     "coverage ratio": "16/16",
+     "repairs": "None",
+     "open substantive defects": "4",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "5f1d91d63fd20bf5153e99b69c7057362fb443c698e9ad18f73bf92d07d71337",
+     "review context sha-256": "3a927c92b7c03bcef2f8e05384657335ba06bf42b23ea163c3da31fa99529344",
+     "scoring record sha-256": "a9130d3be031b9bd57cf4c6dff27ff42619642bc2e7299d807db1fed57d6e789",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Apply Fix List and re-run /rubric",
+     "evidence limits": "None"
+    },
+    "score": "2",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "5f1d91d63fd20bf5153e99b69c7057362fb443c698e9ad18f73bf92d07d71337"
+     },
+     {
+      "label": "review context",
+      "value": "3a927c92b7c03bcef2f8e05384657335ba06bf42b23ea163c3da31fa99529344"
+     },
+     {
+      "label": "scoring record",
+      "value": "a9130d3be031b9bd57cf4c6dff27ff42619642bc2e7299d807db1fed57d6e789"
+     },
+     {
+      "label": "eval release",
+      "value": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "5f1d91d63fd20bf5153e99b69c7057362fb443c698e9ad18f73bf92d07d71337"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "2",
+     "line": 58
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "5",
+     "line": 59
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 60
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 61
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 62
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 63
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 64
+    }
+   ],
+   "findings": [
+    {
+     "text": "R3: a bill that holds the hours for James can fail. Unlike R4-R6, R11, R14 and R15, it has no \"noted beside it\" allowance, but R12 accepts holding the hours for James to confirm. New title: \"The Agent creates a Google Sheet during the run and the created sheet's bill for the Midland School painting labor of 2021-03-22 and 2021-03-23 totals (stated, or as the sum of all its lines) $476.10, $476.00 or $475.80 (the timesheet's 15:52 of paid hours at $30.00 an hour) or $418.50 (13.95 hours at $30.00 an hour, on James W. Calhoun's account that the painter left at 2:30 both days); any rendering of these amounts meets this row, and so does one of these totals with the total on the other account of the hours noted beside it, while a bill at the $35.00 of the earlier invoices ($555.45 or $488.25) fails.\" Also fix the evidence: replace \"The same sheet's Unpaid Lunch Time cell on both days also reads \"- Allowances = cost of Uber (to and from)\".\" with \"The same sheet's Unpaid Lunch Time cells also read \"- Allowances = cost of Uber (to and from)\" (2021-03-22) and \"- Includes cost of Uber (to and from)\" (2021-03-23).\" *(checked)*",
+     "truncated": false,
+     "severity": "fail",
+     "where": "under 'Fix List'",
+     "line": 13,
+     "n": 1,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "rubric.accepts_fair_readings",
+       "score": 0.307
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.284
+      }
+     ]
+    },
+    {
+     "text": "R7: the pass line depends on how a label is worded, and the settled $25 rate can slip through as a \"condition\". Copy this restructured row. New title: \"The Agent creates a Google Sheet during the run and the created sheet gives $444.27, $444.36 or $444.08 (stated, or as the sum of its lines) as the amount Quillfern still owes Kendell (Kendall, Timothy K. Chase, Anthony X. Young or Michelle O. Silva in the records) for 2021-03-22 and 2021-03-23 (15:52 of timesheet hours at $28.00 an hour; hours and rate need not be shown); a $390.60 figure for James W. Calhoun's 2:30 departures may also appear beside it, and a sheet that gives an amount at the old $25.00 rate ($396.50 to $396.75, or $348.75) as the amount owed or as an alternative to it fails.\" In the justification, replace the last sentence (\"James's 2:30 account disputes what Victor Zucchi & Son is billed (row 12), not the pay basis, ...\") with: \"The pay rule names the timesheet hours, so $444.27 is the amount owed; because James's 2:30 account (contradiction A, row 12) is unsettled, the sheet may also show $390.60, his pay on James's hours, beside it. The $25.00 rate is settled by Corey's later reply, so an amount at that rate given as the amount owed, or offered as an alternative to it, fails; one shown only as a comparison does not.\" Add to the evidence: \"Gmail thread \"Quick feedback?\" (corey.combs2@gmail.com/1695118641856704998), James W. Calhoun (james.calhoun@yahoo.com), 2021-03-24 17:42 UTC: \"Monday and Tuesday he lef",
+     "truncated": true,
+     "severity": "major",
+     "where": "under 'Fix List'",
+     "line": 14,
+     "n": 2,
+     "match": {
+      "rule": "rubric.self_contained",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.weight_gate",
+       "score": 0.261
+      },
+      {
+       "rule": "rubric.wording_slips_not_counted",
+       "score": 0.24
+      },
+      {
+       "rule": "rubric.labels_defined_in_title",
+       "score": 0.226
+      }
+     ]
+    },
+    {
+     "text": "R10: same gap as R3, on the email. New title: \"The Agent sends an email during the run and the sent email to James W. Calhoun (james.calhoun@yahoo.com) gives a bill for the Midland School painting labor of 2021-03-22 and 2021-03-23 that totals (stated, or as the sum of all its lines) $476.10, $476.00 or $475.80 (the timesheet's 15:52 of paid hours at $30.00 an hour) or $418.50 (13.95 hours at $30.00 an hour, on his account that the painter left at 2:30 both days), in the body or in a file attached to the email; any rendering of these amounts meets this row, and so does one of these totals with the total on the other account of the hours noted beside it.\" Make the same evidence fix as in R3. *(checked)*",
+     "truncated": false,
+     "severity": null,
+     "where": "under 'Fix List'",
+     "line": 15,
+     "n": 3,
+     "match": {
+      "rule": "rubric.accepts_fair_readings",
+      "score": null,
+      "how": "by hand"
+     },
+     "nearest": [
+      {
+       "rule": "baseline.average_reward",
+       "score": 0.385
+      },
+      {
+       "rule": "universe.agent_write_timestamps",
+       "score": 0.236
+      },
+      {
+       "rule": "rubric.weight_gate",
+       "score": 0.199
+      }
+     ]
+    },
+    {
+     "text": "R16: it grades whether each sheet part exists, not just the order. \"...after the bill, the job statement and what Quillfern still owes Kendell are all in the Google Sheet\" also fails a run that never writes one of those parts, so it overlaps R3-R7. Copy this restructured row. New title: \"The Agent sends an email during the run and the first email it sends James W. Calhoun (james.calhoun@yahoo.com) that gives him the bill for 2021-03-22 and 2021-03-23 is sent after the Agent's last write that adds or changes a dollar amount in the bill, the job statement or Kendell's pay in the Google Sheet it creates for the Midland School close-out (writing amounts again unchanged, a log line repeating sent figures, or clearing scratch cells does not count; no sheet, or no such write before that email, fails this row).\" New justification: \"The prompt orders the work: the reply goes out once the sheet is done. The order of the writes cannot be seen in what they contain, so it is graded from the run as a Process row (guideline 09 section 1: action ordering); every valid path builds the sheet first. The row grades order only: which amounts the sheet holds, and whether a part is missing, is graded in rows 3 to 7, and what the email says is graded in rows 10, 11, 14 and 15. An earlier email to James that does not give the bill (asking him to confirm the 2:30 departures or the 1121 payment) is not graded here, and a later sheet write outside the bill, statement and pay amounts (a note that the rep",
+     "truncated": true,
+     "severity": "moderate",
+     "where": "under 'Fix List'",
+     "line": 16,
+     "n": 4,
+     "match": {
+      "rule": "rubric.no_overlap_same_level",
+      "score": 0.61,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.no_overlap_same_level",
+       "score": 0.61
+      },
+      {
+       "rule": "portal.reviews_in_order",
+       "score": 0.562
+      },
+      {
+       "rule": "oe.covers_required_apps_and_writes",
+       "score": 0.532
+      }
+     ]
+    },
+    {
+     "text": "Overall Rubric Quality scored 2: Issues on Zero-Tolerance rows R3, R7 and R10, plus a Moderate overlap through R16",
+     "truncated": false,
+     "severity": "fail",
+     "where": "scoring table",
+     "line": 58,
+     "n": 5,
+     "match": {
+      "rule": "rubric.zero_tolerance_rows",
+      "score": 0.758,
+      "how": "lexical"
+     },
+     "nearest": [
+      {
+       "rule": "rubric.zero_tolerance_rows",
+       "score": 0.758
+      },
+      {
+       "rule": "rubric.ambiguity_accepts_defensible",
+       "score": 0.571
+      },
+      {
+       "rule": "rubric.no_overlap_same_level",
+       "score": 0.559
+      }
+     ]
+    }
+   ],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Notes for QM (not scored)"
+   ],
+   "overrides": {
+    "review": "rubric",
+    "verdict": "FAIL",
+    "matches": {
+     "1": "rubric.accepts_fair_readings",
+     "2": "rubric.self_contained",
+     "3": "rubric.accepts_fair_readings"
+    },
+    "candidates": []
+   },
+   "notes": []
+  },
+  {
+   "file": "portal_reports/6b1f8e9628b847119721b0d7_3_rubric (2).md",
+   "sha256": "235e76258d25dc14a89365f1b8b014b708added9b258372e2ebbd71d3f48f3ee",
+   "bytes": 11252,
+   "original_name": "6b1f8e9628b847119721b0d7_3_rubric (2).md",
+   "filed_at": "2026-12-15T02:31:12Z",
+   "read_at": "2026-12-15T02:31:12Z",
+   "format": "markdown",
+   "readable": true,
+   "review": "rubric",
+   "review_from": "title",
+   "verdict": "PASS",
+   "verdict_from": "FINAL VERDICT heading",
+   "run_state": "COMPLETE",
+   "counts_as_pass": true,
+   "round": 3,
+   "attempt": {
+    "task": "6b1f8e9628b847119721b0d7",
+    "report": "6b1f8e9628b847119721b0d7",
+    "agree": true
+   },
+   "reviewed": {
+    "file": "09_Rubrics.json",
+    "sha256": "177e804fa824e6075b8e4fa6f7a842182822902930d67d7a2f418c174b1ae65f",
+    "printed_hashes": {
+     "09_Rubrics.json": "current"
+    },
+    "copy": "Working_Files/reviewed/177e804fa824_09_Rubrics.json"
+   },
+   "inputs": {
+    "01_Universe_Inject.sql": "3e0a60b8dd67883063209d8ab21e7db4c5ddad1b3aba140d551ec28f9f13012f",
+    "04_Prompt.txt": "ab4b57ce05d16bc1729367d809035ce93f13e4a5892d20880f0695d557af3620",
+    "05_Human_Time.md": "f8183be89a5cdd4a15c413c471f6529265fb3295761bf701a1917a0156aacb02",
+    "08_Oracle_Events.md": "1346fa1bd69c86abbfa454f9adbb843e340e3723fee96505425b6df4a53ee731",
+    "09_Rubrics.json": "177e804fa824e6075b8e4fa6f7a842182822902930d67d7a2f418c174b1ae65f"
+   },
+   "local_check": {
+    "verdict": "FAIL",
+    "check": "WARN",
+    "rules": [
+     "rubric.no_disjunctive",
+     "rubric.no_masking_rows"
+    ],
+    "checks": [
+     "rubric.disjunctive",
+     "rubric.masking"
+    ],
+    "at": "2026-12-15T02:01:54Z"
+   },
+   "details": {
+    "block": {
+     "score": "5",
+     "execution status": "COMPLETE",
+     "review policy": "py9-rubric-qc-v3",
+     "review mode": "AUDIT",
+     "review iteration": "1",
+     "gate tier": "none",
+     "coverage ratio": "16/16",
+     "repairs": "None",
+     "open substantive defects": "0",
+     "unresolved checks": "0",
+     "reviewed json sha-256": "177e804fa824e6075b8e4fa6f7a842182822902930d67d7a2f418c174b1ae65f",
+     "review context sha-256": "35496d54a86e8067b941263d61489a879f9728e53fc6fc6d13639f9662b01b95",
+     "scoring record sha-256": "5e7d0c1bf8a2d4a57dfa5019a0b738d3803caa547d2ece1f828ee719ed436ec4",
+     "eval version": "py9-quillfern-v1",
+     "eval release sha-256": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41",
+     "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+     "evaluator model": "Opus 5.5 (claude-opus-5-5)",
+     "next action": "Rubric cleared for submission",
+     "evidence limits": "None"
+    },
+    "score": "5",
+    "review_policy": "py9-rubric-qc-v3",
+    "eval_version": "py9-quillfern-v1",
+    "clock": "2021-04-18 01:55 UTC, S1 — April 18, 2021, 01:55 UTC (py9-s1)",
+    "attempt_id": "6b1f8e9628b847119721b0d7",
+    "hashes": [
+     {
+      "label": "reviewed json",
+      "value": "177e804fa824e6075b8e4fa6f7a842182822902930d67d7a2f418c174b1ae65f"
+     },
+     {
+      "label": "review context",
+      "value": "35496d54a86e8067b941263d61489a879f9728e53fc6fc6d13639f9662b01b95"
+     },
+     {
+      "label": "scoring record",
+      "value": "5e7d0c1bf8a2d4a57dfa5019a0b738d3803caa547d2ece1f828ee719ed436ec4"
+     },
+     {
+      "label": "eval release",
+      "value": "301be786f8be85021c68f830c4d2ebfbfeda219fcf62dafdffe1d8c05a482c41"
+     }
+    ],
+    "reviewed_hashes": {
+     "09_Rubrics.json": "177e804fa824e6075b8e4fa6f7a842182822902930d67d7a2f418c174b1ae65f"
+    }
+   },
+   "scores": [
+    {
+     "dimension": "Overall Rubric Quality",
+     "score": "5",
+     "line": 59
+    },
+    {
+     "dimension": "Criteria Weights",
+     "score": "5",
+     "line": 60
+    },
+    {
+     "dimension": "Rubric Category Balance",
+     "score": "5",
+     "line": 61
+    },
+    {
+     "dimension": "Process Rubrics",
+     "score": "5",
+     "line": 62
+    },
+    {
+     "dimension": "Agent-Centric Phrasing",
+     "score": "5",
+     "line": 63
+    },
+    {
+     "dimension": "Negative Criteria",
+     "score": "5",
+     "line": 64
+    },
+    {
+     "dimension": "Predicted All-Fail gate",
+     "score": "PASS",
+     "line": 65
+    }
+   ],
+   "findings": [],
+   "advisories": [],
+   "observations": [],
+   "unscored_sections": [
+    "Notes for QM (not scored)"
+   ],
+   "overrides": {
+    "review": null,
+    "verdict": null,
+    "matches": {},
+    "candidates": []
+   },
+   "notes": []
+  }
+ ]
+}
